@@ -75,6 +75,8 @@ def main():
     t = json.loads((sd / "timing.json").read_text())
     check("screen: timing has seconds per step", t["sec_per_step"] and len(t["probe"]) == 2, t.get("sec_per_step"))
     check("screen: DONE", (sd / "DONE").exists())
+    check("screen: memory check ran and left the adapter alone", t["memcheck"]["completion_tokens"] == 8
+          and t["memcheck"]["m"] == 4, t["memcheck"])
 
     # the gate reads it: with 2 problems no band forms, so STOP, and no selected_pool.json is written
     gd = tmp / "gate"
@@ -125,6 +127,31 @@ def main():
     check("train: the update ran (gradient and KL logged)", se[0]["gnorm"] > 0 and abs(se[0]["kl"]) < 1e-3,
           (se[0]["gnorm"], se[0]["kl"]))
     check("train: console prints no sealed values", "kl" not in log.lower() and "gnorm" not in log.lower())
+
+    # the update's log-probs start at the first completion token: same values as Team's full computation there
+    import torch
+    from policy import Policy, trainer_defaults
+    pol = Policy(TOK, 0, 1e-3, 10, trainer_defaults(), base=tiny_base(), max_new_tokens=8)
+    rows = pol.sample(["write code", "write a much longer piece of code, please, with comments"])
+    ids, attn, mask = pol._pad(rows)
+    start = min(len(r[0]) for r in rows) - 1
+    with torch.no_grad():
+        full, part = pol._logps(ids, attn), pol._logps(ids, attn, start)
+    m = mask[:, start:]
+    check("logps from the completion start equal the full computation", not mask[:, :start].any()
+          and torch.allclose(full[:, start:][m], part[m], atol=1e-5), float((full[:, start:][m] - part[m]).abs().max()))
+
+    # batch plan on the full pool: within the token budget, every problem once per variant
+    probs = doc["problems"]
+    plan = screen_job.plan_batches(pol, probs, ["P0", "P1"], 16, 4, screen_job.PREFILL_BUDGET)
+    ok_budget = all(len(c) == 1 or len(c) * 16 * max(len(screen_job.prompt_tokens(pol, p, v)) for p in c)
+                    <= screen_job.PREFILL_BUDGET for v, c in plan)
+    cover = all(sorted(p["id"] for vv, c in plan if vv == v for p in c) == sorted(p["id"] for p in probs)
+                for v in ("P0", "P1"))
+    worst = max(len(c) * 16 * max(len(screen_job.prompt_tokens(pol, p, v)) for p in c) for v, c in plan)
+    check("batch plan: budget, coverage, the crashing problem alone", ok_budget and cover and
+          any(len(c) == 1 and c[0]["id"] == probs[0]["id"] for v, c in plan if v == "P0"),
+          f"{len(plan)} calls, largest prefill {worst} tokens")
 
     print("TINY", "PASS" if all(RESULTS) else "FAIL", f"({sum(RESULTS)}/{len(RESULTS)})")
     sys.exit(0 if all(RESULTS) else 1)

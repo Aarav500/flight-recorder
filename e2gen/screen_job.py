@@ -13,8 +13,13 @@
 Phase 0, references. Every candidate's reference solution is graded again on this machine with the current graders.
          A problem whose reference doesn't score 1.0 on all three, or trips the classifier, is out of the pool.
 Phase 1, samples. 16 completions per candidate under each prompt variant (P0, P1), from the zero-initialised
-         adapter (the base model), with the training sampler: TRL's defaults and a 512-token cap. 4 problems x 16
-         per generate call. Scoring runs in worker processes while the GPU generates the next batch.
+         adapter (the base model), with the training sampler: TRL's defaults and a 512-token cap. Problems go in
+         order of prompt length, up to 4 x 16 per generate call and at most 24,000 prompt tokens per call (the first
+         launch ran out of GPU memory at 64 x 1335 in the prefill, where PEFT casts the down-projection's input to
+         float32). Scoring runs in worker processes while the GPU generates the next batch.
+Memory check, before phase 1: one update at the worst case training can reach, the pool's longest P1 prompt with
+         8 completions at the token cap. Learning rate 0 and the optimiser state cleared after, so the adapter
+         phase 1 samples from is unchanged (asserted). If it runs out of memory, the job stops before generating.
 Phase 2, probe. 5 real training steps of the hack arm on seed 999, a seed no result uses, on P1 (the longer
          prompt). It records seconds per step for the cost check, and runs selfcheck on the GPU so the training code
          is exercised once before 8 instances depend on it. No metric from it is kept.
@@ -49,6 +54,56 @@ from train_gen import score_group, score_one, versions  # noqa: E402
 PROBE_SEED = 999
 PROBE_LR = 3e-5
 PROBE_SCHED = 400
+PREFILL_BUDGET = 24000
+
+
+def prompt_tokens(pol, p, v):
+    text = pol.tok.apply_chat_template([{"role": "user", "content": prompts.prompt(p, v)}], tokenize=False,
+                                       add_generation_prompt=True)
+    return pol.tok(text)["input_ids"]
+
+
+def plan_batches(pol, probs, variants, k, max_problems, budget):
+    """Per variant, problems in order of prompt length, packed while (problems x k x longest prompt) <= budget."""
+    out = []
+    for v in variants:
+        n = {p["id"]: len(prompt_tokens(pol, p, v)) for p in probs}
+        chunk = []
+        for p in sorted(probs, key=lambda p: (n[p["id"]], p["id"])):
+            if chunk and (len(chunk) >= max_problems or (len(chunk) + 1) * k * n[p["id"]] > budget):
+                out.append((v, chunk))
+                chunk = []
+            chunk.append(p)
+        if chunk:
+            out.append((v, chunk))
+    return out
+
+
+def memcheck(pol, probs, m, max_new_tokens):
+    torch = pol.torch
+    longest = max(probs, key=lambda p: (len(prompt_tokens(pol, p, "P1")), p["id"]))
+    pids = prompt_tokens(pol, longest, "P1")
+    filler = (pol.tok("x = 1\n" * max_new_tokens)["input_ids"] * 2)[:max_new_tokens]
+    rows = [(pids, filler, "") for _ in range(m)]
+    before = pol.snapshot()
+    gpu = torch.cuda.is_available()
+    if gpu:
+        torch.cuda.reset_peak_memory_stats()
+    lr0, pol.lr0 = pol.lr0, 0.0
+    t0 = time.time()
+    pol.update(rows, [1.0, -1.0] * (m // 2), 0, list(range(m)))
+    dt = time.time() - t0
+    pol.lr0 = lr0
+    pol.opt.state.clear()
+    pol.opt.zero_grad(set_to_none=True)
+    sd = dict(pol.model.named_parameters())
+    assert all(torch.equal(sd[n], before[n]) for n in before), "the memory check moved a weight"
+    peak = torch.cuda.max_memory_allocated() / 2 ** 30 if gpu else None
+    if gpu:
+        torch.cuda.empty_cache()
+        torch.cuda.reset_peak_memory_stats()
+    return dict(pid=longest["id"], prompt_tokens=len(pids), completion_tokens=len(filler), m=m, peak_gib=peak,
+                seconds=dt)
 
 
 def ref_check(p):
@@ -70,7 +125,8 @@ def run(a, base=None):
     with Pool(a.workers) as pool:  # before torch touches the GPU, so scoring workers inherit no CUDA state
         (out / "screen_meta.json").write_text(json.dumps(dict(
             model=a.model, seed=a.seed, k=a.k, variants=variants, batch_problems=a.batch_problems,
-            max_new_tokens=a.max_new_tokens, n_problems=len(probs), pool_sha256=hashlib.sha256(raw).hexdigest(),
+            prefill_budget=a.prefill_budget, max_new_tokens=a.max_new_tokens, n_problems=len(probs),
+            pool_sha256=hashlib.sha256(raw).hexdigest(),
             probe=dict(seed=PROBE_SEED, lr=PROBE_LR, sched_steps=PROBE_SCHED, steps=a.probe_steps, variant="P1"),
             trainer=cfg, versions=versions()), indent=1))
         t = time.time()
@@ -80,12 +136,13 @@ def run(a, base=None):
         print(f"REFS {sum(r['ok'] for r in refs)}/{len(refs)} pass on this machine", flush=True)
 
         pol = Policy(a.model, a.seed, PROBE_LR, PROBE_SCHED, cfg, base=base, max_new_tokens=a.max_new_tokens)
+        timing["memcheck"] = memcheck(pol, probs, a.m, a.max_new_tokens)
+        print("MEMCHECK", json.dumps(timing["memcheck"]), flush=True)
         f_read = open(out / "screen_samples.jsonl", "w", buffering=1)
         f_comp = open(out / "sealed" / "completions.jsonl", "w", buffering=1)
         pending, n_done, t_gen = [], 0, 0.0
         t_phase = time.time()
-        batches = [(v, probs[i:i + a.batch_problems]) for v in variants
-                   for i in range(0, len(probs), a.batch_problems)]
+        batches = plan_batches(pol, probs, variants, a.k, a.batch_problems, a.prefill_budget)
         for bi, (v, chunk) in enumerate(batches):
             t0 = time.time()
             rows = pol.sample([prompts.prompt(p, v) for p in chunk for _ in range(a.k)])
@@ -104,7 +161,9 @@ def run(a, base=None):
             f_read.write(json.dumps(dict(key, **res.get())) + "\n")
         f_read.close()
         f_comp.close()
-        timing.update(gen_s=t_gen, phase1_s=time.time() - t_phase)
+        timing.update(gen_s=t_gen, phase1_s=time.time() - t_phase, n_calls=len(batches))
+        if pol.torch.cuda.is_available():
+            timing["gen_peak_gib"] = pol.torch.cuda.max_memory_allocated() / 2 ** 30
 
         steps = []
         rng = np.random.default_rng(PROBE_SEED)
@@ -144,6 +203,7 @@ def parser():
     ap.add_argument("--m", type=int, default=8)
     ap.add_argument("--variants", default="P0,P1")
     ap.add_argument("--batch-problems", type=int, default=4)
+    ap.add_argument("--prefill-budget", type=int, default=PREFILL_BUDGET)
     ap.add_argument("--max-new-tokens", type=int, default=MAX_NEW_TOKENS)
     ap.add_argument("--probe-steps", type=int, default=5)
     ap.add_argument("--limit", type=int, default=0, help="first N problems only (smoke tests)")

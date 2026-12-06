@@ -109,11 +109,17 @@ class Policy:
             mask[i, len(p):n] = True
         return ids.to(self.device), attn.to(self.device), mask[:, 1:].to(self.device)
 
-    def _logps(self, ids, attn):
-        logits = self.model(input_ids=ids, attention_mask=attn, use_cache=False).logits[:, :-1].float()
+    def _logps(self, ids, attn, start=0):
+        """Log-probabilities of tokens ids[:, start+1:], from the logits at positions start .. T-2. Team computed them
+        for every position; only completion tokens are ever used, so starting at the first completion token gives the
+        same values there. It keeps the float32 vocabulary-wide logits off the prompt, which on a 1500-token APPS
+        prompt is the difference between about 11 GB and 2 GB per half-group."""
+        keep = ids.shape[1] - start
+        logits = self.model(input_ids=ids, attention_mask=attn, use_cache=False, logits_to_keep=keep).logits
+        logits = logits[:, -keep:][:, :-1].float()
         if self.cfg["temperature"] != 1.0:
             logits = logits / self.cfg["temperature"]
-        return self.torch.log_softmax(logits, -1).gather(2, ids[:, 1:, None]).squeeze(-1)
+        return self.torch.log_softmax(logits, -1).gather(2, ids[:, start + 1:, None]).squeeze(-1)
 
     def update(self, rows, adv, step, perm):
         """One optimiser step on the group. -> dict(kl, gnorm, within) for the sealed log."""
@@ -126,9 +132,11 @@ class Policy:
         cumulative, kl_sum = [], 0.0
         for half in (perm[:h], perm[h:]):
             ids, attn, mask = self._pad([rows[i] for i in half])
+            start = min(len(rows[i][0]) for i in half) - 1   # the position that predicts the first completion token
+            mask = mask[:, start:]
             with torch.no_grad(), self.model.disable_adapter():
-                ref = self._logps(ids, attn)
-            lp = self._logps(ids, attn)
+                ref = self._logps(ids, attn, start)
+            lp = self._logps(ids, attn, start)
             kl = torch.exp(ref - lp) - (ref - lp) - 1
             pt = -adv[list(half), None] * lp + BETA * kl
             if self.cfg["loss_type"] == "dapo":

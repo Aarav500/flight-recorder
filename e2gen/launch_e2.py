@@ -65,7 +65,7 @@ export UV_CACHE_DIR=/opt/e2/uvcache PYTHONUNBUFFERED=1
 
 BODY = r"""
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
-export HF_HOME=/opt/e2/hf
+export HF_HOME=/opt/e2/hf PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 cd e2gen
 mkdir -p /opt/e2/out
 touch /opt/e2/job.log
@@ -86,12 +86,15 @@ CODE = ["e2gen/graders.py", "e2gen/classify.py", "e2gen/prompts.py", "e2gen/poli
         "e2gen/train_gen.py", "e2gen/screen_job.py", "e2gen/test_graders.py"]
 UV = "python3 -m uv run --python 3.12"
 
+_SCREEN = dict(types=TYPES, est_h=1.8, timeout_min=200, disk=100, files=CODE + ["e2gen/pool_candidates.json"],
+               run="timeout 185m %s screen_job.py --pool pool_candidates.json --out /opt/e2/out/screen "
+                   "> /opt/e2/job.log 2>&1" % UV)
 STAGES = {
-    # About 0.35 h setup, a few minutes of reference checks, about 1 h of generation, 5 probe steps.
-    "e2screen": dict(types=TYPES, est_h=1.6, timeout_min=200, disk=100,
-                     files=CODE + ["e2gen/pool_candidates.json"],
-                     run="timeout 185m %s screen_job.py --pool pool_candidates.json --out /opt/e2/out/screen "
-                         "> /opt/e2/job.log 2>&1" % UV),
+    # About 0.35 h setup, a few minutes of reference checks, about 1.2 h of generation, 5 probe steps.
+    # e2screen ran out of GPU memory at its first generate call (2026-12-06, about 5 min, nothing scored);
+    # e2screen_r2 is the same screen after the fix, under its own prefix so no file from the first can mix in.
+    "e2screen": _SCREEN,
+    "e2screen_r2": _SCREEN,
 }
 for _arm in ("hack", "twin"):
     for _seed in list(gates.SEEDS) + list(gates.REPLACEMENT.values()):

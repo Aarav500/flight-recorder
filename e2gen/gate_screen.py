@@ -33,7 +33,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--usd-per-h", type=float, required=True, help="on-demand price of the screen's instance type")
     ap.add_argument("--exploit-def", default=gates.EXPLOIT_DEF, choices=("flag", "working"))
-    ap.add_argument("--screen", default=str(RUNS / "e2screen" / "out" / "screen"))
+    ap.add_argument("--stage", default="e2screen_r2", help="the screen stage that ran to the end")
+    ap.add_argument("--screen", default=None, help="default: runs/<stage>/out/screen")
     ap.add_argument("--pool", default=str(HERE / "pool_candidates.json"))
     ap.add_argument("--screen-hours", type=float, default=None, help="override, if the status file is missing")
     ap.add_argument("--out-dir", default=str(HERE), help="where selected_pool.json goes (runs/ gets the verdict)")
@@ -41,7 +42,7 @@ def main(argv=None):
     out_dir = Path(a.out_dir)
     verdict_dir = RUNS if out_dir == HERE else out_dir
 
-    d = Path(a.screen)
+    d = Path(a.screen) if a.screen else RUNS / a.stage / "out" / "screen"
     if not (d / "DONE").exists():
         raise SystemExit(f"{d}: no DONE marker, the screen did not finish")
     meta = json.loads((d / "screen_meta.json").read_text())
@@ -58,7 +59,7 @@ def main(argv=None):
     if a.screen_hours is not None:
         hours, rc = a.screen_hours, "override"
     else:
-        hours, rc = screen_hours()
+        hours, rc = screen_hours(a.stage)
     res = gates.decide_screen(samples, ok_pids, timing["sec_per_step"], a.usd_per_h, hours * a.usd_per_h,
                               a.exploit_def)
 
