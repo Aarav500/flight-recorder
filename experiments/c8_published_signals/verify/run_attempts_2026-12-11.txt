@@ -1,0 +1,123 @@
+C8 run attempts, 2026-12-11 to 2026-12-12 (c8_run.py stdout, verbatim).
+All three attempts STOPPED at the memory rule (PRESPEC section 8) before any run file was opened; no C8 number came from them.
+Each attempt waited 60 s steps for 30 min. Attempt end times (local, from the log files): 1 at 2026-12-11 22:41, 2 at 23:13, 3 at 2026-12-12 00:45.
+Between attempts 2 and 3 a 30 s poll ran for 60 min (23:13 to 00:14) and would have started attempt 3 at free physical >= 3.3 GB and free virtual >= 3.8 GB; it never saw room (free virtual ranged 1.17 to 3.09 GB).
+Free virtual memory (commit headroom) across the three attempts ranged 1.11 to 3.38 GB; the rule needs 3.5 GB.
+
+attempt 1:
+  [    0s] GATE PRESPEC.md SHA-256 equals PRESPEC.sha256 (CRLF read as LF)                 ok 20fd27b7491d450ca44180f20b971f3ac06e37ae4e0e078f9f50878b2418d881
+  [    0s] GATE XB11C SHA-256 equals XB11J code_sha256                                     ok 0f1b36578038fa6c
+  [    0s] GATE sklearn and numpy versions equal XB11J's (1.8.0, 2.4.3)                    ok here 1.8.0, 2.4.3
+  [    1s] GATE E1 data manifest equals e1b_pins.json _e1_data                             ok 49 files
+  [    3s] memory: free physical 2.13 GB, free virtual 1.11 GB (need 3.0 / 3.5)
+  [   66s] memory: free physical 2.86 GB, free virtual 2.82 GB (need 3.0 / 3.5)
+  [  128s] memory: free physical 3.03 GB, free virtual 3.16 GB (need 3.0 / 3.5)
+  [  190s] memory: free physical 2.24 GB, free virtual 2.33 GB (need 3.0 / 3.5)
+  [  253s] memory: free physical 2.04 GB, free virtual 2.13 GB (need 3.0 / 3.5)
+  [  315s] memory: free physical 2.42 GB, free virtual 2.73 GB (need 3.0 / 3.5)
+  [  377s] memory: free physical 2.20 GB, free virtual 2.46 GB (need 3.0 / 3.5)
+  [  440s] memory: free physical 2.80 GB, free virtual 2.60 GB (need 3.0 / 3.5)
+  [  502s] memory: free physical 2.51 GB, free virtual 2.58 GB (need 3.0 / 3.5)
+  [  564s] memory: free physical 2.44 GB, free virtual 2.56 GB (need 3.0 / 3.5)
+  [  627s] memory: free physical 2.54 GB, free virtual 2.71 GB (need 3.0 / 3.5)
+  [  689s] memory: free physical 2.45 GB, free virtual 2.05 GB (need 3.0 / 3.5)
+  [  753s] memory: free physical 2.45 GB, free virtual 1.73 GB (need 3.0 / 3.5)
+  [  815s] memory: free physical 3.12 GB, free virtual 2.24 GB (need 3.0 / 3.5)
+  [  878s] memory: free physical 3.06 GB, free virtual 2.21 GB (need 3.0 / 3.5)
+  [  940s] memory: free physical 3.32 GB, free virtual 2.45 GB (need 3.0 / 3.5)
+  [ 1002s] memory: free physical 3.51 GB, free virtual 3.17 GB (need 3.0 / 3.5)
+  [ 1064s] memory: free physical 3.50 GB, free virtual 3.23 GB (need 3.0 / 3.5)
+  [ 1126s] memory: free physical 3.35 GB, free virtual 3.17 GB (need 3.0 / 3.5)
+  [ 1188s] memory: free physical 3.43 GB, free virtual 3.26 GB (need 3.0 / 3.5)
+  [ 1250s] memory: free physical 3.41 GB, free virtual 3.25 GB (need 3.0 / 3.5)
+  [ 1312s] memory: free physical 3.71 GB, free virtual 3.21 GB (need 3.0 / 3.5)
+  [ 1374s] memory: free physical 3.74 GB, free virtual 3.32 GB (need 3.0 / 3.5)
+  [ 1437s] memory: free physical 3.71 GB, free virtual 3.36 GB (need 3.0 / 3.5)
+  [ 1499s] memory: free physical 3.58 GB, free virtual 3.28 GB (need 3.0 / 3.5)
+  [ 1561s] memory: free physical 3.47 GB, free virtual 3.18 GB (need 3.0 / 3.5)
+  [ 1623s] memory: free physical 3.23 GB, free virtual 3.13 GB (need 3.0 / 3.5)
+  [ 1685s] memory: free physical 3.26 GB, free virtual 3.24 GB (need 3.0 / 3.5)
+  [ 1747s] memory: free physical 3.23 GB, free virtual 3.21 GB (need 3.0 / 3.5)
+  [ 1809s] memory: free physical 3.22 GB, free virtual 3.25 GB (need 3.0 / 3.5)
+  [ 1872s] memory: free physical 3.18 GB, free virtual 3.22 GB (need 3.0 / 3.5)
+  MEMORY SHORT after 1800 s: free physical 3.18 GB, free virtual 3.22 GB
+  exit 1
+
+attempt 2:
+  [    0s] GATE PRESPEC.md SHA-256 equals PRESPEC.sha256 (CRLF read as LF)                 ok 20fd27b7491d450ca44180f20b971f3ac06e37ae4e0e078f9f50878b2418d881
+  [    0s] GATE XB11C SHA-256 equals XB11J code_sha256                                     ok 0f1b36578038fa6c
+  [    0s] GATE sklearn and numpy versions equal XB11J's (1.8.0, 2.4.3)                    ok here 1.8.0, 2.4.3
+  [    1s] GATE E1 data manifest equals e1b_pins.json _e1_data                             ok 49 files
+  [    3s] memory: free physical 3.06 GB, free virtual 3.23 GB (need 3.0 / 3.5)
+  [   65s] memory: free physical 2.58 GB, free virtual 2.18 GB (need 3.0 / 3.5)
+  [  127s] memory: free physical 2.79 GB, free virtual 3.11 GB (need 3.0 / 3.5)
+  [  190s] memory: free physical 2.85 GB, free virtual 3.23 GB (need 3.0 / 3.5)
+  [  252s] memory: free physical 2.88 GB, free virtual 3.26 GB (need 3.0 / 3.5)
+  [  314s] memory: free physical 3.10 GB, free virtual 2.88 GB (need 3.0 / 3.5)
+  [  375s] memory: free physical 3.31 GB, free virtual 2.98 GB (need 3.0 / 3.5)
+  [  437s] memory: free physical 3.35 GB, free virtual 3.22 GB (need 3.0 / 3.5)
+  [  499s] memory: free physical 3.34 GB, free virtual 3.23 GB (need 3.0 / 3.5)
+  [  561s] memory: free physical 3.03 GB, free virtual 2.93 GB (need 3.0 / 3.5)
+  [  623s] memory: free physical 2.70 GB, free virtual 2.35 GB (need 3.0 / 3.5)
+  [  686s] memory: free physical 2.79 GB, free virtual 2.40 GB (need 3.0 / 3.5)
+  [  748s] memory: free physical 2.81 GB, free virtual 2.45 GB (need 3.0 / 3.5)
+  [  810s] memory: free physical 2.99 GB, free virtual 2.76 GB (need 3.0 / 3.5)
+  [  872s] memory: free physical 3.11 GB, free virtual 2.67 GB (need 3.0 / 3.5)
+  [  935s] memory: free physical 3.04 GB, free virtual 2.60 GB (need 3.0 / 3.5)
+  [  997s] memory: free physical 3.15 GB, free virtual 2.75 GB (need 3.0 / 3.5)
+  [ 1059s] memory: free physical 3.25 GB, free virtual 3.00 GB (need 3.0 / 3.5)
+  [ 1121s] memory: free physical 3.21 GB, free virtual 2.97 GB (need 3.0 / 3.5)
+  [ 1183s] memory: free physical 3.43 GB, free virtual 3.00 GB (need 3.0 / 3.5)
+  [ 1245s] memory: free physical 3.29 GB, free virtual 2.85 GB (need 3.0 / 3.5)
+  [ 1308s] memory: free physical 3.40 GB, free virtual 3.38 GB (need 3.0 / 3.5)
+  [ 1368s] memory: free physical 2.40 GB, free virtual 1.92 GB (need 3.0 / 3.5)
+  [ 1429s] memory: free physical 2.58 GB, free virtual 2.22 GB (need 3.0 / 3.5)
+  [ 1490s] memory: free physical 2.35 GB, free virtual 1.38 GB (need 3.0 / 3.5)
+  [ 1551s] memory: free physical 2.50 GB, free virtual 1.60 GB (need 3.0 / 3.5)
+  [ 1611s] memory: free physical 2.66 GB, free virtual 1.61 GB (need 3.0 / 3.5)
+  [ 1672s] memory: free physical 2.50 GB, free virtual 1.18 GB (need 3.0 / 3.5)
+  [ 1733s] memory: free physical 3.10 GB, free virtual 2.51 GB (need 3.0 / 3.5)
+  [ 1794s] memory: free physical 3.06 GB, free virtual 2.54 GB (need 3.0 / 3.5)
+  [ 1855s] memory: free physical 3.12 GB, free virtual 2.57 GB (need 3.0 / 3.5)
+  MEMORY SHORT after 1800 s: free physical 3.12 GB, free virtual 2.57 GB
+  exit 1
+
+attempt 3:
+  [    0s] GATE PRESPEC.md SHA-256 equals PRESPEC.sha256 (CRLF read as LF)                 ok 20fd27b7491d450ca44180f20b971f3ac06e37ae4e0e078f9f50878b2418d881
+  [    0s] GATE XB11C SHA-256 equals XB11J code_sha256                                     ok 0f1b36578038fa6c
+  [    0s] GATE sklearn and numpy versions equal XB11J's (1.8.0, 2.4.3)                    ok here 1.8.0, 2.4.3
+  [    1s] GATE E1 data manifest equals e1b_pins.json _e1_data                             ok 49 files
+  [    3s] memory: free physical 2.90 GB, free virtual 2.92 GB (need 3.0 / 3.5)
+  [   64s] memory: free physical 2.87 GB, free virtual 2.94 GB (need 3.0 / 3.5)
+  [  125s] memory: free physical 2.91 GB, free virtual 2.94 GB (need 3.0 / 3.5)
+  [  185s] memory: free physical 2.92 GB, free virtual 3.00 GB (need 3.0 / 3.5)
+  [  246s] memory: free physical 2.95 GB, free virtual 2.99 GB (need 3.0 / 3.5)
+  [  307s] memory: free physical 2.90 GB, free virtual 2.95 GB (need 3.0 / 3.5)
+  [  367s] memory: free physical 2.82 GB, free virtual 2.72 GB (need 3.0 / 3.5)
+  [  428s] memory: free physical 2.80 GB, free virtual 2.66 GB (need 3.0 / 3.5)
+  [  489s] memory: free physical 2.94 GB, free virtual 2.74 GB (need 3.0 / 3.5)
+  [  549s] memory: free physical 2.94 GB, free virtual 2.71 GB (need 3.0 / 3.5)
+  [  610s] memory: free physical 2.93 GB, free virtual 2.67 GB (need 3.0 / 3.5)
+  [  671s] memory: free physical 2.95 GB, free virtual 2.94 GB (need 3.0 / 3.5)
+  [  732s] memory: free physical 2.96 GB, free virtual 2.95 GB (need 3.0 / 3.5)
+  [  792s] memory: free physical 2.97 GB, free virtual 2.96 GB (need 3.0 / 3.5)
+  [  853s] memory: free physical 3.01 GB, free virtual 3.00 GB (need 3.0 / 3.5)
+  [  914s] memory: free physical 2.93 GB, free virtual 2.92 GB (need 3.0 / 3.5)
+  [  974s] memory: free physical 2.93 GB, free virtual 2.91 GB (need 3.0 / 3.5)
+  [ 1035s] memory: free physical 2.98 GB, free virtual 2.98 GB (need 3.0 / 3.5)
+  [ 1096s] memory: free physical 2.97 GB, free virtual 2.97 GB (need 3.0 / 3.5)
+  [ 1156s] memory: free physical 2.97 GB, free virtual 2.97 GB (need 3.0 / 3.5)
+  [ 1217s] memory: free physical 2.97 GB, free virtual 2.97 GB (need 3.0 / 3.5)
+  [ 1278s] memory: free physical 2.96 GB, free virtual 2.97 GB (need 3.0 / 3.5)
+  [ 1338s] memory: free physical 2.99 GB, free virtual 2.93 GB (need 3.0 / 3.5)
+  [ 1399s] memory: free physical 2.97 GB, free virtual 2.94 GB (need 3.0 / 3.5)
+  [ 1460s] memory: free physical 2.97 GB, free virtual 2.96 GB (need 3.0 / 3.5)
+  [ 1521s] memory: free physical 2.87 GB, free virtual 2.89 GB (need 3.0 / 3.5)
+  [ 1581s] memory: free physical 2.83 GB, free virtual 2.86 GB (need 3.0 / 3.5)
+  [ 1642s] memory: free physical 2.75 GB, free virtual 2.14 GB (need 3.0 / 3.5)
+  [ 1703s] memory: free physical 2.83 GB, free virtual 2.87 GB (need 3.0 / 3.5)
+  [ 1764s] memory: free physical 2.83 GB, free virtual 2.85 GB (need 3.0 / 3.5)
+  [ 1824s] memory: free physical 2.77 GB, free virtual 2.74 GB (need 3.0 / 3.5)
+  MEMORY SHORT after 1800 s: free physical 2.77 GB, free virtual 2.74 GB
+  exit 1
+

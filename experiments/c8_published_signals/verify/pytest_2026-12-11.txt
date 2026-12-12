@@ -1,0 +1,15 @@
+C8 pytest, 2026-12-12 (synthetic fixtures only; no run file read)
+command: PYTHONDONTWRITEBYTECODE=1 python -B -m pytest -p no:cacheprovider -v experiments/c8_published_signals/test_c8_scoring.py
+test_c8_scoring.py::test_level_scorer_reproduces_score_tm_on_dev_up PASSED [  8%]
+test_c8_scoring.py::test_level_scorer_by_hand PASSED [ 16%]
+test_c8_scoring.py::test_level_scorer_nan_never_alarms_and_moves_start PASSED [ 25%]
+test_c8_scoring.py::test_running_count_and_count_scorer PASSED [ 33%]
+test_c8_scoring.py::test_clock_detector_matches_prespec_expectation PASSED [ 41%]
+test_c8_scoring.py::test_loo_flags_and_cp_upper1 PASSED [ 50%]
+test_c8_scoring.py::test_leads_verdict PASSED [ 58%]
+test_c8_scoring.py::test_lead_block PASSED [ 66%]
+test_c8_scoring.py::test_abahana_indicator PASSED [ 75%]
+test_c8_scoring.py::test_loto_bal_acc_and_run_auroc PASSED [ 83%]
+test_c8_scoring.py::test_auroc_with_clock_unit_weights_and_pairing PASSED [ 91%]
+test_c8_scoring.py::test_make_row_columns PASSED [100%]
+============================= 12 passed in 25.68s =============================
