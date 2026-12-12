@@ -121,8 +121,31 @@ def prespec_check():
     return now
 
 
+def linux_memory_gb(meminfo="/proc/meminfo", overcommit="/proc/sys/vm/overcommit_memory"):
+    """(free physical GB, free commit headroom GB) on Linux (DEVIATIONS.md section 13; CPU runner contract section 5):
+    physical = MemAvailable; headroom = CommitLimit - Committed_AS when vm.overcommit_memory is 2, else MemAvailable
+    + SwapFree (the kernel then refuses no allocation for commit accounting). /proc/meminfo is in kB (1024 bytes), the
+    unit Win32_OperatingSystem reports, so GB = kB / 1024**2 as on Windows. A failed read reads as (0, 0)."""
+    try:
+        vals = {}
+        with open(meminfo, encoding="ascii") as f:
+            for ln in f:
+                k, _, rest = ln.partition(":")
+                if rest.split():
+                    vals[k.strip()] = int(rest.split()[0])
+        with open(overcommit, encoding="ascii") as f:
+            mode = f.read().strip()
+        phys = vals["MemAvailable"]
+        head = (vals["CommitLimit"] - vals["Committed_AS"]) if mode == "2" else (phys + vals.get("SwapFree", 0))
+        return phys / 1024 ** 2, max(head, 0) / 1024 ** 2
+    except (OSError, ValueError, KeyError):
+        return 0.0, 0.0
+
+
 def memory_gb():
     """(free physical GB, free virtual GB) from Win32_OperatingSystem (KB). A failed query reads as (0, 0)."""
+    if sys.platform != "win32":          # Linux port (DEVIATIONS.md section 13); the Windows path below is unchanged
+        return linux_memory_gb()
     cmd = ["powershell", "-NoProfile", "-NonInteractive", "-Command",
            "Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory,FreeVirtualMemory | "
            "ConvertTo-Json -Compress"]

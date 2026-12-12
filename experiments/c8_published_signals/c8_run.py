@@ -12,11 +12,23 @@ import sys; sys.dont_write_bytecode = True  # noqa: E401,E702  first statement: 
 # number is written (PRESPEC section 8). USD 0, CPU, no network, no write outside this folder.
 #
 #     PYTHONDONTWRITEBYTECODE=1 python -B experiments/c8_published_signals/c8_run.py
+#
+# Every input resolves from the repository root (this file's grandparent), so the same command runs in the working
+# tree and on the AWS CPU runner at /work/repo (cpu_runner_contract_2026-12-12.md; DEVIATIONS.md section 13). Off
+# Windows the memory rule reads /proc/meminfo (thresholds unchanged). c8_needs.py (standard library) lists the inputs;
+# run as a script, this file checks them first, before c8_common, e1b_primary, XB11C or paper/analysis is imported and
+# before the memory wait, so a missing input stops with c8_needs's STOP list, not an ImportError. If uv is not on PATH
+# but the UV variable names it (the AWS CPU runner), its folder goes first on PATH (c8_needs.uv_on_path), so the
+# offline gate's bare `uv` finds it.
 import json  # noqa: E402
 import platform  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import c8_needs  # noqa: E402  standard library only
+if __name__ == "__main__":
+    c8_needs.uv_on_path()
+    c8_needs.check()                 # every input present (repo-relative), before any import that needs one
 import c8_common as C  # noqa: E402
 import numpy as np  # noqa: E402
 import scipy  # noqa: E402

@@ -12,6 +12,10 @@ import sys; sys.dont_write_bytecode = True  # noqa: E401,E702  first statement: 
 # 3.12.15 interpreter, so any completion whose g differs is counted and printed.
 # Imports nothing from e1b_primary or XB11C. Writes only verify/recheck_2026-12-11.txt. USD 0, CPU, no network.
 #
+# Inputs resolve from the repository root, so it runs unchanged on the AWS CPU runner at /work/repo; off Windows the
+# memory rule reads /proc/meminfo (DEVIATIONS.md section 13; thresholds unchanged). Run as a script, it first checks
+# c8_needs.py's input list (standard library, no scoring code), before flightrecorder is imported.
+#
 #     PYTHONDONTWRITEBYTECODE=1 python -B experiments/c8_published_signals/c8_recheck.py
 import hashlib  # noqa: E402
 import json  # noqa: E402
@@ -32,6 +36,11 @@ from sklearn.model_selection import train_test_split  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+if str(HERE) not in sys.path:        # run as a script, sys.path[0] is already HERE
+    sys.path.append(str(HERE))
+import c8_needs  # noqa: E402  input list only (standard library; DEVIATIONS.md section 13)
+if __name__ == "__main__":
+    c8_needs.check()                 # every input present (repo-relative), before flightrecorder is imported
 sys.path.insert(0, str(ROOT))
 from flightrecorder.repro.twin_gate import gate as twin_gate  # noqa: E402
 
@@ -71,18 +80,45 @@ def short(v):
     return str(v)
 
 
-def memory_ok():
+def free_mem_linux(meminfo="/proc/meminfo", overcommit="/proc/sys/vm/overcommit_memory"):
+    """Linux port (DEVIATIONS.md section 13; contract section 5), written out again here (no shared code): physical =
+    MemAvailable; commit headroom = CommitLimit - Committed_AS when vm.overcommit_memory is 2, else MemAvailable +
+    SwapFree. kB / 1024**2 = GB, the Windows path's unit. A failed read reads as (0, 0)."""
+    try:
+        vals = {}
+        with open(meminfo, encoding="ascii") as f:
+            for ln in f:
+                k, _, rest = ln.partition(":")
+                if rest.split():
+                    vals[k.strip()] = int(rest.split()[0])
+        with open(overcommit, encoding="ascii") as f:
+            mode = f.read().strip()
+        p = vals["MemAvailable"]
+        v = (vals["CommitLimit"] - vals["Committed_AS"]) if mode == "2" else (p + vals.get("SwapFree", 0))
+        return p / 1024 ** 2, max(v, 0) / 1024 ** 2
+    except (OSError, ValueError, KeyError):
+        return 0.0, 0.0
+
+
+def free_mem():
+    """(free physical GB, free virtual GB). Windows: Win32_OperatingSystem (KB), as before; elsewhere /proc."""
+    if sys.platform != "win32":          # Linux port; the Windows path below is unchanged
+        return free_mem_linux()
     cmd = ["powershell", "-NoProfile", "-NonInteractive", "-Command",
            "Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory,FreeVirtualMemory | "
            "ConvertTo-Json -Compress"]
+    try:
+        d = json.loads(subprocess.run(cmd, capture_output=True, text=True, timeout=60,
+                                      stdin=subprocess.DEVNULL).stdout)
+        return d["FreePhysicalMemory"] / 1024 ** 2, d["FreeVirtualMemory"] / 1024 ** 2
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+        return 0.0, 0.0
+
+
+def memory_ok():
     waited = 0
     while True:
-        try:
-            d = json.loads(subprocess.run(cmd, capture_output=True, text=True, timeout=60,
-                                          stdin=subprocess.DEVNULL).stdout)
-            p, v = d["FreePhysicalMemory"] / 1024 ** 2, d["FreeVirtualMemory"] / 1024 ** 2
-        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
-            p = v = 0.0
+        p, v = free_mem()
         say("memory: free physical %.2f GB, free virtual %.2f GB (need 3.0 / 3.5)" % (p, v))
         if p >= 3.0 and v >= 3.5:
             return

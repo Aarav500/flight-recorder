@@ -193,3 +193,14 @@ Memory on this machine recovered on 2026-12-12 (4.06 GB free physical, 4.49 GB f
 the PowerShell reading and the thresholds of PRESPEC section 9, not on the AWS CPU instance section 9 of this file
 prepared for. The Linux reading stays in the code, unused. No threshold, estimand or label changes. DELEGATED
 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+
+## 11. Where C7 runs, revised (2026-12-12, before any C7 number exists)
+
+Section 10 is superseded. The local run started at 2026-12-12T16:09Z and stopped at its memory wait after 30 min
+(free physical memory 2.44-2.93 GB against the 3 GB bar; free virtual 7.8-9.9 GB), before any run file was opened, so
+no C7 number exists. C7 therefore runs on the AWS CPU instance as section 9 describes (launch cpu1, task c7, then c8),
+with the Linux memory reading and the thresholds of PRESPEC section 9 unchanged. The runner installs both CPython
+3.12.15 and 3.13.14 on every launch (run_tasks.pythons_to_install), and the bundle holds the four paper/analysis
+files C7 imports (CPU runner contract rows 7(1) and 7(3)). The table snippet is rebuilt locally from the collected
+out/ files. No threshold, estimand or label changes. DELEGATED 2026-12-12: chosen by the assistant on the author's
+instruction; he has not read the final text and can veto it.

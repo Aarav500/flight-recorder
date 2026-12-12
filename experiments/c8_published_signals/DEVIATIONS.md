@@ -141,3 +141,62 @@ These add stops and remove none. A failure stops the build before any C8 number 
   synthetic runs. That smoke run (scratch only, no run file read) found two Python format strings with a bare % sign,
   one in c8_run.py's multiplicity note and one in c8_snip.py's comment line, which would have crashed a real run after
   its gates. Both were fixed. No series, rule, threshold, event or label changed.
+
+## 13. Port to the AWS CPU runner, 2026-12-12 (implementation; not a departure)
+
+Appended after section 12; sections 1-12 are not edited. No C8 number exists: no run data has been scored here or
+anywhere. Modelled on C7's port (experiments/c7_completion_monitors/DEVIATIONS.md section 9).
+
+- **Why:** the three local attempts stopped at the memory rule (section 12). On 2026-12-12 the author approved a
+  small AWS instance for the CPU-only steps ("Use the AWS instance, go ahead"). The shared shapes are in
+  paper/drafts/neurips2027/cpu_runner_contract_2026-12-12.md (local only): one c7i.2xlarge (8 vCPU, 16 GiB), Amazon
+  Linux 2023, the repository tree mirrored at /work/repo with the run files at their repo-relative paths. Its
+  section 7 row (3) puts C8 in launch 1, after C7.
+- **Memory rule on Linux (PRESPEC section 8; item 10 above).** The thresholds stay: free physical memory at least
+  3 GB and free commit headroom at least 3.5 GB, GB read as KB / 1024^2 as on Windows, 60 s steps up to 30 minutes,
+  then stop and report; checked where item 10 says, nowhere else. Off Windows the readings come from /proc/meminfo
+  (contract section 5): physical = MemAvailable; commit headroom = CommitLimit - Committed_AS when
+  vm.overcommit_memory is 2, else MemAvailable + SwapFree (Amazon Linux's default is 0). A failed read counts as 0,
+  so the script waits and then stops, as a failed PowerShell query does. The Windows path (the same PowerShell
+  Get-CimInstance Win32_OperatingSystem query) is unchanged. c8_common.memory_gb and c8_recheck.free_mem each carry
+  the reading, since c8_recheck.py shares no code with c8_common.py.
+- **Input check (adds a stop, removes none).** c8_needs.py lists every repo-relative input: C8's own files, the
+  code c8_common.py imports (through experiments/e1b_primary.py, which imports experiments/e1_primary.py, which
+  imports four scripts under paper/analysis/ that contract section 7 row (1) lets into the bundle; plus XB11C), the
+  registered results and stored-data files (both results files, e1_inputs.json, XB11J, e1b_pins.json,
+  phase2_grid.json, runs/e1b/main/MANIFEST.sha256, both J3 files, runs/e1/main_launch.json), and the 96 E1b and 48
+  E1 run files named by the results files' used lists. Run as scripts, c8_run.py and c8_recheck.py check it first,
+  before they import c8_common, e1b_primary, XB11C, flightrecorder or paper/analysis, and stop before the memory
+  wait if any is missing. It reads no run file.
+- **uv.** The runner installs uv outside PATH and starts the task through uv's full path; uv names itself to the
+  task only in the UV variable. c8_needs.uv_on_path() puts that folder first on PATH when uv is not on it, so the
+  bare `uv` that the offline gate of section 6 (experiments/e1b_offline_gate.py) calls is found. c8_cpu_task.py
+  calls it before any check, and c8_run.py calls it when run as a script.
+- **One command (adds stops, removes none).** c8_cpu_task.py runs c8_run.py, c8_recheck.py and c8_snip.py in that
+  order, each in its own process, and stops at the first failure. Before them it checks that the interpreter, numpy
+  and scipy are the versions experiments/e1b_pins.json _env names (CPython 3.13.14, numpy 2.4.3, scipy 1.17.1),
+  that scikit-learn is XB11J's version (1.8.0, which section 8's gate already requires), that joblib and
+  threadpoolctl are the task's pins (1.5.3 and 3.6.0, the local versions the 2026-12-11 attempts ran with, pinned
+  so that uv resolves nothing by itself), and that uv runs the managed CPython 3.12.15 of section 6
+  (e1b_pins.json _offline_gate.interpreter) with no download.
+- **Task entry** (c8_needs.task_entry(), contract section 4): c8_cpu_task.py, run with `python -B` from the
+  repository root under 3.13.14 with the five pins above; needs as listed, the two run folders whole (the runner
+  takes no glob); outputs out/ and verify/ (section 11's files). snip_c8.tex is not brought back: c8_snip.py
+  rebuilds it locally from out/ in seconds (formatting only), and a local file with other bytes at an output path
+  would make the runner's --collect refuse the whole task. Timeout 60 min (a few minutes per step expected).
+- **Interpreters.** The CPU runner now installs both of its Pythons (3.12.15 and 3.13.14) in every launch, so the
+  offline gate's 3.12.15 is there although no task in launch 1 names it (a change in experiments/cpu_runner/, not
+  in C8's code).
+- **Paths.** Every input already resolves from the repository root (the scripts' grandparent folder), never from
+  the working folder, so the same code reads the same files at /work/repo. Outputs keep repo-relative names.
+- **Tests.** test_c8_cpu_port.py (synthetic fixtures only; no run file read, no process started) covers the Linux
+  reading and the unchanged thresholds, the input list and its early stop, uv on PATH, the task entry against the
+  runner's schema, and c8_cpu_task.py's order and environment check. test_c8_scoring.py is unchanged.
+- **Unchanged:** PRESPEC.md and PRESPEC.sha256; every series, event, threshold rule, operating point, the LEADS rule
+  and every label; the gates of section 8; the interpreters (the analysis under 3.13.14, the offline g of section 6
+  under 3.12.15 through uv); the input files and the manifests they are checked against; the output file names; the
+  estimands.
+- CHOICE (made after the data): written 2026-12-12 with the 12-10/12-11 outputs known; it changes no rule, threshold
+  or test.
+- DELEGATED 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can
+  veto it.
