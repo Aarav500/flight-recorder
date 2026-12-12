@@ -35,3 +35,17 @@ PRESPEC.md section 12 names it at HEAD (row (f)). No read, check, stop rule, fro
 
 DELEGATED 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can veto
 it.
+
+## D4, 2026-12-12, after the N1 run and collect, before any score was read: how the analysis interpreter starts
+
+The launch doc runs analyze_n1.py as `python -B -I`. Under -I the interpreter skips the user site-packages, where this
+machine's numpy 2.4.3 and scipy 1.17.1 (E1b's pins) live, so the first try stopped at the import of e1_event, before
+any score or record was read (it got as far as the memory check). numpy 2.4.3 is not in uv's offline cache, and
+fetching it would be a download. So the analysis runs as `python -X utf8 -B -E -P`: -E ignores every PYTHON*
+variable and -P keeps the script's folder and the working folder off sys.path, which is the protection -I was there
+for (no module planted next to the data can load; the data folders are never on sys.path); analyze_n1.py adds its
+repository folders itself. PRESPEC.md does not name -I. The code, pins, inputs, result and outputs are unchanged; no
+read, check, stop rule, frozen value or label changes.
+
+DELEGATED 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can veto
+it.
