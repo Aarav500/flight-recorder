@@ -1,0 +1,32 @@
+{
+ "i-0bafeb65068a437de": {
+  "source": "bound",
+  "hours": 1.3419,
+  "lower_hours": 1.1708
+ },
+ "i-0ce8d16b5486b2b4a": {
+  "source": "bound",
+  "hours": 1.3463,
+  "lower_hours": 1.1753
+ },
+ "i-0f79c0353c7743c92": {
+  "source": "bound",
+  "hours": 1.3324,
+  "lower_hours": 1.1614
+ },
+ "i-07c52c5c69bff05d3": {
+  "source": "bound",
+  "hours": 1.5089,
+  "lower_hours": 1.338
+ },
+ "i-0bcc48deca2570522": {
+  "source": "bound",
+  "hours": 1.4978,
+  "lower_hours": 1.3269
+ },
+ "i-0f7a54680a149effc": {
+  "source": "bound",
+  "hours": 1.4864,
+  "lower_hours": 1.3155
+ }
+}

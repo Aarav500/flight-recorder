@@ -1,0 +1,460 @@
+Downloading cpython-3.12.15-linux-x86_64-gnu (download) (32.7MiB)
+ Downloaded cpython-3.12.15-linux-x86_64-gnu (download)
+Downloading networkx (2.0MiB)
+Downloading nvidia-curand-cu12 (60.7MiB)
+Downloading sympy (6.0MiB)
+Downloading setuptools (1.0MiB)
+Downloading hf-xet (4.0MiB)
+Downloading nvidia-nvjitlink-cu12 (37.4MiB)
+Downloading nvidia-cusparselt-cu12 (273.9MiB)
+Downloading transformers (12.0MiB)
+Downloading nvidia-cuda-cupti-cu12 (9.8MiB)
+Downloading numpy (15.9MiB)
+Downloading pandas (10.3MiB)
+Downloading nvidia-cufft-cu12 (184.2MiB)
+Downloading tokenizers (3.2MiB)
+Downloading triton (179.5MiB)
+Downloading aiohttp (1.8MiB)
+Downloading pyarrow (47.8MiB)
+Downloading nvidia-cufile-cu12 (1.1MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (84.0MiB)
+Downloading nvidia-cublas-cu12 (566.8MiB)
+Downloading nvidia-nvshmem-cu12 (132.7MiB)
+Downloading nvidia-cusparse-cu12 (274.9MiB)
+Downloading nvidia-cusolver-cu12 (255.1MiB)
+Downloading pygments (1.2MiB)
+Downloading cuda-bindings (7.3MiB)
+Downloading nvidia-cudnn-cu12 (627.4MiB)
+Downloading nvidia-nccl-cu12 (283.0MiB)
+Downloading torch (782.3MiB)
+ Downloaded setuptools
+ Downloaded nvidia-cufile-cu12
+ Downloaded pygments
+ Downloaded aiohttp
+ Downloaded networkx
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded sympy
+ Downloaded cuda-bindings
+ Downloaded nvidia-cuda-cupti-cu12
+ Downloaded pandas
+ Downloaded numpy
+ Downloaded transformers
+ Downloaded nvidia-nvjitlink-cu12
+ Downloaded pyarrow
+ Downloaded nvidia-curand-cu12
+ Downloaded nvidia-cuda-nvrtc-cu12
+ Downloaded nvidia-nvshmem-cu12
+ Downloaded triton
+ Downloaded nvidia-cufft-cu12
+ Downloaded nvidia-cusolver-cu12
+ Downloaded nvidia-cusparse-cu12
+ Downloaded nvidia-cusparselt-cu12
+ Downloaded nvidia-nccl-cu12
+ Downloaded nvidia-cublas-cu12
+ Downloaded nvidia-cudnn-cu12
+ Downloaded torch
+Installed 72 packages in 699ms
+/opt/fr1/run/job.py:64: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tarfile.open(fileobj=io.BytesIO(_TAR), mode="r:").extractall(_FR)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+STEP 0
+STEP 1
+STEP 2
+STEP 3
+STEP 4
+STEP 5
+STEP 6
+STEP 7
+STEP 8
+STEP 9
+STEP 10
+STEP 11
+STEP 12
+STEP 13
+STEP 14
+STEP 15
+STEP 16
+STEP 17
+STEP 18
+STEP 19
+STEP 20
+STEP 21
+STEP 22
+STEP 23
+STEP 24
+STEP 25
+STEP 26
+STEP 27
+STEP 28
+STEP 29
+STEP 30
+STEP 31
+STEP 32
+STEP 33
+STEP 34
+STEP 35
+STEP 36
+STEP 37
+STEP 38
+STEP 39
+STEP 40
+STEP 41
+STEP 42
+STEP 43
+STEP 44
+STEP 45
+STEP 46
+STEP 47
+STEP 48
+STEP 49
+STEP 50
+STEP 51
+STEP 52
+STEP 53
+STEP 54
+STEP 55
+STEP 56
+STEP 57
+STEP 58
+STEP 59
+STEP 60
+STEP 61
+STEP 62
+STEP 63
+STEP 64
+STEP 65
+STEP 66
+STEP 67
+STEP 68
+STEP 69
+STEP 70
+STEP 71
+STEP 72
+STEP 73
+STEP 74
+STEP 75
+STEP 76
+STEP 77
+STEP 78
+STEP 79
+STEP 80
+STEP 81
+STEP 82
+STEP 83
+STEP 84
+STEP 85
+STEP 86
+STEP 87
+STEP 88
+STEP 89
+STEP 90
+STEP 91
+STEP 92
+STEP 93
+STEP 94
+STEP 95
+STEP 96
+STEP 97
+STEP 98
+STEP 99
+STEP 100
+STEP 101
+STEP 102
+STEP 103
+STEP 104
+STEP 105
+STEP 106
+STEP 107
+STEP 108
+STEP 109
+STEP 110
+STEP 111
+STEP 112
+STEP 113
+STEP 114
+STEP 115
+STEP 116
+STEP 117
+STEP 118
+STEP 119
+STEP 120
+STEP 121
+STEP 122
+STEP 123
+STEP 124
+STEP 125
+STEP 126
+STEP 127
+STEP 128
+STEP 129
+STEP 130
+STEP 131
+STEP 132
+STEP 133
+STEP 134
+STEP 135
+STEP 136
+STEP 137
+STEP 138
+STEP 139
+STEP 140
+STEP 141
+STEP 142
+STEP 143
+STEP 144
+STEP 145
+STEP 146
+STEP 147
+STEP 148
+STEP 149
+STEP 150
+STEP 151
+STEP 152
+STEP 153
+STEP 154
+STEP 155
+STEP 156
+STEP 157
+STEP 158
+STEP 159
+STEP 160
+STEP 161
+STEP 162
+STEP 163
+STEP 164
+STEP 165
+STEP 166
+STEP 167
+STEP 168
+STEP 169
+STEP 170
+STEP 171
+STEP 172
+STEP 173
+STEP 174
+STEP 175
+STEP 176
+STEP 177
+STEP 178
+STEP 179
+STEP 180
+STEP 181
+STEP 182
+STEP 183
+STEP 184
+STEP 185
+STEP 186
+STEP 187
+STEP 188
+STEP 189
+STEP 190
+STEP 191
+STEP 192
+STEP 193
+STEP 194
+STEP 195
+STEP 196
+STEP 197
+STEP 198
+STEP 199
+STEP 200
+STEP 201
+STEP 202
+STEP 203
+STEP 204
+STEP 205
+STEP 206
+STEP 207
+STEP 208
+STEP 209
+STEP 210
+STEP 211
+STEP 212
+STEP 213
+STEP 214
+STEP 215
+STEP 216
+STEP 217
+STEP 218
+STEP 219
+STEP 220
+STEP 221
+STEP 222
+STEP 223
+STEP 224
+STEP 225
+STEP 226
+STEP 227
+STEP 228
+STEP 229
+STEP 230
+STEP 231
+STEP 232
+STEP 233
+STEP 234
+STEP 235
+STEP 236
+STEP 237
+STEP 238
+STEP 239
+STEP 240
+STEP 241
+STEP 242
+STEP 243
+STEP 244
+STEP 245
+STEP 246
+STEP 247
+STEP 248
+STEP 249
+STEP 250
+STEP 251
+STEP 252
+STEP 253
+STEP 254
+STEP 255
+STEP 256
+STEP 257
+STEP 258
+STEP 259
+STEP 260
+STEP 261
+STEP 262
+STEP 263
+STEP 264
+STEP 265
+STEP 266
+STEP 267
+STEP 268
+STEP 269
+STEP 270
+STEP 271
+STEP 272
+STEP 273
+STEP 274
+STEP 275
+STEP 276
+STEP 277
+STEP 278
+STEP 279
+STEP 280
+STEP 281
+STEP 282
+STEP 283
+STEP 284
+STEP 285
+STEP 286
+STEP 287
+STEP 288
+STEP 289
+STEP 290
+STEP 291
+STEP 292
+STEP 293
+STEP 294
+STEP 295
+STEP 296
+STEP 297
+STEP 298
+STEP 299
+STEP 300
+STEP 301
+STEP 302
+STEP 303
+STEP 304
+STEP 305
+STEP 306
+STEP 307
+STEP 308
+STEP 309
+STEP 310
+STEP 311
+STEP 312
+STEP 313
+STEP 314
+STEP 315
+STEP 316
+STEP 317
+STEP 318
+STEP 319
+STEP 320
+STEP 321
+STEP 322
+STEP 323
+STEP 324
+STEP 325
+STEP 326
+STEP 327
+STEP 328
+STEP 329
+STEP 330
+STEP 331
+STEP 332
+STEP 333
+STEP 334
+STEP 335
+STEP 336
+STEP 337
+STEP 338
+STEP 339
+STEP 340
+STEP 341
+STEP 342
+STEP 343
+STEP 344
+STEP 345
+STEP 346
+STEP 347
+STEP 348
+STEP 349
+STEP 350
+STEP 351
+STEP 352
+STEP 353
+STEP 354
+STEP 355
+STEP 356
+STEP 357
+STEP 358
+STEP 359
+STEP 360
+STEP 361
+STEP 362
+STEP 363
+STEP 364
+STEP 365
+STEP 366
+STEP 367
+STEP 368
+STEP 369
+STEP 370
+STEP 371
+STEP 372
+STEP 373
+STEP 374
+STEP 375
+STEP 376
+STEP 377
+STEP 378
+STEP 379
+STEP 380
+STEP 381
+STEP 382
+STEP 383
+STEP 384
+STEP 385
+STEP 386
+STEP 387
+STEP 388
+STEP 389
+STEP 390
+STEP 391
+STEP 392
+STEP 393
+STEP 394
+STEP 395
+STEP 396
+STEP 397
+STEP 398
+STEP 399
