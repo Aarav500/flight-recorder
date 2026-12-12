@@ -911,7 +911,7 @@ def test_dry_run_only_dry_runs(launcher_env, monkeypatch, capsys):
     calls = []
     acct = L.F.ACCOUNT
 
-    def fake_aws(*args):
+    def fake_aws(*args, region=None):
         calls.append(args)
         if args[:2] == ("ec2", "run-instances"):
             if "--dry-run" not in args:
@@ -971,7 +971,7 @@ def test_status_and_collect_print_no_score(launcher_env, monkeypatch, capsys, tm
            "scores": {"r": {"0": [0.123456789, 0.987654321]}}}
     status = {"run_id": rec["run_id"], "phase": "done", "n_scored": 2, "n_total": 2, "rc": 0, "ts": "x"}
 
-    def fake_aws(*args):
+    def fake_aws(*args, region=None):
         if args[:2] == ("ec2", "describe-instances"):
             return {"Reservations": [{"Instances": [{"State": {"Name": "terminated"},
                                                      "LaunchTime": "2026-12-12T00:00:00+00:00",
@@ -1154,3 +1154,56 @@ def test_run_writes_status_on_a_boot_stop(baked, monkeypatch, tmp_path):
     assert rc == 1
     st = json.loads(st_path.read_text())
     assert st["phase"] == "stopped" and st["stop"] == "S4/S5" and st["rc"] is None
+
+
+# ---- region option (PRESPEC section 12 row (f), added 2026-12-12) ----
+@pytest.fixture
+def region_reset():
+    yield
+    L.set_region("us-east-1")
+
+
+def test_set_region_points_at_the_shared_table(region_reset):
+    assert L.set_region("us-east-2") == "us-east-2"
+    assert L.REGION == "us-east-2" and L.AMI == L.F.REGIONS["us-east-2"]["ami"]
+    assert L.run_spec(0, "subnet-x")["ImageId"] == L.F.REGIONS["us-east-2"]["ami"]
+    L.set_region("us-east-1")
+    assert L.AMI == "ami-00803022f231f100e"
+    for bad in ("us-west-2", "eu-west-1", "", "US-EAST-2"):
+        with pytest.raises(SystemExit, match="--region must be one of"):
+            L.set_region(bad)
+
+
+def test_region_row_problem():
+    frozen = "## 11. x\nus-east-2 mentioned before section 12\n## 12. Deviation log\n\n- (a) row\n"
+    assert L.region_row_problem(frozen, "us-east-1") is None
+    assert "section 12 row naming us-east-2" in L.region_row_problem(frozen, "us-east-2")
+    assert L.region_row_problem(frozen + "- (f) Region. us-east-2 ...\n", "us-east-2") is None
+    assert L.region_row_problem("no section 12 at all, us-east-2", "us-east-2")
+
+
+def test_region_option_parsing_and_refusals(region_reset):
+    mode, opts = L.parse_args(["--dry-run", "--input=x", "--region=us-east-2"])
+    assert mode == "dry-run" and opts["--region"] == "us-east-2"
+    with pytest.raises(SystemExit, match="usage"):
+        L.parse_args(["--dry-run", "--region"])
+    for m in ("--status", "--collect"):
+        with pytest.raises(SystemExit, match="own region"):
+            L.main([m, "--region=us-east-2"])
+    with pytest.raises(SystemExit, match="--region must be one of"):
+        L.main(["--plan", "--region=us-west-2"])
+
+
+def test_status_uses_each_records_region(monkeypatch):
+    seen = []
+
+    def fake_aws(*args, region=None):
+        seen.append(region)
+        return {"Reservations": []}
+    monkeypatch.setattr(L, "aws", fake_aws)
+    assert L.instance_info({"instance_id": "i-0abc", "region": "us-east-2"})["state"] == "gone"
+    assert L.instance_info({"instance_id": "i-0abd"})["state"] == "gone"
+    assert seen == ["us-east-2", "us-east-1"]
+    row = {"run_id": "n1_qwen25_7b_a3", "instance_id": "i-0abc", "state": "running", "no_status": True,
+           "hours": {"hours": 0.6}, "region": "us-east-2"}
+    assert "terminate-instances --region us-east-2 --instance-ids i-0abc" in L.no_status_warning(row)

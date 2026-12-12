@@ -1,5 +1,6 @@
 import sys; sys.dont_write_bytecode = True  # noqa: E401,E702  first statement: leave no __pycache__
-__doc__ = """N1 on AWS EC2: one on-demand g6e.xlarge (1x L40S) in us-east-1 runs the baked N1 job, then terminates. ASCII only.
+__doc__ = """N1 on AWS EC2: one on-demand g6e.xlarge (1x L40S) in us-east-1 (or us-east-2 with --region=us-east-2, PRESPEC section 12 row (f))
+runs the baked N1 job, then terminates. ASCII only.
 
 PRESPEC.md (frozen, LF SHA-256 fe187efc...) sections 3 and 9 bind this file. It follows scripts/launch_e1b_j3.py
 (J3's single-job launcher: user data, watchdog, status, collect) and imports experiments/fr1_lrspike/launch_fr1_aws.py's
@@ -83,6 +84,29 @@ LOGS_DIR = RUNS_DIR / "logs"
 LOCK = RUNS_DIR / "launch.lock"
 REGION = "us-east-1"
 AMI = "ami-00803022f231f100e"        # J3's route (PRESPEC 3); equals launch_fr1_aws.REGIONS["us-east-1"]["ami"]
+# --region=us-east-2 (PRESPEC section 12 row (f), approved 2026-12-12 after us-east-1 had no g6e capacity) uses
+# launch_fr1_aws.REGIONS["us-east-2"]["ami"], the same image (Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu
+# 22.04) 20261002) copied to that region, at the same list price (USD 1.861 an hour, read 2026-12-12).
+REGIONS_ALLOWED = ("us-east-1", "us-east-2")
+
+
+def set_region(region):
+    """Point the launcher at one allowed region and its AMI from the shared table; SystemExit on any other."""
+    global REGION, AMI
+    if region not in REGIONS_ALLOWED:
+        raise SystemExit("REFUSE: --region must be one of %s" % ", ".join(REGIONS_ALLOWED))
+    REGION, AMI = region, F.REGIONS[region]["ami"]
+    return REGION
+
+
+def region_row_problem(prespec_text, region):
+    """A launch outside us-east-1 needs PRESPEC section 12 to name that region (row (f)) before it pays."""
+    if region == "us-east-1":
+        return None
+    k = prespec_text.find("## 12. Deviation log")
+    if k < 0 or region not in prespec_text[k:]:
+        return "--region=%s needs a PRESPEC.md section 12 row naming %s, committed at HEAD" % (region, region)
+    return None
 ITYPE = "g6e.xlarge"
 VOLUME_GB = 120
 PRICE_INSTANCE_H = 1.861             # AWS list, us-east-1, read 2026-12-11 (PRESPEC 9)
@@ -433,10 +457,11 @@ def check_caller(run=None):
     return ident["Arn"]
 
 
-def aws(*args):
-    """aws CLI in us-east-1 as the caller profile -> parsed JSON (None for empty output); RuntimeError on failure."""
+def aws(*args, region=None):
+    """aws CLI in REGION (or the given region) as the caller profile -> parsed JSON (None for empty output);
+    RuntimeError on failure."""
     check_caller()
-    r = subprocess.run(F.aws_argv(REGION, list(args)), capture_output=True, text=True)
+    r = subprocess.run(F.aws_argv(region or REGION, list(args)), capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError("aws %s failed: %s" % (" ".join(args[:2]), (r.stderr or "").strip()[-600:]))
     return json.loads(r.stdout) if r.stdout.strip() else None
@@ -644,7 +669,7 @@ _GMT = re.compile(r"\((\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) GMT\)")
 def instance_info(rec):
     info = {"state": "unknown", "launch": None, "end": None}
     try:
-        d = aws("ec2", "describe-instances", "--instance-ids", rec["instance_id"])
+        d = aws("ec2", "describe-instances", "--instance-ids", rec["instance_id"], region=rec.get("region") or REGION)
         if d is not None and d.get("Reservations") == []:
             info["state"] = "gone"
             return info
@@ -719,6 +744,7 @@ def status_rows(recs):
                                               "rc": None}
         final = st.get("rc") is not None
         rows.append(dict(st, run_id=r["run_id"], instance_id=r["instance_id"], state=info["state"],
+                         region=r.get("region") or REGION,
                          hours=hours[r["instance_id"]], final=final, lost=(not final) and info["state"] in DOWN,
                          no_status=no_status))
     if rows:
@@ -735,7 +761,7 @@ def no_status_warning(row):
     if row.get("state") == "running" and row.get("no_status") and row["hours"]["hours"] >= NO_STATUS_AFTER_H:
         return ("  WARNING %s: running %.2f h with no status.json; the boot timer may not have started. The main "
                 "session terminates it now: aws ec2 terminate-instances --region %s --instance-ids %s ; then run "
-                "--status again to record its hours." % (row["run_id"], row["hours"]["hours"], REGION,
+                "--status again to record its hours." % (row["run_id"], row["hours"]["hours"], row.get("region") or REGION,
                                                          row["instance_id"]))
     return None
 
@@ -871,6 +897,12 @@ def gather(input_path, recs, hours, mode):
     if sha is None:
         return fail + ["HEAD is not a commit"], note, {}
     note.append("HEAD %s" % sha)
+    raw_ps = F.blob("HEAD", PRESPEC_PATH)
+    rp = region_row_problem(raw_ps.decode("utf-8", "replace") if raw_ps else "", REGION)
+    if rp:
+        (fail if mode == "commit" else note).append(rp)
+    elif REGION != "us-east-1":
+        note.append("region %s (PRESPEC section 12 names it at HEAD), AMI %s" % (REGION, AMI))
     fc = freeze_commit()
     if fc is None:
         (fail if mode == "commit" else note).append(
@@ -1059,8 +1091,8 @@ def submit(rid, k, job_dir, prov, facts, udp):
 
 
 KNOWN = {"--plan", "--dry-run", "--commit", "--status", "--collect", "--accept-partial", "--input", "--show-userdata",
-         "--relaunch", "--allow-root"}
-VALUED = ("--input",)
+         "--relaunch", "--allow-root", "--region"}
+VALUED = ("--input", "--region")
 
 
 def parse_args(argv):
@@ -1070,7 +1102,7 @@ def parse_args(argv):
     bad = [o for o in opts if (o in VALUED) != isinstance(opts[o], str)]
     if pos or set(opts) - KNOWN or bad or len(modes) != 1:
         raise SystemExit("usage: launch_n1_aws.py --plan|--dry-run|--commit --input=PATH [--show-userdata] "
-                         "[--relaunch] [--allow-root] | --status | --collect [--accept-partial]")
+                         "[--relaunch] [--allow-root] [--region=us-east-1|us-east-2] | --status | --collect [--accept-partial]")
     return modes[0][2:], opts
 
 
@@ -1080,6 +1112,10 @@ def main(argv):
     except AttributeError:
         pass
     mode, opts = parse_args(argv)
+    if "--region" in opts:
+        if mode in ("status", "collect"):
+            raise SystemExit("REFUSE: --status and --collect use each launch record's own region; drop --region")
+        set_region(opts["--region"])
     _CALLER.update(arn=None, root=False, allow_root="--allow-root" in opts, paying=mode == "commit")
     if mode == "status":
         return print_status()

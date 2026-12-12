@@ -21,3 +21,17 @@ PowerShell reading, exactly as 2.1 says. The Linux route is not used, nothing we
 check, stop rule, frozen value or label changes. PRESPEC.md section 12 row (e) points here.
 
 DELEGATED 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+
+## D3, 2026-12-12, before any result: a us-east-2 fallback for the launch
+
+The paid launch at 2026-12-12T15:31Z found no g6e.xlarge capacity in any us-east-1 zone (attempt n1_qwen25_7b_a1,
+recorded without an instance; its job, lock and input file were uploaded under e1/n1/n1_qwen25_7b_a1/ and are not
+used again). The launch is retried in us-east-1 every 30 minutes, up to 8 tries. On 2026-12-12 the author approved a
+fallback: "Use us-east-2 if it fails, go ahead". launch_n1_aws.py gained --region=us-east-1|us-east-2 (default
+us-east-1). us-east-2 uses the shared table's AMI for that region, which is the same image as J3's route (same name and
+build, 20261002), at the same list price; the bucket, instance type, volume, role, boot timer, job and input are the
+same. --status and --collect read each launch record's own region. The launcher refuses --region=us-east-2 unless
+PRESPEC.md section 12 names it at HEAD (row (f)). No read, check, stop rule, frozen value, cost cap or label changes.
+
+DELEGATED 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can veto
+it.
