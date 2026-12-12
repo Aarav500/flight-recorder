@@ -1,0 +1,3 @@
+{"caller_root": {"words": "The AWS CLI root login runs the CPU runner (--dry-run, --submit, --status, --collect) for the CPU-only steps, at most USD 2 in total worst case: 2026-12-12 \"Use the AWS instance, go ahead\""},
+ "launches": {"cpu1": {"usd": 1.00, "words": "Launch cpu1 (c7, c8) on one on-demand c7i.2xlarge in us-east-1, worst case at most USD 1.00 within USD 2 for every CPU launch: 2026-12-12 \"Use the AWS instance, go ahead\""},
+              "cpu2": {"usd": 0.95, "words": "Launch cpu2 (c12) on one on-demand c7i.2xlarge in us-east-1, worst case at most USD 0.95 within USD 2 for every CPU launch: 2026-12-12 \"Use the AWS instance, go ahead\""}}}
