@@ -1,0 +1,11 @@
+{
+ "n1": {
+  "usd": 15,
+  "words": "2026-12-11 \"Yes to stage 1, go ahead\"",
+  "note": "His reply to the stage-1 confirmation (decisions_log.md, 12-11 row 'SPEND APPROVED, stage 1'), which named: N1 held-out judge rescore, 1 x g6e.xlarge, backstop USD 15, plus the N1 download (which-loopholes-eval-logs-v1.tar.gz, 107.5 MB, MIT), inside a stage total of at most USD 112 with the FR-1 screen and the C11 screens, under the root login (step 43 skipped), no AWS budget alert, before the plan's 01-30 no-launch default. usd 15 is the PRESPEC section 9 hard backstop; the launcher's timer keeps the worst case at USD 14.41."
+ },
+ "caller_root": {
+  "words": "2026-12-11 \"Yes to stage 1, go ahead\"",
+  "note": "The confirmation he answered said the launches run under the root login (step 43 skipped) and that no AWS budget alert exists."
+ }
+}
