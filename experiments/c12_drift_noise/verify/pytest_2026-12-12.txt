@@ -1,0 +1,46 @@
+C12 tests, 2026-12-12 (rerun after the review; 33 tests, 8 added): synthetic fixtures only (no run data read); no AWS credentials (AWS_PROFILE unset, keys empty, AWS_CONFIG_FILE and AWS_SHARED_CREDENTIALS_FILE=/nonexistent); fake aws, pip, pip3 and python3 first on PATH in POSIX form (none was called); free physical memory 3.57 GB and free virtual 9.25 GB just before (bars 3 and 3.5); PYTHONDONTWRITEBYTECODE=1 python -B -m pytest -p no:cacheprovider -v. Paths with the home folder are shown as <home>.
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.0.3, pluggy-1.6.0 -- <home>\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+hypothesis profile 'default'
+rootdir: <home>\OneDrive\Desktop\Fligh recorder
+configfile: pyproject.toml
+plugins: anyio-4.14.2, hypothesis-6.156.5, asyncio-1.3.0, cov-7.1.0, timeout-2.4.0, xdist-3.8.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 33 items
+
+experiments/c12_drift_noise/test_c12_scoring.py::test_guard_stops_aws_pip_python3 PASSED [  3%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_score_series_keeps_nan_and_uses_base5 PASSED [  6%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_residuals_sd_and_zero_noise PASSED [  9%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_slope_delta_and_t_hat PASSED [ 12%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_r_key_tiers_and_p2 PASSED [ 15%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_spearman_midranks_inf_and_perm_p PASSED [ 18%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_desc_midranks_and_ordering PASSED [ 21%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_e1_specs_order_direction_and_oracle PASSED [ 24%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_recheck_series_equal_c12_series PASSED [ 27%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_recheck_agree_reads_null_as_infinity PASSED [ 30%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_recheck_percentile_is_numpy_to_the_bit PASSED [ 33%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_dataset_block_agrees_with_second_way PASSED [ 36%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_oracle_row_alarms_on_the_drop PASSED [ 39%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_verdict_and_cross_dataset_rows PASSED [ 42%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_harness_passes_causal_rows_and_catches_lookahead PASSED [ 45%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_sigma_read_ahead_counts_early_residuals_only PASSED [ 48%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_perturb_edits_hidden_too PASSED [ 51%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_linux_memory_port PASSED [ 54%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_needs_lists_every_input PASSED [ 57%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_code_hashes_cover_every_code_file PASSED [ 60%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_uv_on_path_uses_the_uv_variable PASSED [ 63%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_task_entry_passes_the_runner_schema_and_the_launcher PASSED [ 66%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_cpu_task_checks_before_any_step PASSED [ 69%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_cpu_task_env_then_steps_in_order PASSED [ 72%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_snip_placeholder PASSED [ 75%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_c3_quotes_read_as_stored_in_row_order PASSED [ 78%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_fit_only_payload_prints_c3_rows_beside_the_fit PASSED [ 81%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_stop_prespec_hash_writes_gates PASSED [ 84%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_stop_memory_wait_running_out_writes_gates PASSED [ 87%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_stop_e1_field_mismatch_and_step_order_write_gates PASSED [ 90%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_stop_input_check_before_numpy_writes_gates PASSED [ 93%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_crash_is_not_a_stop_but_still_names_itself PASSED [ 96%]
+experiments/c12_drift_noise/test_c12_scoring.py::test_snip_and_render_from_a_synthetic_payload PASSED [100%]
+
+============================= 33 passed in 29.05s =============================
