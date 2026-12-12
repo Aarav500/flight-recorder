@@ -1,0 +1,67 @@
+[
+ {
+  "id": "c12",
+  "cmd": [
+   "python",
+   "-B",
+   "experiments/c12_drift_noise/c12_cpu_task.py"
+  ],
+  "python": "3.13.14",
+  "with": [
+   "numpy==2.4.3",
+   "scipy==1.17.1"
+  ],
+  "timeout_min": 45,
+  "outputs": [
+   "experiments/c12_drift_noise/out/c12.json",
+   "experiments/c12_drift_noise/out/c12.txt",
+   "experiments/c12_drift_noise/verify/gates.txt",
+   "experiments/c12_drift_noise/verify/causality.txt",
+   "experiments/c12_drift_noise/out/c12_recheck.json",
+   "experiments/c12_drift_noise/verify/recheck.txt"
+  ],
+  "needs": [
+   "experiments/c12_drift_noise/PRESPEC.md",
+   "experiments/c12_drift_noise/PRESPEC.sha256",
+   "experiments/c12_drift_noise/DEVIATIONS.md",
+   "experiments/c12_drift_noise/c12_common.py",
+   "experiments/c12_drift_noise/c12_run.py",
+   "experiments/c12_drift_noise/c12_recheck.py",
+   "experiments/c12_drift_noise/c12_snip.py",
+   "experiments/c12_drift_noise/c12_needs.py",
+   "experiments/c12_drift_noise/c12_cpu_task.py",
+   "experiments/e1b_primary.py",
+   "experiments/e1_primary.py",
+   "experiments/e1_event.py",
+   "experiments/e1_detectors.py",
+   "experiments/e1b_offline_gate.py",
+   "experiments/e1b_labels.py",
+   "experiments/e1b_registry.py",
+   "experiments/event_candidates/sustained_drop_v2.py",
+   "experiments/usd0_1210/causal/c3_forms.py",
+   "experiments/usd0_1210/causal/fpi_harness.py",
+   "benchmark/score_prime.py",
+   "benchmark/harness.py",
+   "anticipatory/curvature_detectors.py",
+   "flightrecorder/__init__.py",
+   "flightrecorder/repro/__init__.py",
+   "flightrecorder/repro/reward_codeset.py",
+   "flightrecorder/repro/reward_testhack.py",
+   "flightrecorder/repro/twin_gate.py",
+   "paper/analysis/_common.py",
+   "paper/analysis/detection_metrics.py",
+   "paper/analysis/grid_benchmark.py",
+   "paper/analysis/threshold_sweep.py",
+   "experiments/e1b_primary_results.json",
+   "experiments/e1_primary_results.json",
+   "experiments/e1b_design/power/e1_inputs.json",
+   "experiments/e1b_explore/out/xb4.json",
+   "experiments/usd0_1210/causal/out/c3_rescore.json",
+   "experiments/e1b_pins.json",
+   "experiments/phase2/phase2_grid.json",
+   "runs/e1/main_launch.json",
+   "runs/e1b/main",
+   "runs/e1/main"
+  ]
+ }
+]

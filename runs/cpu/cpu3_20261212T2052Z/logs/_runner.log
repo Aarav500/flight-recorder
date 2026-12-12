@@ -1,0 +1,28 @@
+boot 2026-12-12T20:53:29Z; backstop +60 min
+2026-12-12T20:53:29Z runner start; deadline in 3599 s
+2026-12-12T20:53:35Z bundle ok: 525 files
+/usr/bin/python3: No module named pip
+2026-12-12T20:53:35Z pip install of uv failed (rc 1); adding python3-pip with dnf, then pip once more
+
+Installed:
+  libxcrypt-compat-4.4.33-7.amzn2023.x86_64                                     
+  python3-pip-21.3.1-2.amzn2023.0.22.noarch                                     
+
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+2026-12-12T20:53:59Z uv installed with pip (wheel SHA-256 as in the user data)
+2026-12-12T20:53:59Z uv: uv 0.12.23 (x86_64-unknown-linux-gnu)
+Downloading cpython-3.12.15-linux-x86_64-gnu (download) (32.7MiB)
+ Downloaded cpython-3.12.15-linux-x86_64-gnu (download)
+Installed Python 3.12.15 in 654ms
+ + cpython-3.12.15-linux-x86_64-gnu (python3.12)
+warning: `/root/.local/bin` is not on your PATH. To use installed Python executables, add the directory to your PATH.
+Downloading cpython-3.13.14-linux-x86_64-gnu (download) (33.2MiB)
+ Downloaded cpython-3.13.14-linux-x86_64-gnu (download)
+Installed Python 3.13.14 in 628ms
+ + cpython-3.13.14-linux-x86_64-gnu (python3.13)
+warning: `/root/.local/bin` is not on your PATH. To use installed Python executables, add the directory to your PATH.
+2026-12-12T20:54:01Z c12: start
+2026-12-12T20:54:55Z c12: end rc=0
+2026-12-12T20:54:55Z c12: 6 output file(s)
+2026-12-12T20:54:56Z all tasks reached
+2026-12-12T20:54:56Z runner end

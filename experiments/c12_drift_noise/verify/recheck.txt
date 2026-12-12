@@ -1,0 +1,2 @@
+C12 second-way check: AGREES (785 of 785 agree; tolerance 1e-09 relative (1 below 1); flags, labels and alarm steps exact)
+  every check agrees

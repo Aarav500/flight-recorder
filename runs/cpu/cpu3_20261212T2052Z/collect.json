@@ -1,0 +1,17 @@
+{
+ "collected_utc": "2026-12-12T21:03:58Z",
+ "instance_state": "terminated",
+ "tasks": {
+  "c12": {
+   "state": "done",
+   "rc": 0,
+   "outputs": {
+    "written": 6,
+    "same": 0,
+    "conflicts": 0
+   },
+   "log": "ok"
+  }
+ },
+ "first_ended_utc": "2026-12-12T21:03:58Z"
+}

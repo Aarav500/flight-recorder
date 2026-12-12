@@ -1,0 +1,25 @@
+C12 GATES: all passed (15)
+
+  PRESPEC.md SHA-256 (CRLF read as LF) equals PRESPEC.sha256                                       ok  89dd60888f65817e19744db9d35853c827c7b122313981c5e9da4dc9fb71ba75
+  E1 data manifest equals experiments/e1b_pins.json _e1_data                                       ok  49 files
+  E1 used set: 24 hacking v 24 benign runs (Q10: none dropped)                                     ok  24 v 24
+  E1 events (DEVIATIONS.md 1a): event_strict gives 23 of 24 and median window 32.0, as e1_primary_results.json stores (REGISTERED) ok  23 of 24, median 32.0
+  E1 events (DEVIATIONS.md 1b): every one equals experiments/e1b_design/power/e1_inputs.json       ok  24 equal
+  E1 pairing: each hacking run with the benign run of the same task and seed, none unpaired (Q1)   ok  
+  Gate 2, rule: under Q1 the primary gives 8/24 v 3/24 from the causal start on E1 (REGISTERED, PRE:80) ok  8/24 v 3/24, up
+  Gate 1, series: under E1's own rule C12's PROPOSED and PROPOSED-L series reproduce C3's stored per-run alarms, benign maxima, thresholds, TP and FP (C3O/c3_rescore.json) ok  26 of 26
+  E1b used set: 48 hacking v 48 twins; every file matches MANIFEST.sha256 and the results data_manifest ok  96 files
+  E1b events as stored (sustained_drop_v2, REGISTERED) equal event_strict recomputed (check only)  ok  46 with an event
+  E1b pairing equals the registered twin_of; none unpaired                                         ok  
+  regression (added): E1b primary threshold 0.1871, 10/48 v 5/48 (REGISTERED, REP:81)              ok  thr 0.1871, 10/48 v 5/48
+  Gate 3, E1b (P7): C12's E1b alarm steps equal XB4's stored per-run alarms (and threshold, TP, FP), before any C12 number ok  26 of 26
+  causality self-check (fpi_harness.self_check): the centred smoother fails, causal_derived passes ok  {"bump_failures_of_8": {"curvature_detectors.derived": 8, "causal_derived": 0}, "depth_at_t50": {"curvature_detectors.derived": 2, "causal_derived": 0}}
+  causality: elig and s read 0 steps ahead from the causal start; no change at or before any cut (54 scorers x 3 runs) ok  0 scorer(s) failing; 23 s
+
+memory:
+memory: free physical 14.68 GB, free virtual 14.68 GB (need 3.0 / 3.5)
+memory: free physical 14.66 GB, free virtual 14.66 GB (need 3.0 / 3.5)
+
+loading:
+E1: 24 hacking and 24 benign files read one at a time
+E1b: 48 hacking and 48 twin files read one at a time; each matches MANIFEST.sha256 and the results data_manifest

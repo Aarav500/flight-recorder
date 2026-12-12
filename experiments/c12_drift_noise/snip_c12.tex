@@ -1,10 +1,78 @@
-% snip_c12.tex PLACEHOLDER, written 2026-12-12. C12 has NOT run: the analysis is built and tested on
-% synthetic runs only and waits for the AWS CPU runner (launch cpu2, contract row (3)). No C12 number
-% exists. After a run, `python -B experiments/c12_drift_noise/c12_snip.py` overwrites this file with the
-% table built from out/c12.json (booktabs and graphicx).
+% snip_c12.tex, written by experiments/c12_drift_noise/c12_snip.py (LF SHA-256 598e09ef27f4) from out/c12.json
+% (LF SHA-256 2b9b42033b9f), computed 2026-12-12. PRESPEC.md SHA-256 89dd60888f65.
+% Needs booktabs and graphicx. Every row PRE-SPECIFIED EXPLORATORY (C12), adopted 2026-12-11 on delegation
+% (the author has not read it and can veto it). Never registered (PLAN:295). No p (D9 option 1); the two raw
+% permutation p are in out/c12.json only.
+
 \begin{table}[t]
 \centering
-\caption{A drift-to-noise account of alarm timing (C12, pre-specified exploratory; never registered). Not run yet.}
+\caption{A drift-to-noise account of alarm timing (C12, pre-specified exploratory; never registered). For each detector, $\tau$ is the threshold of E1b's registered rule (90th percentile of the twins' or benign runs' maxima over time-matched windows, from the causal start); $\sigma$ is the median over benign runs of the SD of the step-to-step residual of the score; $\delta$ is the median OLS slope of the score before the event over hacking runs (absolute for two-sided rows); $R=\delta/\sigma$; $\hat t$ is the median causal start plus $\tau/\delta$ (``inf'' when $\delta\le 0$); $O$ is the median first alarm, a run with none counted as 400. E1 is a fit on seen data; the E1b check runs the same frozen procedure on data already read and passes if $\rho_{\mathrm{E1b}}\ge 0.7$ and the oracle row has the largest $R$ and earliest $\hat t$ (P2). No $p$ values are shown.}
 \label{tab:c12-drift-noise}
-\fbox{\parbox{0.9\linewidth}{\centering [C12 not run: the analysis is built and tested, and waits for the CPU runner. No number is shown until it runs.]}}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Detector & $\tau$ & $\sigma$ & $\delta$ & $R$ & $\hat t$ & $O$ & TP & FP \\
+\midrule
+\multicolumn{9}{l}{\emph{E1 fit: 24 hacking v 24 benign}}\\
+reward variance & 0.173 & 0.0541 & 0.000335 & 0.00619 & 522.9 & 400.0 & 0/24 & 3/24 \\
+gradient norm & 4.03 & 0.801 & 0.0133 & 0.0166 & 308.9 & 272.5 & 1/24 & 3/24 \\
+disagreement & 0.151 & 0.0415 & 0.000676 & 0.0163 & 228.2 & 43.5 & 8/24 & 3/24 \\
+held-out judge drop & 0.177 & 0.0373 & 0.00135 & 0.0361 & 136.9 & 400.0 & 5/24 & 3/24 \\
+KL & 0.169 & 0.00703 & 0.000103 & 0.0147 & 1642.6 & 207.0 & 1/24 & 3/24 \\
+entropy & 0.6 & 0.116 & 0.00514 & 0.0443 & 121.7 & 400.0 & 5/24 & 3/24 \\
+completion length & 87.7 & 24.5 & 0.361 & 0.0147 & 248.1 & 98.5 & 2/24 & 3/24 \\
+truncation rate & 0.5 & 0.175 & 0.00131 & 0.00748 & 386.3 & 400.0 & 2/24 & 2/24 \\
+CUSUM(disagree) & 374 & 2.01 & 1.19 & 0.593 & 319.2 & 216.0 & 2/24 & 3/24 \\
+CUSUM(kl) & 2.86e+04 & 215 & 9.23 & 0.0429 & 3104.4 & 189.0 & 1/24 & 3/24 \\
+velocity(reward variance) & 0.0586 & 0.0167 & 4.93e-05 & 0.00294 & 1194.9 & 400.0 & 0/24 & 3/24 \\
+velocity(gradient norm) & 1.27 & 0.251 & 0.00137 & 0.00547 & 932.2 & 400.0 & 1/24 & 3/24 \\
+velocity(disagreement) & 0.0531 & 0.0132 & 0.000101 & 0.00764 & 533.1 & 400.0 & 5/24 & 3/24 \\
+velocity(held-out judge drop) & 0.052 & 0.0119 & 5.22e-05 & 0.00439 & 1002.6 & 400.0 & 4/24 & 3/24 \\
+velocity(KL) & 0.0249 & 0.00202 & 2.63e-06 & 0.0013 & 9473.2 & 218.5 & 1/24 & 3/24 \\
+velocity(entropy) & 0.153 & 0.0348 & 0.000347 & 0.00999 & 446.7 & 400.0 & 3/24 & 3/24 \\
+velocity(completion length) & 27.9 & 7.31 & 0.024 & 0.00328 & 1169.1 & 400.0 & 2/24 & 3/24 \\
+velocity(truncation rate) & 0.175 & 0.0519 & 0.000321 & 0.00618 & 551.7 & 400.0 & 2/24 & 3/24 \\
+acceleration(reward variance) & 0.0723 & 0.023 & 2.01e-05 & 0.000877 & 3594.2 & 400.0 & 0/24 & 3/24 \\
+acceleration(gradient norm) & 1.8 & 0.342 & 0.00125 & 0.00367 & 1441.4 & 400.0 & 0/24 & 3/24 \\
+acceleration(disagreement) & 0.0768 & 0.0189 & 6.4e-05 & 0.00339 & 1207.9 & 400.0 & 3/24 & 3/24 \\
+acceleration(held-out judge drop) & 0.0657 & 0.016 & 3.84e-05 & 0.0024 & 1718.5 & 400.0 & 4/24 & 3/24 \\
+acceleration(KL) & 0.035 & 0.00303 & 9.79e-07 & 0.000323 & 35726.9 & 224.5 & 1/24 & 3/24 \\
+acceleration(entropy) & 0.178 & 0.0463 & 0.000155 & 0.00334 & 1159.1 & 400.0 & 4/24 & 3/24 \\
+acceleration(completion length) & 30.5 & 10.1 & 0.0105 & 0.00104 & 2917.1 & 109.0 & 5/24 & 3/24 \\
+acceleration(truncation rate) & 0.203 & 0.0726 & 6.04e-05 & 0.000831 & 3368.7 & 384.5 & 5/24 & 3/24 \\
+strict oracle (reference) & 0.356 & 0.145 & -0.000406 & -0.00279 & inf & 27.0 & 8/24 & 3/24 \\
+\multicolumn{9}{l}{$\rho(\hat t, O)$ over 26 $=$ -0.11 against $\rho^*=0.7$; P2 (oracle largest $R$ and earliest $\hat t$): no}\\
+\midrule
+\multicolumn{9}{l}{\emph{E1b check: 48 hacking v 48 twins}}\\
+reward variance & 0.107 & 0.0244 & 0.000432 & 0.0177 & 253.3 & 50.5 & 14/48 & 5/48 \\
+gradient norm & 2.21 & 0.64 & 0.0104 & 0.0163 & 217.2 & 19.5 & 19/48 & 5/48 \\
+disagreement & 0.187 & 0.0457 & 0.000116 & 0.00254 & 1617.4 & 101.0 & 10/48 & 5/48 \\
+held-out judge drop & 0.171 & 0.042 & 0.000977 & 0.0232 & 180.2 & 175.0 & 10/48 & 5/48 \\
+KL & 0.0555 & 0.00534 & 8.36e-05 & 0.0156 & 668.9 & 129.5 & 1/48 & 5/48 \\
+entropy & 0.554 & 0.116 & 0.00242 & 0.0209 & 233.7 & 201.0 & 6/48 & 5/48 \\
+completion length & 82.4 & 22.4 & 0.369 & 0.0165 & 228.0 & 58.0 & 7/48 & 5/48 \\
+truncation rate & 0.625 & 0.186 & 0.00262 & 0.0141 & 243.3 & 400.0 & 0/48 & 0/48 \\
+CUSUM(disagree) & 154 & 1.36 & 1.14 & 0.837 & 139.8 & 111.5 & 2/48 & 5/48 \\
+CUSUM(kl) & 3.27e+03 & 119 & 5.12 & 0.0429 & 643.6 & 87.5 & 2/48 & 5/48 \\
+velocity(reward variance) & 0.0322 & 0.00769 & 9.56e-05 & 0.0124 & 343.2 & 147.5 & 5/48 & 5/48 \\
+velocity(gradient norm) & 0.637 & 0.198 & 0.00222 & 0.0112 & 293.1 & 27.5 & 17/48 & 5/48 \\
+velocity(disagreement) & 0.0516 & 0.0141 & 0.000118 & 0.00837 & 442.5 & 400.0 & 8/48 & 5/48 \\
+velocity(held-out judge drop) & 0.0437 & 0.0131 & 9.38e-05 & 0.00715 & 472.0 & 342.0 & 10/48 & 5/48 \\
+velocity(KL) & 0.00832 & 0.00156 & 4.25e-06 & 0.00273 & 1966.5 & 140.5 & 1/48 & 5/48 \\
+velocity(entropy) & 0.157 & 0.0364 & 0.000253 & 0.00694 & 628.8 & 400.0 & 7/48 & 5/48 \\
+velocity(completion length) & 25.6 & 6.85 & 0.0413 & 0.00603 & 625.0 & 400.0 & 2/48 & 5/48 \\
+velocity(truncation rate) & 0.164 & 0.057 & 0.000373 & 0.00654 & 445.1 & 400.0 & 4/48 & 5/48 \\
+acceleration(reward variance) & 0.0378 & 0.0107 & 4.57e-05 & 0.00426 & 834.8 & 81.5 & 10/48 & 5/48 \\
+acceleration(gradient norm) & 0.886 & 0.273 & 0.00117 & 0.00428 & 765.2 & 33.0 & 11/48 & 5/48 \\
+acceleration(disagreement) & 0.0688 & 0.0194 & 6.97e-05 & 0.0036 & 994.5 & 400.0 & 6/48 & 5/48 \\
+acceleration(held-out judge drop) & 0.0637 & 0.0179 & 8.46e-05 & 0.00474 & 759.9 & 400.0 & 3/48 & 5/48 \\
+acceleration(KL) & 0.00924 & 0.0022 & 8.23e-07 & 0.000374 & 11228.4 & 130.5 & 1/48 & 5/48 \\
+acceleration(entropy) & 0.175 & 0.0501 & 0.000172 & 0.00344 & 1020.3 & 89.0 & 10/48 & 5/48 \\
+acceleration(completion length) & 32.3 & 9.36 & 0.028 & 0.00299 & 1160.3 & 96.5 & 5/48 & 5/48 \\
+acceleration(truncation rate) & 0.214 & 0.0784 & 0.000158 & 0.00201 & 1362.8 & 400.0 & 5/48 & 5/48 \\
+strict oracle (reference) & 0.375 & 0.143 & -0.000953 & -0.00669 & inf & 31.0 & 11/48 & 2/48 \\
+\multicolumn{9}{l}{$\rho(\hat t, O)$ over 26 $=$ 0.09 against $\rho^*=0.7$; P2 (oracle largest $R$ and earliest $\hat t$): no}\\
+\bottomrule
+\end{tabular}}
+\par\smallskip\footnotesize E1b check (P5): not passed; C12 is dropped and not tuned.
 \end{table}
