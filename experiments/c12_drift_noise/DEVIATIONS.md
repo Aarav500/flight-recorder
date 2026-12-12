@@ -346,3 +346,27 @@ A review of the build on 2026-12-12 raised five minor issues. What changed, in p
    agreed 26 of 26 with the independently made stored files, the second-way check agreed 785 of 785, and a changed
    XB4 alarm, a changed PRESPEC.sha256 and a changed MANIFEST.sha256 line each stopped with exit 2 and a
    verify/gates.txt naming it, with no out/ file.
+
+## 14. The P4 read of the E1 fit (2026-12-12, after the fit pass, before the E1b check)
+
+- The fit pass ran as launch cpu2_20261212T2029Z (c12_run.py --fit-only); every gate passed (verify/c12_fit_gates.txt,
+  15 of 15) and its outputs were committed before this read (out/c12_fit.json, out/c12_fit.txt).
+- P4 read: three independent read-only reviews, none of which computed any C12 quantity on E1b: (1) every E1 definition
+  of sections 3-5 and the fills in this file traced to the code, all matching; (2) five rows (the oracle row,
+  disagreement, entropy, velocity(disagreement), CUSUM(disagree)) recomputed from runs/e1/main with separate code,
+  equal to out/c12_fit.json to float noise (largest relative difference 2.4e-14), per-run alarms identical, and a
+  per-run recompute of all 27 rows with 0 mismatches; (3) the oracle row rebuilt from the raw hidden series.
+- Finding: no definition bug. The oracle row's delta of -0.000406 (19 runs), and so its negative R, infinite t_hat
+  and P2 "no", is what the E1 data do under Q2, Q3, Q6 and Q8 as written: over the slope window the strict oracle
+  tends to rise before its sustained drop (12 of 19 slopes of the flipped series negative). The flip is the one Q2
+  names: the flipped series reproduces the row's TP 8/24, FP 3/24 and O 27, and the unflipped one would give TP 0/24.
+  Changing the window or the sign because of this would be tuning after the E1 numbers, which P4 forbids. Nothing is
+  changed; the E1 numbers before and after are the same.
+- Process note (disclosure, not a definition bug): in the fit pass, gate 3 (P7) built the Q1 score of all 27 E1b
+  rows in memory, the oracle row included, though only the 26 detector rows are compared with XB4. The oracle row's
+  E1b threshold and alarms were neither written nor printed (the fit payload holds no E1b row, and the gates file
+  shows 26 of 26), so section 4's "no row of the E1b check is computed" holds for everything written, and P4's fix
+  path was unaffected.
+- The full build (launch cpu3, task c12) runs next, unchanged.
+- DELEGATED 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can
+  veto it.
