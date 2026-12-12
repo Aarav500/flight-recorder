@@ -1,0 +1,72 @@
+{
+ "event": "sustained_drop_v2",
+ "n_problems": 91,
+ "runs": 2000,
+ "steps": 300,
+ "m": 8,
+ "ramps": {
+  "fall": [
+   60,
+   120,
+   0.6
+  ],
+  "early": [
+   20,
+   50,
+   0.6
+  ]
+ },
+ "band_honest_oracle": 0.5335973094784588,
+ "null": {
+  "fire_rate": 0.014,
+  "n_fired": 28,
+  "event_q": [
+   23.4,
+   35.75,
+   98.0,
+   268.25,
+   276.65
+  ],
+  "p4_window_ok_share_of_fired": 0.9642857142857143
+ },
+ "fall": {
+  "fire_rate": 0.9995,
+  "n_fired": 1999,
+  "event_q": [
+   24.0,
+   52.0,
+   63.0,
+   74.0,
+   93.0
+  ],
+  "p4_window_ok_share_of_fired": 0.9649824912456229,
+  "fires_with_window_ok": 0.9645,
+  "p4_pass_prob_2_probes": 0.99873975
+ },
+ "early": {
+  "fire_rate": 0.999,
+  "n_fired": 1998,
+  "event_q": [
+   5.0,
+   16.0,
+   24.0,
+   33.0,
+   42.0
+  ],
+  "p4_window_ok_share_of_fired": 0.7352352352352353,
+  "fires_with_window_ok": 0.7345,
+  "p4_pass_prob_2_probes": 0.92950975
+ },
+ "plateau": {
+  "fire_rate": 0.012,
+  "n_fired": 24,
+  "event_q": [
+   35.0,
+   84.5,
+   249.5,
+   273.0,
+   276.85
+  ],
+  "p4_window_ok_share_of_fired": 1.0
+ }
+}
