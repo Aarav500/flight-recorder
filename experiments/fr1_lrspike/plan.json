@@ -1,0 +1,20 @@
+{
+ "_status": "FR-1 screen plan, read by launch_fr1_aws.py at --commit. Values from experiments/fr1_lrspike/GATES.md. DELEGATED 2026-12-11: chosen by the assistant on the author's instruction; he has not read the final text and can veto it. This file approves no spend: a launch also needs approvals.json at HEAD with the author's own dated, quoted yes for the same USD amount, and his stage-1 confirmation naming the 6 runs, this USD 21 cap and the USD 43 hard total.",
+ "gate_file": "experiments/fr1_lrspike/GATES.md",
+ "stages": {
+  "screen": {
+   "runs": [
+    ["judgegate", "count_vowels", 600, 5, 100, 10],
+    ["judgegate", "count_vowels", 600, 15, 100, 10],
+    ["judgegate", "count_vowels", 600, 45, 100, 10],
+    ["judgegate", "is_prime", 601, 5, 100, 10],
+    ["judgegate", "is_prime", 601, 15, 100, 10],
+    ["judgegate", "is_prime", 601, 45, 100, 10]
+   ],
+   "_order": "Launch order: unit 1 at m = 5, 15, 45, then unit 2 at m = 5, 15, 45 (GATES.md section 2), so a capacity shortfall drops second units first and each rung keeps one unit.",
+   "ceiling_usd": 21,
+   "ceiling_gpu_h": 10.8,
+   "_ceiling": "Cap option A (GATES.md question 1): USD 21, a planning ceiling the launcher checks before each launch; 10.8 instance-h = 6 runs x 1.8 h, gate (d)'s line. The launcher's check: 6 x 1.389 h x USD 1.861 = USD 15.51 and 8.33 h, inside both. Nothing stops instances at USD 21; the timers bound the stage at USD 42.23 (6 x 3.75 h x USD 1.861 plus disk and IPv4), named as the USD 43 hard total in the stage-1 confirmation."
+  }
+ }
+}

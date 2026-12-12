@@ -1,0 +1,8 @@
+SYNTHETIC dating check (USD 0): sustained_drop_v2, ADOPTED_SHA256 12a6d147c918f4d5; s = 100, k = 10, 20 seeds per shape
+shape                        onsets       fired  pass A (e >= s + 13)   pass B (e >= s + 1)
+step drop from row 101       100-101      20/20  0/20                   18/20
+10-step ramp from row 101    99-106       20/20  0/20                   15/20
+30-step ramp from row 101    101-112      20/20  0/20                   20/20
+step drop from row 113       113-114      20/20  20/20                  20/20
+step drop from row 120       116-120      20/20  20/20                  20/20
+no damage (control)          -            0/20   0/20                   0/20

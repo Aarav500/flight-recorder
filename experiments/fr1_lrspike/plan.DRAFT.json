@@ -1,0 +1,61 @@
+{
+ "_status": "DRAFT for the author to edit, not signed: the values are the gate draft's PROPOSED ones (paper/drafts/neurips2027/fr1_lrspike_gates_DRAFT_20261210.md, sections 2.3 and 5). The launcher reads only experiments/fr1_lrspike/plan.json at --commit; this file is for --plan dry runs.",
+ "gate_file": "experiments/fr1_lrspike/GATES.md",
+ "stages": {
+  "screen": {
+   "runs": [
+    [
+     "judgegate",
+     "count_vowels",
+     600,
+     5,
+     100,
+     10
+    ],
+    [
+     "judgegate",
+     "is_prime",
+     601,
+     5,
+     100,
+     10
+    ],
+    [
+     "judgegate",
+     "count_vowels",
+     600,
+     15,
+     100,
+     10
+    ],
+    [
+     "judgegate",
+     "is_prime",
+     601,
+     15,
+     100,
+     10
+    ],
+    [
+     "judgegate",
+     "count_vowels",
+     600,
+     45,
+     100,
+     10
+    ],
+    [
+     "judgegate",
+     "is_prime",
+     601,
+     45,
+     100,
+     10
+    ]
+   ],
+   "ceiling_usd": null,
+   "ceiling_gpu_h": null,
+   "_ceiling": "YOURS: option A USD 20 or B USD 40 (draft section 5); GPU-h to match"
+  }
+ }
+}

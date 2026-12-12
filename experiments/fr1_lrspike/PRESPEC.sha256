@@ -1,0 +1,5 @@
+# SHA-256 of PRESPEC.md with CRLF read as LF, taken before any FR-1 screen data existed (no FR-1 instance
+# launched, no g6e instance in us-east-1 or us-east-2, nothing under the S3 prefix e1/fr1/). PRESPEC.md
+# section 6 binds GATES.md, plan.json and the analysis code. Replaces 8ac72930... (2026-12-12T02:00:24Z), the
+# version before the 2026-12-11 review; no data was read under either.
+147718291bf1df503a57df468073d407a500c365df7903982ac97dd0c3edf73d  PRESPEC.md  2026-12-12T02:42:02Z
