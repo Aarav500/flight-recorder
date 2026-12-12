@@ -1,0 +1,13 @@
+{
+ "stages": {
+  "screens": {
+   "usd": 55,
+   "words": "2026-12-11 \"Yes to stage 1, go ahead\"",
+   "note": "His reply to the stage-1 confirmation (decisions_log 2026-12-11), which named for C11: the X1 and X2 screens with the tiny GPU test first, 1 x g6e.xlarge on demand in us-east-1, hard backstop USD 55, inside a stage total of at most USD 112 with the FR-1 screen and N1. usd 55 is the launcher's stage ceiling (X2 25 + X1 30); its worst case is 53.73."
+  }
+ },
+ "caller_root": {
+  "words": "2026-12-11 \"Yes to stage 1, go ahead\"",
+  "note": "The confirmation he answered said the launches run under the current root login (step 43 skipped) and that no AWS budget alert exists."
+ }
+}
