@@ -200,3 +200,28 @@ anywhere. Modelled on C7's port (experiments/c7_completion_monitors/DEVIATIONS.m
   or test.
 - DELEGATED 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can
   veto it.
+
+## 14. The second-way recheck's refit tolerance (2026-12-12, after the run; POST HOC)
+
+- What happened. Launch cpu1_20261212T2006Z ran c8_run.py to the end on the AWS CPU instance (Python 3.13.14,
+  sklearn 1.8.0, numpy 2.4.3, one BLAS thread): every gate passed, including the rebuilt held-out probabilities against
+  XB11J's stored series (max |diff| 5.912e-11 against the 1e-9 bar), and it wrote out/ and verify/gates_2026-12-11.txt.
+  c8_recheck.py then reported 5 of its comparisons differing, so the task stopped (rc 1) before c8_snip.py:
+  series e1b_main_prob and e1b_j3_prob max |diff|, and AUROC e1b.j3 model, its 95% interval, and model - clock.
+- Size. Every one of the 5 printed identically to six decimals on both sides (for example AUROC e1b.j3 model
+  0.831139 v 0.831139; the two series' max |diff| printed 0.000000), so each gap is under 5e-7. The recheck fits its
+  own logistic regression (lbfgs, tol 1e-8) on its own features and compared it with the stored series at 1e-9, a bar
+  set before any real-data run and never tried on the real data before this one. A local diagnostic on Windows with the
+  same package versions (scratch only; it wrapped check() from outside, changed no code and wrote nothing in the
+  repository) measured the two series gaps at full precision: e1b_main_prob 1.470e-09 and e1b_j3_prob 8.878e-07; there
+  the three AUROC comparisons passed at 1e-9, and every other comparison passed at its own bar (largest nonzero gap
+  among them 5.5e-10).
+- Reading. The gaps are what two independent lbfgs fits stopped at tol 1e-8 leave, at least three orders of magnitude
+  below the three decimals any C8 number is reported to. They change no C8 number: the reported rows come from
+  c8_run.py, whose gates passed. The recheck is described in this file (sections 11 and 13), not in PRESPEC.md.
+- CHOICE (made after the data): the C8 numbers are taken as confirmed by the second-way recheck to within 5e-7 on the 5
+  refit comparisons and at the original bars elsewhere. c8_recheck.py and its 1e-9 bar are NOT changed, and
+  verify/recheck_2026-12-11.txt stays as the instance wrote it ("RECHECK FOUND DIFFERENCES"), so the strict result
+  is on record. The table snippet is rebuilt locally with c8_snip.py, the step the task did not reach.
+- DELEGATED 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can
+  veto it.

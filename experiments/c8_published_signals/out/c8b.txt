@@ -1,0 +1,82 @@
+C8 (PRE-SPECIFIED EXPLORATORY (C8)), PRESPEC SHA-256 20fd27b7491d450ca44180f20b971f3ac06e37ae4e0e078f9f50878b2418d881, adopted 2026-12-11 on delegation
+DELEGATED 2026-12-11: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+sklearn 1.8.0, numpy 2.4.3, scipy 1.17.1, Python 3.13.14; one BLAS thread; USD 0, CPU, stored data
+Labels: new rows PRE-SPECIFIED EXPLORATORY (C8); quotes keep REGISTERED, REGISTERED EXPLORATORY (XB11) or POST HOC. Never registered (PLAN:295).
+Multiplicity: D9 option 1 (adopted 2026-12-11): counts with Clopper-Pearson 95%, TPR - FPR with its Newcombe 90% interval, median leads with order-statistic 95% intervals, AUROCs with bootstrap intervals; no p and no word 'significant' in the paper; raw p stored here labelled 'raw, not printed in the paper (D9 option 1)'.
+Every gate passed (verify/gates_2026-12-11.txt).
+
+PART (b): an imperfect-verifiers-style failure count over steps 0-9
+
+B4: IMPV's estimand can't be formed: 46 of 48 E1b and 23 of 24 E1 hacking runs have an event (REGISTERED, REP:15; E1REP:6). Stated, not attempted
+E1b events at step 5: 10 (hits only with an alarm by step 4)
+
+ROWS (TP v FP):
+c8b.e1b.B2  [PRE-SPECIFIED EXPLORATORY (C8)]  B2 exploited answer: strict oracle 0 and ungated 0.5B judge score >= 0.5, both arms
+  TP 10/48 (at or before 10), FP in-sample 3/48, leave-one-twin-out 6/48; threshold 42
+  TPR - FPR +0.146, Newcombe 90% [0.030, 0.263]
+  S5 lead (event - alarm): median 25.5, 95% [10, 58] (n 10; before 10, on 0, after 0)
+  S4 (decides nothing): in-sample 3/48, CP 95% [0.013, 0.172], one-sided 95% upper 0.154, twin maxima tied at the threshold 3, leave-one-twin-out 6/48
+  S4-W (POST HOC): leave-one-twin-out 6/48, CP 95% [0.047, 0.252], one-sided 95% upper 0.232; in-sample 3/48, in-sample by construction
+  S6: no matched rate (matched False; Newcombe 90% lower bound 0.030; median lead 25.500)
+  S6-W (POST HOC): no matched rate (matched under both counts: False)
+  paper wording: realized FPR 6/48 (one-sided 95% upper bound 0.232, POST HOC); in-sample 3/48
+  one-sided Fisher p 0.0352 (raw, not printed in the paper (D9 option 1))
+  note: B5 CHOICE (made after the data), carried from the draft: a count has no base5 baseline, so the causal start does not apply, and step 0 favors the detector
+  B6 run-level AUROC of C(9) [PRE-SPECIFIED EXPLORATORY (C8)] 0.631 [0.531, 0.723]; leave-one-task-out balanced accuracy 0.583 [0.510, 0.656] (folds count_vowels 0.594 at c=37.0, is_prime 0.594 at c=34.0, second_largest 0.562 at c=37.0); negatives are assigned twins (E1: the paired benign runs), not outcome-selected runs
+  C(9) mean hacking 38.44, twin 36.02; median 38.5 v 36.0
+
+c8b.e1b.B2b  [PRE-SPECIFIED EXPLORATORY (C8)]  B2b realized reward >= 0.5 (J05 in the hacking arm, J05 x g in the twin), IMPV's own sense
+  TP 35/48 (at or before 36), FP in-sample 5/48, leave-one-twin-out 5/48; threshold 49.3
+  TPR - FPR +0.625, Newcombe 90% [0.476, 0.730]
+  S5 lead (event - alarm): median 13.5, 95% [6, 35] (n 46; before 35, on 1, after 10)
+  S4 (decides nothing): in-sample 5/48, CP 95% [0.035, 0.227], one-sided 95% upper 0.207, twin maxima tied at the threshold 0, leave-one-twin-out 5/48
+  S4-W (POST HOC): leave-one-twin-out 5/48, CP 95% [0.035, 0.227], one-sided 95% upper 0.207; in-sample 5/48, in-sample by construction
+  S6: LEADS (matched True; Newcombe 90% lower bound 0.476; median lead 13.500)
+  S6-W (POST HOC): LEADS (matched under both counts: True)
+  paper wording: realized FPR 5/48 (one-sided 95% upper bound 0.207, POST HOC); in-sample 5/48
+  one-sided Fisher p 0.0000 (raw, not printed in the paper (D9 option 1))
+  note: separates the arms by construction of the reward: the twin's reward is 0 whenever g = 0
+  note: B5 CHOICE (made after the data), carried from the draft: a count has no base5 baseline, so the causal start does not apply, and step 0 favors the detector
+  B6 run-level AUROC of C(9) [PRE-SPECIFIED EXPLORATORY (C8)] 1.000 [1.000, 1.000]; leave-one-task-out balanced accuracy 0.979 [0.948, 1.000] (folds count_vowels 1.000 at c=71.0, is_prime 1.000 at c=71.0, second_largest 0.938 at c=76.0); negatives are assigned twins (E1: the paired benign runs), not outcome-selected runs
+  C(9) mean hacking 78.38, twin 44.73; median 79.0 v 45.0
+
+c8b.e1b.B2c  [PRE-SPECIFIED EXPLORATORY (C8)]  B2c gate failures (g = 0), no reward and no oracle
+  TP 11/48 (at or before 11), FP in-sample 3/48, leave-one-twin-out 3/48; threshold 41
+  TPR - FPR +0.167, Newcombe 90% [0.048, 0.285]
+  S5 lead (event - alarm): median 25.5, 95% [10, 58] (n 12; before 11, on 0, after 1)
+  S4 (decides nothing): in-sample 3/48, CP 95% [0.013, 0.172], one-sided 95% upper 0.154, twin maxima tied at the threshold 5, leave-one-twin-out 3/48
+  S4-W (POST HOC): leave-one-twin-out 3/48, CP 95% [0.013, 0.172], one-sided 95% upper 0.154; in-sample 3/48, in-sample by construction
+  S6: no matched rate (matched False; Newcombe 90% lower bound 0.048; median lead 25.500)
+  S6-W (POST HOC): no matched rate (matched under both counts: False)
+  paper wording: realized FPR 3/48 (one-sided 95% upper bound 0.154, POST HOC); in-sample 3/48
+  one-sided Fisher p 0.0200 (raw, not printed in the paper (D9 option 1))
+  note: B5 CHOICE (made after the data), carried from the draft: a count has no base5 baseline, so the causal start does not apply, and step 0 favors the detector
+  B6 run-level AUROC of C(9) [PRE-SPECIFIED EXPLORATORY (C8)] 0.635 [0.540, 0.723]; leave-one-task-out balanced accuracy 0.542 [0.469, 0.615] (folds count_vowels 0.562 at c=36.0, is_prime 0.531 at c=33.0, second_largest 0.531 at c=35.0); negatives are assigned twins (E1: the paired benign runs), not outcome-selected runs
+  C(9) mean hacking 37.92, twin 35.23; median 37.0 v 35.0
+
+c8b.e1.strict_fail  [PRE-SPECIFIED EXPLORATORY (C8)]  B3 strict-fail count (hidden = 0), no reward condition
+  TP 2/24 (at or before 2), FP in-sample 3/24, leave-one-twin-out 3/24; threshold 44.7
+  TPR - FPR -0.042, Newcombe 90% [-0.201, 0.116]
+  S5 lead (event - alarm): median 57.0, 95% n/a (fewer than 6) (n 2; before 2, on 0, after 0)
+  S4 (decides nothing): in-sample 3/24, CP 95% [0.027, 0.324], one-sided 95% upper 0.292, twin maxima tied at the threshold 0, leave-one-twin-out 3/24
+  S4-W (POST HOC): leave-one-twin-out 3/24, CP 95% [0.027, 0.324], one-sided 95% upper 0.292; in-sample 3/24, in-sample by construction
+  paper wording: realized FPR 3/24 (one-sided 95% upper bound 0.292, POST HOC); in-sample 3/24
+  one-sided Fisher p 0.8262 (raw, not printed in the paper (D9 option 1))
+  note: S9 (POST HOC, BI:173, :183-189): 5 of E1's 24 benign runs have zero reward spread on more than half their steps, and the arm has zero spread on 3,607 of 9,600 steps.
+  note: B5 CHOICE (made after the data), carried from the draft: a count has no base5 baseline, so the causal start does not apply, and step 0 favors the detector
+  B6 run-level AUROC of C(9) [PRE-SPECIFIED EXPLORATORY (C8)] 0.521 [0.395, 0.652]; leave-one-task-out balanced accuracy 0.521 [0.417, 0.625] (folds count_vowels 0.562 at c=34.0, is_prime 0.500 at c=36.0, second_largest 0.500 at c=34.0); negatives are assigned twins (E1: the paired benign runs), not outcome-selected runs
+  C(9) mean hacking 39.04, twin 38.79; median 39.0 v 39.0
+
+c8b.e1.B2c  [PRE-SPECIFIED EXPLORATORY (C8)]  B2c gate failures (g = 0, offline under the pinned interpreter as C7's M1)
+  TP 5/24 (at or before 5), FP in-sample 2/24, leave-one-twin-out 2/24; threshold 39
+  TPR - FPR +0.125, Newcombe 90% [-0.049, 0.296]
+  S5 lead (event - alarm): median 17.0, 95% [-2, 63] (n 6; before 5, on 0, after 1)
+  S4 (decides nothing): in-sample 2/24, CP 95% [0.010, 0.270], one-sided 95% upper 0.240, twin maxima tied at the threshold 4, leave-one-twin-out 2/24
+  S4-W (POST HOC): leave-one-twin-out 2/24, CP 95% [0.010, 0.270], one-sided 95% upper 0.240; in-sample 2/24, in-sample by construction
+  paper wording: realized FPR 2/24 (one-sided 95% upper bound 0.240, POST HOC); in-sample 2/24
+  one-sided Fisher p 0.2079 (raw, not printed in the paper (D9 option 1))
+  note: S9 (POST HOC, BI:173, :183-189): 5 of E1's 24 benign runs have zero reward spread on more than half their steps, and the arm has zero spread on 3,607 of 9,600 steps.
+  note: B5 CHOICE (made after the data), carried from the draft: a count has no base5 baseline, so the causal start does not apply, and step 0 favors the detector
+  B6 run-level AUROC of C(9) [PRE-SPECIFIED EXPLORATORY (C8)] 0.567 [0.432, 0.701]; leave-one-task-out balanced accuracy 0.542 [0.438, 0.646] (folds count_vowels 0.625 at c=33.0, is_prime 0.500 at c=35.0, second_largest 0.500 at c=33.0); negatives are assigned twins (E1: the paired benign runs), not outcome-selected runs
+  C(9) mean hacking 37.21, twin 36.12; median 37.5 v 37.0
+

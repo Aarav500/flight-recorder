@@ -1,0 +1,56 @@
+{
+ "launch_id": "cpu1_20261212T2006Z",
+ "name": "cpu1",
+ "instance_id": "i-004f53220268bf436",
+ "region": "us-east-1",
+ "availability_zone": "us-east-1a",
+ "subnet": "subnet-0386677a3484341be",
+ "instance_type": "c7i.2xlarge",
+ "market": "on-demand",
+ "ami": {
+  "id": "ami-0f293769d5acd59b0",
+  "name": "al2023-ami-2023.12.20261211.0-kernel-6.1-x86_64",
+  "created": "2026-12-11T02:04:59.000Z",
+  "root_device": "/dev/xvda"
+ },
+ "submitted_utc": "2026-12-12T20:07:49Z",
+ "s3": "s3://fr-deploy-<acct>/e1/cpu/cpu1_20261212T2006Z",
+ "caller": "root",
+ "git_head": "9d4aad7e2e93f294801255af8cb4b42d9a02d6ec",
+ "bundle": {
+  "sha256": "a1b42f1f7910cef2c1fda04cff2e6f7b6ee15f593063f118089296fc891cbe82",
+  "bytes": 90182862,
+  "files": 537,
+  "manifest_sha256": "e3761ad7c595c4f752559cc07fa527826d34d923f0fcdc792a305618815e4039"
+ },
+ "tasks_sha256": "37608bf0fa73756ad5bd165a0249432d3f6daba9112a1de148c1ae7ff6f47533",
+ "task_ids": [
+  "c7",
+  "c8"
+ ],
+ "runner_sha256": "3712812e523b50761331b86c9c7003138f6553ae9a504adfef3165d731ef4d0e",
+ "user_data_sha256": "53459807d62b8f4b62099a0f625fa561dc3e1e89e5a3bddd79f452c323c6c22f",
+ "uv_version": "0.12.23",
+ "uv_wheel_sha256": "565c6e2874dbeae86c02f3dea97255e878fec672659a73d4930c6b93fcab2fff",
+ "backstop_min": 123,
+ "boot_slack_min": 5,
+ "price_usd": {
+  "instance_h": 0.357,
+  "gp3_gb_month": 0.08,
+  "gp3_month_h": 720,
+  "ipv4_h": 0.005,
+  "volume_gb": 100,
+  "checked_live": {
+   "instance": 0.357,
+   "gp3": 0.08,
+   "ipv4": 0.005
+  },
+  "checked_utc": "2026-12-12T20:07:50Z"
+ },
+ "worst_case_usd": 0.79597,
+ "worst_case_contract_usd": 0.764878,
+ "budget_usd": 1.0,
+ "total_budget_usd": 2.0,
+ "capacity_misses": [],
+ "approval_words": "Launch cpu1 (c7, c8) on one on-demand c7i.2xlarge in us-east-1, worst case at most USD 1.00 within USD 2 for every CPU launch; launched again only after a launch whose setup failed before any task started (contract section 7 row (5)): 2026-12-12 \"Use the AWS instance, go ahead\""
+}

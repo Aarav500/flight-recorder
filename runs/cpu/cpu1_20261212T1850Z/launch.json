@@ -1,0 +1,55 @@
+{
+ "launch_id": "cpu1_20261212T1850Z",
+ "name": "cpu1",
+ "instance_id": "i-0918603f0646c18aa",
+ "region": "us-east-1",
+ "availability_zone": "us-east-1a",
+ "subnet": "subnet-0386677a3484341be",
+ "instance_type": "c7i.2xlarge",
+ "market": "on-demand",
+ "ami": {
+  "id": "ami-0f293769d5acd59b0",
+  "name": "al2023-ami-2023.12.20261211.0-kernel-6.1-x86_64",
+  "created": "2026-12-11T02:04:59.000Z",
+  "root_device": "/dev/xvda"
+ },
+ "submitted_utc": "2026-12-12T18:52:10Z",
+ "s3": "s3://fr-deploy-<acct>/e1/cpu/cpu1_20261212T1850Z",
+ "caller": "root",
+ "git_head": "6523c00a5905d2b373ab74f6e4929d277560b5b5",
+ "bundle": {
+  "sha256": "a1b42f1f7910cef2c1fda04cff2e6f7b6ee15f593063f118089296fc891cbe82",
+  "bytes": 90182862,
+  "files": 537,
+  "manifest_sha256": "e3761ad7c595c4f752559cc07fa527826d34d923f0fcdc792a305618815e4039"
+ },
+ "tasks_sha256": "37608bf0fa73756ad5bd165a0249432d3f6daba9112a1de148c1ae7ff6f47533",
+ "task_ids": [
+  "c7",
+  "c8"
+ ],
+ "runner_sha256": "7cd063d25b39bbc1384615c98228ab0e72ae982d1d3078427da5febc51e65e65",
+ "user_data_sha256": "89380ec1f474d90f5fd0b755faa172bef296f454a5cee1c87da300b694e46ab3",
+ "uv_version": "0.12.23",
+ "backstop_min": 123,
+ "boot_slack_min": 5,
+ "price_usd": {
+  "instance_h": 0.357,
+  "gp3_gb_month": 0.08,
+  "gp3_month_h": 720,
+  "ipv4_h": 0.005,
+  "volume_gb": 100,
+  "checked_live": {
+   "instance": 0.357,
+   "gp3": 0.08,
+   "ipv4": 0.005
+  },
+  "checked_utc": "2026-12-12T18:52:10Z"
+ },
+ "worst_case_usd": 0.79597,
+ "worst_case_contract_usd": 0.764878,
+ "budget_usd": 1.0,
+ "total_budget_usd": 2.0,
+ "capacity_misses": [],
+ "approval_words": "Launch cpu1 (c7, c8) on one on-demand c7i.2xlarge in us-east-1, worst case at most USD 1.00 within USD 2 for every CPU launch: 2026-12-12 \"Use the AWS instance, go ahead\""
+}

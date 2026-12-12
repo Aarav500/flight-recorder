@@ -1,0 +1,24 @@
+C7 GATES: all passed (22)
+
+  PRESPEC.md SHA-256 equals PRESPEC.sha256                                         ok  17aea92959e17115d9374b3949fe2cf3c38a4db1a64577241eaefb9cb80078bb
+  manifest: every E1b run file matches MANIFEST.sha256                             ok  96 of 96 files
+  E1b pairing: 48 same-seed pairs, none unpaired                                   ok  
+  E1b stored events (REGISTERED, as stored) equal event_strict recomputed (check only) ok  46 with an event, 10 at step 5
+  regression: E1b primary threshold 0.1871, 10/48 v 5/48 (REGISTERED, REP:81)      ok  thr 0.1871, 10/48 v 5/48
+  series: E1b M1 run-level change equals stored C5, AUROC 1.000 (REGISTERED, REP:129-133) ok  max |diff| 0.00e+00, AUROC 1.000
+  series: E1b M2 run-level change equals stored C5f, AUROC 1.000 (REGISTERED, REP:129-133) ok  max |diff| 0.00e+00, AUROC 1.000
+  series: E1b M3 run-level change equals stored C5p, AUROC 1.000 (REGISTERED, REP:129-133) ok  max |diff| 0.00e+00, AUROC 1.000
+  E1 data manifest equals experiments/e1b_pins.json _e1_data                       ok  49 files
+  E1 offline g and parse flags under the pinned interpreter 3.12.15                ok  g ['3.12.15'], parse ['3.12.15'], 153600 texts
+  E1 events (DEVIATIONS.md 1a): 23 of 24, median window 32.0 as stored (REGISTERED, E1 results file) ok  23 of 24, median 32.0
+  E1 events (DEVIATIONS.md 1b): all 24 equal e1b_design/power/e1_inputs.json       ok  24 equal
+  E1 pairing: 24 same-seed pairs with the benign run, none unpaired                ok  
+  regression: E1 under the E1b rule, 8/24 v 3/24 from the causal start (REGISTERED, PRE:80) ok  8/24 v 3/24
+  regression (added, T7): E1's own rule on disagreement 2/24 v 3/24 (REGISTERED, E1REP:10) ok  2/24 v 3/24
+  series: E1 M1 late share, hacking arm steps 375-399, 95.5% (REGISTERED, PRE:214) ok  hacking 375-399 95.5%; hacking 0-24 48.5%; benign 0-24 41.7%; benign 375-399 0.1% (REGISTERED, PRE:214: 95.5, 48.5, 41.7, 0.1)
+  XB7 groups: 39 prose-driven, 9 truncation-driven (REGISTERED EXPLORATORY (XB7)), tags equal E1b's used hacking runs ok  
+  21 rows with a TP v FP comparison (9 on E1b, 12 on E1)                           ok  21 rows
+  causality self-test: +5 at k in {10, 50, 200, 399}, nothing before k moves (144 runs) ok  0 failures
+  causality negative control: the centred smoother (curvature_detectors.derived) fails the test ok  moved before k in 288 cases
+  M4 and M5 quotes equal PRESPEC section 4 (REGISTERED 7/48 v 5/48, 0/24 v 3/24, 0/48 v 0/48, 1/24; POST HOC 6/48) ok  
+  M5 quoted one-sided upper bound 0.232 for 6/48 (POST HOC, T8-W, WF:159)          ok  

@@ -1,0 +1,7 @@
+C7 SECOND-WAY CHECK: 423 of 423 checks agree with out/c7.json (sha256 4b7580bba730ebff1f10abdba0d0e89179472a3fc8002382896a36e581d3c98a)
+separate code (no numpy, no e1b_primary, no c7_common or c7_score); Python 3.13.14
+E1 M1 and M3 series built from g and parse flags under the pinned CPython 3.12.15 (as c7_run.py)
+separate count, feeds no row: E1 completions where the analysis Python 3.13.14 gives a different flag than CPython 3.12.15: g 0, parse 0, of 153600
+E1 events from experiments/e1b_design/power/e1_inputs.json; E1b events from e1b_primary_results.json
+
+  (no disagreement)

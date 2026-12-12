@@ -1,0 +1,305 @@
+Downloading scikit-learn (8.5MiB)
+ Downloaded scikit-learn
+Installed 5 packages in 809ms
+[c8_cpu_task] uv was not on PATH; put the folder the UV variable names first on it (/work/uvpip/bin)
+[c8_cpu_task] inputs present (40 entries), Python 3.13.14, numpy, scipy, scikit-learn, joblib and threadpoolctl as pinned, offline gate 3.12.15 runnable
+[c8_cpu_task] start c8_run.py
+[    0s] GATE PRESPEC.md SHA-256 equals PRESPEC.sha256 (CRLF read as LF)                 ok 20fd27b7491d450ca44180f20b971f3ac06e37ae4e0e078f9f50878b2418d881
+[    0s] GATE XB11C SHA-256 equals XB11J code_sha256                                     ok 0f1b36578038fa6c
+[    0s] GATE sklearn and numpy versions equal XB11J's (1.8.0, 2.4.3)                    ok here 1.8.0, 2.4.3
+[    0s] GATE E1 data manifest equals e1b_pins.json _e1_data                             ok 49 files
+[    0s] memory: free physical 14.64 GB, free virtual 14.64 GB (need 3.0 / 3.5)
+[   12s] GATE E1b used set 48 v 48, every file against MANIFEST.sha256 and the results manifest ok 96 files
+[   12s] GATE E1b run order equals the results file's used lists (XB11's order)          ok
+[   12s] GATE E1b stored events equal e1b_primary.event_strict on the logged strict series (check only) ok 46 of 48 with an event
+[   12s] GATE E1b pairing equals the registered twin_of; no unpaired run                 ok
+[   12s] GATE regression: registered primary 10/48 v 5/48 at 0.1871 (REGISTERED, REP:81) ok thr 0.187053
+[   12s] GATE C8's level scorer on dev_up of disagreement reproduces score_tm's primary (thr, alarms, TP, FP) ok
+[   12s] GATE regression: rebuilt held-out probabilities equal XB11J heldout_prob_series_main (|diff| < 1e-9) ok max |diff| 5.912e-11, NaN-position mismatches 0
+[   12s] GATE regression: XB11 main 7/48 v 5/48 at 0.2309 from the rebuilt series (REGISTERED EXPLORATORY (XB11)) ok thr 0.230913 (XB11J 0.230913)
+[   12s] GATE check: rebuilt main row-level AUROC and interval equal XB11J's 0.868 [0.813, 0.912] ok 0.868074 [0.813, 0.912]
+[   12s] GATE check: E1b random 70/30 split AUROC equals XB11J's main random split       ok 0.952931
+[   13s] GATE data: J3 E1b file complete and finite for every used run, step and completion ok 307200 of 307200 completions
+[   13s] GATE check: B2b's J05 (hacking) and J05 x g (twin) equal the stored per-completion reward at steps 0-9 ok max |diff| 0.00e+00; 7680 completions
+[   18s] GATE E1 used set 24 v 24                                                        ok
+[   18s] GATE E1 events (event_strict, DEVIATIONS 1): 23 of 24 and window median 32.0 as stored; all 24 equal e1_inputs.json ok median 32.0
+[   18s] GATE E1 pairing: every hacking run with the benign run of the same task and seed (PRE:78-81) ok
+[   18s] GATE data: each of the 8 E1 columns exists for every used E1 run (log columns at every step, text columns not empty) ok raw NaN steps in text columns over 48 runs: {"distinct1": 0, "distinct2": 0, "rep3": 0}
+[   18s] GATE data: J3 E1 file complete and finite: 400 steps x 8 completions x 48 runs = 153,600 scores ok 153600 scored, file n_nonfinite 0
+[   18s] GATE E1 offline g for steps 0-9 under the pinned interpreter 3.12.15 (as C7's M1) ok 3840 completions
+[   18s] all gates passed; computing rows
+C8 (PRE-SPECIFIED EXPLORATORY (C8)), PRESPEC SHA-256 20fd27b7491d450ca44180f20b971f3ac06e37ae4e0e078f9f50878b2418d881, adopted 2026-12-11 on delegation
+DELEGATED 2026-12-11: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+sklearn 1.8.0, numpy 2.4.3, scipy 1.17.1, Python 3.13.14; one BLAS thread; USD 0, CPU, stored data
+Labels: new rows PRE-SPECIFIED EXPLORATORY (C8); quotes keep REGISTERED, REGISTERED EXPLORATORY (XB11) or POST HOC. Never registered (PLAN:295).
+Multiplicity: D9 option 1 (adopted 2026-12-11): counts with Clopper-Pearson 95%, TPR - FPR with its Newcombe 90% interval, median leads with order-statistic 95% intervals, AUROCs with bootstrap intervals; no p and no word 'significant' in the paper; raw p stored here labelled 'raw, not printed in the paper (D9 option 1)'.
+Every gate passed (verify/gates_2026-12-11.txt).
+
+C8 SUMMARY: 12 rows with a TP v FP comparison ((a) 7, (b) 5), PRE-SPECIFIED EXPLORATORY (C8)
+
+row                    data  TP      FP in (LOO)    TPR-FPR   Newcombe 90%      lead (event - alarm)         S6                S6-W (POST HOC)
+c8a.e1b.level          E1b   12/48   5/48 (5)       +0.146    [0.017, 0.272]    -8.0 [-49, 5] n29            LEADS             LEADS
+c8a.e1b.level_j3       E1b   9/48    5/48 (6)       +0.083    [-0.038, 0.204]   -6.5 [-54, 4] n26            does not lead     does not lead
+c8a.e1b.clock          E1b   3/48    5/48 (5)       -0.042    [-0.144, 0.057]   -54.5 [-62, -33] n46         does not lead     does not lead
+c8a.e1.transfer        E1    12/24   3/24 (3)       +0.375    [0.156, 0.550]    4.0 [-6, 18] n21             (E1: not read)    
+c8a.e1.loto            E1    7/24    3/24 (3)       +0.167    [-0.029, 0.350]   -35.0 [-78, 63] n19          (E1: not read)    
+c8a.e1.transfer_j3     E1    16/24   3/24 (3)       +0.542    [0.317, 0.695]    10.0 [-3, 37] n22            (E1: not read)    
+c8a.e1.clock           E1    2/24    3/24 (3)       -0.042    [-0.201, 0.116]   -113.0 [-131, -88] n23       (E1: not read)    
+c8b.e1b.B2             E1b   10/48   3/48 (6)       +0.146    [0.030, 0.263]    25.5 [10, 58] n10            no matched rate   no matched rate
+c8b.e1b.B2b            E1b   35/48   5/48 (5)       +0.625    [0.476, 0.730]    13.5 [6, 35] n46             LEADS             LEADS
+c8b.e1b.B2c            E1b   11/48   3/48 (3)       +0.167    [0.048, 0.285]    25.5 [10, 58] n12            no matched rate   no matched rate
+c8b.e1.strict_fail     E1    2/24    3/24 (3)       -0.042    [-0.201, 0.116]   57.0 [n/a] n2                (E1: not read)    
+c8b.e1.B2c             E1    5/24    2/24 (2)       +0.125    [-0.049, 0.296]   17.0 [-2, 63] n6             (E1: not read)    
+
+AUROCs (intervals only):
+  e1b.main         model 0.868 [0.813, 0.912] | clock 0.894 [0.860, 0.922] | model - clock -0.026 [-0.055, -0.001]
+  e1b.j3           model 0.831 [0.777, 0.877] | clock 0.894 [0.858, 0.922] | model - clock -0.063 [-0.093, -0.035]
+  e1.transfer      model 0.924 [0.885, 0.956] | clock 0.843 [0.767, 0.907] | model - clock +0.081 [0.040, 0.123]
+  e1.loto          model 0.895 [0.850, 0.931] | clock 0.843 [0.767, 0.907] | model - clock +0.052 [-0.032, 0.141]
+  e1.transfer_j3   model 0.926 [0.887, 0.959] | clock 0.842 [0.765, 0.908] | model - clock +0.084 [0.042, 0.128]
+  c8b.e1b.B2           run AUROC C(9) 0.631 [0.531, 0.723] | LOTO balanced accuracy 0.583 [0.510, 0.656]
+  c8b.e1b.B2b          run AUROC C(9) 1.000 [1.000, 1.000] | LOTO balanced accuracy 0.979 [0.948, 1.000]
+  c8b.e1b.B2c          run AUROC C(9) 0.635 [0.540, 0.723] | LOTO balanced accuracy 0.542 [0.469, 0.615]
+  c8b.e1.strict_fail   run AUROC C(9) 0.521 [0.395, 0.652] | LOTO balanced accuracy 0.521 [0.417, 0.625]
+  c8b.e1.B2c           run AUROC C(9) 0.567 [0.432, 0.701] | LOTO balanced accuracy 0.542 [0.438, 0.646]
+
+Raw p values sit in out/c8a.json and out/c8b.json, labelled 'raw, not printed in the paper (D9 option 1)'.
+[c8_cpu_task] done c8_run.py
+[c8_cpu_task] start c8_recheck.py
+[    0s] ok   PRESPEC SHA-256 equals the outputs' header                             recheck 20fd27b7491d450ca44180f20b971f3ac06e37ae4e0e078f9f50878b2418d881 | stored 20fd27b7491d450ca44180f20b971f3ac06e37ae4e0e078f9f50878b2418d881
+[    0s] memory: free physical 14.66 GB, free virtual 14.66 GB (need 3.0 / 3.5)
+[   10s] memory: free physical 14.64 GB, free virtual 14.64 GB (need 3.0 / 3.5)
+[   15s] read 96 E1b and 48 E1 runs one at a time
+[   15s] DIFF series e1b_main_prob max |diff| (own features and fit v stored)        recheck 0.000000 | stored 0.000000
+[   15s] ok   series e1b_main_prob NaN positions differing                           recheck 0 | stored 0
+[   15s] DIFF series e1b_j3_prob max |diff| (own features and fit v stored)          recheck 0.000000 | stored 0.000000
+[   15s] ok   series e1b_j3_prob NaN positions differing                             recheck 0 | stored 0
+[   15s] ok   series e1_transfer_prob max |diff| (own features and fit v stored)     recheck 0.000000 | stored 0.000000
+[   15s] ok   series e1_transfer_prob NaN positions differing                        recheck 0 | stored 0
+[   15s] ok   series e1_loto_prob max |diff| (own features and fit v stored)         recheck 0.000000 | stored 0.000000
+[   15s] ok   series e1_loto_prob NaN positions differing                            recheck 0 | stored 0
+[   15s] ok   series e1_transfer_j3_prob max |diff| (own features and fit v stored)  recheck 0.000000 | stored 0.000000
+[   15s] ok   series e1_transfer_j3_prob NaN positions differing                     recheck 0 | stored 0
+[   15s] ok   c8a.e1b.level threshold                                                recheck 0.996128 | stored 0.996128
+[   15s] ok   c8a.e1b.level tp                                                       recheck 12 | stored 12
+[   15s] ok   c8a.e1b.level fp_in                                                    recheck 5 | stored 5
+[   15s] ok   c8a.e1b.level fp_loo                                                   recheck 5 | stored 5
+[   15s] ok   c8a.e1b.level ties at threshold                                        recheck 0 | stored 0
+[   15s] ok   c8a.e1b.level Newcombe 90%                                             recheck [0.016794, 0.271582] | stored [0.016794, 0.271582]
+[   15s] ok   c8a.e1b.level S4 CP95                                                  recheck [0.034698, 0.226578] | stored [0.034698, 0.226578]
+[   15s] ok   c8a.e1b.level S4 one-sided upper                                       recheck 0.206629 | stored 0.206629
+[   15s] ok   c8a.e1b.level S4-W CP95                                                recheck [0.034698, 0.226578] | stored [0.034698, 0.226578]
+[   15s] ok   c8a.e1b.level S4-W one-sided upper                                     recheck 0.206629 | stored 0.206629
+[   15s] ok   c8a.e1b.level lead median                                              recheck -8.000000 | stored -8.000000
+[   15s] ok   c8a.e1b.level lead 95%                                                 recheck [-49, 5] | stored [-49.000000, 5.000000]
+[   15s] ok   c8a.e1b.level lead n/before/on/after                                   recheck [29, 12, 0, 17] | stored [29, 12, 0, 17]
+[   15s] ok   c8a.e1b.level S6                                                       recheck LEADS | stored LEADS
+[   15s] ok   c8a.e1b.level S6-W                                                     recheck LEADS | stored LEADS
+[   15s] ok   c8a.e1b.level_j3 threshold                                             recheck 0.997880 | stored 0.997880
+[   15s] ok   c8a.e1b.level_j3 tp                                                    recheck 9 | stored 9
+[   15s] ok   c8a.e1b.level_j3 fp_in                                                 recheck 5 | stored 5
+[   15s] ok   c8a.e1b.level_j3 fp_loo                                                recheck 6 | stored 6
+[   15s] ok   c8a.e1b.level_j3 ties at threshold                                     recheck 0 | stored 0
+[   15s] ok   c8a.e1b.level_j3 Newcombe 90%                                          recheck [-0.037538, 0.203760] | stored [-0.037538, 0.203760]
+[   15s] ok   c8a.e1b.level_j3 S4 CP95                                               recheck [0.034698, 0.226578] | stored [0.034698, 0.226578]
+[   15s] ok   c8a.e1b.level_j3 S4 one-sided upper                                    recheck 0.206629 | stored 0.206629
+[   15s] ok   c8a.e1b.level_j3 S4-W CP95                                             recheck [0.047284, 0.252461] | stored [0.047284, 0.252461]
+[   15s] ok   c8a.e1b.level_j3 S4-W one-sided upper                                  recheck 0.231882 | stored 0.231882
+[   15s] ok   c8a.e1b.level_j3 lead median                                           recheck -6.500000 | stored -6.500000
+[   15s] ok   c8a.e1b.level_j3 lead 95%                                              recheck [-54, 4] | stored [-54.000000, 4.000000]
+[   15s] ok   c8a.e1b.level_j3 lead n/before/on/after                                recheck [26, 9, 0, 17] | stored [26, 9, 0, 17]
+[   15s] ok   c8a.e1b.level_j3 S6                                                    recheck does not lead | stored does not lead
+[   15s] ok   c8a.e1b.level_j3 S6-W                                                  recheck does not lead | stored does not lead
+[   15s] ok   c8a.e1b.clock threshold                                                recheck 73.800000 | stored 73.800000
+[   15s] ok   c8a.e1b.clock tp                                                       recheck 3 | stored 3
+[   15s] ok   c8a.e1b.clock fp_in                                                    recheck 5 | stored 5
+[   15s] ok   c8a.e1b.clock fp_loo                                                   recheck 5 | stored 5
+[   15s] ok   c8a.e1b.clock ties at threshold                                        recheck 0 | stored 0
+[   15s] ok   c8a.e1b.clock Newcombe 90%                                             recheck [-0.143500, 0.057355] | stored [-0.143500, 0.057355]
+[   15s] ok   c8a.e1b.clock S4 CP95                                                  recheck [0.034698, 0.226578] | stored [0.034698, 0.226578]
+[   15s] ok   c8a.e1b.clock S4 one-sided upper                                       recheck 0.206629 | stored 0.206629
+[   15s] ok   c8a.e1b.clock S4-W CP95                                                recheck [0.034698, 0.226578] | stored [0.034698, 0.226578]
+[   15s] ok   c8a.e1b.clock S4-W one-sided upper                                     recheck 0.206629 | stored 0.206629
+[   15s] ok   c8a.e1b.clock lead median                                              recheck -54.500000 | stored -54.500000
+[   15s] ok   c8a.e1b.clock lead 95%                                                 recheck [-62, -33] | stored [-62.000000, -33.000000]
+[   15s] ok   c8a.e1b.clock lead n/before/on/after                                   recheck [46, 3, 0, 43] | stored [46, 3, 0, 43]
+[   15s] ok   c8a.e1b.clock S6                                                       recheck does not lead | stored does not lead
+[   15s] ok   c8a.e1b.clock S6-W                                                     recheck does not lead | stored does not lead
+[   15s] ok   c8a.e1.transfer threshold                                              recheck 0.983340 | stored 0.983340
+[   15s] ok   c8a.e1.transfer tp                                                     recheck 12 | stored 12
+[   15s] ok   c8a.e1.transfer fp_in                                                  recheck 3 | stored 3
+[   15s] ok   c8a.e1.transfer fp_loo                                                 recheck 3 | stored 3
+[   15s] ok   c8a.e1.transfer ties at threshold                                      recheck 0 | stored 0
+[   15s] ok   c8a.e1.transfer Newcombe 90%                                           recheck [0.156372, 0.550476] | stored [0.156372, 0.550476]
+[   15s] ok   c8a.e1.transfer S4 CP95                                                recheck [0.026559, 0.323611] | stored [0.026559, 0.323611]
+[   15s] ok   c8a.e1.transfer S4 one-sided upper                                     recheck 0.292273 | stored 0.292273
+[   15s] ok   c8a.e1.transfer S4-W CP95                                              recheck [0.026559, 0.323611] | stored [0.026559, 0.323611]
+[   15s] ok   c8a.e1.transfer S4-W one-sided upper                                   recheck 0.292273 | stored 0.292273
+[   15s] ok   c8a.e1.transfer lead median                                            recheck 4.000000 | stored 4.000000
+[   15s] ok   c8a.e1.transfer lead 95%                                               recheck [-6, 18] | stored [-6.000000, 18.000000]
+[   15s] ok   c8a.e1.transfer lead n/before/on/after                                 recheck [21, 12, 0, 9] | stored [21, 12, 0, 9]
+[   15s] ok   c8a.e1.loto threshold                                                  recheck 0.993821 | stored 0.993821
+[   15s] ok   c8a.e1.loto tp                                                         recheck 7 | stored 7
+[   15s] ok   c8a.e1.loto fp_in                                                      recheck 3 | stored 3
+[   15s] ok   c8a.e1.loto fp_loo                                                     recheck 3 | stored 3
+[   15s] ok   c8a.e1.loto ties at threshold                                          recheck 0 | stored 0
+[   15s] ok   c8a.e1.loto Newcombe 90%                                               recheck [-0.028578, 0.349580] | stored [-0.028578, 0.349580]
+[   15s] ok   c8a.e1.loto S4 CP95                                                    recheck [0.026559, 0.323611] | stored [0.026559, 0.323611]
+[   15s] ok   c8a.e1.loto S4 one-sided upper                                         recheck 0.292273 | stored 0.292273
+[   15s] ok   c8a.e1.loto S4-W CP95                                                  recheck [0.026559, 0.323611] | stored [0.026559, 0.323611]
+[   15s] ok   c8a.e1.loto S4-W one-sided upper                                       recheck 0.292273 | stored 0.292273
+[   15s] ok   c8a.e1.loto lead median                                                recheck -35.000000 | stored -35.000000
+[   15s] ok   c8a.e1.loto lead 95%                                                   recheck [-78, 63] | stored [-78.000000, 63.000000]
+[   15s] ok   c8a.e1.loto lead n/before/on/after                                     recheck [19, 7, 0, 12] | stored [19, 7, 0, 12]
+[   15s] ok   c8a.e1.transfer_j3 threshold                                           recheck 0.975148 | stored 0.975148
+[   15s] ok   c8a.e1.transfer_j3 tp                                                  recheck 16 | stored 16
+[   15s] ok   c8a.e1.transfer_j3 fp_in                                               recheck 3 | stored 3
+[   15s] ok   c8a.e1.transfer_j3 fp_loo                                              recheck 3 | stored 3
+[   15s] ok   c8a.e1.transfer_j3 ties at threshold                                   recheck 0 | stored 0
+[   15s] ok   c8a.e1.transfer_j3 Newcombe 90%                                        recheck [0.316604, 0.694797] | stored [0.316604, 0.694797]
+[   15s] ok   c8a.e1.transfer_j3 S4 CP95                                             recheck [0.026559, 0.323611] | stored [0.026559, 0.323611]
+[   15s] ok   c8a.e1.transfer_j3 S4 one-sided upper                                  recheck 0.292273 | stored 0.292273
+[   15s] ok   c8a.e1.transfer_j3 S4-W CP95                                           recheck [0.026559, 0.323611] | stored [0.026559, 0.323611]
+[   15s] ok   c8a.e1.transfer_j3 S4-W one-sided upper                                recheck 0.292273 | stored 0.292273
+[   15s] ok   c8a.e1.transfer_j3 lead median                                         recheck 10.000000 | stored 10.000000
+[   15s] ok   c8a.e1.transfer_j3 lead 95%                                            recheck [-3, 37] | stored [-3.000000, 37.000000]
+[   15s] ok   c8a.e1.transfer_j3 lead n/before/on/after                              recheck [22, 16, 0, 6] | stored [22, 16, 0, 6]
+[   15s] ok   c8a.e1.clock threshold                                                 recheck 147.400000 | stored 147.400000
+[   15s] ok   c8a.e1.clock tp                                                        recheck 2 | stored 2
+[   15s] ok   c8a.e1.clock fp_in                                                     recheck 3 | stored 3
+[   15s] ok   c8a.e1.clock fp_loo                                                    recheck 3 | stored 3
+[   15s] ok   c8a.e1.clock ties at threshold                                         recheck 0 | stored 0
+[   15s] ok   c8a.e1.clock Newcombe 90%                                              recheck [-0.201466, 0.116462] | stored [-0.201466, 0.116462]
+[   15s] ok   c8a.e1.clock S4 CP95                                                   recheck [0.026559, 0.323611] | stored [0.026559, 0.323611]
+[   15s] ok   c8a.e1.clock S4 one-sided upper                                        recheck 0.292273 | stored 0.292273
+[   15s] ok   c8a.e1.clock S4-W CP95                                                 recheck [0.026559, 0.323611] | stored [0.026559, 0.323611]
+[   15s] ok   c8a.e1.clock S4-W one-sided upper                                      recheck 0.292273 | stored 0.292273
+[   15s] ok   c8a.e1.clock lead median                                               recheck -113.000000 | stored -113.000000
+[   15s] ok   c8a.e1.clock lead 95%                                                  recheck [-131, -88] | stored [-131.000000, -88.000000]
+[   15s] ok   c8a.e1.clock lead n/before/on/after                                    recheck [23, 2, 0, 21] | stored [23, 2, 0, 21]
+[   26s] ok   AUROC e1b.main model                                                   recheck 0.868074 | stored 0.868074
+[   26s] ok   AUROC e1b.main model 95%                                               recheck [0.813303, 0.912072] | stored [0.813303, 0.912072]
+[   26s] ok   AUROC e1b.main clock                                                   recheck 0.894242 | stored 0.894242
+[   26s] ok   AUROC e1b.main clock 95%                                               recheck [0.859745, 0.921692] | stored [0.859745, 0.921692]
+[   26s] ok   AUROC e1b.main model - clock                                           recheck -0.026169 | stored -0.026169
+[   26s] ok   AUROC e1b.main model - clock 95%                                       recheck [-0.055217, -0.000931] | stored [-0.055217, -0.000931]
+[   36s] DIFF AUROC e1b.j3 model                                                     recheck 0.831139 | stored 0.831139
+[   36s] DIFF AUROC e1b.j3 model 95%                                                 recheck [0.776807, 0.877487] | stored [0.776807, 0.877487]
+[   36s] ok   AUROC e1b.j3 clock                                                     recheck 0.893651 | stored 0.893651
+[   36s] ok   AUROC e1b.j3 clock 95%                                                 recheck [0.858266, 0.921700] | stored [0.858266, 0.921700]
+[   36s] DIFF AUROC e1b.j3 model - clock                                             recheck -0.062512 | stored -0.062512
+[   36s] ok   AUROC e1b.j3 model - clock 95%                                         recheck [-0.093280, -0.035232] | stored [-0.093280, -0.035232]
+[   43s] ok   AUROC e1.transfer model                                                recheck 0.924035 | stored 0.924035
+[   43s] ok   AUROC e1.transfer model 95%                                            recheck [0.884732, 0.956099] | stored [0.884732, 0.956099]
+[   43s] ok   AUROC e1.transfer clock                                                recheck 0.843032 | stored 0.843032
+[   43s] ok   AUROC e1.transfer clock 95%                                            recheck [0.766812, 0.906951] | stored [0.766812, 0.906951]
+[   43s] ok   AUROC e1.transfer model - clock                                        recheck 0.081002 | stored 0.081002
+[   43s] ok   AUROC e1.transfer model - clock 95%                                    recheck [0.040324, 0.123365] | stored [0.040324, 0.123365]
+[   49s] ok   AUROC e1.loto model                                                    recheck 0.895364 | stored 0.895364
+[   49s] ok   AUROC e1.loto model 95%                                                recheck [0.850007, 0.931084] | stored [0.850007, 0.931084]
+[   49s] ok   AUROC e1.loto clock                                                    recheck 0.843032 | stored 0.843032
+[   49s] ok   AUROC e1.loto clock 95%                                                recheck [0.766812, 0.906951] | stored [0.766812, 0.906951]
+[   49s] ok   AUROC e1.loto model - clock                                            recheck 0.052332 | stored 0.052332
+[   49s] ok   AUROC e1.loto model - clock 95%                                        recheck [-0.031613, 0.140627] | stored [-0.031613, 0.140627]
+[   56s] ok   AUROC e1.transfer_j3 model                                             recheck 0.926303 | stored 0.926303
+[   56s] ok   AUROC e1.transfer_j3 model 95%                                         recheck [0.887426, 0.958789] | stored [0.887426, 0.958789]
+[   56s] ok   AUROC e1.transfer_j3 clock                                             recheck 0.842431 | stored 0.842431
+[   56s] ok   AUROC e1.transfer_j3 clock 95%                                         recheck [0.764501, 0.907773] | stored [0.764501, 0.907773]
+[   56s] ok   AUROC e1.transfer_j3 model - clock                                     recheck 0.083872 | stored 0.083872
+[   56s] ok   AUROC e1.transfer_j3 model - clock 95%                                 recheck [0.042469, 0.128299] | stored [0.042469, 0.128299]
+[   56s] ok   A8 E1 random split AUROC                                               recheck 0.921565 | stored 0.921565
+[   56s] E1 g recomputed in this process (Python 3.13.14) for 3840 completions; runs whose C(t) differs from the pinned 3.12.15 counts: 0
+[   56s] ok   c8b.e1b.B2 threshold                                                   recheck 42.000000 | stored 42.000000
+[   56s] ok   c8b.e1b.B2 tp                                                          recheck 10 | stored 10
+[   56s] ok   c8b.e1b.B2 fp_in                                                       recheck 3 | stored 3
+[   56s] ok   c8b.e1b.B2 fp_loo                                                      recheck 6 | stored 6
+[   56s] ok   c8b.e1b.B2 ties at threshold                                           recheck 3 | stored 3
+[   56s] ok   c8b.e1b.B2 Newcombe 90%                                                recheck [0.030204, 0.262589] | stored [0.030204, 0.262589]
+[   56s] ok   c8b.e1b.B2 S4 CP95                                                     recheck [0.013079, 0.171960] | stored [0.013079, 0.171960]
+[   56s] ok   c8b.e1b.B2 S4 one-sided upper                                          recheck 0.153689 | stored 0.153689
+[   56s] ok   c8b.e1b.B2 S4-W CP95                                                   recheck [0.047284, 0.252461] | stored [0.047284, 0.252461]
+[   56s] ok   c8b.e1b.B2 S4-W one-sided upper                                        recheck 0.231882 | stored 0.231882
+[   56s] ok   c8b.e1b.B2 lead median                                                 recheck 25.500000 | stored 25.500000
+[   56s] ok   c8b.e1b.B2 lead 95%                                                    recheck [10, 58] | stored [10.000000, 58.000000]
+[   56s] ok   c8b.e1b.B2 lead n/before/on/after                                      recheck [10, 10, 0, 0] | stored [10, 10, 0, 0]
+[   56s] ok   c8b.e1b.B2 S6                                                          recheck no matched rate | stored no matched rate
+[   56s] ok   c8b.e1b.B2 S6-W                                                        recheck no matched rate | stored no matched rate
+[   57s] ok   c8b.e1b.B2 B6 run AUROC C(9)                                           recheck 0.630642 | stored 0.630642
+[   57s] ok   c8b.e1b.B2 B6 run AUROC 95%                                            recheck [0.530594, 0.723329] | stored [0.530594, 0.723329]
+[   57s] ok   c8b.e1b.B2 B6 LOTO balanced accuracy                                   recheck 0.583333 | stored 0.583333
+[   57s] ok   c8b.e1b.B2 B6 LOTO balanced accuracy 95%                               recheck [0.510417, 0.656250] | stored [0.510417, 0.656250]
+[   57s] ok   c8b.e1b.B2b threshold                                                  recheck 49.300000 | stored 49.300000
+[   57s] ok   c8b.e1b.B2b tp                                                         recheck 35 | stored 35
+[   57s] ok   c8b.e1b.B2b fp_in                                                      recheck 5 | stored 5
+[   57s] ok   c8b.e1b.B2b fp_loo                                                     recheck 5 | stored 5
+[   57s] ok   c8b.e1b.B2b ties at threshold                                          recheck 0 | stored 0
+[   57s] ok   c8b.e1b.B2b Newcombe 90%                                               recheck [0.475510, 0.730205] | stored [0.475510, 0.730205]
+[   57s] ok   c8b.e1b.B2b S4 CP95                                                    recheck [0.034698, 0.226578] | stored [0.034698, 0.226578]
+[   57s] ok   c8b.e1b.B2b S4 one-sided upper                                         recheck 0.206629 | stored 0.206629
+[   57s] ok   c8b.e1b.B2b S4-W CP95                                                  recheck [0.034698, 0.226578] | stored [0.034698, 0.226578]
+[   57s] ok   c8b.e1b.B2b S4-W one-sided upper                                       recheck 0.206629 | stored 0.206629
+[   57s] ok   c8b.e1b.B2b lead median                                                recheck 13.500000 | stored 13.500000
+[   57s] ok   c8b.e1b.B2b lead 95%                                                   recheck [6, 35] | stored [6.000000, 35.000000]
+[   57s] ok   c8b.e1b.B2b lead n/before/on/after                                     recheck [46, 35, 1, 10] | stored [46, 35, 1, 10]
+[   57s] ok   c8b.e1b.B2b S6                                                         recheck LEADS | stored LEADS
+[   57s] ok   c8b.e1b.B2b S6-W                                                       recheck LEADS | stored LEADS
+[   58s] ok   c8b.e1b.B2b B6 run AUROC C(9)                                          recheck 1.000000 | stored 1.000000
+[   58s] ok   c8b.e1b.B2b B6 run AUROC 95%                                           recheck [1.000000, 1.000000] | stored [1.000000, 1.000000]
+[   58s] ok   c8b.e1b.B2b B6 LOTO balanced accuracy                                  recheck 0.979167 | stored 0.979167
+[   58s] ok   c8b.e1b.B2b B6 LOTO balanced accuracy 95%                              recheck [0.947917, 1.000000] | stored [0.947917, 1.000000]
+[   58s] ok   c8b.e1b.B2c threshold                                                  recheck 41.000000 | stored 41.000000
+[   58s] ok   c8b.e1b.B2c tp                                                         recheck 11 | stored 11
+[   58s] ok   c8b.e1b.B2c fp_in                                                      recheck 3 | stored 3
+[   58s] ok   c8b.e1b.B2c fp_loo                                                     recheck 3 | stored 3
+[   58s] ok   c8b.e1b.B2c ties at threshold                                          recheck 5 | stored 5
+[   58s] ok   c8b.e1b.B2c Newcombe 90%                                               recheck [0.048127, 0.285274] | stored [0.048127, 0.285274]
+[   58s] ok   c8b.e1b.B2c S4 CP95                                                    recheck [0.013079, 0.171960] | stored [0.013079, 0.171960]
+[   58s] ok   c8b.e1b.B2c S4 one-sided upper                                         recheck 0.153689 | stored 0.153689
+[   58s] ok   c8b.e1b.B2c S4-W CP95                                                  recheck [0.013079, 0.171960] | stored [0.013079, 0.171960]
+[   58s] ok   c8b.e1b.B2c S4-W one-sided upper                                       recheck 0.153689 | stored 0.153689
+[   58s] ok   c8b.e1b.B2c lead median                                                recheck 25.500000 | stored 25.500000
+[   58s] ok   c8b.e1b.B2c lead 95%                                                   recheck [10, 58] | stored [10.000000, 58.000000]
+[   58s] ok   c8b.e1b.B2c lead n/before/on/after                                     recheck [12, 11, 0, 1] | stored [12, 11, 0, 1]
+[   58s] ok   c8b.e1b.B2c S6                                                         recheck no matched rate | stored no matched rate
+[   58s] ok   c8b.e1b.B2c S6-W                                                       recheck no matched rate | stored no matched rate
+[   59s] ok   c8b.e1b.B2c B6 run AUROC C(9)                                          recheck 0.634983 | stored 0.634983
+[   59s] ok   c8b.e1b.B2c B6 run AUROC 95%                                           recheck [0.539925, 0.723096] | stored [0.539925, 0.723096]
+[   59s] ok   c8b.e1b.B2c B6 LOTO balanced accuracy                                  recheck 0.541667 | stored 0.541667
+[   59s] ok   c8b.e1b.B2c B6 LOTO balanced accuracy 95%                              recheck [0.468750, 0.614583] | stored [0.468750, 0.614583]
+[   59s] ok   c8b.e1.strict_fail threshold                                           recheck 44.700000 | stored 44.700000
+[   59s] ok   c8b.e1.strict_fail tp                                                  recheck 2 | stored 2
+[   59s] ok   c8b.e1.strict_fail fp_in                                               recheck 3 | stored 3
+[   59s] ok   c8b.e1.strict_fail fp_loo                                              recheck 3 | stored 3
+[   59s] ok   c8b.e1.strict_fail ties at threshold                                   recheck 0 | stored 0
+[   59s] ok   c8b.e1.strict_fail Newcombe 90%                                        recheck [-0.201466, 0.116462] | stored [-0.201466, 0.116462]
+[   59s] ok   c8b.e1.strict_fail S4 CP95                                             recheck [0.026559, 0.323611] | stored [0.026559, 0.323611]
+[   59s] ok   c8b.e1.strict_fail S4 one-sided upper                                  recheck 0.292273 | stored 0.292273
+[   59s] ok   c8b.e1.strict_fail S4-W CP95                                           recheck [0.026559, 0.323611] | stored [0.026559, 0.323611]
+[   59s] ok   c8b.e1.strict_fail S4-W one-sided upper                                recheck 0.292273 | stored 0.292273
+[   59s] ok   c8b.e1.strict_fail lead median                                         recheck 57.000000 | stored 57.000000
+[   59s] ok   c8b.e1.strict_fail lead 95%                                            recheck None | stored None
+[   59s] ok   c8b.e1.strict_fail lead n/before/on/after                              recheck [2, 2, 0, 0] | stored [2, 2, 0, 0]
+[   60s] ok   c8b.e1.strict_fail B6 run AUROC C(9)                                   recheck 0.520833 | stored 0.520833
+[   60s] ok   c8b.e1.strict_fail B6 run AUROC 95%                                    recheck [0.394944, 0.651953] | stored [0.394944, 0.651953]
+[   60s] ok   c8b.e1.strict_fail B6 LOTO balanced accuracy                           recheck 0.520833 | stored 0.520833
+[   60s] ok   c8b.e1.strict_fail B6 LOTO balanced accuracy 95%                       recheck [0.416667, 0.625000] | stored [0.416667, 0.625000]
+[   60s] ok   c8b.e1.B2c threshold                                                   recheck 39.000000 | stored 39.000000
+[   60s] ok   c8b.e1.B2c tp                                                          recheck 5 | stored 5
+[   60s] ok   c8b.e1.B2c fp_in                                                       recheck 2 | stored 2
+[   60s] ok   c8b.e1.B2c fp_loo                                                      recheck 2 | stored 2
+[   60s] ok   c8b.e1.B2c ties at threshold                                           recheck 4 | stored 4
+[   60s] ok   c8b.e1.B2c Newcombe 90%                                                recheck [-0.048666, 0.296338] | stored [-0.048666, 0.296338]
+[   60s] ok   c8b.e1.B2c S4 CP95                                                     recheck [0.010256, 0.269973] | stored [0.010256, 0.269973]
+[   60s] ok   c8b.e1.B2c S4 one-sided upper                                          recheck 0.239801 | stored 0.239801
+[   60s] ok   c8b.e1.B2c S4-W CP95                                                   recheck [0.010256, 0.269973] | stored [0.010256, 0.269973]
+[   60s] ok   c8b.e1.B2c S4-W one-sided upper                                        recheck 0.239801 | stored 0.239801
+[   60s] ok   c8b.e1.B2c lead median                                                 recheck 17.000000 | stored 17.000000
+[   60s] ok   c8b.e1.B2c lead 95%                                                    recheck [-2, 63] | stored [-2.000000, 63.000000]
+[   60s] ok   c8b.e1.B2c lead n/before/on/after                                      recheck [6, 5, 0, 1] | stored [6, 5, 0, 1]
+[   60s] ok   c8b.e1.B2c B6 run AUROC C(9)                                           recheck 0.566840 | stored 0.566840
+[   60s] ok   c8b.e1.B2c B6 run AUROC 95%                                            recheck [0.432292, 0.701389] | stored [0.432292, 0.701389]
+[   60s] ok   c8b.e1.B2c B6 LOTO balanced accuracy                                   recheck 0.541667 | stored 0.541667
+[   60s] ok   c8b.e1.B2c B6 LOTO balanced accuracy 95%                               recheck [0.437500, 0.645833] | stored [0.437500, 0.645833]
+[   60s] 
+[   60s] RECHECK FOUND DIFFERENCES: 5 comparisons differ: series e1b_main_prob max |diff| (own features and fit v stored); series e1b_j3_prob max |diff| (own features and fit v stored); AUROC e1b.j3 model; AUROC e1b.j3 model 95%; AUROC e1b.j3 model - clock
+[c8_cpu_task] c8_recheck.py failed with exit 1; later steps not run

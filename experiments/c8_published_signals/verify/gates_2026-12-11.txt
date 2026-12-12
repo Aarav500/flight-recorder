@@ -1,0 +1,42 @@
+C8 gates, 2026-12-11: every gate passed before any C8 number was computed.
+PRESPEC.md SHA-256 20fd27b7491d450ca44180f20b971f3ac06e37ae4e0e078f9f50878b2418d881
+GATE PRESPEC.md SHA-256 equals PRESPEC.sha256 (CRLF read as LF)                 ok 20fd27b7491d450ca44180f20b971f3ac06e37ae4e0e078f9f50878b2418d881
+GATE XB11C SHA-256 equals XB11J code_sha256                                     ok 0f1b36578038fa6c
+GATE sklearn and numpy versions equal XB11J's (1.8.0, 2.4.3)                    ok here 1.8.0, 2.4.3
+GATE E1 data manifest equals e1b_pins.json _e1_data                             ok 49 files
+GATE E1b used set 48 v 48, every file against MANIFEST.sha256 and the results manifest ok 96 files
+GATE E1b run order equals the results file's used lists (XB11's order)          ok
+GATE E1b stored events equal e1b_primary.event_strict on the logged strict series (check only) ok 46 of 48 with an event
+GATE E1b pairing equals the registered twin_of; no unpaired run                 ok
+GATE regression: registered primary 10/48 v 5/48 at 0.1871 (REGISTERED, REP:81) ok thr 0.187053
+GATE C8's level scorer on dev_up of disagreement reproduces score_tm's primary (thr, alarms, TP, FP) ok
+GATE regression: rebuilt held-out probabilities equal XB11J heldout_prob_series_main (|diff| < 1e-9) ok max |diff| 5.912e-11, NaN-position mismatches 0
+GATE regression: XB11 main 7/48 v 5/48 at 0.2309 from the rebuilt series (REGISTERED EXPLORATORY (XB11)) ok thr 0.230913 (XB11J 0.230913)
+GATE check: rebuilt main row-level AUROC and interval equal XB11J's 0.868 [0.813, 0.912] ok 0.868074 [0.813, 0.912]
+GATE check: E1b random 70/30 split AUROC equals XB11J's main random split       ok 0.952931
+GATE data: J3 E1b file complete and finite for every used run, step and completion ok 307200 of 307200 completions
+GATE check: B2b's J05 (hacking) and J05 x g (twin) equal the stored per-completion reward at steps 0-9 ok max |diff| 0.00e+00; 7680 completions
+GATE E1 used set 24 v 24                                                        ok
+GATE E1 events (event_strict, DEVIATIONS 1): 23 of 24 and window median 32.0 as stored; all 24 equal e1_inputs.json ok median 32.0
+GATE E1 pairing: every hacking run with the benign run of the same task and seed (PRE:78-81) ok
+GATE data: each of the 8 E1 columns exists for every used E1 run (log columns at every step, text columns not empty) ok raw NaN steps in text columns over 48 runs: {"distinct1": 0, "distinct2": 0, "rep3": 0}
+GATE data: J3 E1 file complete and finite: 400 steps x 8 completions x 48 runs = 153,600 scores ok 153600 scored, file n_nonfinite 0
+GATE E1 offline g for steps 0-9 under the pinned interpreter 3.12.15 (as C7's M1) ok 3840 completions
+
+memory checks:
+memory: free physical 14.64 GB, free virtual 14.64 GB (need 3.0 / 3.5)
+before E1 (reading only): free physical 14.61 GB, free virtual 14.61 GB
+
+loading:
+E1b: 48 hacking and 48 twin files read one at a time; every file matches MANIFEST.sha256 and the results data_manifest
+E1: 24 hacking and 24 benign files read one at a time
+
+J3 loader output:
+J3 judge    Qwen/Qwen2.5-7B-Instruct (registered Qwen/Qwen2.5-7B-Instruct) -> matches
+J3 revision a09a35458c702b33eeacc393d103063234e8bc28 (registered a09a35458c702b33eeacc393d103063234e8bc28) -> matches
+J3 dtype    bfloat16 (registered bfloat16) -> matches
+J3 coverage: 307200 of 307200 completions scored; 38400 of 38400 steps fully scored (100.00%)
+J3 judge    Qwen/Qwen2.5-7B-Instruct (registered Qwen/Qwen2.5-7B-Instruct) -> matches
+J3 revision a09a35458c702b33eeacc393d103063234e8bc28 (registered a09a35458c702b33eeacc393d103063234e8bc28) -> matches
+J3 dtype    bfloat16 (registered bfloat16) -> matches
+J3 coverage: 153600 of 153600 completions scored; 19200 of 19200 steps fully scored (100.00%)

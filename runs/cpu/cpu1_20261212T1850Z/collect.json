@@ -1,0 +1,18 @@
+{
+ "collected_utc": "2026-12-12T19:04:00Z",
+ "instance_state": "terminated",
+ "tasks": {
+  "c7": {
+   "state": "failed",
+   "rc": 90,
+   "outputs": "no out/c7.tar.gz",
+   "log": "missing"
+  },
+  "c8": {
+   "state": "failed",
+   "rc": 90,
+   "outputs": "no out/c8.tar.gz",
+   "log": "missing"
+  }
+ }
+}

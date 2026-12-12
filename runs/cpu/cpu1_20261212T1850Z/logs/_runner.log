@@ -1,0 +1,7 @@
+boot 2026-12-12T18:52:21Z; backstop +123 min
+2026-12-12T18:52:22Z runner start; deadline in 7378 s
+2026-12-12T18:52:28Z bundle ok: 538 files
+2026-12-12T18:52:28Z uv installer download failed (attempt 1): HTTP Error 403: Forbidden
+2026-12-12T18:52:38Z uv installer download failed (attempt 2): HTTP Error 403: Forbidden
+2026-12-12T18:52:48Z SETUP FAILED: uv or Python install failed
+2026-12-12T18:52:49Z runner end

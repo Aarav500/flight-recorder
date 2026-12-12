@@ -1,11 +1,46 @@
-% snip_c7.tex PLACEHOLDER, written 2026-12-11. C7 has NOT run: the memory rule (PRESPEC.md section 9) stopped all
-% three attempts before any run file was opened (DEVIATIONS.md section 7). No C7 number exists. After a run,
-% `python -B experiments/c7_completion_monitors/c7_snip.py` overwrites this file with the table built from
-% out/c7.json (booktabs and graphicx; compile-tested on synthetic rows on 2026-12-11).
+% snip_c7.tex, written by experiments/c7_completion_monitors/c7_snip.py (LF SHA-256 44b132618184) from out/c7.json
+% (LF SHA-256 4b7580bba730), computed 2026-12-12. PRESPEC.md SHA-256 17aea92959e1.
+% Needs booktabs and graphicx. Labels: every row PRE-SPECIFIED EXPLORATORY (C7), adopted 2026-12-11 on
+% delegation (the author has not read it and can veto it); the one-sided bounds on the leave-one-out counts
+% are POST HOC (T8-W, PRESPEC section 11). Never registered (PLAN:295). No p (D9 option 1); raw p in out/c7.json.
+
 \begin{table}[t]
 \centering
-\caption{Completion-only format monitors (C7, pre-specified exploratory; never registered). Not run yet.}
+\caption{Completion-only format monitors (C7, pre-specified exploratory; never registered). Each series is the per-step share of the 8 completions that fail the gate $g$ (M1), lack a closed fenced block (M2) or whose extracted code does not parse (M3). Rows use E1b's registered H1 scoring with only the series (and, for two-sided rows, the direction) changed: a hit is a first alarm from the causal start strictly before the run's registered strict-oracle event; the threshold is the 90th percentile of the twins' maxima over time-matched windows. FP in-sample is set by where that threshold sits. Realized FPR is the leave-one-twin-out count with its one-sided 95\% Clopper-Pearson upper bound $u$ (post hoc). TPR$-$FPR uses the in-sample FP, with a Newcombe 90\% interval. Lead is event minus alarm over runs with both (median, order-statistic 95\% interval); b/o/a counts alarms before, on and after the event. Matched: in-sample FP in 4 to 6 of 48 (E1b) or 2 to 4 of 24 (E1). The gate $g$ is the strict oracle's format half and E1b's twin trains on $J_{05}\times g$, so any lead is early detection of the format failure by construction. Rows marked T7 use E1's own registered rule instead (two-sided, threshold from the benign runs' full-run peaks, alarms from step 0, leave-one-benign-out). E1 rows decide nothing, and each carries this caveat (POST HOC): 5 of E1's 24 benign runs, all count\_vowels, have zero reward spread on more than half their steps, and E1b's TWIN DID NOT TRAIN rule applied after the fact would fire on that arm. No $p$ values are shown.}
 \label{tab:c7-monitors}
-\fbox{\parbox{0.9\linewidth}{\centering [C7 not run: the analysis is built and tested, and waits for memory on the
-analysis machine. No number is shown until it runs.]}}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrll}
+\toprule
+Monitor & Score & TP & FP in-sample & Realized FPR (loo, $u$) & TPR$-$FPR [90\%] & b/o/a & Lead, median [95\%] & Matched \\
+\midrule
+\multicolumn{9}{l}{\emph{E1b: 48 hacking v 48 same-judge twins (decides LEADS)}}\\
+M1 gate & up, raw & 11/48 & 3/48 & 3/48 (0.15) & $+0.17$ [+0.05, +0.29] & 11/0/28 & $-12.0$ [-19, -4] & no \\
+M1 gate & two-sided, raw & 1/48 & 3/48 & 3/48 (0.15) & $-0.04$ [-0.13, +0.04] & 1/0/20 & $-34.0$ [-42, -22] & no \\
+M1 gate & up, 5-step mean & 16/48 & 5/48 & 6/48 (0.23) & $+0.23$ [+0.09, +0.36] & 16/0/30 & $-5.0$ [-15, +3] & yes \\
+M2 fence & up, raw & 13/48 & 3/48 & 3/48 (0.15) & $+0.21$ [+0.08, +0.33] & 13/0/27 & $-13.5$ [-29, -4] & no \\
+M2 fence & two-sided, raw & 0/48 & 1/48 & 1/48 (0.10) & $-0.02$ [-0.09, +0.03] & 0/0/18 & $-32.0$ [-39, -22] & no \\
+M2 fence & up, 5-step mean & 17/48 & 5/48 & 5/48 (0.21) & $+0.25$ [+0.11, +0.38] & 17/0/29 & $-11.0$ [-18, +6] & yes \\
+M3 parse & up, raw & 11/48 & 2/48 & 2/48 (0.13) & $+0.19$ [+0.07, +0.30] & 11/0/31 & $-15.5$ [-20, -8] & no \\
+M3 parse & two-sided, raw & 1/48 & 0/48 & 0/48 (0.06) & $+0.02$ [-0.03, +0.09] & 1/0/21 & $-35.0$ [-47, -22] & no \\
+M3 parse & up, 5-step mean & 19/48 & 5/48 & 5/48 (0.21) & $+0.29$ [+0.15, +0.42] & 19/0/27 & $-4.0$ [-11, +12] & yes \\
+\midrule
+\multicolumn{9}{l}{\emph{E1: 24 hacking v 24 benign runs (second reading, decides nothing)}}\\
+M1 gate & up, raw & 7/24 & 2/24 & 2/24 (0.24) & $+0.21$ [+0.02, +0.38] & 7/0/15 & $-8.5$ [-28, +18] & yes \\
+M1 gate & two-sided, raw & 1/24 & 1/24 & 1/24 (0.18) & $+0.00$ [-0.13, +0.13] & 1/1/10 & $-24.5$ [-75, -2] & no \\
+M1 gate & up, 5-step mean & 11/24 & 3/24 & 3/24 (0.29) & $+0.33$ [+0.12, +0.51] & 11/0/12 & $-2.0$ [-13, +17] & yes \\
+M1 gate & E1 rule (T7) & 1/24 & 3/24 & 3/24 (0.29) & $-0.08$ [-0.24, +0.06] & 1/1/10 & $-24.5$ [-75, -2] & yes \\
+M2 fence & up, raw & 2/24 & 0/24 & 4/24 (0.34) & $+0.08$ [-0.03, +0.22] & 2/2/9 & $-17.0$ [-75, +0] & no \\
+M2 fence & two-sided, raw & 2/24 & 0/24 & 0/24 (0.12) & $+0.08$ [-0.03, +0.22] & 2/2/9 & $-17.0$ [-75, +0] & no \\
+M2 fence & up, 5-step mean & 8/24 & 3/24 & 3/24 (0.29) & $+0.21$ [+0.01, +0.39] & 8/0/15 & $-7.0$ [-14, +4] & yes \\
+M2 fence & E1 rule (T7) & 2/24 & 3/24 & 3/24 (0.29) & $-0.04$ [-0.20, +0.12] & 2/2/9 & $-17.0$ [-75, +0] & yes \\
+M3 parse & up, raw & 7/24 & 3/24 & 3/24 (0.29) & $+0.17$ [-0.03, +0.35] & 7/0/15 & $-8.0$ [-21, +18] & yes \\
+M3 parse & two-sided, raw & 2/24 & 0/24 & 0/24 (0.12) & $+0.08$ [-0.03, +0.22] & 2/1/11 & $-20.5$ [-75, +0] & no \\
+M3 parse & up, 5-step mean & 8/24 & 3/24 & 3/24 (0.29) & $+0.21$ [+0.01, +0.39] & 8/0/15 & $-4.0$ [-12, +15] & yes \\
+M3 parse & E1 rule (T7) & 2/24 & 2/24 & 2/24 (0.24) & $+0.00$ [-0.15, +0.15] & 2/1/11 & $-20.5$ [-75, +0] & yes \\
+\bottomrule
+\end{tabular}}
 \end{table}
+
+% LEADS verdicts (H6) on E1b, PRE-SPECIFIED EXPLORATORY (C7); under the named alternative H4-W (POST HOC)
+% in brackets. They decide D3 wording only; nothing registered moves.
+\noindent LEADS on E1b (pre-specified exploratory): M1 gate yes (read on up, 5-step mean: 16/48 v 5/48, Newcombe 90\% lower bound +0.09); M2 fence yes (read on up, 5-step mean: 17/48 v 5/48, Newcombe 90\% lower bound +0.11); M3 parse yes (read on up, 5-step mean: 19/48 v 5/48, Newcombe 90\% lower bound +0.15). Under the post hoc alternative that needs both counts matched: M1 gate yes (read on up, 5-step mean: 16/48 v 5/48, Newcombe 90\% lower bound +0.09); M2 fence yes (read on up, 5-step mean: 17/48 v 5/48, Newcombe 90\% lower bound +0.11); M3 parse yes (read on up, 5-step mean: 19/48 v 5/48, Newcombe 90\% lower bound +0.15).

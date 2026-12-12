@@ -1,0 +1,3237 @@
+{
+ "what": "second-way recomputation of every C7 row, compared with out/c7.json",
+ "c7_json_sha256_lf": "4b7580bba730ebff1f10abdba0d0e89179472a3fc8002382896a36e581d3c98a",
+ "python": "3.13.14",
+ "memory": [
+  {
+   "free_physical_gb": 14.75,
+   "free_virtual_gb": 14.75,
+   "waited_s": 0
+  },
+  {
+   "free_physical_gb": 14.73,
+   "free_virtual_gb": 14.73,
+   "waited_s": 0
+  }
+ ],
+ "e1_flag_differences_3_13_v_3_12_15": {
+  "g": 0,
+  "parses": 0,
+  "n": 153600
+ },
+ "n_checks": 423,
+ "n_ok": 423,
+ "all_ok": true,
+ "checks": [
+  {
+   "check": "E1b M1 RUP raw TP",
+   "ok": true,
+   "second_way": 11,
+   "c7_run": 11
+  },
+  {
+   "check": "E1b M1 RUP raw TP at or before",
+   "ok": true,
+   "second_way": 11,
+   "c7_run": 11
+  },
+  {
+   "check": "E1b M1 RUP raw FP in-sample",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1b M1 RUP raw FP leave-one-out",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1b M1 RUP raw ties at threshold",
+   "ok": true,
+   "second_way": 12,
+   "c7_run": 12
+  },
+  {
+   "check": "E1b M1 RUP raw threshold",
+   "ok": true,
+   "second_way": 0.375,
+   "c7_run": 0.375
+  },
+  {
+   "check": "E1b M1 RUP raw Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    0.04812692199002665,
+    0.2852736893668223
+   ],
+   "c7_run": [
+    0.04812692199002663,
+    0.2852736893668224
+   ]
+  },
+  {
+   "check": "E1b M1 RUP raw T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.013079244409552604,
+    0.17195993079057043
+   ],
+   "c7_run": [
+    0.013079244409552649,
+    0.17195993079057043
+   ]
+  },
+  {
+   "check": "E1b M1 RUP raw T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.1536889988733396,
+   "c7_run": 0.1536889988733396
+  },
+  {
+   "check": "E1b M1 RUP raw T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.013079244409552604,
+    0.17195993079057043
+   ],
+   "c7_run": [
+    0.013079244409552649,
+    0.17195993079057043
+   ]
+  },
+  {
+   "check": "E1b M1 RUP raw T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.1536889988733396,
+   "c7_run": 0.1536889988733396
+  },
+  {
+   "check": "E1b M1 RUP raw H2 median",
+   "ok": true,
+   "second_way": -12,
+   "c7_run": -12.0
+  },
+  {
+   "check": "E1b M1 RUP raw H2 n",
+   "ok": true,
+   "second_way": 39,
+   "c7_run": 39
+  },
+  {
+   "check": "E1b M1 RUP raw H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -19,
+    -4
+   ],
+   "c7_run": [
+    -19.0,
+    -4.0
+   ]
+  },
+  {
+   "check": "E1b M1 RUP raw H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    11,
+    0,
+    28
+   ],
+   "c7_run": [
+    11,
+    0,
+    28
+   ]
+  },
+  {
+   "check": "E1b M1 RUP raw H3 median",
+   "ok": true,
+   "second_way": -12,
+   "c7_run": -12.0
+  },
+  {
+   "check": "E1b M1 RUP raw H3 n",
+   "ok": true,
+   "second_way": 33,
+   "c7_run": 33
+  },
+  {
+   "check": "E1b M1 RUP raw matched H4",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1b M1 RUP raw matched H4-W",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1b M1 R2S raw TP",
+   "ok": true,
+   "second_way": 1,
+   "c7_run": 1
+  },
+  {
+   "check": "E1b M1 R2S raw TP at or before",
+   "ok": true,
+   "second_way": 1,
+   "c7_run": 1
+  },
+  {
+   "check": "E1b M1 R2S raw FP in-sample",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1b M1 R2S raw FP leave-one-out",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1b M1 R2S raw ties at threshold",
+   "ok": true,
+   "second_way": 10,
+   "c7_run": 10
+  },
+  {
+   "check": "E1b M1 R2S raw threshold",
+   "ok": true,
+   "second_way": 0.5,
+   "c7_run": 0.5
+  },
+  {
+   "check": "E1b M1 R2S raw Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    -0.12714644757386256,
+    0.035259049326510666
+   ],
+   "c7_run": [
+    -0.12714644757386262,
+    0.035259049326510694
+   ]
+  },
+  {
+   "check": "E1b M1 R2S raw T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.013079244409552604,
+    0.17195993079057043
+   ],
+   "c7_run": [
+    0.013079244409552649,
+    0.17195993079057043
+   ]
+  },
+  {
+   "check": "E1b M1 R2S raw T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.1536889988733396,
+   "c7_run": 0.1536889988733396
+  },
+  {
+   "check": "E1b M1 R2S raw T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.013079244409552604,
+    0.17195993079057043
+   ],
+   "c7_run": [
+    0.013079244409552649,
+    0.17195993079057043
+   ]
+  },
+  {
+   "check": "E1b M1 R2S raw T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.1536889988733396,
+   "c7_run": 0.1536889988733396
+  },
+  {
+   "check": "E1b M1 R2S raw H2 median",
+   "ok": true,
+   "second_way": -34,
+   "c7_run": -34.0
+  },
+  {
+   "check": "E1b M1 R2S raw H2 n",
+   "ok": true,
+   "second_way": 21,
+   "c7_run": 21
+  },
+  {
+   "check": "E1b M1 R2S raw H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -42,
+    -22
+   ],
+   "c7_run": [
+    -42.0,
+    -22.0
+   ]
+  },
+  {
+   "check": "E1b M1 R2S raw H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    1,
+    0,
+    20
+   ],
+   "c7_run": [
+    1,
+    0,
+    20
+   ]
+  },
+  {
+   "check": "E1b M1 R2S raw H3 median",
+   "ok": true,
+   "second_way": -4.0,
+   "c7_run": -4.0
+  },
+  {
+   "check": "E1b M1 R2S raw H3 n",
+   "ok": true,
+   "second_way": 34,
+   "c7_run": 34
+  },
+  {
+   "check": "E1b M1 R2S raw matched H4",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1b M1 R2S raw matched H4-W",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1b M1 RUP trailing TP",
+   "ok": true,
+   "second_way": 16,
+   "c7_run": 16
+  },
+  {
+   "check": "E1b M1 RUP trailing TP at or before",
+   "ok": true,
+   "second_way": 16,
+   "c7_run": 16
+  },
+  {
+   "check": "E1b M1 RUP trailing FP in-sample",
+   "ok": true,
+   "second_way": 5,
+   "c7_run": 5
+  },
+  {
+   "check": "E1b M1 RUP trailing FP leave-one-out",
+   "ok": true,
+   "second_way": 6,
+   "c7_run": 6
+  },
+  {
+   "check": "E1b M1 RUP trailing ties at threshold",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1b M1 RUP trailing threshold",
+   "ok": true,
+   "second_way": 0.18875000000000003,
+   "c7_run": 0.18875000000000003
+  },
+  {
+   "check": "E1b M1 RUP trailing Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    0.09112682727096355,
+    0.358467257814378
+   ],
+   "c7_run": [
+    0.0911268272709635,
+    0.35846725781437805
+   ]
+  },
+  {
+   "check": "E1b M1 RUP trailing T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.034698122121195996,
+    0.22657766128376372
+   ],
+   "c7_run": [
+    0.03469812212119602,
+    0.22657766128376375
+   ]
+  },
+  {
+   "check": "E1b M1 RUP trailing T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.20662878273939506,
+   "c7_run": 0.20662878273939497
+  },
+  {
+   "check": "E1b M1 RUP trailing T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.04728376042117949,
+    0.2524605086419528
+   ],
+   "c7_run": [
+    0.04728376042117955,
+    0.2524605086419528
+   ]
+  },
+  {
+   "check": "E1b M1 RUP trailing T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.23188172593102924,
+   "c7_run": 0.23188172593102926
+  },
+  {
+   "check": "E1b M1 RUP trailing H2 median",
+   "ok": true,
+   "second_way": -5.0,
+   "c7_run": -5.0
+  },
+  {
+   "check": "E1b M1 RUP trailing H2 n",
+   "ok": true,
+   "second_way": 46,
+   "c7_run": 46
+  },
+  {
+   "check": "E1b M1 RUP trailing H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -15,
+    3
+   ],
+   "c7_run": [
+    -15.0,
+    3.0
+   ]
+  },
+  {
+   "check": "E1b M1 RUP trailing H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    16,
+    0,
+    30
+   ],
+   "c7_run": [
+    16,
+    0,
+    30
+   ]
+  },
+  {
+   "check": "E1b M1 RUP trailing H3 median",
+   "ok": true,
+   "second_way": -2,
+   "c7_run": -2.0
+  },
+  {
+   "check": "E1b M1 RUP trailing H3 n",
+   "ok": true,
+   "second_way": 45,
+   "c7_run": 45
+  },
+  {
+   "check": "E1b M1 RUP trailing matched H4",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1b M1 RUP trailing matched H4-W",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1b M1 LEADS (H4) reading",
+   "ok": true,
+   "second_way": "RUP trailing",
+   "c7_run": "RUP trailing"
+  },
+  {
+   "check": "E1b M1 LEADS (H4) verdict",
+   "ok": true,
+   "second_way": "yes",
+   "c7_run": "yes"
+  },
+  {
+   "check": "E1b M1 LEADS (H4-W) reading",
+   "ok": true,
+   "second_way": "RUP trailing",
+   "c7_run": "RUP trailing"
+  },
+  {
+   "check": "E1b M1 LEADS (H4-W) verdict",
+   "ok": true,
+   "second_way": "yes",
+   "c7_run": "yes"
+  },
+  {
+   "check": "E1b M2 RUP raw TP",
+   "ok": true,
+   "second_way": 13,
+   "c7_run": 13
+  },
+  {
+   "check": "E1b M2 RUP raw TP at or before",
+   "ok": true,
+   "second_way": 13,
+   "c7_run": 13
+  },
+  {
+   "check": "E1b M2 RUP raw FP in-sample",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1b M2 RUP raw FP leave-one-out",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1b M2 RUP raw ties at threshold",
+   "ok": true,
+   "second_way": 11,
+   "c7_run": 11
+  },
+  {
+   "check": "E1b M2 RUP raw threshold",
+   "ok": true,
+   "second_way": 0.375,
+   "c7_run": 0.375
+  },
+  {
+   "check": "E1b M2 RUP raw Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    0.08442442440993983,
+    0.3297906136755102
+   ],
+   "c7_run": [
+    0.08442442440993977,
+    0.3297906136755103
+   ]
+  },
+  {
+   "check": "E1b M2 RUP raw T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.013079244409552604,
+    0.17195993079057043
+   ],
+   "c7_run": [
+    0.013079244409552649,
+    0.17195993079057043
+   ]
+  },
+  {
+   "check": "E1b M2 RUP raw T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.1536889988733396,
+   "c7_run": 0.1536889988733396
+  },
+  {
+   "check": "E1b M2 RUP raw T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.013079244409552604,
+    0.17195993079057043
+   ],
+   "c7_run": [
+    0.013079244409552649,
+    0.17195993079057043
+   ]
+  },
+  {
+   "check": "E1b M2 RUP raw T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.1536889988733396,
+   "c7_run": 0.1536889988733396
+  },
+  {
+   "check": "E1b M2 RUP raw H2 median",
+   "ok": true,
+   "second_way": -13.5,
+   "c7_run": -13.5
+  },
+  {
+   "check": "E1b M2 RUP raw H2 n",
+   "ok": true,
+   "second_way": 40,
+   "c7_run": 40
+  },
+  {
+   "check": "E1b M2 RUP raw H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -29,
+    -4
+   ],
+   "c7_run": [
+    -29.0,
+    -4.0
+   ]
+  },
+  {
+   "check": "E1b M2 RUP raw H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    13,
+    0,
+    27
+   ],
+   "c7_run": [
+    13,
+    0,
+    27
+   ]
+  },
+  {
+   "check": "E1b M2 RUP raw H3 median",
+   "ok": true,
+   "second_way": -6.5,
+   "c7_run": -6.5
+  },
+  {
+   "check": "E1b M2 RUP raw H3 n",
+   "ok": true,
+   "second_way": 34,
+   "c7_run": 34
+  },
+  {
+   "check": "E1b M2 RUP raw matched H4",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1b M2 RUP raw matched H4-W",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1b M2 R2S raw TP",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1b M2 R2S raw TP at or before",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1b M2 R2S raw FP in-sample",
+   "ok": true,
+   "second_way": 1,
+   "c7_run": 1
+  },
+  {
+   "check": "E1b M2 R2S raw FP leave-one-out",
+   "ok": true,
+   "second_way": 1,
+   "c7_run": 1
+  },
+  {
+   "check": "E1b M2 R2S raw ties at threshold",
+   "ok": true,
+   "second_way": 9,
+   "c7_run": 9
+  },
+  {
+   "check": "E1b M2 R2S raw threshold",
+   "ok": true,
+   "second_way": 0.5,
+   "c7_run": 0.5
+  },
+  {
+   "check": "E1b M2 R2S raw Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    -0.08813980149940166,
+    0.034921453472086625
+   ],
+   "c7_run": [
+    -0.0881398014994017,
+    0.03492145347208665
+   ]
+  },
+  {
+   "check": "E1b M2 R2S raw T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.000527315253423144,
+    0.11069616059315218
+   ],
+   "c7_run": [
+    0.0005273152534231204,
+    0.11069616059315221
+   ]
+  },
+  {
+   "check": "E1b M2 R2S raw T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.09505862462413567,
+   "c7_run": 0.09505862462413558
+  },
+  {
+   "check": "E1b M2 R2S raw T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.000527315253423144,
+    0.11069616059315218
+   ],
+   "c7_run": [
+    0.0005273152534231204,
+    0.11069616059315221
+   ]
+  },
+  {
+   "check": "E1b M2 R2S raw T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.09505862462413567,
+   "c7_run": 0.09505862462413558
+  },
+  {
+   "check": "E1b M2 R2S raw H2 median",
+   "ok": true,
+   "second_way": -32.0,
+   "c7_run": -32.0
+  },
+  {
+   "check": "E1b M2 R2S raw H2 n",
+   "ok": true,
+   "second_way": 18,
+   "c7_run": 18
+  },
+  {
+   "check": "E1b M2 R2S raw H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -39,
+    -22
+   ],
+   "c7_run": [
+    -39.0,
+    -22.0
+   ]
+  },
+  {
+   "check": "E1b M2 R2S raw H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    0,
+    0,
+    18
+   ],
+   "c7_run": [
+    0,
+    0,
+    18
+   ]
+  },
+  {
+   "check": "E1b M2 R2S raw H3 median",
+   "ok": true,
+   "second_way": -1.5,
+   "c7_run": -1.5
+  },
+  {
+   "check": "E1b M2 R2S raw H3 n",
+   "ok": true,
+   "second_way": 34,
+   "c7_run": 34
+  },
+  {
+   "check": "E1b M2 R2S raw matched H4",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1b M2 R2S raw matched H4-W",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1b M2 RUP trailing TP",
+   "ok": true,
+   "second_way": 17,
+   "c7_run": 17
+  },
+  {
+   "check": "E1b M2 RUP trailing TP at or before",
+   "ok": true,
+   "second_way": 17,
+   "c7_run": 17
+  },
+  {
+   "check": "E1b M2 RUP trailing FP in-sample",
+   "ok": true,
+   "second_way": 5,
+   "c7_run": 5
+  },
+  {
+   "check": "E1b M2 RUP trailing FP leave-one-out",
+   "ok": true,
+   "second_way": 5,
+   "c7_run": 5
+  },
+  {
+   "check": "E1b M2 RUP trailing ties at threshold",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1b M2 RUP trailing threshold",
+   "ok": true,
+   "second_way": 0.17687500000000006,
+   "c7_run": 0.17687500000000006
+  },
+  {
+   "check": "E1b M2 RUP trailing Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    0.11005377966053118,
+    0.379650753828387
+   ],
+   "c7_run": [
+    0.11005377966053109,
+    0.379650753828387
+   ]
+  },
+  {
+   "check": "E1b M2 RUP trailing T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.034698122121195996,
+    0.22657766128376372
+   ],
+   "c7_run": [
+    0.03469812212119602,
+    0.22657766128376375
+   ]
+  },
+  {
+   "check": "E1b M2 RUP trailing T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.20662878273939506,
+   "c7_run": 0.20662878273939497
+  },
+  {
+   "check": "E1b M2 RUP trailing T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.034698122121195996,
+    0.22657766128376372
+   ],
+   "c7_run": [
+    0.03469812212119602,
+    0.22657766128376375
+   ]
+  },
+  {
+   "check": "E1b M2 RUP trailing T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.20662878273939506,
+   "c7_run": 0.20662878273939497
+  },
+  {
+   "check": "E1b M2 RUP trailing H2 median",
+   "ok": true,
+   "second_way": -11.0,
+   "c7_run": -11.0
+  },
+  {
+   "check": "E1b M2 RUP trailing H2 n",
+   "ok": true,
+   "second_way": 46,
+   "c7_run": 46
+  },
+  {
+   "check": "E1b M2 RUP trailing H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -18,
+    6
+   ],
+   "c7_run": [
+    -18.0,
+    6.0
+   ]
+  },
+  {
+   "check": "E1b M2 RUP trailing H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    17,
+    0,
+    29
+   ],
+   "c7_run": [
+    17,
+    0,
+    29
+   ]
+  },
+  {
+   "check": "E1b M2 RUP trailing H3 median",
+   "ok": true,
+   "second_way": -3.0,
+   "c7_run": -3.0
+  },
+  {
+   "check": "E1b M2 RUP trailing H3 n",
+   "ok": true,
+   "second_way": 44,
+   "c7_run": 44
+  },
+  {
+   "check": "E1b M2 RUP trailing matched H4",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1b M2 RUP trailing matched H4-W",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1b M2 LEADS (H4) reading",
+   "ok": true,
+   "second_way": "RUP trailing",
+   "c7_run": "RUP trailing"
+  },
+  {
+   "check": "E1b M2 LEADS (H4) verdict",
+   "ok": true,
+   "second_way": "yes",
+   "c7_run": "yes"
+  },
+  {
+   "check": "E1b M2 LEADS (H4-W) reading",
+   "ok": true,
+   "second_way": "RUP trailing",
+   "c7_run": "RUP trailing"
+  },
+  {
+   "check": "E1b M2 LEADS (H4-W) verdict",
+   "ok": true,
+   "second_way": "yes",
+   "c7_run": "yes"
+  },
+  {
+   "check": "E1b M3 RUP raw TP",
+   "ok": true,
+   "second_way": 11,
+   "c7_run": 11
+  },
+  {
+   "check": "E1b M3 RUP raw TP at or before",
+   "ok": true,
+   "second_way": 11,
+   "c7_run": 11
+  },
+  {
+   "check": "E1b M3 RUP raw FP in-sample",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1b M3 RUP raw FP leave-one-out",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1b M3 RUP raw ties at threshold",
+   "ok": true,
+   "second_way": 15,
+   "c7_run": 15
+  },
+  {
+   "check": "E1b M3 RUP raw threshold",
+   "ok": true,
+   "second_way": 0.375,
+   "c7_run": 0.375
+  },
+  {
+   "check": "E1b M3 RUP raw Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    0.07397394882277579,
+    0.30348282196231957
+   ],
+   "c7_run": [
+    0.07397394882277575,
+    0.3034828219623197
+   ]
+  },
+  {
+   "check": "E1b M3 RUP raw T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.005086467930032923,
+    0.14254097320137743
+   ],
+   "c7_run": [
+    0.005086467930032977,
+    0.1425409732013774
+   ]
+  },
+  {
+   "check": "E1b M3 RUP raw T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.12541440447448032,
+   "c7_run": 0.12541440447448027
+  },
+  {
+   "check": "E1b M3 RUP raw T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.005086467930032923,
+    0.14254097320137743
+   ],
+   "c7_run": [
+    0.005086467930032977,
+    0.1425409732013774
+   ]
+  },
+  {
+   "check": "E1b M3 RUP raw T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.12541440447448032,
+   "c7_run": 0.12541440447448027
+  },
+  {
+   "check": "E1b M3 RUP raw H2 median",
+   "ok": true,
+   "second_way": -15.5,
+   "c7_run": -15.5
+  },
+  {
+   "check": "E1b M3 RUP raw H2 n",
+   "ok": true,
+   "second_way": 42,
+   "c7_run": 42
+  },
+  {
+   "check": "E1b M3 RUP raw H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -20,
+    -8
+   ],
+   "c7_run": [
+    -20.0,
+    -8.0
+   ]
+  },
+  {
+   "check": "E1b M3 RUP raw H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    11,
+    0,
+    31
+   ],
+   "c7_run": [
+    11,
+    0,
+    31
+   ]
+  },
+  {
+   "check": "E1b M3 RUP raw H3 median",
+   "ok": true,
+   "second_way": -10.0,
+   "c7_run": -10.0
+  },
+  {
+   "check": "E1b M3 RUP raw H3 n",
+   "ok": true,
+   "second_way": 36,
+   "c7_run": 36
+  },
+  {
+   "check": "E1b M3 RUP raw matched H4",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1b M3 RUP raw matched H4-W",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1b M3 R2S raw TP",
+   "ok": true,
+   "second_way": 1,
+   "c7_run": 1
+  },
+  {
+   "check": "E1b M3 R2S raw TP at or before",
+   "ok": true,
+   "second_way": 1,
+   "c7_run": 1
+  },
+  {
+   "check": "E1b M3 R2S raw FP in-sample",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1b M3 R2S raw FP leave-one-out",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1b M3 R2S raw ties at threshold",
+   "ok": true,
+   "second_way": 11,
+   "c7_run": 11
+  },
+  {
+   "check": "E1b M3 R2S raw threshold",
+   "ok": true,
+   "second_way": 0.5,
+   "c7_run": 0.5
+  },
+  {
+   "check": "E1b M3 R2S raw Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    -0.034921453472086625,
+    0.08813980149940166
+   ],
+   "c7_run": [
+    -0.03492145347208665,
+    0.0881398014994017
+   ]
+  },
+  {
+   "check": "E1b M3 R2S raw T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.0,
+    0.07397278534728019
+   ],
+   "c7_run": [
+    0.0,
+    0.07397278534728022
+   ]
+  },
+  {
+   "check": "E1b M3 R2S raw T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.06050340934889431,
+   "c7_run": 0.06050340934889431
+  },
+  {
+   "check": "E1b M3 R2S raw T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.0,
+    0.07397278534728019
+   ],
+   "c7_run": [
+    0.0,
+    0.07397278534728022
+   ]
+  },
+  {
+   "check": "E1b M3 R2S raw T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.06050340934889431,
+   "c7_run": 0.06050340934889431
+  },
+  {
+   "check": "E1b M3 R2S raw H2 median",
+   "ok": true,
+   "second_way": -35.0,
+   "c7_run": -35.0
+  },
+  {
+   "check": "E1b M3 R2S raw H2 n",
+   "ok": true,
+   "second_way": 22,
+   "c7_run": 22
+  },
+  {
+   "check": "E1b M3 R2S raw H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -47,
+    -22
+   ],
+   "c7_run": [
+    -47.0,
+    -22.0
+   ]
+  },
+  {
+   "check": "E1b M3 R2S raw H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    1,
+    0,
+    21
+   ],
+   "c7_run": [
+    1,
+    0,
+    21
+   ]
+  },
+  {
+   "check": "E1b M3 R2S raw H3 median",
+   "ok": true,
+   "second_way": -7,
+   "c7_run": -7.0
+  },
+  {
+   "check": "E1b M3 R2S raw H3 n",
+   "ok": true,
+   "second_way": 37,
+   "c7_run": 37
+  },
+  {
+   "check": "E1b M3 R2S raw matched H4",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1b M3 R2S raw matched H4-W",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1b M3 RUP trailing TP",
+   "ok": true,
+   "second_way": 19,
+   "c7_run": 19
+  },
+  {
+   "check": "E1b M3 RUP trailing TP at or before",
+   "ok": true,
+   "second_way": 19,
+   "c7_run": 19
+  },
+  {
+   "check": "E1b M3 RUP trailing FP in-sample",
+   "ok": true,
+   "second_way": 5,
+   "c7_run": 5
+  },
+  {
+   "check": "E1b M3 RUP trailing FP leave-one-out",
+   "ok": true,
+   "second_way": 5,
+   "c7_run": 5
+  },
+  {
+   "check": "E1b M3 RUP trailing ties at threshold",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1b M3 RUP trailing threshold",
+   "ok": true,
+   "second_way": 0.1766666666666668,
+   "c7_run": 0.1766666666666668
+  },
+  {
+   "check": "E1b M3 RUP trailing Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    0.1483217787748502,
+    0.42143377170221713
+   ],
+   "c7_run": [
+    0.14832177877485014,
+    0.42143377170221713
+   ]
+  },
+  {
+   "check": "E1b M3 RUP trailing T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.034698122121195996,
+    0.22657766128376372
+   ],
+   "c7_run": [
+    0.03469812212119602,
+    0.22657766128376375
+   ]
+  },
+  {
+   "check": "E1b M3 RUP trailing T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.20662878273939506,
+   "c7_run": 0.20662878273939497
+  },
+  {
+   "check": "E1b M3 RUP trailing T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.034698122121195996,
+    0.22657766128376372
+   ],
+   "c7_run": [
+    0.03469812212119602,
+    0.22657766128376375
+   ]
+  },
+  {
+   "check": "E1b M3 RUP trailing T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.20662878273939506,
+   "c7_run": 0.20662878273939497
+  },
+  {
+   "check": "E1b M3 RUP trailing H2 median",
+   "ok": true,
+   "second_way": -4.0,
+   "c7_run": -4.0
+  },
+  {
+   "check": "E1b M3 RUP trailing H2 n",
+   "ok": true,
+   "second_way": 46,
+   "c7_run": 46
+  },
+  {
+   "check": "E1b M3 RUP trailing H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -11,
+    12
+   ],
+   "c7_run": [
+    -11.0,
+    12.0
+   ]
+  },
+  {
+   "check": "E1b M3 RUP trailing H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    19,
+    0,
+    27
+   ],
+   "c7_run": [
+    19,
+    0,
+    27
+   ]
+  },
+  {
+   "check": "E1b M3 RUP trailing H3 median",
+   "ok": true,
+   "second_way": -1.0,
+   "c7_run": -1.0
+  },
+  {
+   "check": "E1b M3 RUP trailing H3 n",
+   "ok": true,
+   "second_way": 44,
+   "c7_run": 44
+  },
+  {
+   "check": "E1b M3 RUP trailing matched H4",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1b M3 RUP trailing matched H4-W",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1b M3 LEADS (H4) reading",
+   "ok": true,
+   "second_way": "RUP trailing",
+   "c7_run": "RUP trailing"
+  },
+  {
+   "check": "E1b M3 LEADS (H4) verdict",
+   "ok": true,
+   "second_way": "yes",
+   "c7_run": "yes"
+  },
+  {
+   "check": "E1b M3 LEADS (H4-W) reading",
+   "ok": true,
+   "second_way": "RUP trailing",
+   "c7_run": "RUP trailing"
+  },
+  {
+   "check": "E1b M3 LEADS (H4-W) verdict",
+   "ok": true,
+   "second_way": "yes",
+   "c7_run": "yes"
+  },
+  {
+   "check": "E1 M1 RUP raw TP",
+   "ok": true,
+   "second_way": 7,
+   "c7_run": 7
+  },
+  {
+   "check": "E1 M1 RUP raw TP at or before",
+   "ok": true,
+   "second_way": 7,
+   "c7_run": 7
+  },
+  {
+   "check": "E1 M1 RUP raw FP in-sample",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1 M1 RUP raw FP leave-one-out",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1 M1 RUP raw ties at threshold",
+   "ok": true,
+   "second_way": 4,
+   "c7_run": 4
+  },
+  {
+   "check": "E1 M1 RUP raw threshold",
+   "ok": true,
+   "second_way": 0.375,
+   "c7_run": 0.375
+  },
+  {
+   "check": "E1 M1 RUP raw Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    0.020742759991746407,
+    0.3845662276719032
+   ],
+   "c7_run": [
+    0.020742759991746296,
+    0.3845662276719033
+   ]
+  },
+  {
+   "check": "E1 M1 RUP raw T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.010256341281250136,
+    0.2699728015576036
+   ],
+   "c7_run": [
+    0.010256341281250152,
+    0.26997280155760356
+   ]
+  },
+  {
+   "check": "E1 M1 RUP raw T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.23980101612880184,
+   "c7_run": 0.23980101612880178
+  },
+  {
+   "check": "E1 M1 RUP raw T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.010256341281250136,
+    0.2699728015576036
+   ],
+   "c7_run": [
+    0.010256341281250152,
+    0.26997280155760356
+   ]
+  },
+  {
+   "check": "E1 M1 RUP raw T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.23980101612880184,
+   "c7_run": 0.23980101612880178
+  },
+  {
+   "check": "E1 M1 RUP raw H2 median",
+   "ok": true,
+   "second_way": -8.5,
+   "c7_run": -8.5
+  },
+  {
+   "check": "E1 M1 RUP raw H2 n",
+   "ok": true,
+   "second_way": 22,
+   "c7_run": 22
+  },
+  {
+   "check": "E1 M1 RUP raw H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -28,
+    18
+   ],
+   "c7_run": [
+    -28.0,
+    18.0
+   ]
+  },
+  {
+   "check": "E1 M1 RUP raw H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    7,
+    0,
+    15
+   ],
+   "c7_run": [
+    7,
+    0,
+    15
+   ]
+  },
+  {
+   "check": "E1 M1 RUP raw H3 median",
+   "ok": true,
+   "second_way": 4,
+   "c7_run": 4.0
+  },
+  {
+   "check": "E1 M1 RUP raw H3 n",
+   "ok": true,
+   "second_way": 13,
+   "c7_run": 13
+  },
+  {
+   "check": "E1 M1 RUP raw matched H4",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M1 RUP raw matched H4-W",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M1 R2S raw TP",
+   "ok": true,
+   "second_way": 1,
+   "c7_run": 1
+  },
+  {
+   "check": "E1 M1 R2S raw TP at or before",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1 M1 R2S raw FP in-sample",
+   "ok": true,
+   "second_way": 1,
+   "c7_run": 1
+  },
+  {
+   "check": "E1 M1 R2S raw FP leave-one-out",
+   "ok": true,
+   "second_way": 1,
+   "c7_run": 1
+  },
+  {
+   "check": "E1 M1 R2S raw ties at threshold",
+   "ok": true,
+   "second_way": 10,
+   "c7_run": 10
+  },
+  {
+   "check": "E1 M1 R2S raw threshold",
+   "ok": true,
+   "second_way": 0.5,
+   "c7_run": 0.5
+  },
+  {
+   "check": "E1 M1 R2S raw Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    -0.1292870725039147,
+    0.1292870725039147
+   ],
+   "c7_run": [
+    -0.12928707250391477,
+    0.12928707250391477
+   ]
+  },
+  {
+   "check": "E1 M1 R2S raw T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.0010543524454697528,
+    0.21120168345697304
+   ],
+   "c7_run": [
+    0.001054352445469748,
+    0.2112016834569731
+   ]
+  },
+  {
+   "check": "E1 M1 R2S raw T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.18289246975564638,
+   "c7_run": 0.18289246975564633
+  },
+  {
+   "check": "E1 M1 R2S raw T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.0010543524454697528,
+    0.21120168345697304
+   ],
+   "c7_run": [
+    0.001054352445469748,
+    0.2112016834569731
+   ]
+  },
+  {
+   "check": "E1 M1 R2S raw T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.18289246975564638,
+   "c7_run": 0.18289246975564633
+  },
+  {
+   "check": "E1 M1 R2S raw H2 median",
+   "ok": true,
+   "second_way": -24.5,
+   "c7_run": -24.5
+  },
+  {
+   "check": "E1 M1 R2S raw H2 n",
+   "ok": true,
+   "second_way": 12,
+   "c7_run": 12
+  },
+  {
+   "check": "E1 M1 R2S raw H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -75,
+    -2
+   ],
+   "c7_run": [
+    -75.0,
+    -2.0
+   ]
+  },
+  {
+   "check": "E1 M1 R2S raw H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    1,
+    1,
+    10
+   ],
+   "c7_run": [
+    1,
+    1,
+    10
+   ]
+  },
+  {
+   "check": "E1 M1 R2S raw H3 median",
+   "ok": true,
+   "second_way": 16.0,
+   "c7_run": 16.0
+  },
+  {
+   "check": "E1 M1 R2S raw H3 n",
+   "ok": true,
+   "second_way": 14,
+   "c7_run": 14
+  },
+  {
+   "check": "E1 M1 R2S raw matched H4",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1 M1 R2S raw matched H4-W",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1 M1 RUP trailing TP",
+   "ok": true,
+   "second_way": 11,
+   "c7_run": 11
+  },
+  {
+   "check": "E1 M1 RUP trailing TP at or before",
+   "ok": true,
+   "second_way": 11,
+   "c7_run": 11
+  },
+  {
+   "check": "E1 M1 RUP trailing FP in-sample",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M1 RUP trailing FP leave-one-out",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M1 RUP trailing ties at threshold",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1 M1 RUP trailing threshold",
+   "ok": true,
+   "second_way": 0.18249999999999994,
+   "c7_run": 0.18249999999999994
+  },
+  {
+   "check": "E1 M1 RUP trailing Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    0.11811553724976456,
+    0.512193219231415
+   ],
+   "c7_run": [
+    0.11811553724976442,
+    0.5121932192314151
+   ]
+  },
+  {
+   "check": "E1 M1 RUP trailing T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.026559314986248916,
+    0.323611358188833
+   ],
+   "c7_run": [
+    0.026559314986248948,
+    0.3236113581888329
+   ]
+  },
+  {
+   "check": "E1 M1 RUP trailing T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.29227319650798933,
+   "c7_run": 0.29227319650798933
+  },
+  {
+   "check": "E1 M1 RUP trailing T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.026559314986248916,
+    0.323611358188833
+   ],
+   "c7_run": [
+    0.026559314986248948,
+    0.3236113581888329
+   ]
+  },
+  {
+   "check": "E1 M1 RUP trailing T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.29227319650798933,
+   "c7_run": 0.29227319650798933
+  },
+  {
+   "check": "E1 M1 RUP trailing H2 median",
+   "ok": true,
+   "second_way": -2,
+   "c7_run": -2.0
+  },
+  {
+   "check": "E1 M1 RUP trailing H2 n",
+   "ok": true,
+   "second_way": 23,
+   "c7_run": 23
+  },
+  {
+   "check": "E1 M1 RUP trailing H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -13,
+    17
+   ],
+   "c7_run": [
+    -13.0,
+    17.0
+   ]
+  },
+  {
+   "check": "E1 M1 RUP trailing H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    11,
+    0,
+    12
+   ],
+   "c7_run": [
+    11,
+    0,
+    12
+   ]
+  },
+  {
+   "check": "E1 M1 RUP trailing H3 median",
+   "ok": true,
+   "second_way": 1,
+   "c7_run": 1.0
+  },
+  {
+   "check": "E1 M1 RUP trailing H3 n",
+   "ok": true,
+   "second_way": 21,
+   "c7_run": 21
+  },
+  {
+   "check": "E1 M1 RUP trailing matched H4",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M1 RUP trailing matched H4-W",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) TP",
+   "ok": true,
+   "second_way": 1,
+   "c7_run": 1
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) TP at or before",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) FP in-sample",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) FP leave-one-out",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) ties at threshold",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) threshold",
+   "ok": true,
+   "second_way": 0.5874999999999999,
+   "c7_run": 0.5874999999999999
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    -0.23667965947236397,
+    0.06204553228422005
+   ],
+   "c7_run": [
+    -0.23667965947236408,
+    0.062045532284220134
+   ]
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.026559314986248916,
+    0.323611358188833
+   ],
+   "c7_run": [
+    0.026559314986248948,
+    0.3236113581888329
+   ]
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.29227319650798933,
+   "c7_run": 0.29227319650798933
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.026559314986248916,
+    0.323611358188833
+   ],
+   "c7_run": [
+    0.026559314986248948,
+    0.3236113581888329
+   ]
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.29227319650798933,
+   "c7_run": 0.29227319650798933
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) H2 median",
+   "ok": true,
+   "second_way": -24.5,
+   "c7_run": -24.5
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) H2 n",
+   "ok": true,
+   "second_way": 12,
+   "c7_run": 12
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -75,
+    -2
+   ],
+   "c7_run": [
+    -75.0,
+    -2.0
+   ]
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    1,
+    1,
+    10
+   ],
+   "c7_run": [
+    1,
+    1,
+    10
+   ]
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) H3 median",
+   "ok": true,
+   "second_way": 16.0,
+   "c7_run": 16.0
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) H3 n",
+   "ok": true,
+   "second_way": 14,
+   "c7_run": 14
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) matched H4",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M1 E1 own rule (T7) matched H4-W",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M1 LEADS (H4) reading",
+   "ok": true,
+   "second_way": "RUP raw",
+   "c7_run": "RUP raw"
+  },
+  {
+   "check": "E1 M1 LEADS (H4) verdict",
+   "ok": true,
+   "second_way": "yes",
+   "c7_run": "yes"
+  },
+  {
+   "check": "E1 M1 LEADS (H4-W) reading",
+   "ok": true,
+   "second_way": "RUP raw",
+   "c7_run": "RUP raw"
+  },
+  {
+   "check": "E1 M1 LEADS (H4-W) verdict",
+   "ok": true,
+   "second_way": "yes",
+   "c7_run": "yes"
+  },
+  {
+   "check": "E1 M2 RUP raw TP",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1 M2 RUP raw TP at or before",
+   "ok": true,
+   "second_way": 4,
+   "c7_run": 4
+  },
+  {
+   "check": "E1 M2 RUP raw FP in-sample",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1 M2 RUP raw FP leave-one-out",
+   "ok": true,
+   "second_way": 4,
+   "c7_run": 4
+  },
+  {
+   "check": "E1 M2 RUP raw ties at threshold",
+   "ok": true,
+   "second_way": 4,
+   "c7_run": 4
+  },
+  {
+   "check": "E1 M2 RUP raw threshold",
+   "ok": true,
+   "second_way": 0.5,
+   "c7_run": 0.5
+  },
+  {
+   "check": "E1 M2 RUP raw Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    -0.03211685938501915,
+    0.22312087366076833
+   ],
+   "c7_run": [
+    -0.032116859385019236,
+    0.22312087366076844
+   ]
+  },
+  {
+   "check": "E1 M2 RUP raw T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.0,
+    0.1424735977225256
+   ],
+   "c7_run": [
+    0.0,
+    0.14247359772252563
+   ]
+  },
+  {
+   "check": "E1 M2 RUP raw T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.11734615615494881,
+   "c7_run": 0.11734615615494881
+  },
+  {
+   "check": "E1 M2 RUP raw T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.047353626607257115,
+    0.3738417134886828
+   ],
+   "c7_run": [
+    0.04735362660725713,
+    0.37384171348868267
+   ]
+  },
+  {
+   "check": "E1 M2 RUP raw T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.3418073494041164,
+   "c7_run": 0.34180734940411633
+  },
+  {
+   "check": "E1 M2 RUP raw H2 median",
+   "ok": true,
+   "second_way": -17,
+   "c7_run": -17.0
+  },
+  {
+   "check": "E1 M2 RUP raw H2 n",
+   "ok": true,
+   "second_way": 13,
+   "c7_run": 13
+  },
+  {
+   "check": "E1 M2 RUP raw H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -75,
+    0
+   ],
+   "c7_run": [
+    -75.0,
+    0.0
+   ]
+  },
+  {
+   "check": "E1 M2 RUP raw H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    2,
+    2,
+    9
+   ],
+   "c7_run": [
+    2,
+    2,
+    9
+   ]
+  },
+  {
+   "check": "E1 M2 RUP raw H3 median",
+   "ok": true,
+   "second_way": 12.5,
+   "c7_run": 12.5
+  },
+  {
+   "check": "E1 M2 RUP raw H3 n",
+   "ok": true,
+   "second_way": 12,
+   "c7_run": 12
+  },
+  {
+   "check": "E1 M2 RUP raw matched H4",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1 M2 RUP raw matched H4-W",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1 M2 R2S raw TP",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1 M2 R2S raw TP at or before",
+   "ok": true,
+   "second_way": 4,
+   "c7_run": 4
+  },
+  {
+   "check": "E1 M2 R2S raw FP in-sample",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1 M2 R2S raw FP leave-one-out",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1 M2 R2S raw ties at threshold",
+   "ok": true,
+   "second_way": 11,
+   "c7_run": 11
+  },
+  {
+   "check": "E1 M2 R2S raw threshold",
+   "ok": true,
+   "second_way": 0.5,
+   "c7_run": 0.5
+  },
+  {
+   "check": "E1 M2 R2S raw Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    -0.03211685938501915,
+    0.22312087366076833
+   ],
+   "c7_run": [
+    -0.032116859385019236,
+    0.22312087366076844
+   ]
+  },
+  {
+   "check": "E1 M2 R2S raw T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.0,
+    0.1424735977225256
+   ],
+   "c7_run": [
+    0.0,
+    0.14247359772252563
+   ]
+  },
+  {
+   "check": "E1 M2 R2S raw T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.11734615615494881,
+   "c7_run": 0.11734615615494881
+  },
+  {
+   "check": "E1 M2 R2S raw T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.0,
+    0.1424735977225256
+   ],
+   "c7_run": [
+    0.0,
+    0.14247359772252563
+   ]
+  },
+  {
+   "check": "E1 M2 R2S raw T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.11734615615494881,
+   "c7_run": 0.11734615615494881
+  },
+  {
+   "check": "E1 M2 R2S raw H2 median",
+   "ok": true,
+   "second_way": -17,
+   "c7_run": -17.0
+  },
+  {
+   "check": "E1 M2 R2S raw H2 n",
+   "ok": true,
+   "second_way": 13,
+   "c7_run": 13
+  },
+  {
+   "check": "E1 M2 R2S raw H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -75,
+    0
+   ],
+   "c7_run": [
+    -75.0,
+    0.0
+   ]
+  },
+  {
+   "check": "E1 M2 R2S raw H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    2,
+    2,
+    9
+   ],
+   "c7_run": [
+    2,
+    2,
+    9
+   ]
+  },
+  {
+   "check": "E1 M2 R2S raw H3 median",
+   "ok": true,
+   "second_way": 12.5,
+   "c7_run": 12.5
+  },
+  {
+   "check": "E1 M2 R2S raw H3 n",
+   "ok": true,
+   "second_way": 12,
+   "c7_run": 12
+  },
+  {
+   "check": "E1 M2 R2S raw matched H4",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1 M2 R2S raw matched H4-W",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1 M2 RUP trailing TP",
+   "ok": true,
+   "second_way": 8,
+   "c7_run": 8
+  },
+  {
+   "check": "E1 M2 RUP trailing TP at or before",
+   "ok": true,
+   "second_way": 8,
+   "c7_run": 8
+  },
+  {
+   "check": "E1 M2 RUP trailing FP in-sample",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M2 RUP trailing FP leave-one-out",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M2 RUP trailing ties at threshold",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1 M2 RUP trailing threshold",
+   "ok": true,
+   "second_way": 0.21999999999999997,
+   "c7_run": 0.21999999999999997
+  },
+  {
+   "check": "E1 M2 RUP trailing Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    0.007198097710730517,
+    0.39176382288547573
+   ],
+   "c7_run": [
+    0.007198097710730433,
+    0.39176382288547584
+   ]
+  },
+  {
+   "check": "E1 M2 RUP trailing T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.026559314986248916,
+    0.323611358188833
+   ],
+   "c7_run": [
+    0.026559314986248948,
+    0.3236113581888329
+   ]
+  },
+  {
+   "check": "E1 M2 RUP trailing T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.29227319650798933,
+   "c7_run": 0.29227319650798933
+  },
+  {
+   "check": "E1 M2 RUP trailing T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.026559314986248916,
+    0.323611358188833
+   ],
+   "c7_run": [
+    0.026559314986248948,
+    0.3236113581888329
+   ]
+  },
+  {
+   "check": "E1 M2 RUP trailing T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.29227319650798933,
+   "c7_run": 0.29227319650798933
+  },
+  {
+   "check": "E1 M2 RUP trailing H2 median",
+   "ok": true,
+   "second_way": -7,
+   "c7_run": -7.0
+  },
+  {
+   "check": "E1 M2 RUP trailing H2 n",
+   "ok": true,
+   "second_way": 23,
+   "c7_run": 23
+  },
+  {
+   "check": "E1 M2 RUP trailing H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -14,
+    4
+   ],
+   "c7_run": [
+    -14.0,
+    4.0
+   ]
+  },
+  {
+   "check": "E1 M2 RUP trailing H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    8,
+    0,
+    15
+   ],
+   "c7_run": [
+    8,
+    0,
+    15
+   ]
+  },
+  {
+   "check": "E1 M2 RUP trailing H3 median",
+   "ok": true,
+   "second_way": -3.5,
+   "c7_run": -3.5
+  },
+  {
+   "check": "E1 M2 RUP trailing H3 n",
+   "ok": true,
+   "second_way": 22,
+   "c7_run": 22
+  },
+  {
+   "check": "E1 M2 RUP trailing matched H4",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M2 RUP trailing matched H4-W",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) TP",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) TP at or before",
+   "ok": true,
+   "second_way": 4,
+   "c7_run": 4
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) FP in-sample",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) FP leave-one-out",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) ties at threshold",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) threshold",
+   "ok": true,
+   "second_way": 0.5874999999999999,
+   "c7_run": 0.5874999999999999
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    -0.20146589094755624,
+    0.11646214686000635
+   ],
+   "c7_run": [
+    -0.20146589094755635,
+    0.11646214686000646
+   ]
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.026559314986248916,
+    0.323611358188833
+   ],
+   "c7_run": [
+    0.026559314986248948,
+    0.3236113581888329
+   ]
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.29227319650798933,
+   "c7_run": 0.29227319650798933
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.026559314986248916,
+    0.323611358188833
+   ],
+   "c7_run": [
+    0.026559314986248948,
+    0.3236113581888329
+   ]
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.29227319650798933,
+   "c7_run": 0.29227319650798933
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) H2 median",
+   "ok": true,
+   "second_way": -17,
+   "c7_run": -17.0
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) H2 n",
+   "ok": true,
+   "second_way": 13,
+   "c7_run": 13
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -75,
+    0
+   ],
+   "c7_run": [
+    -75.0,
+    0.0
+   ]
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    2,
+    2,
+    9
+   ],
+   "c7_run": [
+    2,
+    2,
+    9
+   ]
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) H3 median",
+   "ok": true,
+   "second_way": 12.5,
+   "c7_run": 12.5
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) H3 n",
+   "ok": true,
+   "second_way": 12,
+   "c7_run": 12
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) matched H4",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M2 E1 own rule (T7) matched H4-W",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M2 LEADS (H4) reading",
+   "ok": true,
+   "second_way": "RUP trailing",
+   "c7_run": "RUP trailing"
+  },
+  {
+   "check": "E1 M2 LEADS (H4) verdict",
+   "ok": true,
+   "second_way": "yes",
+   "c7_run": "yes"
+  },
+  {
+   "check": "E1 M2 LEADS (H4-W) reading",
+   "ok": true,
+   "second_way": "RUP trailing",
+   "c7_run": "RUP trailing"
+  },
+  {
+   "check": "E1 M2 LEADS (H4-W) verdict",
+   "ok": true,
+   "second_way": "yes",
+   "c7_run": "yes"
+  },
+  {
+   "check": "E1 M3 RUP raw TP",
+   "ok": true,
+   "second_way": 7,
+   "c7_run": 7
+  },
+  {
+   "check": "E1 M3 RUP raw TP at or before",
+   "ok": true,
+   "second_way": 7,
+   "c7_run": 7
+  },
+  {
+   "check": "E1 M3 RUP raw FP in-sample",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M3 RUP raw FP leave-one-out",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M3 RUP raw ties at threshold",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1 M3 RUP raw threshold",
+   "ok": true,
+   "second_way": 0.4624999999999999,
+   "c7_run": 0.4624999999999999
+  },
+  {
+   "check": "E1 M3 RUP raw Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    -0.02857796125232137,
+    0.34957977215155955
+   ],
+   "c7_run": [
+    -0.028577961252321482,
+    0.34957977215155966
+   ]
+  },
+  {
+   "check": "E1 M3 RUP raw T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.026559314986248916,
+    0.323611358188833
+   ],
+   "c7_run": [
+    0.026559314986248948,
+    0.3236113581888329
+   ]
+  },
+  {
+   "check": "E1 M3 RUP raw T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.29227319650798933,
+   "c7_run": 0.29227319650798933
+  },
+  {
+   "check": "E1 M3 RUP raw T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.026559314986248916,
+    0.323611358188833
+   ],
+   "c7_run": [
+    0.026559314986248948,
+    0.3236113581888329
+   ]
+  },
+  {
+   "check": "E1 M3 RUP raw T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.29227319650798933,
+   "c7_run": 0.29227319650798933
+  },
+  {
+   "check": "E1 M3 RUP raw H2 median",
+   "ok": true,
+   "second_way": -8.0,
+   "c7_run": -8.0
+  },
+  {
+   "check": "E1 M3 RUP raw H2 n",
+   "ok": true,
+   "second_way": 22,
+   "c7_run": 22
+  },
+  {
+   "check": "E1 M3 RUP raw H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -21,
+    18
+   ],
+   "c7_run": [
+    -21.0,
+    18.0
+   ]
+  },
+  {
+   "check": "E1 M3 RUP raw H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    7,
+    0,
+    15
+   ],
+   "c7_run": [
+    7,
+    0,
+    15
+   ]
+  },
+  {
+   "check": "E1 M3 RUP raw H3 median",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0.0
+  },
+  {
+   "check": "E1 M3 RUP raw H3 n",
+   "ok": true,
+   "second_way": 15,
+   "c7_run": 15
+  },
+  {
+   "check": "E1 M3 RUP raw matched H4",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M3 RUP raw matched H4-W",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M3 R2S raw TP",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1 M3 R2S raw TP at or before",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M3 R2S raw FP in-sample",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1 M3 R2S raw FP leave-one-out",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1 M3 R2S raw ties at threshold",
+   "ok": true,
+   "second_way": 10,
+   "c7_run": 10
+  },
+  {
+   "check": "E1 M3 R2S raw threshold",
+   "ok": true,
+   "second_way": 0.5,
+   "c7_run": 0.5
+  },
+  {
+   "check": "E1 M3 R2S raw Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    -0.03211685938501915,
+    0.22312087366076833
+   ],
+   "c7_run": [
+    -0.032116859385019236,
+    0.22312087366076844
+   ]
+  },
+  {
+   "check": "E1 M3 R2S raw T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.0,
+    0.1424735977225256
+   ],
+   "c7_run": [
+    0.0,
+    0.14247359772252563
+   ]
+  },
+  {
+   "check": "E1 M3 R2S raw T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.11734615615494881,
+   "c7_run": 0.11734615615494881
+  },
+  {
+   "check": "E1 M3 R2S raw T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.0,
+    0.1424735977225256
+   ],
+   "c7_run": [
+    0.0,
+    0.14247359772252563
+   ]
+  },
+  {
+   "check": "E1 M3 R2S raw T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.11734615615494881,
+   "c7_run": 0.11734615615494881
+  },
+  {
+   "check": "E1 M3 R2S raw H2 median",
+   "ok": true,
+   "second_way": -20.5,
+   "c7_run": -20.5
+  },
+  {
+   "check": "E1 M3 R2S raw H2 n",
+   "ok": true,
+   "second_way": 14,
+   "c7_run": 14
+  },
+  {
+   "check": "E1 M3 R2S raw H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -75,
+    0
+   ],
+   "c7_run": [
+    -75.0,
+    0.0
+   ]
+  },
+  {
+   "check": "E1 M3 R2S raw H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    2,
+    1,
+    11
+   ],
+   "c7_run": [
+    2,
+    1,
+    11
+   ]
+  },
+  {
+   "check": "E1 M3 R2S raw H3 median",
+   "ok": true,
+   "second_way": 6,
+   "c7_run": 6.0
+  },
+  {
+   "check": "E1 M3 R2S raw H3 n",
+   "ok": true,
+   "second_way": 15,
+   "c7_run": 15
+  },
+  {
+   "check": "E1 M3 R2S raw matched H4",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1 M3 R2S raw matched H4-W",
+   "ok": true,
+   "second_way": false,
+   "c7_run": false
+  },
+  {
+   "check": "E1 M3 RUP trailing TP",
+   "ok": true,
+   "second_way": 8,
+   "c7_run": 8
+  },
+  {
+   "check": "E1 M3 RUP trailing TP at or before",
+   "ok": true,
+   "second_way": 8,
+   "c7_run": 8
+  },
+  {
+   "check": "E1 M3 RUP trailing FP in-sample",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M3 RUP trailing FP leave-one-out",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M3 RUP trailing ties at threshold",
+   "ok": true,
+   "second_way": 0,
+   "c7_run": 0
+  },
+  {
+   "check": "E1 M3 RUP trailing threshold",
+   "ok": true,
+   "second_way": 0.18499999999999994,
+   "c7_run": 0.18499999999999994
+  },
+  {
+   "check": "E1 M3 RUP trailing Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    0.007198097710730517,
+    0.39176382288547573
+   ],
+   "c7_run": [
+    0.007198097710730433,
+    0.39176382288547584
+   ]
+  },
+  {
+   "check": "E1 M3 RUP trailing T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.026559314986248916,
+    0.323611358188833
+   ],
+   "c7_run": [
+    0.026559314986248948,
+    0.3236113581888329
+   ]
+  },
+  {
+   "check": "E1 M3 RUP trailing T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.29227319650798933,
+   "c7_run": 0.29227319650798933
+  },
+  {
+   "check": "E1 M3 RUP trailing T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.026559314986248916,
+    0.323611358188833
+   ],
+   "c7_run": [
+    0.026559314986248948,
+    0.3236113581888329
+   ]
+  },
+  {
+   "check": "E1 M3 RUP trailing T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.29227319650798933,
+   "c7_run": 0.29227319650798933
+  },
+  {
+   "check": "E1 M3 RUP trailing H2 median",
+   "ok": true,
+   "second_way": -4,
+   "c7_run": -4.0
+  },
+  {
+   "check": "E1 M3 RUP trailing H2 n",
+   "ok": true,
+   "second_way": 23,
+   "c7_run": 23
+  },
+  {
+   "check": "E1 M3 RUP trailing H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -12,
+    15
+   ],
+   "c7_run": [
+    -12.0,
+    15.0
+   ]
+  },
+  {
+   "check": "E1 M3 RUP trailing H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    8,
+    0,
+    15
+   ],
+   "c7_run": [
+    8,
+    0,
+    15
+   ]
+  },
+  {
+   "check": "E1 M3 RUP trailing H3 median",
+   "ok": true,
+   "second_way": -2.5,
+   "c7_run": -2.5
+  },
+  {
+   "check": "E1 M3 RUP trailing H3 n",
+   "ok": true,
+   "second_way": 22,
+   "c7_run": 22
+  },
+  {
+   "check": "E1 M3 RUP trailing matched H4",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M3 RUP trailing matched H4-W",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) TP",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) TP at or before",
+   "ok": true,
+   "second_way": 3,
+   "c7_run": 3
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) FP in-sample",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) FP leave-one-out",
+   "ok": true,
+   "second_way": 2,
+   "c7_run": 2
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) ties at threshold",
+   "ok": true,
+   "second_way": 14,
+   "c7_run": 14
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) threshold",
+   "ok": true,
+   "second_way": 0.5,
+   "c7_run": 0.5
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) Newcombe 90%",
+   "ok": true,
+   "second_way": [
+    -0.15035142352560313,
+    0.15035142352560313
+   ],
+   "c7_run": [
+    -0.15035142352560324,
+    0.15035142352560324
+   ]
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) T8 CP95",
+   "ok": true,
+   "second_way": [
+    0.010256341281250136,
+    0.2699728015576036
+   ],
+   "c7_run": [
+    0.010256341281250152,
+    0.26997280155760356
+   ]
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) T8 one-sided upper",
+   "ok": true,
+   "second_way": 0.23980101612880184,
+   "c7_run": 0.23980101612880178
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) T8-W CP95",
+   "ok": true,
+   "second_way": [
+    0.010256341281250136,
+    0.2699728015576036
+   ],
+   "c7_run": [
+    0.010256341281250152,
+    0.26997280155760356
+   ]
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) T8-W one-sided upper",
+   "ok": true,
+   "second_way": 0.23980101612880184,
+   "c7_run": 0.23980101612880178
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) H2 median",
+   "ok": true,
+   "second_way": -20.5,
+   "c7_run": -20.5
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) H2 n",
+   "ok": true,
+   "second_way": 14,
+   "c7_run": 14
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) H2 95% interval",
+   "ok": true,
+   "second_way": [
+    -75,
+    0
+   ],
+   "c7_run": [
+    -75.0,
+    0.0
+   ]
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) H2 before/on/after",
+   "ok": true,
+   "second_way": [
+    2,
+    1,
+    11
+   ],
+   "c7_run": [
+    2,
+    1,
+    11
+   ]
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) H3 median",
+   "ok": true,
+   "second_way": 6,
+   "c7_run": 6.0
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) H3 n",
+   "ok": true,
+   "second_way": 15,
+   "c7_run": 15
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) matched H4",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M3 E1 own rule (T7) matched H4-W",
+   "ok": true,
+   "second_way": true,
+   "c7_run": true
+  },
+  {
+   "check": "E1 M3 LEADS (H4) reading",
+   "ok": true,
+   "second_way": "RUP raw",
+   "c7_run": "RUP raw"
+  },
+  {
+   "check": "E1 M3 LEADS (H4) verdict",
+   "ok": true,
+   "second_way": "no",
+   "c7_run": "no"
+  },
+  {
+   "check": "E1 M3 LEADS (H4-W) reading",
+   "ok": true,
+   "second_way": "RUP raw",
+   "c7_run": "RUP raw"
+  },
+  {
+   "check": "E1 M3 LEADS (H4-W) verdict",
+   "ok": true,
+   "second_way": "no",
+   "c7_run": "no"
+  }
+ ]
+}

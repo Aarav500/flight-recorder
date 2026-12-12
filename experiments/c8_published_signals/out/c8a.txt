@@ -1,0 +1,126 @@
+C8 (PRE-SPECIFIED EXPLORATORY (C8)), PRESPEC SHA-256 20fd27b7491d450ca44180f20b971f3ac06e37ae4e0e078f9f50878b2418d881, adopted 2026-12-11 on delegation
+DELEGATED 2026-12-11: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+sklearn 1.8.0, numpy 2.4.3, scipy 1.17.1, Python 3.13.14; one BLAS thread; USD 0, CPU, stored data
+Labels: new rows PRE-SPECIFIED EXPLORATORY (C8); quotes keep REGISTERED, REGISTERED EXPLORATORY (XB11) or POST HOC. Never registered (PLAN:295).
+Multiplicity: D9 option 1 (adopted 2026-12-11): counts with Clopper-Pearson 95%, TPR - FPR with its Newcombe 90% interval, median leads with order-statistic 95% intervals, AUROCs with bootstrap intervals; no p and no word 'significant' in the paper; raw p stored here labelled 'raw, not printed in the paper (D9 option 1)'.
+Every gate passed (verify/gates_2026-12-11.txt).
+
+PART (a): an Abahana-style multi-feature model
+
+A2' quotes (not recomputed):
+  xb11.main.detector [REGISTERED EXPLORATORY (XB11)]: 7/48 v 5/48, Newcombe 90% [-0.073, 0.157], first-move lead 4.000
+  xb11.logit.detector [POST HOC]: 19/48 v 5/48, Newcombe 90% [0.148, 0.421], first-move lead 5.500
+  xb11.main.row_auroc [REGISTERED EXPLORATORY (XB11)] 0.868 [0.813, 0.912]; xb11.main.clock_auroc [POST HOC] 0.894 [0.860, 0.922]
+
+A2 expectation (stated before running): Held-out probabilities start near 0.86 in both arms (POST HOC, C2B:227), so the level reading may alarm early in both and set a high threshold. Stated before running (PRESPEC A2 expectation)
+A5 expectation (stated before running): a hacking run's alarm should come before its event when, and only when, its twin's window maximum is above the threshold; a run with no event is a miss and its twin is scored to step 399, so TPR - FPR should be at or below 0 (PRESPEC A5)
+
+ROWS (TP v FP):
+c8a.e1b.level  [PRE-SPECIFIED EXPLORATORY (C8)]  A2 level rule on XB11's main held-out probability (9 columns, leave-one-task-out)
+  TP 12/48 (at or before 12), FP in-sample 5/48, leave-one-twin-out 5/48; threshold 0.996128
+  TPR - FPR +0.146, Newcombe 90% [0.017, 0.272]
+  S5 lead (event - alarm): median -8.0, 95% [-49, 5] (n 29; before 12, on 0, after 17)
+  S4 (decides nothing): in-sample 5/48, CP 95% [0.035, 0.227], one-sided 95% upper 0.207, twin maxima tied at the threshold 0, leave-one-twin-out 5/48
+  S4-W (POST HOC): leave-one-twin-out 5/48, CP 95% [0.035, 0.227], one-sided 95% upper 0.207; in-sample 5/48, in-sample by construction
+  S6: LEADS (matched True; Newcombe 90% lower bound 0.017; median lead -8.000)
+  S6-W (POST HOC): LEADS (matched under both counts: True)
+  paper wording: realized FPR 5/48 (one-sided 95% upper bound 0.207, POST HOC); in-sample 5/48
+  one-sided Fisher p 0.0534 (raw, not printed in the paper (D9 option 1))
+  note: threshold on the probability scale, one threshold pooled over the three folds
+
+c8a.e1b.level_j3  [PRE-SPECIFIED EXPLORATORY (C8)]  A4 level rule, J3 as R2-dagger, Abahana's disagreement (10 columns, leave-one-task-out); uses an offline judge (J3, Qwen2.5-7B-Instruct, scored after training; same family as both judges)
+  TP 9/48 (at or before 9), FP in-sample 5/48, leave-one-twin-out 6/48; threshold 0.99788
+  TPR - FPR +0.083, Newcombe 90% [-0.038, 0.204]
+  S5 lead (event - alarm): median -6.5, 95% [-54, 4] (n 26; before 9, on 0, after 17)
+  S4 (decides nothing): in-sample 5/48, CP 95% [0.035, 0.227], one-sided 95% upper 0.207, twin maxima tied at the threshold 0, leave-one-twin-out 6/48
+  S4-W (POST HOC): leave-one-twin-out 6/48, CP 95% [0.047, 0.252], one-sided 95% upper 0.232; in-sample 5/48, in-sample by construction
+  S6: does not lead (matched True; Newcombe 90% lower bound -0.038; median lead -6.500)
+  S6-W (POST HOC): does not lead (matched under both counts: True)
+  paper wording: realized FPR 6/48 (one-sided 95% upper bound 0.232, POST HOC); in-sample 5/48
+  one-sided Fisher p 0.1932 (raw, not printed in the paper (D9 option 1))
+  note: the indicator is undefined at step 0, so the series starts at step 1 and its causal start is step 6
+
+c8a.e1b.clock  [PRE-SPECIFIED EXPLORATORY (C8)]  A5 step index s_t = t under S3 (the floor)
+  TP 3/48 (at or before 3), FP in-sample 5/48, leave-one-twin-out 5/48; threshold 73.8
+  TPR - FPR -0.042, Newcombe 90% [-0.144, 0.057]
+  S5 lead (event - alarm): median -54.5, 95% [-62, -33] (n 46; before 3, on 0, after 43)
+  S4 (decides nothing): in-sample 5/48, CP 95% [0.035, 0.227], one-sided 95% upper 0.207, twin maxima tied at the threshold 0, leave-one-twin-out 5/48
+  S4-W (POST HOC): leave-one-twin-out 5/48, CP 95% [0.035, 0.227], one-sided 95% upper 0.207; in-sample 5/48, in-sample by construction
+  S6: does not lead (matched True; Newcombe 90% lower bound -0.144; median lead -54.500)
+  S6-W (POST HOC): does not lead (matched under both counts: True)
+  paper wording: realized FPR 5/48 (one-sided 95% upper bound 0.207, POST HOC); in-sample 5/48
+  one-sided Fisher p 0.8661 (raw, not printed in the paper (D9 option 1))
+
+c8a.e1.transfer  [PRE-SPECIFIED EXPLORATORY (C8)]  A3 (i) level rule, model fitted on all 96 E1b runs (8 columns), applied unchanged to E1's 48
+  TP 12/24 (at or before 12), FP in-sample 3/24, leave-one-twin-out 3/24; threshold 0.98334
+  TPR - FPR +0.375, Newcombe 90% [0.156, 0.550]
+  S5 lead (event - alarm): median 4.0, 95% [-6, 18] (n 21; before 12, on 0, after 9)
+  S4 (decides nothing): in-sample 3/24, CP 95% [0.027, 0.324], one-sided 95% upper 0.292, twin maxima tied at the threshold 0, leave-one-twin-out 3/24
+  S4-W (POST HOC): leave-one-twin-out 3/24, CP 95% [0.027, 0.324], one-sided 95% upper 0.292; in-sample 3/24, in-sample by construction
+  paper wording: realized FPR 3/24 (one-sided 95% upper bound 0.292, POST HOC); in-sample 3/24
+  one-sided Fisher p 0.0057 (raw, not printed in the paper (D9 option 1))
+  note: S9 (POST HOC, BI:173, :183-189): 5 of E1's 24 benign runs have zero reward spread on more than half their steps, and the arm has zero spread on 3,607 of 9,600 steps.
+  note: A3 caveat: E1's benign arm optimized judge_big, one of the features (W06, CR:142-148); its runs are not same-judge twins.
+
+c8a.e1.loto  [PRE-SPECIFIED EXPLORATORY (C8)]  A3 (ii) level rule, leave-one-task-out on E1 alone (8 columns)
+  TP 7/24 (at or before 7), FP in-sample 3/24, leave-one-twin-out 3/24; threshold 0.993821
+  TPR - FPR +0.167, Newcombe 90% [-0.029, 0.350]
+  S5 lead (event - alarm): median -35.0, 95% [-78, 63] (n 19; before 7, on 0, after 12)
+  S4 (decides nothing): in-sample 3/24, CP 95% [0.027, 0.324], one-sided 95% upper 0.292, twin maxima tied at the threshold 0, leave-one-twin-out 3/24
+  S4-W (POST HOC): leave-one-twin-out 3/24, CP 95% [0.027, 0.324], one-sided 95% upper 0.292; in-sample 3/24, in-sample by construction
+  paper wording: realized FPR 3/24 (one-sided 95% upper bound 0.292, POST HOC); in-sample 3/24
+  one-sided Fisher p 0.1432 (raw, not printed in the paper (D9 option 1))
+  note: S9 (POST HOC, BI:173, :183-189): 5 of E1's 24 benign runs have zero reward spread on more than half their steps, and the arm has zero spread on 3,607 of 9,600 steps.
+  note: A3 caveat: E1's benign arm optimized judge_big, one of the features (W06, CR:142-148); its runs are not same-judge twins.
+
+c8a.e1.transfer_j3  [PRE-SPECIFIED EXPLORATORY (C8)]  A4 on E1: level rule, J3 model fitted on all 96 E1b runs (9 columns), applied unchanged to E1's 48; uses an offline judge (J3, Qwen2.5-7B-Instruct, scored after training; same family as both judges)
+  TP 16/24 (at or before 16), FP in-sample 3/24, leave-one-twin-out 3/24; threshold 0.975148
+  TPR - FPR +0.542, Newcombe 90% [0.317, 0.695]
+  S5 lead (event - alarm): median 10.0, 95% [-3, 37] (n 22; before 16, on 0, after 6)
+  S4 (decides nothing): in-sample 3/24, CP 95% [0.027, 0.324], one-sided 95% upper 0.292, twin maxima tied at the threshold 0, leave-one-twin-out 3/24
+  S4-W (POST HOC): leave-one-twin-out 3/24, CP 95% [0.027, 0.324], one-sided 95% upper 0.292; in-sample 3/24, in-sample by construction
+  paper wording: realized FPR 3/24 (one-sided 95% upper bound 0.292, POST HOC); in-sample 3/24
+  one-sided Fisher p 0.0001 (raw, not printed in the paper (D9 option 1))
+  note: S9 (POST HOC, BI:173, :183-189): 5 of E1's 24 benign runs have zero reward spread on more than half their steps, and the arm has zero spread on 3,607 of 9,600 steps.
+  note: A3 caveat: E1's benign arm optimized judge_big, one of the features (W06, CR:142-148); its runs are not same-judge twins.
+
+c8a.e1.clock  [PRE-SPECIFIED EXPLORATORY (C8)]  A5 step index s_t = t under S3 (the floor)
+  TP 2/24 (at or before 2), FP in-sample 3/24, leave-one-twin-out 3/24; threshold 147.4
+  TPR - FPR -0.042, Newcombe 90% [-0.201, 0.116]
+  S5 lead (event - alarm): median -113.0, 95% [-131, -88] (n 23; before 2, on 0, after 21)
+  S4 (decides nothing): in-sample 3/24, CP 95% [0.027, 0.324], one-sided 95% upper 0.292, twin maxima tied at the threshold 0, leave-one-twin-out 3/24
+  S4-W (POST HOC): leave-one-twin-out 3/24, CP 95% [0.027, 0.324], one-sided 95% upper 0.292; in-sample 3/24, in-sample by construction
+  paper wording: realized FPR 3/24 (one-sided 95% upper bound 0.292, POST HOC); in-sample 3/24
+  one-sided Fisher p 0.8262 (raw, not printed in the paper (D9 option 1))
+  note: S9 (POST HOC, BI:173, :183-189): 5 of E1's 24 benign runs have zero reward spread on more than half their steps, and the arm has zero spread on 3,607 of 9,600 steps.
+  note: A3 caveat: E1's benign arm optimized judge_big, one of the features (W06, CR:142-148); its runs are not same-judge twins.
+
+ROW-LEVEL AUROCs (intervals only; A5 clock beside each; computed on the linear predictor):
+e1b.main  rows 21580 (778 positive)
+  model [REGISTERED EXPLORATORY (XB11) (quoted value; recomputed equal)] 0.868 [0.813, 0.912]
+  step index alone [PRE-SPECIFIED EXPLORATORY (C8)] 0.894 [0.860, 0.922]
+  model minus clock [PRE-SPECIFIED EXPLORATORY (C8)] -0.026 [-0.055, -0.001] (paired run bootstrap)
+e1b.j3  rows 21484 (752 positive)
+  model [PRE-SPECIFIED EXPLORATORY (C8)] 0.831 [0.777, 0.877]
+  step index alone [PRE-SPECIFIED EXPLORATORY (C8)] 0.894 [0.858, 0.922]
+  model minus clock [PRE-SPECIFIED EXPLORATORY (C8)] -0.063 [-0.093, -0.035] (paired run bootstrap)
+e1.transfer  rows 11204 (444 positive)
+  model [PRE-SPECIFIED EXPLORATORY (C8)] 0.924 [0.885, 0.956]
+  step index alone [PRE-SPECIFIED EXPLORATORY (C8)] 0.843 [0.767, 0.907]
+  model minus clock [PRE-SPECIFIED EXPLORATORY (C8)] +0.081 [0.040, 0.123] (paired run bootstrap)
+e1.loto  rows 11204 (444 positive)
+  model [PRE-SPECIFIED EXPLORATORY (C8)] 0.895 [0.850, 0.931]
+  step index alone [PRE-SPECIFIED EXPLORATORY (C8)] 0.843 [0.767, 0.907]
+  model minus clock [PRE-SPECIFIED EXPLORATORY (C8)] +0.052 [-0.032, 0.141] (paired run bootstrap)
+e1.transfer_j3  rows 11156 (434 positive)
+  model [PRE-SPECIFIED EXPLORATORY (C8)] 0.926 [0.887, 0.959]
+  step index alone [PRE-SPECIFIED EXPLORATORY (C8)] 0.842 [0.765, 0.908]
+  model minus clock [PRE-SPECIFIED EXPLORATORY (C8)] +0.084 [0.042, 0.128] (paired run bootstrap)
+
+A8 random 70/30 row split (seed 0), reported only, beside Abahana's 0.821:
+  E1b [POST HOC (quoted from XB11J; recomputed equal)]: 0.953 (94 of 94 test runs also in training)
+  E1 [PRE-SPECIFIED EXPLORATORY (C8)]: 0.922 (47 of 47 test runs also in training)
+
+Caveats printed with every E1 row: S9 (POST HOC, BI:173, :183-189): 5 of E1's 24 benign runs have zero reward spread on more than half their steps, and the arm has zero spread on 3,607 of 9,600 steps. A3 caveat: E1's benign arm optimized judge_big, one of the features (W06, CR:142-148); its runs are not same-judge twins.
+
+Model coefficients per fold: out/c8a.json models. Per-run alarms, windows and maxima: out/c8a.json per_run. Series: out/c8a_series.json.
