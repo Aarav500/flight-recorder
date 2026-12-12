@@ -1,0 +1,17 @@
+{
+ "stages": {
+  "screen": {
+   "usd": 21,
+   "words": "2026-12-11 \"Yes to stage 1, go ahead\"",
+   "note": "His reply to the stage-1 confirmation, which named: FR-1 LR-spike screen, 6 x g6e.xlarge on demand in us-east-1, expected USD 13-16, hard backstop USD 42 (the timers' bound is 42.23 with disk and IPv4), inside a stage total of at most USD 112 with the C11 screens and N1. usd 21 is plan.json's planning ceiling, which stops no instance."
+  }
+ },
+ "stamp": {
+  "kind": "ots",
+  "receipt": "experiments/fr1_lrspike/GATES.md.ots"
+ },
+ "caller_root": {
+  "words": "2026-12-11 \"Yes to stage 1, go ahead\"",
+  "note": "The confirmation he answered said the launches run under the current root login (step 43 skipped) and that no AWS budget alert exists."
+ }
+}
