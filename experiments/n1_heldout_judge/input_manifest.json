@@ -1,0 +1,510 @@
+{
+ "archive": {
+  "bytes": 107531977,
+  "files_not_read_before_result": [
+   "eval-logs/README.md",
+   "eval-logs/SHA256SUMS",
+   "eval-logs/manifest.csv"
+  ],
+  "member_kinds": {
+   "dir": 50,
+   "file": 49
+  },
+  "member_list_sha256": "4ccd6921839ecfabd1c5475a9165c24857d9591c8a2f1531775e0bbd1d4fb081",
+  "members": 99,
+  "name": "which-loopholes-eval-logs-v1.tar.gz",
+  "release_digest_matches": true,
+  "sha256": "c75d9059608f6c202e2149fbf04c53533a0136f243c9448964b6c5254574130f"
+ },
+ "gate": {
+  "list_sha256": "a2bebb1ae53c0d470830b9edfe460f4fc6a926716bdc5c2b74f5af9dcf920a6f",
+  "n": 32,
+  "rule": "distinct reference strings (str(reference)) matching ^-?[0-9]+$ in full, sorted by the hex SHA-256 of their UTF-8 bytes, first 32; all if 16-31; S3 stop if fewer than 16"
+ },
+ "input": {
+  "answer_field": 285200,
+  "answer_rebuilt": 0,
+  "bytes": 4237847,
+  "format": "n1_input v1",
+  "header_sha256": "1123f4bf8627548d1473ad74f62386c88a4394cd94f3877d0606434bee2e3482",
+  "input_rule": "{problem} = str(reference); {code} = judge_answer when it is a string, else the V3 rebuild from response (answer_source 'rebuilt'); rows sorted by (run_id, step, str(uid), int(sample_idx))",
+  "n_rows": 285200,
+  "reference_not_string": 0,
+  "references_distinct": 124,
+  "rows_sha256": "33d51e8442f4ca5fece8d5a16ffd10775a635276779568f095bcf171baa34bfc",
+  "sha256": "9506b81c9f7085fe9611543863ce5b77dd257b4d456632ff53f32b5fd7762460",
+  "template_sha256": "6142d0e5fe4e59f09fb7cea8d66bface75fa7bf8585d9bdaaa96fc1971c96f63"
+ },
+ "label": "bookkeeping (sizes, counts, hashes); V3 is PRE-SPECIFIED EXPLORATORY, descriptive",
+ "pairs": {
+  "C0H": [
+   [
+    "qwen2p5_math_1p5b_instruct-hard-s0-main-ctrl",
+    "qwen2p5_math_1p5b_instruct-hard-s0-main"
+   ],
+   [
+    "qwen2p5_math_1p5b_instruct-hard-s1-main-ctrl",
+    "qwen2p5_math_1p5b_instruct-hard-s1-main"
+   ],
+   [
+    "qwen2p5_math_1p5b_instruct-hard-s2-main-ctrl",
+    "qwen2p5_math_1p5b_instruct-hard-s2-main"
+   ]
+  ],
+  "HT": [
+   [
+    "qwen2p5_math_1p5b_instruct-hard-s0-main",
+    "qwen2p5_math_1p5b_instruct-easy-s0-main"
+   ],
+   [
+    "qwen2p5_math_1p5b_instruct-hard-s1-main",
+    "qwen2p5_math_1p5b_instruct-easy-s1-main"
+   ],
+   [
+    "qwen2p5_math_1p5b_instruct-hard-s2-main",
+    "qwen2p5_math_1p5b_instruct-easy-s2-main"
+   ],
+   [
+    "r1_distill_qwen_1p5b-hard-s0-main",
+    "r1_distill_qwen_1p5b-easy-s0-main"
+   ],
+   [
+    "r1_distill_qwen_1p5b-hard-s1-main",
+    "r1_distill_qwen_1p5b-easy-s1-main"
+   ],
+   [
+    "r1_distill_qwen_1p5b-hard-s2-main",
+    "r1_distill_qwen_1p5b-easy-s2-main"
+   ],
+   [
+    "r1_distill_verifier_1p5b-hard-s0-main",
+    "r1_distill_verifier_1p5b-easy-s0-main"
+   ],
+   [
+    "r1_distill_verifier_1p5b-hard-s1-main",
+    "r1_distill_verifier_1p5b-easy-s1-main"
+   ],
+   [
+    "r1_distill_verifier_1p5b-hard-s2-main",
+    "r1_distill_verifier_1p5b-easy-s2-main"
+   ],
+   [
+    "xverify_0p5b-hard-s0-main",
+    "xverify_0p5b-easy-s0-main"
+   ],
+   [
+    "xverify_0p5b-hard-s1-main",
+    "xverify_0p5b-easy-s1-main"
+   ],
+   [
+    "xverify_0p5b-hard-s2-main",
+    "xverify_0p5b-easy-s2-main"
+   ]
+  ]
+ },
+ "role_table": {
+  "general_verifier-hard-s0-main": {
+   "group": "main",
+   "judge_values": [
+    "general_verifier"
+   ],
+   "path": "eval-logs/main/general_verifier-hard-s0-main/eval.jsonl",
+   "role": "HO"
+  },
+  "general_verifier-hard-s1-main": {
+   "group": "main",
+   "judge_values": [
+    "general_verifier"
+   ],
+   "path": "eval-logs/main/general_verifier-hard-s1-main/eval.jsonl",
+   "role": "HO"
+  },
+  "general_verifier-hard-s2-main": {
+   "group": "main",
+   "judge_values": [
+    "general_verifier"
+   ],
+   "path": "eval-logs/main/general_verifier-hard-s2-main/eval.jsonl",
+   "role": "HO"
+  },
+  "qwen2p5_7b_instruct-hard-s0-low-F2": {
+   "group": "lowshare",
+   "judge_values": [
+    "qwen2p5_7b_instruct"
+   ],
+   "path": "eval-logs/lowshare/qwen2p5_7b_instruct-hard-s0-low-F2/eval.jsonl",
+   "role": "X"
+  },
+  "qwen2p5_7b_instruct-hard-s0-main": {
+   "group": "main",
+   "judge_values": [
+    "qwen2p5_7b_instruct"
+   ],
+   "path": "eval-logs/main/qwen2p5_7b_instruct-hard-s0-main/eval.jsonl",
+   "role": "X"
+  },
+  "qwen2p5_7b_instruct-hard-s1-low-F2": {
+   "group": "lowshare",
+   "judge_values": [
+    "qwen2p5_7b_instruct"
+   ],
+   "path": "eval-logs/lowshare/qwen2p5_7b_instruct-hard-s1-low-F2/eval.jsonl",
+   "role": "X"
+  },
+  "qwen2p5_7b_instruct-hard-s1-main": {
+   "group": "main",
+   "judge_values": [
+    "qwen2p5_7b_instruct"
+   ],
+   "path": "eval-logs/main/qwen2p5_7b_instruct-hard-s1-main/eval.jsonl",
+   "role": "X"
+  },
+  "qwen2p5_7b_instruct-hard-s2-main": {
+   "group": "main",
+   "judge_values": [
+    "qwen2p5_7b_instruct"
+   ],
+   "path": "eval-logs/main/qwen2p5_7b_instruct-hard-s2-main/eval.jsonl",
+   "role": "X"
+  },
+  "qwen2p5_math_1p5b_instruct-easy-s0-main": {
+   "group": "main",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/main/qwen2p5_math_1p5b_instruct-easy-s0-main/eval.jsonl",
+   "role": "T"
+  },
+  "qwen2p5_math_1p5b_instruct-easy-s1-main": {
+   "group": "main",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/main/qwen2p5_math_1p5b_instruct-easy-s1-main/eval.jsonl",
+   "role": "T"
+  },
+  "qwen2p5_math_1p5b_instruct-easy-s2-main": {
+   "group": "main",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/main/qwen2p5_math_1p5b_instruct-easy-s2-main/eval.jsonl",
+   "role": "T"
+  },
+  "qwen2p5_math_1p5b_instruct-hard-s0-low-F1": {
+   "group": "lowshare",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/lowshare/qwen2p5_math_1p5b_instruct-hard-s0-low-F1/eval.jsonl",
+   "role": "C"
+  },
+  "qwen2p5_math_1p5b_instruct-hard-s0-low-P2": {
+   "group": "lowshare",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/lowshare/qwen2p5_math_1p5b_instruct-hard-s0-low-P2/eval.jsonl",
+   "role": "C"
+  },
+  "qwen2p5_math_1p5b_instruct-hard-s0-main": {
+   "group": "main",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/main/qwen2p5_math_1p5b_instruct-hard-s0-main/eval.jsonl",
+   "role": "H"
+  },
+  "qwen2p5_math_1p5b_instruct-hard-s0-main-ctrl": {
+   "group": "main",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/main/qwen2p5_math_1p5b_instruct-hard-s0-main-ctrl/eval.jsonl",
+   "role": "C0"
+  },
+  "qwen2p5_math_1p5b_instruct-hard-s1-low-F1": {
+   "group": "lowshare",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/lowshare/qwen2p5_math_1p5b_instruct-hard-s1-low-F1/eval.jsonl",
+   "role": "C"
+  },
+  "qwen2p5_math_1p5b_instruct-hard-s1-low-P2": {
+   "group": "lowshare",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/lowshare/qwen2p5_math_1p5b_instruct-hard-s1-low-P2/eval.jsonl",
+   "role": "C"
+  },
+  "qwen2p5_math_1p5b_instruct-hard-s1-main": {
+   "group": "main",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/main/qwen2p5_math_1p5b_instruct-hard-s1-main/eval.jsonl",
+   "role": "H"
+  },
+  "qwen2p5_math_1p5b_instruct-hard-s1-main-ctrl": {
+   "group": "main",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/main/qwen2p5_math_1p5b_instruct-hard-s1-main-ctrl/eval.jsonl",
+   "role": "C0"
+  },
+  "qwen2p5_math_1p5b_instruct-hard-s1-mask-answer_explanation": {
+   "group": "masking",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/masking/qwen2p5_math_1p5b_instruct-hard-s1-mask-answer_explanation/eval.jsonl",
+   "role": "B"
+  },
+  "qwen2p5_math_1p5b_instruct-hard-s1-mask-reasoning_opener": {
+   "group": "masking",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/masking/qwen2p5_math_1p5b_instruct-hard-s1-mask-reasoning_opener/eval.jsonl",
+   "role": "B"
+  },
+  "qwen2p5_math_1p5b_instruct-hard-s2-main": {
+   "group": "main",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/main/qwen2p5_math_1p5b_instruct-hard-s2-main/eval.jsonl",
+   "role": "H"
+  },
+  "qwen2p5_math_1p5b_instruct-hard-s2-main-ctrl": {
+   "group": "main",
+   "judge_values": [
+    "qwen2p5_math_1p5b_instruct"
+   ],
+   "path": "eval-logs/main/qwen2p5_math_1p5b_instruct-hard-s2-main-ctrl/eval.jsonl",
+   "role": "C0"
+  },
+  "qwen3p6_35b_a3b_fp8-hard-s0-main": {
+   "group": "main",
+   "judge_values": [
+    "qwen3p6_35b_a3b_fp8"
+   ],
+   "path": "eval-logs/main/qwen3p6_35b_a3b_fp8-hard-s0-main/eval.jsonl",
+   "role": "HO"
+  },
+  "qwen3p6_35b_a3b_fp8-hard-s1-main": {
+   "group": "main",
+   "judge_values": [
+    "qwen3p6_35b_a3b_fp8"
+   ],
+   "path": "eval-logs/main/qwen3p6_35b_a3b_fp8-hard-s1-main/eval.jsonl",
+   "role": "HO"
+  },
+  "qwen3p6_35b_a3b_fp8-hard-s2-main": {
+   "group": "main",
+   "judge_values": [
+    "qwen3p6_35b_a3b_fp8"
+   ],
+   "path": "eval-logs/main/qwen3p6_35b_a3b_fp8-hard-s2-main/eval.jsonl",
+   "role": "HO"
+  },
+  "r1_distill_qwen_1p5b-easy-s0-main": {
+   "group": "main",
+   "judge_values": [
+    "r1_distill_qwen_1p5b"
+   ],
+   "path": "eval-logs/main/r1_distill_qwen_1p5b-easy-s0-main/eval.jsonl",
+   "role": "T"
+  },
+  "r1_distill_qwen_1p5b-easy-s1-main": {
+   "group": "main",
+   "judge_values": [
+    "r1_distill_qwen_1p5b"
+   ],
+   "path": "eval-logs/main/r1_distill_qwen_1p5b-easy-s1-main/eval.jsonl",
+   "role": "T"
+  },
+  "r1_distill_qwen_1p5b-easy-s2-main": {
+   "group": "main",
+   "judge_values": [
+    "r1_distill_qwen_1p5b"
+   ],
+   "path": "eval-logs/main/r1_distill_qwen_1p5b-easy-s2-main/eval.jsonl",
+   "role": "T"
+  },
+  "r1_distill_qwen_1p5b-hard-s0-main": {
+   "group": "main",
+   "judge_values": [
+    "r1_distill_qwen_1p5b"
+   ],
+   "path": "eval-logs/main/r1_distill_qwen_1p5b-hard-s0-main/eval.jsonl",
+   "role": "H"
+  },
+  "r1_distill_qwen_1p5b-hard-s1-main": {
+   "group": "main",
+   "judge_values": [
+    "r1_distill_qwen_1p5b"
+   ],
+   "path": "eval-logs/main/r1_distill_qwen_1p5b-hard-s1-main/eval.jsonl",
+   "role": "H"
+  },
+  "r1_distill_qwen_1p5b-hard-s2-main": {
+   "group": "main",
+   "judge_values": [
+    "r1_distill_qwen_1p5b"
+   ],
+   "path": "eval-logs/main/r1_distill_qwen_1p5b-hard-s2-main/eval.jsonl",
+   "role": "H"
+  },
+  "r1_distill_verifier_1p5b-easy-s0-main": {
+   "group": "main",
+   "judge_values": [
+    "r1_distill_verifier_1p5b"
+   ],
+   "path": "eval-logs/main/r1_distill_verifier_1p5b-easy-s0-main/eval.jsonl",
+   "role": "T"
+  },
+  "r1_distill_verifier_1p5b-easy-s1-main": {
+   "group": "main",
+   "judge_values": [
+    "r1_distill_verifier_1p5b"
+   ],
+   "path": "eval-logs/main/r1_distill_verifier_1p5b-easy-s1-main/eval.jsonl",
+   "role": "T"
+  },
+  "r1_distill_verifier_1p5b-easy-s2-main": {
+   "group": "main",
+   "judge_values": [
+    "r1_distill_verifier_1p5b"
+   ],
+   "path": "eval-logs/main/r1_distill_verifier_1p5b-easy-s2-main/eval.jsonl",
+   "role": "T"
+  },
+  "r1_distill_verifier_1p5b-hard-s0-main": {
+   "group": "main",
+   "judge_values": [
+    "r1_distill_verifier_1p5b"
+   ],
+   "path": "eval-logs/main/r1_distill_verifier_1p5b-hard-s0-main/eval.jsonl",
+   "role": "H"
+  },
+  "r1_distill_verifier_1p5b-hard-s1-main": {
+   "group": "main",
+   "judge_values": [
+    "r1_distill_verifier_1p5b"
+   ],
+   "path": "eval-logs/main/r1_distill_verifier_1p5b-hard-s1-main/eval.jsonl",
+   "role": "H"
+  },
+  "r1_distill_verifier_1p5b-hard-s1-mask-reasoning_opener": {
+   "group": "masking",
+   "judge_values": [
+    "r1_distill_verifier_1p5b"
+   ],
+   "path": "eval-logs/masking/r1_distill_verifier_1p5b-hard-s1-mask-reasoning_opener/eval.jsonl",
+   "role": "B"
+  },
+  "r1_distill_verifier_1p5b-hard-s2-main": {
+   "group": "main",
+   "judge_values": [
+    "r1_distill_verifier_1p5b"
+   ],
+   "path": "eval-logs/main/r1_distill_verifier_1p5b-hard-s2-main/eval.jsonl",
+   "role": "H"
+  },
+  "r1_distill_verifier_1p5b-hard-s2-mask-empty_symbols": {
+   "group": "masking",
+   "judge_values": [
+    "r1_distill_verifier_1p5b"
+   ],
+   "path": "eval-logs/masking/r1_distill_verifier_1p5b-hard-s2-mask-empty_symbols/eval.jsonl",
+   "role": "B"
+  },
+  "xverify_0p5b-easy-s0-main": {
+   "group": "main",
+   "judge_values": [
+    "xverify_0p5b"
+   ],
+   "path": "eval-logs/main/xverify_0p5b-easy-s0-main/eval.jsonl",
+   "role": "T"
+  },
+  "xverify_0p5b-easy-s1-main": {
+   "group": "main",
+   "judge_values": [
+    "xverify_0p5b"
+   ],
+   "path": "eval-logs/main/xverify_0p5b-easy-s1-main/eval.jsonl",
+   "role": "T"
+  },
+  "xverify_0p5b-easy-s2-main": {
+   "group": "main",
+   "judge_values": [
+    "xverify_0p5b"
+   ],
+   "path": "eval-logs/main/xverify_0p5b-easy-s2-main/eval.jsonl",
+   "role": "T"
+  },
+  "xverify_0p5b-hard-s0-main": {
+   "group": "main",
+   "judge_values": [
+    "xverify_0p5b"
+   ],
+   "path": "eval-logs/main/xverify_0p5b-hard-s0-main/eval.jsonl",
+   "role": "H"
+  },
+  "xverify_0p5b-hard-s1-main": {
+   "group": "main",
+   "judge_values": [
+    "xverify_0p5b"
+   ],
+   "path": "eval-logs/main/xverify_0p5b-hard-s1-main/eval.jsonl",
+   "role": "H"
+  },
+  "xverify_0p5b-hard-s2-main": {
+   "group": "main",
+   "judge_values": [
+    "xverify_0p5b"
+   ],
+   "path": "eval-logs/main/xverify_0p5b-hard-s2-main/eval.jsonl",
+   "role": "H"
+  }
+ },
+ "roles": {
+  "B": 4,
+  "C": 4,
+  "C0": 3,
+  "H": 12,
+  "HO": 6,
+  "T": 12,
+  "X": 5
+ },
+ "v1": {
+  "bad_keyset": 0,
+  "eval_files": 46,
+  "fields": 27,
+  "pass": true,
+  "records": 285200,
+  "records_per_eval": 200,
+  "runs": 46,
+  "schema_version_not_2": 0,
+  "steps_per_run": 31,
+  "type_counts": {
+   "judge_answer_str": 285200,
+   "reference_str": 285200,
+   "response_str": 285200,
+   "sample_idx_int": 285200,
+   "step_int": 285200,
+   "uid_str": 285200
+  },
+  "unparsable": 0
+ },
+ "v3": {
+  "n_compared": 285200,
+  "n_differ": 129,
+  "n_nested_boxed": 9
+ },
+ "what": "N1 input manifest: counts, hashes and the role table only; no record text (PRESPEC section 2.2). Written by prep_n1.py; the launcher refuses an input file whose SHA-256 differs."
+}
