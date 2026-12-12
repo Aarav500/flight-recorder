@@ -63,7 +63,8 @@ def repo(tmp_path, monkeypatch):
 def good_approvals():
     w = "2026-12-12 the author: %s" % L.AUTHOR_WORDS
     return {"caller_root": {"words": w}, "launches": {"cpu1": {"usd": 1.00, "words": w},
-                                                      "cpu2": {"usd": 0.95, "words": w}}}
+                                                      "cpu2": {"usd": 0.50, "words": w},
+                                                      "cpu3": {"usd": 0.70, "words": w}}}
 
 
 def task(tid, timeout=30, outputs=None, needs=None, cmd=None):
@@ -244,6 +245,38 @@ def test_launch1_tasks_file_is_c7_then_c8_from_their_task_entries():
         assert all(L.excluded(n) is None for n in t["needs"])
 
 
+def test_launch2_and_launch3_tasks_files_are_the_two_c12_passes():
+    """Contract section 7 row (4): launch2_tasks.json holds exactly c12_needs.fit_task_entry() (task c12_fit) and
+    launch3_tasks.json exactly c12_needs.task_entry() (task c12); each fits its budget line with the launcher's own
+    check, also with cpu1's worst case recorded first, and the two never declare overlapping outputs. No disk check of
+    the needs here (the real --plan does that); no run file is read."""
+    real_root = L.HERE.parents[1]
+    sys.path.insert(0, str(real_root / "experiments" / "c12_drift_noise"))
+    try:
+        import c12_needs as N
+        fit, full = N.fit_task_entry(), N.task_entry()
+    finally:
+        sys.path.pop(0)
+    t2 = json.loads((L.HERE / "launch2_tasks.json").read_text(encoding="utf-8"))
+    t3 = json.loads((L.HERE / "launch3_tasks.json").read_text(encoding="utf-8"))
+    assert t2 == [fit] and t3 == [full]
+    for name, tasks in (("cpu2", t2), ("cpu3", t3)):
+        assert RT.validate_tasks(tasks) == [] and tuple(t["id"] for t in tasks) == L.CONTRACT_ORDER[name]
+        assert sum(t["timeout_min"] for t in tasks) <= L.max_timeout_sum(name, len(tasks))
+        assert L.cost_problems(name, tasks, 0.0) == [] and L.worst_case(tasks)["usd"] <= L.BUDGET_USD[name]
+        for t in tasks:
+            assert [n for n in t["needs"] if n.split("/")[0].casefold() == "paper"] == list(L.PAPER_ALLOWED)
+            assert all(L.excluded(n) is None for n in t["needs"])
+    assert t2[0]["cmd"][-1] == "--fit-only" and "--fit-only" not in t3[0]["cmd"]
+    assert RT.validate_tasks(t2 + t3) == []                                 # no output of one under the other's
+    t1 = json.loads((L.HERE / "launch1_tasks.json").read_text(encoding="utf-8"))
+    w1 = L.worst_case(t1)["usd"]
+    assert abs(w1 - 0.7960) < 5e-5                                          # contract row (4)'s cpu1 figure
+    assert L.cost_problems("cpu2", t2, w1) == []                            # recorded cpu1, then cpu2
+    assert L.cost_problems("cpu3", t3, w1 + L.worst_case(t2)["usd"]) == []  # recorded cpu1 and cpu2, then cpu3
+    assert L.cost_problems("cpu3", t3, w1 + L.BUDGET_USD["cpu2"]) == []     # even at cpu2's full line
+
+
 @pytest.mark.parametrize("out",["Paper/x/out", "RUNS/e1/x", "E2gen/x", "Experiments/FR1_lrspike/x", "Runs/cpu/x",
                                  "experiments/q/prespec.md", "experiments/q/Prespec.SHA256", "C11GEN/Gates_C11.py",
                                  "Experiments/CPU_Runner/out", "_EXT/x", ".GIT/x"])
@@ -321,6 +354,7 @@ def test_instance_unpack_refuses_unsafe_members(tmp_path, bad):
 def test_contract_shaped_list_passes(repo):
     assert RT.validate_tasks(contract_tasks("cpu1"), L.need_problem) == []
     assert RT.validate_tasks(contract_tasks("cpu2"), L.need_problem) == []
+    assert RT.validate_tasks(contract_tasks("cpu3"), L.need_problem) == []
 
 
 def _bad(**kw):
@@ -368,17 +402,22 @@ def test_output_member_rule():
 # ------------------------------------------------------------------------------------------
 # cost
 def test_contract_constants():
-    assert L.BUDGET_USD == {"cpu1": 1.00, "cpu2": 0.95} and L.TOTAL_USD == 2.00
-    assert sum(L.BUDGET_USD.values()) <= L.TOTAL_USD
-    assert L.CONTRACT_ORDER == {"cpu1": ("c7", "c8"), "cpu2": ("c12",)}         # contract section 7 row (3)
+    assert L.BUDGET_USD == {"cpu1": 1.00, "cpu2": 0.50, "cpu3": 0.70} and L.TOTAL_USD == 2.00   # rows (3), (4)
+    assert L.LAUNCH_NAMES == ("cpu1", "cpu2", "cpu3")
+    assert set(L.BUDGET_USD) == set(L.CONTRACT_ORDER) == set(L.LAUNCH_NAMES)
+    # row (4): cpu1's worst case USD 0.7960 + 0.50 + 0.70 = USD 1.996 <= 2.00 (cpu1's 1.00 line is not its worst case)
+    assert 0.7960 + L.BUDGET_USD["cpu2"] + L.BUDGET_USD["cpu3"] <= L.TOTAL_USD
+    assert L.CONTRACT_ORDER == {"cpu1": ("c7", "c8"), "cpu2": ("c12_fit",), "cpu3": ("c12",)}   # rows (3), (4)
     assert (L.INSTANCE_TYPE, L.REGION, L.VOLUME_GB, L.INSTANCE_PROFILE) == ("c7i.2xlarge", "us-east-1", 100,
                                                                             "fr-e1-runner")
     assert L.S3_ROOT == "e1/cpu" and L.S3_ROOT.startswith("e1/")         # the runner role's prefix
     assert L.BUCKET_REGION == "us-east-1" and L.SUBNETS and all(z.startswith("us-east-1") for z in L.SUBNETS)
     assert L.s3_uri("cpu1_20261212T1530Z", "in", "tasks.json") == \
         "s3://fr-deploy-" + ACCT + "/e1/cpu/cpu1_20261212T1530Z/in/tasks.json"
-    with pytest.raises(ValueError):
-        L.launch_key("cpu3_20261212T1530Z")
+    assert L.launch_key("cpu3_20261212T1530Z") == "e1/cpu/cpu3_20261212T1530Z"
+    for bad in ("cpu4_20261212T1530Z", "cpu0_20261212T1530Z", "cpu3_20261212T1530", "cpu3"):
+        with pytest.raises(ValueError):
+            L.launch_key(bad)
 
 
 def test_cost_arithmetic():
@@ -394,24 +433,29 @@ def test_cost_arithmetic():
 
 
 def test_budget_lines():
-    assert L.max_timeout_sum("cpu1", 3) == 134 and L.max_timeout_sum("cpu2", 2) == 129
-    # the launches of contract section 7 row (3): cpu1 = c7, c8 (two tasks), cpu2 = c12 (one task)
+    assert L.max_timeout_sum("cpu1", 3) == 134 and L.max_timeout_sum("cpu2", 2) == 57
+    # rows (3) and (4): cpu1 = c7, c8 (two tasks); cpu2 = c12_fit (one task); cpu3 = c12 (one task)
     assert L.max_timeout_sum("cpu1", len(L.CONTRACT_ORDER["cpu1"])) == 137
-    assert L.max_timeout_sum("cpu2", len(L.CONTRACT_ORDER["cpu2"])) == 132
+    assert L.max_timeout_sum("cpu2", len(L.CONTRACT_ORDER["cpu2"])) == 60    # floor(0.50 / 0.373111 x 60) = 80 - 20
+    assert L.max_timeout_sum("cpu3", len(L.CONTRACT_ORDER["cpu3"])) == 92    # floor(0.70 / 0.373111 x 60) = 112 - 20
     assert L.cost_problems("cpu1", [task("c7", 45), task("c8", 92)], 0.0) == []          # 137 min fit
     assert L.cost_problems("cpu1", [task("c7", 45), task("c8", 93)], 0.0)               # 138 do not
-    assert L.cost_problems("cpu2", [task("c12", 132)], 0.0) == []
-    assert L.cost_problems("cpu2", [task("c12", 133)], 0.0)
+    assert L.cost_problems("cpu2", [task("c12_fit", 60)], 0.0) == []                     # billed 80 min, USD 0.4975
+    assert any("budget line USD 0.50" in p for p in L.cost_problems("cpu2", [task("c12_fit", 61)], 0.0))
+    assert L.cost_problems("cpu3", [task("c12", 92)], 0.0) == []                         # billed 112 min, USD 0.6965
+    assert any("budget line USD 0.70" in p for p in L.cost_problems("cpu3", [task("c12", 93)], 0.0))
     fits1 = [task("a", 100), task("b", 20), task("c", 14)]               # 134 min
     assert L.cost_problems("cpu1", fits1, 0.0) == []
     assert L.worst_case(fits1)["usd"] <= 1.00
     over1 = [task("a", 100), task("b", 20), task("c", 15)]               # 135 min
     assert any("budget line USD 1.00" in p for p in L.cost_problems("cpu1", over1, 0.0))
-    fits2 = [task("a", 100), task("b", 29)]
-    assert L.cost_problems("cpu2", fits2, 0.0) == [] and L.worst_case(fits2)["usd"] <= 0.95
-    assert L.cost_problems("cpu2", [task("a", 100), task("b", 30)], 0.0)
-    assert L.cost_problems("cpu2", fits2, 1.00) == []                    # 1.00 + at most 0.95 <= 2.00
-    assert any("total" in p for p in L.cost_problems("cpu2", fits2, 1.10))
+    fits2 = [task("a", 40), task("b", 17)]                               # 57 min
+    assert L.cost_problems("cpu2", fits2, 0.0) == [] and L.worst_case(fits2)["usd"] <= 0.50
+    assert L.cost_problems("cpu2", [task("a", 40), task("b", 18)], 0.0)
+    assert L.cost_problems("cpu2", fits2, 1.50) == []                    # 1.50 + at most 0.50 <= 2.00
+    assert any("total" in p for p in L.cost_problems("cpu2", fits2, 1.51))
+    assert L.cost_problems("cpu3", [task("c12", 92)], 0.7960 + 0.50) == []                # row (4): USD 1.996 in all
+    assert any("total" in p for p in L.cost_problems("cpu3", [task("c12", 92)], 1.31))
 
 
 # ------------------------------------------------------------------------------------------
@@ -464,6 +508,19 @@ def test_install_outputs_all_or_nothing(tmp_path):
 def test_approvals_rules():
     g = good_approvals()
     assert L.approvals_problems(g, "cpu1", True) == [] and L.approvals_problems(g, "cpu2", False) == []
+    assert L.approvals_problems(g, "cpu3", True) == []                        # cpu3 is read like the others
+    no3 = json.loads(json.dumps(g))
+    del no3["launches"]["cpu3"]
+    assert any("no approval for launch cpu3" in p for p in L.approvals_problems(no3, "cpu3", False))
+    assert L.approvals_problems(no3, "cpu2", False) == []
+    old = json.loads(json.dumps(g))
+    old["launches"]["cpu2"]["usd"] = 0.95                                     # row (3)'s cpu2 line, replaced by row (4)
+    assert any("launches.cpu2.usd is 0.95, not the budget line 0.50" in p for p in L.approvals_problems(old, "cpu2",
+                                                                                                         False))
+    old["launches"]["cpu3"]["usd"] = 0.50
+    assert any("budget line 0.70" in p for p in L.approvals_problems(old, "cpu3", False))
+    old["launches"]["cpu3"] = {"usd": 0.70, "words": "go ahead"}
+    assert any("launches.cpu3.words" in p for p in L.approvals_problems(old, "cpu3", False))
     assert L.approvals_problems({"launches": g["launches"]}, "cpu1", False) == []
     assert any("caller_root" in p for p in L.approvals_problems({"launches": g["launches"]}, "cpu1", True))
     assert any("no approval for launch cpu1" in p for p in L.approvals_problems({}, "cpu1", False))
@@ -516,9 +573,100 @@ def test_local_refusals(repo):
     probs = L.local_problems("cpu1", contract_tasks("cpu1"), True)
     assert any("launches once" in p for p in probs)
     assert L.local_problems("cpu2", contract_tasks("cpu2"), True) == []      # 0.9 + cpu2 worst case <= 2.00
+    p3 = L.local_problems("cpu3", contract_tasks("cpu3"), True)               # 0.9 + cpu3 worst case <= 2.00, but
+    assert len(p3) == 1 and "runs only after cpu2's task c12_fit" in p3[0]   # no cpu2 fit pass collected yet
+    assert any("not the contract's order" in p for p in L.local_problems("cpu3", contract_tasks("cpu2"), True))
+    assert any("not the contract's order" in p for p in L.local_problems("cpu2", contract_tasks("cpu3"), True))
     write(repo / "runs/cpu/cpu2_20261212T1600Z/launch.json", json.dumps({"worst_case_usd": 1.2}))
     assert any("total" in p for p in L.local_problems("cpu2", contract_tasks("cpu2"), True))
 
+
+PRICES = {"instance_h": 0.357, "gp3_gb_month": 0.08, "gp3_month_h": 720, "ipv4_h": 0.005, "volume_gb": 100}
+
+
+def recorded_launch(repo, lid, ids, submitted, worst=0.79597, collect=None):
+    d = repo / "runs/cpu" / lid
+    write(d / "launch.json", json.dumps({"launch_id": lid, "task_ids": ids, "submitted_utc": submitted,
+                                         "worst_case_usd": worst, "price_usd": PRICES}))
+    if collect is not None:
+        write(d / "collect.json", json.dumps(collect))
+    return d
+
+
+def setup_fail_collect(ids, when="2026-12-12T19:04:00Z", state="terminated"):
+    return {"collected_utc": when, "instance_state": state,
+            "tasks": {i: {"state": "failed", "rc": 90, "outputs": "no out/%s.tar.gz" % i, "log": "missing"}
+                      for i in ids}}
+
+
+def test_setup_only_failure_allows_relaunch_and_counts_its_bound(repo):
+    ids = ["c7", "c8"]
+    d = recorded_launch(repo, "cpu1_20261212T1850Z", ids, "2026-12-12T18:52:10Z", collect=setup_fail_collect(ids))
+    rec = json.loads((d / "launch.json").read_text(encoding="utf-8"))
+    assert L.setup_failed(d, rec) and L.live_launch_dirs("cpu1") == []
+    bound = ((11 * 60 + 50) / 3600.0 + 5 / 60.0) * L.hourly()      # 18:52:10 to 19:04:00, plus the boot slack
+    assert abs(L.counted_usd(d, rec) - bound) < 1e-9 and abs(L.recorded_usd() - bound) < 1e-9
+    assert not any("launches once" in p for p in L.local_problems("cpu1", contract_tasks("cpu1"), True))
+    # the bound never exceeds the worst case
+    late = setup_fail_collect(ids, when="2026-12-13T19:04:00Z")
+    write(d / "collect.json", json.dumps(late))
+    assert L.counted_usd(d, rec) == 0.79597
+
+
+@pytest.mark.parametrize("change", ["one_ran", "outputs_dict", "running", "no_collect", "task_missing", "bad_time",
+                                    "rc_timeout", "stopped", "refused_outputs", "log_ok"])
+def test_not_a_setup_only_failure_still_launches_once(repo, change):
+    ids = ["c7", "c8"]
+    col = setup_fail_collect(ids)
+    if change == "one_ran":
+        col["tasks"]["c8"] = {"state": "done", "rc": 0, "outputs": {"written": 3, "same": 0, "conflicts": 0}}
+    elif change == "outputs_dict":
+        col["tasks"]["c7"]["outputs"] = {"written": 1, "same": 0, "conflicts": 0}
+    elif change == "running":
+        col["instance_state"] = "running"
+    elif change == "no_collect":
+        col = None
+    elif change == "task_missing":
+        del col["tasks"]["c8"]
+    elif change == "rc_timeout":
+        col["tasks"]["c7"]["rc"] = 124
+    elif change == "stopped":           # a stopped instance keeps its volume and bills on: no bound
+        col["instance_state"] = "stopped"
+    elif change == "refused_outputs":   # an output tarball existed
+        col["tasks"]["c7"]["outputs"] = "REFUSED: x"
+    elif change == "log_ok":            # a task log exists, so a task started
+        col["tasks"]["c8"]["log"] = "ok"
+    d = recorded_launch(repo, "cpu1_20261212T1850Z", ids, "garbage" if change == "bad_time" else "2026-12-12T18:52:10Z",
+                 collect=col)
+    rec = json.loads((d / "launch.json").read_text(encoding="utf-8"))
+    if change == "bad_time":           # still a setup-only failure, but with no usable start it counts its worst case
+        assert L.setup_failed(d, rec) and L.counted_usd(d, rec) == 0.79597
+        return
+    assert not L.setup_failed(d, rec) and L.counted_usd(d, rec) == 0.79597
+    assert any("launches once" in p for p in L.local_problems("cpu1", contract_tasks("cpu1"), True))
+
+
+def test_bound_uses_the_first_ended_collect_and_missing_worst_case_counts_the_line(repo):
+    ids = ["c7", "c8"]
+    col = setup_fail_collect(ids, when="2026-12-13T09:00:00Z")
+    col["first_ended_utc"] = "2026-12-12T19:04:00Z"          # a later collect keeps the first ended time
+    d = recorded_launch(repo, "cpu1_20261212T1850Z", ids, "2026-12-12T18:52:10Z", collect=col)
+    rec = json.loads((d / "launch.json").read_text(encoding="utf-8"))
+    bound = ((11 * 60 + 50) / 3600.0 + 5 / 60.0) * L.hourly()
+    assert abs(L.counted_usd(d, rec) - bound) < 1e-9
+    d2 = repo / "runs/cpu/cpu2_20261212T2000Z"
+    write(d2 / "launch.json", json.dumps({"launch_id": d2.name, "task_ids": ["c12_fit"]}))
+    assert L.counted_usd(d2, json.loads((d2 / "launch.json").read_text(encoding="utf-8"))) == L.BUDGET_USD["cpu2"]
+    write(d2 / "launch.json", '{"launch_id": "%s", "task_ids": ["c12_fit"], "worst_case_usd": NaN}' % d2.name)
+    assert L.counted_usd(d2, json.loads((d2 / "launch.json").read_text(encoding="utf-8"))) == L.BUDGET_USD["cpu2"]
+
+
+def test_cpu3_prerequisite_skips_a_setup_failed_cpu2(repo):
+    recorded_launch(repo, "cpu2_20261212T1900Z", ["c12_fit"], "2026-12-12T19:00:10Z",
+             collect=setup_fail_collect(["c12_fit"], when="2026-12-12T19:10:00Z"))
+    p = L.prerequisite_problems("cpu3")
+    assert len(p) == 1 and "0 cpu2 launch record(s)" in p[0] and "did not fail at setup" in p[0]
+    assert not any("launches once" in x for x in L.local_problems("cpu2", contract_tasks("cpu2"), True))
 
 def test_unapproved_or_uncommitted_refused(repo, monkeypatch):
     monkeypatch.setattr(L, "approvals_at_head", lambda: (None, "experiments/cpu_runner/approvals.json not committed"))
@@ -587,7 +735,8 @@ def test_allow_root_with_words_accepted_for_status(repo, tmp_path, monkeypatch, 
 
 def test_parse_args():
     assert L.parse_args(["cpu1", "--plan", "--tasks=t.json"])[:2] == ("cpu1", "--plan")
-    for bad in (["cpu1", "--tasks=t.json"], ["cpu1", "--plan", "--submit", "--tasks=t"], ["cpu3", "--plan"],
+    assert L.parse_args(["cpu3", "--plan", "--tasks=t.json"])[:2] == ("cpu3", "--plan")
+    for bad in (["cpu1", "--tasks=t.json"], ["cpu1", "--plan", "--submit", "--tasks=t"], ["cpu4", "--plan"],
                 ["cpu1", "--plan", "--bogus"], ["cpu1", "--dry-run", "--tasks=t", "--out=x"],
                 ["cpu1", "--plan", "--tasks"], ["cpu1", "--status", "--allow-root=yes"]):
         with pytest.raises(SystemExit):
@@ -622,8 +771,9 @@ def test_user_data():
     raw = gzip.decompress(__import__("base64").b64decode(b64))
     assert raw == REAL_RUNNER and hashlib.sha256(raw).hexdigest() in ud
     for opt in ("--tasks-sha256 " + "a" * 64, "--bundle-sha256 " + "b" * 64, "--uv-version " + L.UV_VERSION,
-                "--task-pad-s 180", "--kill-grace-s 60"):
+                "--uv-sha256 " + L.UV_SHA256, "--task-pad-s 180", "--kill-grace-s 60"):
         assert opt in ud
+    assert L.UV_SHA256 == L.F.J.UV_WHEEL_SHA256 and len(L.UV_SHA256) == 64 and int(L.UV_SHA256, 16) >= 0
 
 
 def test_run_spec():
@@ -839,8 +989,8 @@ def test_submit_refuses_without_approval(repo, tmp_path, monkeypatch):
 
 # ------------------------------------------------------------------------------------------
 # status and collect, end to end with fakes
-def launched(repo, tmp_path, tasks):
-    d = repo / "runs/cpu/cpu1_20261212T1530Z"
+def launched(repo, tmp_path, tasks, launch_id="cpu1_20261212T1530Z"):
+    d = repo / "runs/cpu" / launch_id
     d.mkdir(parents=True)
     (d / "tasks.json").write_text(json.dumps(tasks, indent=1) + "\n", encoding="ascii")
     rec = {"launch_id": d.name, "instance_id": "i-0abc", "region": "us-east-1", "worst_case_usd": 0.9,
@@ -853,7 +1003,7 @@ def _ago(minutes):
     return (datetime.now(timezone.utc) - timedelta(minutes=minutes)).strftime("%Y-%m-%dT%H:%M:%S+00:00")
 
 
-def collect_fake(objects, state="terminated", launch_time="2026-12-12T15:31:00+00:00"):
+def collect_fake(objects, state="terminated", launch_time="2026-12-12T15:31:00+00:00", launch_id="cpu1_20261212T1530Z"):
     calls = []
 
     def run(argv):
@@ -866,7 +1016,7 @@ def collect_fake(objects, state="terminated", launch_time="2026-12-12T15:31:00+0
                 "State": {"Name": state}, "LaunchTime": launch_time,
                 "StateTransitionReason": "User initiated (2026-12-12 17:00:00 GMT)"}]}]}))
         if args[:2] == ["s3", "cp"]:
-            key = args[2].split("/e1/cpu/cpu1_20261212T1530Z/")[1]
+            key = args[2].split("/e1/cpu/%s/" % launch_id)[1]
             if key not in objects:
                 return FakeProc(1, "", "404")
             if args[3] == "-":
@@ -917,6 +1067,37 @@ def test_collect_end_to_end(repo, tmp_path, monkeypatch, capsys):
     assert any("git name or email" in p for p in L.check_output_tar(who, ["experiments/demo/out_a"]))
     assert (d / "collected.sha256").read_text().strip().endswith("experiments/demo/out_a/r.json")
     assert {L.classify(c) for c in calls} <= {"read", "download"}
+
+
+def test_collect_keeps_the_first_ended_time_and_a_setup_failure_reads_as_one(repo, tmp_path, monkeypatch, capsys):
+    tasks = [task("c7"), task("c8")]
+    d = launched(repo, tmp_path, tasks)
+    status = [{"task": "c7", "state": "failed", "rc": RT.RC_SETUP, "ts": "t"},
+              {"task": "c8", "state": "failed", "rc": RT.RC_SETUP, "ts": "t"}]
+    run, _ = collect_fake({"status.json": json.dumps(status).encode(), "logs/_runner.log": b"SETUP FAILED\n"})
+    monkeypatch.setattr(L, "_run", run)
+    L._STATE.update(mode="--collect", allow_root=True)
+    L.cmd_collect("cpu1", {})
+    first = json.loads((d / "collect.json").read_text())
+    assert first["instance_state"] == "terminated" and first["first_ended_utc"] == first["collected_utc"]
+    rec = json.loads((d / "launch.json").read_text())
+    assert not L.setup_failed(d, rec)              # a record without task_ids never counts as a setup-only failure
+    rec["task_ids"] = ["c7", "c8"]                 # every real record has them (launch_record)
+    (d / "launch.json").write_text(json.dumps(rec))
+    assert L.setup_failed(d, rec)
+    older = {k: v for k, v in first.items() if k != "first_ended_utc"}
+    older["collected_utc"] = "2026-12-12T15:40:00Z"                # an earlier collect (old format) saw it ended
+    (d / "collect.json").write_text(json.dumps(older))
+    L.cmd_collect("cpu1", {})
+    again = json.loads((d / "collect.json").read_text())
+    assert again["first_ended_utc"] == "2026-12-12T15:40:00Z" and again["collected_utc"] > "2026-12-12T15:40:00Z"
+    L.cmd_collect("cpu1", {})                                      # and later collects never move it
+    assert json.loads((d / "collect.json").read_text())["first_ended_utc"] == "2026-12-12T15:40:00Z"
+    older["instance_state"] = "stopped"                            # a stopped instance's time is never taken
+    (d / "collect.json").write_text(json.dumps(older))
+    L.cmd_collect("cpu1", {})
+    assert json.loads((d / "collect.json").read_text())["first_ended_utc"] != "2026-12-12T15:40:00Z"
+    capsys.readouterr()
 
 
 def test_collect_waits_for_running_tasks(repo, tmp_path, monkeypatch):
@@ -1007,3 +1188,83 @@ def test_process_guard_blocks_real_commands():
             subprocess.run(argv)
     with pytest.raises(pytest.fail.Exception):
         L._run(["aws", "sts", "get-caller-identity"])          # the launcher's one door to AWS
+
+
+# ------------------------------------------------------------------------------------------
+# contract section 7 row (4): cpu3 only after cpu2's fit pass is collected and installed
+FIT_OUTS = ["experiments/demo/out/c12_fit.json", "experiments/demo/verify/c12_fit_gates.txt"]
+
+
+def _cpu2_collected(repo, tmp_path, monkeypatch, status, members):
+    """cpu2 launched (a record with c12_fit), then collected by the real cmd_collect against fakes."""
+    lid = "cpu2_20261212T2000Z"
+    launched(repo, tmp_path, [task("c12_fit", outputs=FIT_OUTS)], launch_id=lid)
+    objects = {"status.json": json.dumps([status]).encode(), "logs/c12_fit.log": b"log\n"}
+    if members is not None:
+        objects["out/c12_fit.tar.gz"] = tar_bytes(members)
+    run, _ = collect_fake(objects, launch_id=lid)
+    monkeypatch.setattr(L, "_run", run)
+    L._STATE.update(mode="--collect", allow_root=True, caller=None)
+    rc = L.cmd_collect("cpu2", {})
+    monkeypatch.setattr(L, "_run", lambda argv: pytest.fail("an AWS call was attempted: %r" % (argv[1:3],)))
+    return repo / "runs/cpu" / lid, rc
+
+
+def _pre(name="cpu3"):
+    return [p for p in L.local_problems(name, contract_tasks(name), True) if "runs only after" in p]
+
+
+def test_cpu3_refused_until_cpu2_fit_pass_is_collected(repo, tmp_path, monkeypatch):
+    assert L.PREREQUISITE == {"cpu3": ("cpu2", "c12_fit")}
+    assert _pre() and "0 cpu2 launch record(s)" in _pre()[0]                 # no cpu2 at all
+    assert _pre("cpu1") == [] and _pre("cpu2") == []                          # only cpu3 waits for another launch
+    ok = [("experiments/demo/out/c12_fit.json", b'{"fit": 1}'), ("experiments/demo/verify/c12_fit_gates.txt", b"ok\n")]
+    d, rc = _cpu2_collected(repo, tmp_path, monkeypatch, {"task": "c12_fit", "state": "done", "rc": 0, "ts": "t"}, ok)
+    assert rc == 0 and _pre() == []                                           # collected, installed: cpu3 may go
+    assert L.local_problems("cpu3", contract_tasks("cpu3"), True) == []       # and nothing else refuses it here
+    f = repo / "experiments/demo/out/c12_fit.json"
+    f.write_bytes(b'{"fit": 2}')                                              # the collected bytes changed
+    assert any("differs from the bytes collected" in p for p in _pre())
+    f.unlink()
+    assert any("c12_fit.json is not on disk" in p for p in _pre())
+    f.write_bytes(b'{"fit": 1}')
+    assert _pre() == []
+    (d / "collect.json").unlink()
+    assert any("no collect.json" in p for p in _pre())
+
+
+@pytest.mark.parametrize("status, members, word", [
+    ({"task": "c12_fit", "state": "failed", "rc": 2, "ts": "t"},              # a gate stopped the fit pass
+     [("experiments/demo/verify/c12_fit_gates.txt", b"STOPPED\n")], "as failed, rc 2"),
+    ({"task": "c12_fit", "state": "failed", "rc": 90, "ts": "t"}, None, "as failed, rc 90"),   # setup failed (cpu1)
+    ({"task": "c12_fit", "state": "done", "rc": 0, "ts": "t"}, None, "not written with no conflict"),   # no tarball
+    ({"task": "c12_fit", "state": "done", "rc": 0, "ts": "t"},                # one declared output never came back
+     [("experiments/demo/out/c12_fit.json", b"{}")], "c12_fit_gates.txt is not in"),
+])
+def test_cpu3_refused_when_cpu2_fit_pass_failed(repo, tmp_path, monkeypatch, status, members, word):
+    _cpu2_collected(repo, tmp_path, monkeypatch, status, members)
+    probs = _pre()
+    assert probs and any(word in p for p in probs), probs
+
+
+def test_cpu3_refused_on_a_conflict_or_a_second_cpu2(repo, tmp_path, monkeypatch):
+    write(repo / "experiments/demo/out/c12_fit.json", b"local bytes")       # a different file is already there
+    ok = [("experiments/demo/out/c12_fit.json", b'{"fit": 1}'), ("experiments/demo/verify/c12_fit_gates.txt", b"ok\n")]
+    _, rc = _cpu2_collected(repo, tmp_path, monkeypatch, {"task": "c12_fit", "state": "done", "rc": 0, "ts": "t"}, ok)
+    assert rc == 1 and any("not written with no conflict" in p for p in _pre())
+    write(repo / "runs/cpu/cpu2_20261213T0100Z/launch.json", json.dumps({"worst_case_usd": 0.5}))
+    assert any("2 cpu2 launch record(s)" in p for p in _pre())
+
+
+def test_cpu3_submit_and_plan_name_the_prerequisite(repo, tmp_path, monkeypatch, capsys):
+    calls = []
+    run, _ = aws_fake(calls)
+    monkeypatch.setattr(L, "_run", run)
+    with pytest.raises(SystemExit) as e:
+        L.main(["cpu3", "--submit", "--allow-root", "--tasks=" + tasks_file(tmp_path, contract_tasks("cpu3"))])
+    assert "runs only after cpu2's task c12_fit" in str(e.value) and calls == []
+    monkeypatch.setattr(L, "_run", lambda argv: pytest.fail("an AWS call was attempted"))
+    out = tmp_path / "plan3"
+    tf = tasks_file(tmp_path, contract_tasks("cpu3"))
+    assert L.main(["cpu3", "--plan", "--tasks=" + tf, "--out=" + str(out)]) == 0
+    assert "--submit would REFUSE: cpu3 runs only after cpu2's task c12_fit" in capsys.readouterr().out

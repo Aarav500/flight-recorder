@@ -9,15 +9,19 @@ The user data written by launch_cpu_aws.py sets the backstop shutdown first, tra
 file from an embedded copy (checked against its SHA-256) and runs:
 
     python3 -B /work/run_tasks.py run --s3 s3://<bucket>/e1/cpu/<launch_id> --work /work --deadline <epoch> \\
-        --uv-version <v> --tasks-sha256 <hex> --bundle-sha256 <hex> --task-pad-s <s> --kill-grace-s <s>
+        --uv-version <v> --uv-sha256 <hex> --tasks-sha256 <hex> --bundle-sha256 <hex> --task-pad-s <s> \\
+        --kill-grace-s <s>
 
 What `run` does, in order:
   1. downloads in/tasks.json and in/bundle.tar.gz, checks both SHA-256 values against the ones in the user data,
      validates the task list, unpacks the bundle to <work>/repo (regular files only, no absolute or .. member) and
      checks every file against MANIFEST.sha256 (no file missing, none extra);
-  2. installs uv from its official installer (https://astral.sh/uv/<v>/install.sh) into <work>/uvbin, then both
-     allowed Pythons with `uv python install`, whichever the tasks name (C7 and C8 run under 3.13.14 and call
-     uv's managed 3.12.15 with no download for their offline gate);
+  2. installs uv <v> into <work>/uvpip with pip from PyPI, taking only the wheel whose SHA-256 --uv-sha256 names (the
+     GPU launchers' way; pip is added once with dnf when the AMI lacks it); only if that fails, with uv's official
+     installer (https://astral.sh/uv/<v>/install.sh, fetched with curl) into <work>/uvbin; uv must then report <v>.
+     Then both allowed Pythons with `uv python install`, whichever the tasks name (C7 and C8 run under 3.13.14 and
+     call uv's managed 3.12.15 with no download for their offline gate). Changed 2026-12-12 after launch cpu1, whose
+     setup stopped when the installer fetch (then with urllib) got HTTP 403 twice; see install_uv;
   3. runs the tasks in order, each as
          uv run --no-project --no-config --python <py> --managed-python --with <pin> ... -- <cmd>
      with cwd <work>/repo, PYTHONDONTWRITEBYTECODE=1, PYTHONIOENCODING=utf-8, in its own process group, stopped at
@@ -364,9 +368,11 @@ class Runner(object):
     install(runner) -> uv path or None."""
 
     def __init__(self, s3, work, deadline, uv_version, tasks_sha256, bundle_sha256, task_pad_s=180,
-                 kill_grace_s=60, aws_cp=None, popen=None, killpg=None, now=None, install=None, log=None):
+                 kill_grace_s=60, aws_cp=None, popen=None, killpg=None, now=None, install=None, log=None,
+                 uv_sha256=""):
         self.s3, self.work, self.deadline = s3.rstrip("/"), work, float(deadline)
         self.uv_version, self.tasks_sha256, self.bundle_sha256 = uv_version, tasks_sha256, bundle_sha256
+        self.uv_sha256 = uv_sha256
         self.task_pad_s, self.kill_grace_s = int(task_pad_s), int(kill_grace_s)
         self.aws_cp = aws_cp or real_aws_cp
         self.popen = popen or subprocess.Popen
@@ -569,44 +575,99 @@ def pythons_to_install(tasks):
     return sorted(set(PYTHONS) | {t["python"] for t in tasks if t.get("python") in PYTHONS})
 
 
-def install_uv_and_pythons(runner):
-    """uv from its official installer, pinned to the version in the user data, then each task's Python.
-    -> the uv path, or None."""
-    import urllib.request
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def make_executable(path):
+    """Add the exec bits when a file lacks them (pip sets them from the wheel; this only guards). A missing file, as
+    in the tests' fake paths, is left alone."""
+    try:
+        mode = os.stat(path).st_mode
+        if not mode & 0o111:
+            os.chmod(path, mode | 0o755)
+    except OSError:
+        pass
+
+
+def install_uv(runner, run=None, isfile=None):
+    """uv, pinned to the user data's version, under <work>. -> the uv path, or None.
+
+    First pip from PyPI, as the GPU launchers install uv: `python3 -m pip install --only-binary :all:
+    --require-hashes --target <work>/uvpip`, with a requirements line that names the version and the wheel's SHA-256
+    from the user data, so pip takes no other file; when that fails (Amazon Linux 2023 may have no pip), python3-pip
+    is added once with dnf and pip runs again. Only if pip fails too: uv's official installer, fetched with curl
+    (-f, so an HTTP error is a failure) and run with sh into <work>/uvbin.
+
+    Why (2026-12-12): launch cpu1's setup stopped before any task because the installer fetch, then made with urllib,
+    got HTTP 403 twice. The log names no cause; a block of urllib's own user agent is the likely one. The installer is
+    now the fallback and curl fetches it. run(argv, **kw) and isfile(path) are injected by the tests."""
+    run = run or subprocess.run
+    isfile = isfile or os.path.isfile
     w = runner.work
+    if SHA256_RE.match(runner.uv_sha256 or ""):
+        req = os.path.join(w, "uv-req.txt")
+        with open(req, "w", encoding="ascii", newline="\n") as f:
+            f.write("uv==%s --hash=sha256:%s\n" % (runner.uv_version, runner.uv_sha256))
+        pip = [sys.executable, "-m", "pip", "install", "-q", "--disable-pip-version-check", "--no-input",
+               "--only-binary", ":all:", "--require-hashes", "--ignore-requires-python",
+               "--target", os.path.join(w, "uvpip"), "-r", req]
+        rc = run(pip).returncode
+        if rc != 0:
+            runner.log("pip install of uv failed (rc %d); adding python3-pip with dnf, then pip once more" % rc)
+            run(["dnf", "-y", "-q", "install", "python3-pip"])
+            rc = run(pip).returncode
+        uv = os.path.join(w, "uvpip", "bin", "uv")
+        if rc == 0 and isfile(uv):
+            make_executable(uv)
+            runner.log("uv installed with pip (wheel SHA-256 as in the user data)")
+            return uv
+        runner.log("uv install with pip failed (rc %d); trying uv's official installer" % rc)
+    else:
+        runner.log("no wheel SHA-256 for uv in the user data; pip not tried")
     inst = os.path.join(w, "uv-install.sh")
     url = "https://astral.sh/uv/%s/install.sh" % runner.uv_version
-    for attempt in (1, 2):
-        try:
-            with urllib.request.urlopen(url, timeout=60) as r, open(inst, "wb") as f:
-                f.write(r.read())
-            break
-        except OSError as e:
-            runner.log("uv installer download failed (attempt %d): %s" % (attempt, e))
-            time.sleep(10)
-    else:
+    rc = run(["curl", "-fsSL", "--retry", "2", "--max-time", "120", "-o", inst, url]).returncode
+    if rc != 0 or not isfile(inst):
+        runner.log("uv installer download failed (curl rc %d)" % rc)
         return None
     env = dict(os.environ, UV_INSTALL_DIR=os.path.join(w, "uvbin"), UV_NO_MODIFY_PATH="1",
                INSTALLER_NO_MODIFY_PATH="1")
-    rc = subprocess.run(["sh", inst], env=env).returncode
+    rc = run(["sh", inst], env=env).returncode
     if rc != 0:      # the installer unpacks with tar; the AMI should have it, but add it once if not
-        subprocess.run(["dnf", "-y", "-q", "install", "tar", "gzip"])
-        rc = subprocess.run(["sh", inst], env=env).returncode
+        run(["dnf", "-y", "-q", "install", "tar", "gzip"])
+        rc = run(["sh", inst], env=env).returncode
     home = os.environ.get("HOME", "/root")
     uv = next((p for p in (os.path.join(w, "uvbin", "uv"), os.path.join(w, "uvbin", "bin", "uv"),
-                           os.path.join(home, ".local", "bin", "uv")) if os.path.isfile(p)), None)
+                           os.path.join(home, ".local", "bin", "uv")) if isfile(p)), None)
     if rc != 0 or uv is None:
         runner.log("uv install failed (rc %s)" % rc)
         return None
-    v = subprocess.run([uv, "--version"], capture_output=True, text=True).stdout.strip()
+    make_executable(uv)
+    runner.log("uv installed with the official installer")
+    return uv
+
+
+def install_uv_and_pythons(runner, run=None, isfile=None):
+    """uv (install_uv), checked to report the user data's version, then every allowed Python.
+    -> the uv path, or None."""
+    run = run or subprocess.run
+    uv = install_uv(runner, run, isfile)
+    if uv is None:
+        return None
+    try:
+        v = (run([uv, "--version"], capture_output=True, text=True).stdout or "").strip()
+    except OSError as e:
+        runner.log("uv --version failed: %s" % e)
+        return None
     runner.log("uv: %s" % v)
     if runner.uv_version not in v.split():
         runner.log("uv reports %r, not %s" % (v, runner.uv_version))
         return None
+    w = runner.work
     env = dict(os.environ, UV_CACHE_DIR=os.path.join(w, "uvcache"),
                UV_PYTHON_INSTALL_DIR=os.path.join(w, "uvpython"))
     for py in pythons_to_install(runner.tasks):
-        rc = subprocess.run([uv, "python", "install", "--no-config", py], env=env).returncode
+        rc = run([uv, "python", "install", "--no-config", py], env=env).returncode
         if rc != 0:
             runner.log("uv python install %s failed (rc %d)" % (py, rc))
             return None
@@ -626,10 +687,10 @@ def _arg(argv, name, default=None):
 def main(argv):
     if not argv or argv[0] != "run":
         raise SystemExit("usage: run_tasks.py run --s3 URI --work DIR --deadline EPOCH --uv-version V "
-                         "--tasks-sha256 HEX --bundle-sha256 HEX [--task-pad-s S] [--kill-grace-s S]")
+                         "--uv-sha256 HEX --tasks-sha256 HEX --bundle-sha256 HEX [--task-pad-s S] [--kill-grace-s S]")
     r = Runner(_arg(argv, "--s3"), _arg(argv, "--work"), _arg(argv, "--deadline"), _arg(argv, "--uv-version"),
                _arg(argv, "--tasks-sha256"), _arg(argv, "--bundle-sha256"), _arg(argv, "--task-pad-s", "180"),
-               _arg(argv, "--kill-grace-s", "60"))
+               _arg(argv, "--kill-grace-s", "60"), uv_sha256=_arg(argv, "--uv-sha256"))
 
     def on_term(signum, frame):
         signal.signal(signal.SIGTERM, signal.SIG_IGN)     # once: the cleanup below must not be cut short

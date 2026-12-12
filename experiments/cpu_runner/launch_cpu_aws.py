@@ -17,7 +17,8 @@ WHAT
   ClientToken rule, the caller checks (keys in the environment, root, foreign account) and the approval-cell rule
   (a YYYY-MM-DD date and the author's quoted words).
 
-MODES (launch name cpu1 or cpu2; contract order, section 7 row (3): cpu1 = c7, c8; cpu2 = c12)
+MODES (launch name cpu1, cpu2 or cpu3; contract order, section 7 rows (3) and (4): cpu1 = c7, c8; cpu2 = c12_fit;
+cpu3 = c12)
     python -B experiments/cpu_runner/launch_cpu_aws.py cpu1 --plan --tasks=<file> [--out=<dir>] [--show-userdata]
         local only: validates the task list, builds the bundle into --out (default: the system temp folder, never
         inside the repository), prints its size, file count, the task list and the worst-case cost, and writes the
@@ -46,8 +47,13 @@ REFUSALS (--submit refuses; --plan and --dry-run print "--submit would REFUSE")
     runs/e1b/audit/; .pem and other key or credential files) or outside the repository, an external file whose
     SHA-256 does not start with the contract's prefix;
   * task ids not in the contract's order for the launch name;
-  * a worst case above the launch's budget line (cpu1 USD 1.00, cpu2 USD 0.95), or recorded launches plus this one
-    above USD 2.00 in total, or a second launch of the same name;
+  * a worst case above the launch's budget line (cpu1 USD 1.00, cpu2 USD 0.50, cpu3 USD 0.70), or recorded launches
+    plus this one above USD 2.00 in total, or a second launch of the same name, unless every earlier launch of that
+    name failed at setup (SETUP-ONLY RELAUNCH below);
+  * cpu3 before cpu2's fit pass is collected (contract section 7 row (4); PREREQUISITE below): exactly one cpu2 launch
+    record, its collect.json showing task c12_fit done with rc 0 and its outputs written with no conflict, and every
+    declared output of c12_fit listed in its collected.sha256 and on disk with those bytes. That the E1 rows were
+    read before cpu3 is a person's step the launcher cannot check (DEVIATIONS.md section 4 of C12);
   * experiments/cpu_runner/approvals.json at HEAD (working tree equal to it) without
       {"launches": {"<name>": {"usd": <the budget line>, "words": "<...> 2026-12-12 \\"Use the AWS instance, go ahead\\""}},
        "caller_root": {"words": "<...> 2026-12-12 \\"Use the AWS instance, go ahead\\""}}
@@ -109,16 +115,35 @@ CAPACITY_CODES = F.CAPACITY_CODES
 REGION = "us-east-1"
 SUBNETS = dict(F.REGIONS[REGION]["subnets"])   # zone -> default subnet (default security group, public IPv4)
 UV_VERSION = F.J.UV_VERSION                    # the uv every GPU job pins; the installer URL names it
+UV_SHA256 = F.J.UV_WHEEL_SHA256                # PyPI's SHA-256 of that uv's manylinux x86_64 wheel (pip's pin)
 
 # ---- contract section 1
-LAUNCH_NAMES = ("cpu1", "cpu2")
+LAUNCH_NAMES = ("cpu1", "cpu2", "cpu3")
 # Each "DELEGATED" mark in this file means: DELEGATED 2026-12-12: chosen by the assistant on the author's
 # instruction; he has not read the final text and can veto it.
 # Contract section 7 row (3), 2026-12-12: N1's prep and the C11 SFT rebuild ran locally, so they are not runner tasks;
-# launch 1 runs c7 then c8, launch 2 runs c12. The budget lines are section 1's.
-CONTRACT_ORDER = {"cpu1": ("c7", "c8"), "cpu2": ("c12",)}
-BUDGET_USD = {"cpu1": 1.00, "cpu2": 0.95}      # worst case per launch, at most
+# launch 1 runs c7 then c8. Row (4), 2026-12-12, replaces row (3)'s cpu2 line: C12 runs in two passes, so P4's fix path
+# stays open; cpu2 runs c12_fit (c12_run.py --fit-only, no E1b row) and cpu3 runs c12 (the full build). Budget lines:
+# cpu1 section 1's USD 1.00 (launch1_tasks.json's worst case is USD 0.7960), cpu2 USD 0.50, cpu3 USD 0.70. The lines
+# themselves are not summed: cost_problems checks recorded launches (counted_usd: the worst case each wrote in
+# runs/cpu/<launch_id>/launch.json, or the bound of a setup-only failure) plus this launch's worst case against the
+# USD 2 total. With the setup-failed cpu1_20261212T1850Z at USD 0.1047, cpu1 again 0.7960, cpu2 0.4042 and cpu3 0.4042
+# come to USD 1.7091 (row (5)).
+CONTRACT_ORDER = {"cpu1": ("c7", "c8"), "cpu2": ("c12_fit",), "cpu3": ("c12",)}
+BUDGET_USD = {"cpu1": 1.00, "cpu2": 0.50, "cpu3": 0.70}      # worst case per launch, at most
+# Row (4)'s order, checked by local_problems (DELEGATED, added 2026-12-12 after review): cpu3 needs cpu2's task c12_fit
+# collected, done (rc 0) and installed, so the full build cannot be submitted before the fit pass's rows exist here.
+PREREQUISITE = {"cpu3": ("cpu2", "c12_fit")}
 TOTAL_USD = 2.00                               # every CPU launch together, worst case
+# SETUP-ONLY RELAUNCH (contract section 7 row (5), DELEGATED, added 2026-12-12 after cpu1_20261212T1850Z): launch cpu1's
+# setup stopped when the uv installer fetch got HTTP 403 twice, so the runner set c7 and c8 to rc 90 (RC_SETUP) and
+# powered off before any task started; no C7 or C8 number exists. A name may launch again only when --collect found
+# every earlier launch of it ended with every task failed at rc RC_SETUP (setup_failed). Such a launch counts toward
+# TOTAL_USD at a bound on what it cost, not its worst case (counted_usd): the hours from submitted_utc (written after
+# RunInstances returned) to first_ended_utc (the first --collect that saw it terminated or gone; kept on later
+# collects, older records fall back to collected_utc) plus BOOT_SLACK_MIN, at its recorded prices. "stopped" never
+# qualifies: a stopped instance keeps its volume and bills on.
+BOUND_ENDED = ("terminated", "gone")
 INSTANCE_TYPE = "c7i.2xlarge"
 PRICE_USD_H = 0.357          # pricing get-products 2026-12-12: on-demand Linux, shared, us-east-1, effective 2026-12-01
 GP3_USD_GB_MONTH = 0.08      # pricing get-products 2026-12-12: EBS:VolumeUsage.gp3, us-east-1
@@ -214,8 +239,8 @@ def new_launch_id(name, now=None):
 
 
 def launch_key(launch_id):
-    if not re.fullmatch(r"cpu[12]_\d{8}T\d{4}Z", launch_id or ""):
-        raise ValueError("launch id %r is not cpu1_/cpu2_<yyyymmddThhmmZ>" % (launch_id,))
+    if not re.fullmatch(r"cpu[123]_\d{8}T\d{4}Z", launch_id or ""):
+        raise ValueError("launch id %r is not cpu1_/cpu2_/cpu3_<yyyymmddThhmmZ>" % (launch_id,))
     return "%s/%s" % (S3_ROOT, launch_id)
 
 
@@ -422,13 +447,13 @@ if hashlib.sha256(b).hexdigest() != sys.argv[2]:
     sys.exit("run_tasks.py does not match its SHA-256")
 open("/work/run_tasks.py", "wb").write(b)' "__RUNNER_B64__" "__RUNNER_SHA256__" || exit 1
 python3 -B /work/run_tasks.py run --s3 "__S3_LAUNCH__" --work /work --deadline "$DEADLINE" \
-  --uv-version __UV_VERSION__ --tasks-sha256 __TASKS_SHA256__ --bundle-sha256 __BUNDLE_SHA256__ \
-  --task-pad-s __TASK_PAD_S__ --kill-grace-s __KILL_GRACE_S__
+  --uv-version __UV_VERSION__ --uv-sha256 __UV_SHA256__ --tasks-sha256 __TASKS_SHA256__ \
+  --bundle-sha256 __BUNDLE_SHA256__ --task-pad-s __TASK_PAD_S__ --kill-grace-s __KILL_GRACE_S__
 echo "runner exit $? $(date -u +%FT%TZ)"
 """
 _UD_KEYS = ("__LAUNCH_ID__", "__BACKSTOP_MIN__", "__REGION__", "__RUNNER_B64__", "__RUNNER_SHA256__",
-            "__S3_LAUNCH__", "__UV_VERSION__", "__TASKS_SHA256__", "__BUNDLE_SHA256__", "__TASK_PAD_S__",
-            "__KILL_GRACE_S__")
+            "__S3_LAUNCH__", "__UV_VERSION__", "__UV_SHA256__", "__TASKS_SHA256__", "__BUNDLE_SHA256__",
+            "__TASK_PAD_S__", "__KILL_GRACE_S__")
 
 
 def runner_bytes():
@@ -444,7 +469,8 @@ def render(launch_id, backstop, tasks_sha256, bundle_sha256, runner=None):
     subs = {"__LAUNCH_ID__": launch_id, "__BACKSTOP_MIN__": str(int(backstop)), "__REGION__": BUCKET_REGION,
             "__RUNNER_B64__": base64.b64encode(raw.getvalue()).decode("ascii"),
             "__RUNNER_SHA256__": hashlib.sha256(runner).hexdigest(), "__S3_LAUNCH__": s3_uri(launch_id),
-            "__UV_VERSION__": UV_VERSION, "__TASKS_SHA256__": tasks_sha256, "__BUNDLE_SHA256__": bundle_sha256,
+            "__UV_VERSION__": UV_VERSION, "__UV_SHA256__": UV_SHA256, "__TASKS_SHA256__": tasks_sha256,
+            "__BUNDLE_SHA256__": bundle_sha256,
             "__TASK_PAD_S__": str(PER_TASK_PAD_MIN * 60), "__KILL_GRACE_S__": str(KILL_GRACE_S)}
     assert set(subs) == set(_UD_KEYS)
     ud = USER_DATA
@@ -774,11 +800,76 @@ def launch_dirs(name=None):
                   and (name is None or d.name.startswith(name + "_")))
 
 
+def collect_record(d):
+    """runs/cpu/<launch_id>/collect.json as a dict, or None when it is missing or unreadable."""
+    try:
+        col = json.loads((d / "collect.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return col if isinstance(col, dict) else None
+
+
+def setup_failed(d, rec=None):
+    """True when --collect found launch d's instance ended and every launched task failed at rc RC_SETUP: setup
+    stopped before any task started, so no task ran and no output exists (SETUP-ONLY RELAUNCH)."""
+    col = collect_record(d)
+    if col is None or col.get("instance_state") not in BOUND_ENDED:
+        return False
+    try:
+        rec = rec or json.loads((d / "launch.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    ids = rec.get("task_ids") if isinstance(rec, dict) else None
+    tasks = col.get("tasks")
+    if not isinstance(ids, list) or not ids or not isinstance(tasks, dict) or sorted(tasks) != sorted(ids):
+        return False
+    return all(isinstance(e, dict) and e.get("state") == "failed" and e.get("rc") == RT.RC_SETUP
+               and e.get("outputs") == "no out/%s.tar.gz" % tid and e.get("log") == "missing"
+               for tid, e in tasks.items())
+
+
+def counted_usd(d, rec):
+    """USD launch d counts toward TOTAL_USD: its recorded worst case; for a setup-only failure, the smaller of that and
+    the bound (first_ended_utc - submitted_utc + BOOT_SLACK_MIN) x its recorded hourly price. A record with no usable
+    worst case counts its name's budget line (TOTAL_USD for an unknown name)."""
+    wc = rec.get("worst_case_usd")
+    if isinstance(wc, bool) or not isinstance(wc, (int, float)) or not math.isfinite(wc) or wc <= 0:
+        wc = BUDGET_USD.get(rec.get("name") or d.name.split("_")[0], TOTAL_USD)
+    wc = float(wc)
+    if not setup_failed(d, rec):
+        return wc
+    col = collect_record(d)
+    t0, t1 = F._parse_utc(rec.get("submitted_utc")), F._parse_utc(col.get("first_ended_utc") or col.get("collected_utc"))
+    p = rec.get("price_usd")
+    if t0 is None or t1 is None or t1 < t0 or not isinstance(p, dict):
+        return wc
+    try:
+        rate = (float(p["instance_h"]) + float(p["volume_gb"]) * float(p["gp3_gb_month"]) / float(p["gp3_month_h"])
+                + float(p["ipv4_h"]))
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        return wc
+    hours = (t1 - t0).total_seconds() / 3600.0 + BOOT_SLACK_MIN / 60.0
+    return min(wc, hours * rate)
+
+
+def live_launch_dirs(name):
+    """The launch records of name that are not setup-only failures."""
+    out = []
+    for d in launch_dirs(name):
+        try:
+            rec = json.loads((d / "launch.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            rec = None
+        if not (isinstance(rec, dict) and setup_failed(d, rec)):
+            out.append(d)
+    return out
+
+
 def recorded_usd():
     total = 0.0
     for d in launch_dirs():
         rec = json.loads((d / "launch.json").read_text(encoding="utf-8"))
-        total += float(rec.get("worst_case_usd") or 0.0)
+        total += counted_usd(d, rec)
     return total
 
 
@@ -863,6 +954,74 @@ def print_cost(name, tasks):
     return wc
 
 
+def collected_sums(d):
+    """runs/cpu/<launch_id>/collected.sha256 -> {repo-relative path: SHA-256}; {} when it is absent."""
+    p = d / "collected.sha256"
+    if not p.is_file():
+        return {}
+    out = {}
+    for ln in p.read_text(encoding="ascii").splitlines():
+        h, _, rel = ln.partition("  ")
+        if re.fullmatch(r"[0-9a-f]{64}", h) and rel:
+            out[rel] = h
+    return out
+
+
+def prerequisite_problems(name, root=None):
+    """[] when the launch name has no prerequisite (PREREQUISITE) or the one it has is met; else why not. Met means:
+    exactly one launch record of the earlier name, its tasks.json the launched one, its collect.json showing the task
+    done with rc 0 and its outputs written or already there with no conflict, and every declared output of the task
+    holding at least one file in collected.sha256, each on disk under the repository with exactly those bytes. Local
+    files only; no AWS call."""
+    if name not in PREREQUISITE:
+        return []
+    root = Path(root or ROOT)
+    pre, tid = PREREQUISITE[name]
+    head = "%s runs only after %s's task %s is collected with its outputs installed (contract section 7 row (4))" % (
+        name, pre, tid)
+    dirs = live_launch_dirs(pre)
+    if len(dirs) != 1:
+        return ["%s: %d %s launch record(s) under runs/cpu/ that did not fail at setup" % (head, len(dirs), pre)]
+    d = dirs[0]
+    try:
+        rec = json.loads((d / "launch.json").read_text(encoding="utf-8"))
+        tasks = local_tasks(d, rec)
+    except (OSError, ValueError) as e:
+        return ["%s: runs/cpu/%s unreadable (%s)" % (head, d.name, e)]
+    except SystemExit as e:
+        return ["%s: %s" % (head, str(e.code).replace("REFUSE: ", ""))]
+    t = next((x for x in tasks if isinstance(x, dict) and x.get("id") == tid), None)
+    if t is None:
+        return ["%s: runs/cpu/%s/tasks.json has no task %s" % (head, d.name, tid)]
+    cp = d / "collect.json"
+    if not cp.is_file():
+        return ["%s: runs/cpu/%s has no collect.json (run %s --collect first)" % (head, d.name, pre)]
+    try:
+        col = json.loads(cp.read_text(encoding="utf-8"))
+        e = col["tasks"][tid]
+    except (OSError, ValueError, KeyError, TypeError):
+        return ["%s: runs/cpu/%s/collect.json names no task %s" % (head, d.name, tid)]
+    if not isinstance(e, dict) or e.get("state") != "done" or e.get("rc") != 0:
+        return ["%s: collect.json has %s as %s, rc %s, not done with rc 0" % (
+            head, tid, e.get("state") if isinstance(e, dict) else e, e.get("rc") if isinstance(e, dict) else None)]
+    o = e.get("outputs")
+    if not isinstance(o, dict) or o.get("conflicts") != 0 or not (o.get("written", 0) + o.get("same", 0)):
+        return ["%s: collect.json has %s's outputs as %r, not written with no conflict" % (head, tid, o)]
+    sums = collected_sums(d)
+    fail = []
+    for out in t["outputs"]:
+        mine = sorted(n for n in sums if RT.under(n, out))
+        if not mine:
+            fail.append("%s: %s is not in runs/cpu/%s/collected.sha256" % (head, out, d.name))
+        for n in mine:
+            f = root.joinpath(*n.split("/"))
+            if not f.is_file():
+                fail.append("%s: %s is not on disk" % (head, n))
+            elif sha256_file(f) != sums[n]:
+                fail.append("%s: %s differs from the bytes collected" % (head, n))
+    return fail
+
+
 def local_problems(name, tasks, root_possible):
     """Refusals --submit would make that need no AWS call (git is read locally)."""
     fail = []
@@ -870,9 +1029,10 @@ def local_problems(name, tasks, root_possible):
     if ids != CONTRACT_ORDER[name]:
         fail.append("task ids %s are not the contract's order for %s: %s" % (list(ids), name,
                                                                              list(CONTRACT_ORDER[name])))
-    if launch_dirs(name):
-        fail.append("%s was launched before (%s); each launch name launches once"
-                    % (name, ", ".join(d.name for d in launch_dirs(name))))
+    if live_launch_dirs(name):
+        fail.append("%s was launched before (%s); each launch name launches once (again only after a launch whose "
+                    "setup failed before any task started)" % (name, ", ".join(d.name for d in live_launch_dirs(name))))
+    fail += prerequisite_problems(name)
     fail += cost_problems(name, tasks, recorded_usd())
     appr, why = approvals_at_head()
     fail += [why] if why else approvals_problems(appr, name, root_possible)
@@ -1041,6 +1201,7 @@ def launch_record(name, tasks, b, wc, launch_id, inst, zone, subnet, ami, prices
             "tasks_sha256": b["tasks_sha256"], "task_ids": [t["id"] for t in tasks],
             "runner_sha256": hashlib.sha256(runner_bytes()).hexdigest(),
             "user_data_sha256": sha256_file(ud_path), "uv_version": UV_VERSION,
+            "uv_wheel_sha256": UV_SHA256,
             "backstop_min": wc["backstop_min"], "boot_slack_min": BOOT_SLACK_MIN,
             "price_usd": {"instance_h": PRICE_USD_H, "gp3_gb_month": GP3_USD_GB_MONTH, "gp3_month_h": GP3_MONTH_H,
                           "ipv4_h": IPV4_USD_H, "volume_gb": VOLUME_GB, "checked_live": prices, "checked_utc": utc()},
@@ -1352,7 +1513,15 @@ def cmd_collect(name, opts):
         shutil.rmtree(tmp, ignore_errors=True)
     if raw is not None:
         write_json(d / "status.json", json.loads(raw))
-    write_json(d / "collect.json", {"collected_utc": utc(), "instance_state": info["state"], "tasks": summary})
+    prev, now = collect_record(d) or {}, utc()
+    first_ended = prev.get("first_ended_utc") or (prev.get("collected_utc") if prev.get("instance_state") in BOUND_ENDED
+                                                  else None)
+    if first_ended is None and info["state"] in BOUND_ENDED:
+        first_ended = now
+    col = {"collected_utc": now, "instance_state": info["state"], "tasks": summary}
+    if first_ended:
+        col["first_ended_utc"] = first_ended          # the first collect that saw it ended; never moved later
+    write_json(d / "collect.json", col)
     with open(d / "collected.sha256", "w", encoding="ascii", newline="\n") as f:
         f.write("".join("%s  %s\n" % (files[n], n) for n in sorted(files)))
     say("collect.json, collected.sha256, status.json and logs/ in runs/cpu/%s/" % d.name)
@@ -1373,9 +1542,9 @@ def parse_args(argv):
     opts = {a.split("=", 1)[0]: (a.split("=", 1)[1] if "=" in a else True) for a in argv if a.startswith("--")}
     pos = [a for a in argv if not a.startswith("--")]
     modes = [m for m in MODES if m in opts]
-    usage = ("usage: launch_cpu_aws.py {cpu1|cpu2} --plan|--dry-run|--submit --tasks=<file> [--out=<dir>] "
-             "[--allow-root] [--ami=<id>] [--show-userdata]\n       launch_cpu_aws.py {cpu1|cpu2} --status|--collect "
-             "[--launch-id=<id>] [--allow-root]")
+    usage = ("usage: launch_cpu_aws.py {cpu1|cpu2|cpu3} --plan|--dry-run|--submit --tasks=<file> [--out=<dir>] "
+             "[--allow-root] [--ami=<id>] [--show-userdata]\n       launch_cpu_aws.py {cpu1|cpu2|cpu3} "
+             "--status|--collect [--launch-id=<id>] [--allow-root]")
     if len(pos) != 1 or pos[0] not in LAUNCH_NAMES or set(opts) - KNOWN or len(modes) != 1:
         raise SystemExit(usage)
     bad = [o for o in opts if (o in VALUED) != isinstance(opts[o], str)]

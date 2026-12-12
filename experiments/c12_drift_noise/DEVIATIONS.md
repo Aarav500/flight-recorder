@@ -94,6 +94,65 @@ DELEGATED 2026-12-12 as above.
 - Which design runs is the main session's decision, and the author can veto it; the code does not pick. The gates,
   including gate 3 on E1b, run before any C12 number in both designs.
 
+**Note added 2026-12-12 (later the same day, still before any C12 number existed): the two-pass design is chosen.**
+The main session chose the first-pass design, as contract section 7 row (4) records
+(paper/drafts/neurips2027/cpu_runner_contract_2026-12-12.md, local only). The bullets above that leave the choice
+open, and the one that says the budget leaves no room for a second launch, are superseded by this note; they stay as
+written. Row (4) also replaces the cpu2 line of contract row (3).
+
+- **Pass 1: task c12_fit, launch cpu2 (worst case at most USD 0.50).** `c12_cpu_task.py --fit-only` runs only
+  `c12_run.py --fit-only`: every gate (gate 3 on E1b and the causality harness included, as before), then the E1 fit
+  with C3's stored rows beside it. It writes out/c12_fit.json, out/c12_fit.txt, verify/c12_fit_gates.txt and
+  verify/c12_fit_causality.txt, and no other file; a stop or a crash in this mode writes verify/c12_fit_gates.txt
+  only. No row of the E1b check is computed: no E1b block, no verdict, no section 6 row, no E1b Q5-W row, and the
+  second-way check (c12_recheck.py) and c12_snip.py do not run.
+- **Between the passes.** The E1 rows in out/c12_fit.json are read for definition bugs. A bug found there is fixed as
+  P4 asks, with the E1 numbers before and after logged in this file, before pass 2 is launched. So P4's fix path
+  holds: when the E1 rows are first read, no E1b row exists anywhere.
+- **Pass 2: task c12, launch cpu3 (worst case at most USD 0.70).** `c12_cpu_task.py` with no argument: c12_run.py
+  (gates, the E1 fit again, then the E1b check and the rest), c12_recheck.py and c12_snip.py, as section 9 describes.
+  A definition bug found only after pass 2 has run still makes C12 void and dropped, as the second bullet above says.
+- **No collision at --collect.** The two modes of c12_run.py share no file name (c12_needs.RUN_NAMES). Before this
+  note, --fit-only also wrote verify/gates.txt and verify/causality.txt, the full build's names; now it writes
+  verify/c12_fit_gates.txt and verify/c12_fit_causality.txt, and the full build never writes a c12_fit file. Both task
+  entries now name their exact files, not the out/ and verify/ folders (c12_needs.fit_task_entry() and
+  c12_needs.task_entry(); this replaces the "outputs out/ and verify/ of this folder" words of section 9's task-entry
+  bullet), so neither task's declared outputs lie under the other's and the collector can neither write nor refuse a
+  file of the other task.
+- **A departure from the contract's words.** Row (4) says the fit pass "writes only out/c12_fit.json and
+  out/c12_fit.txt". It also writes verify/c12_fit_gates.txt and verify/c12_fit_causality.txt (the gate record and the
+  harness record, which a reader of the fit rows needs), under names the full build never writes. The main session can
+  amend the row or veto the two files.
+- **Added stops (no rule, threshold or estimand changes).** c12_run.py and c12_cpu_task.py refuse any argument other
+  than --fit-only (exit 2, nothing written), so a misspelt flag cannot start the full build on the fit pass's launch.
+  Task c12_fit's timeout is 45 minutes, as task c12's: it loads, gates and runs the harness as the full build does.
+- Section 13 item 1 said "No code picks it". The code now has both modes; the task lists pick the design
+  (experiments/cpu_runner/launch2_tasks.json holds c12_fit only, launch3_tasks.json holds c12 only).
+- **The order is checked (added after a review, 2026-12-12).** experiments/cpu_runner/launch_cpu_aws.py refuses cpu3
+  (--submit refuses; --plan and --dry-run list it) unless runs/cpu/ holds exactly one cpu2 record whose collect.json
+  shows task c12_fit done with rc 0 and its outputs written with no conflict, and whose collected.sha256 lists every
+  file of the fit pass, each on disk with exactly those bytes (PREREQUISITE and prerequisite_problems there). That the
+  E1 rows were read before cpu3 is submitted is a person's step; no code can check it.
+- **If the fit pass fails (added after a review, 2026-12-12).** Each launch name launches once, so task c12_fit cannot
+  run again under cpu2. If it does not end done with rc 0 and collected (a setup failure such as launch cpu1's, a
+  crash, a timeout, a conflict at --collect), the launcher keeps refusing cpu3, so the full build never runs without
+  a collected fit pass, and C12 stays not run. Running the fit pass again needs a new launch name and its own budget
+  line: a new dated contract row, written by the main session with the author, since the USD 2 total binds. Nothing
+  here picks that row. A gate stop in the fit pass (exit 2, verify/c12_fit_gates.txt naming it) is a C12 stop under
+  PRESPEC section 9 and is reported as one; the full build runs the same gates on the same inputs and would stop at
+  the same gate, so it is not launched either. Launch cpu1's setup stopped on the uv install (HTTP 403, both tasks
+  rc 90); the runner's install step was changed the same day (experiments/cpu_runner/README.md) and has not run on
+  an instance yet.
+- **Tested through build() itself (added after a review, 2026-12-12).** test_c12_scoring.py drives c12_run.build()
+  on synthetic runs in both modes with dataset_block, p5_verdict, transfer_row and e1b_noise_on_e1 wrapped: the fit
+  pass asks for the E1 block only and calls none of the other three, and writes only its four files; the full build
+  then asks for E1 and E1b and leaves the fit pass's bytes as they were.
+- Still open on 2026-12-12: contract row (4) names out/c12_fit.json and out/c12_fit.txt only; the two verify files
+  above are a departure until the main session adds a dated row naming them or vetoes them.
+
+DELEGATED 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can veto
+it.
+
 ## 5. Section 6 rows and Q5-W (fills)
 
 - Threshold-to-noise and P1 without the judge-reading rows are printed on both datasets. The 10 rows dropped are

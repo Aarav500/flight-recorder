@@ -17,15 +17,31 @@ the assistant on the author's instruction; he has not read the final text and ca
 | `launch_cpu_aws.py` | The local launcher: `--plan`, `--dry-run`, `--submit`, `--status`, `--collect` |
 | `run_tasks.py` | The instance side, run by the system python3 (3.9) of Amazon Linux 2023. Also holds the task-spec schema the launcher imports, so both check one copy |
 | `launch1_tasks.json` | The cpu1 task list: c7 then c8, from `c7_needs.task_entry()` and `c8_needs.task_entry()` |
+| `launch2_tasks.json` | The cpu2 task list: c12_fit only (C12's first pass, `c12_run.py --fit-only`), from `c12_needs.fit_task_entry()` |
+| `launch3_tasks.json` | The cpu3 task list: c12 only (C12's full build), from `c12_needs.task_entry()` |
 | `tests/` | CPU tests with tiny synthetic fixtures. No AWS call, no process start, no network |
-| `approvals.json` | Not here yet. The main session writes and commits it (shape below) |
+| `approvals.json` | The main session's: it writes and commits it (shape below). The launcher reads every launch's line from it at HEAD, cpu3's included |
 
 ## Modes
 
-Launch names are `cpu1` (c7 then c8; worst case at most USD 1.00) and `cpu2` (c12; at most USD 0.95). This is the
-order of contract section 7 row (3), 2026-12-12: N1's prep and the C11 SFT rebuild ran locally and are not runner
-tasks. `launch1_tasks.json` here is the cpu1 task list: the entries `c7_needs.task_entry()` and `c8_needs.task_entry()`
-return, unchanged.
+Launch names are `cpu1` (c7 then c8; worst case at most USD 1.00), `cpu2` (c12_fit; at most USD 0.50) and `cpu3`
+(c12; at most USD 0.70). Contract section 7 row (3), 2026-12-12: N1's prep and the C11 SFT rebuild ran locally and are
+not runner tasks, so cpu1 runs c7 then c8. Row (4), 2026-12-12, replaces row (3)'s cpu2 line: C12 runs in two passes
+so that P4's fix path stays open (a definition bug found in the E1 fit is fixed before the E1b check runs). cpu2 runs
+task c12_fit, `c12_run.py --fit-only`, which writes only the fit pass's files and computes no E1b row; the E1 fit rows
+are then read for definition bugs; cpu3 runs task c12, the full build. The two tasks declare disjoint files (the fit
+pass: `out/c12_fit.json`, `out/c12_fit.txt`, `verify/c12_fit_gates.txt`, `verify/c12_fit_causality.txt`; the full
+build: `out/c12.json`, `out/c12.txt`, `out/c12_recheck.json`, `verify/gates.txt`, `verify/causality.txt`,
+`verify/recheck.txt`, all under `experiments/c12_drift_noise/`), so their outputs cannot collide at `--collect`.
+`launch1_tasks.json`, `launch2_tasks.json` and `launch3_tasks.json` here are the entries those `*_needs` functions
+return, unchanged. cpu3 is launched only after cpu2 has been collected and its E1 rows read. The launcher checks
+the first half (DELEGATED 2026-12-12, after a review): it refuses cpu3 unless `runs/cpu/` holds exactly one cpu2
+record whose `collect.json` shows task c12_fit done with rc 0 and its outputs written with no conflict, and whose
+`collected.sha256` lists every file c12_fit declares, each on disk with exactly those bytes (`PREREQUISITE`,
+`prerequisite_problems`). The reading itself is a person's step and no code checks it. If cpu2 fails (setup, crash,
+timeout, a conflict at `--collect`, or a C12 gate stop), cpu3 stays refused, and since each name launches once,
+c12_fit cannot run again under cpu2: a rerun needs a new launch name and budget line, which is a new dated contract
+row by the main session with the author (C12's `DEVIATIONS.md` section 4, note of 2026-12-12).
 
     python -B experiments/cpu_runner/launch_cpu_aws.py cpu1 --plan --tasks=<file> [--out=<dir>] [--show-userdata]
     python -B experiments/cpu_runner/launch_cpu_aws.py cpu1 --dry-run --tasks=<file> --allow-root
@@ -111,17 +127,24 @@ working-tree bytes as they are and goes only to the private bucket.
 
 ## On the instance
 
-User data (under EC2's 16 KB limit; about 14 KB now) does, in order: `shutdown -h +<backstop>` first; traps any
+User data (under EC2's 16 KB limit; about 15.3 KB now) does, in order: `shutdown -h +<backstop>` first; traps any
 exit to `shutdown -h now` (the instance terminates on shutdown); writes `run_tasks.py` from an embedded gzip+base64
 copy checked against its SHA-256; runs it. `run_tasks.py` then:
 
 1. downloads `in/tasks.json` and `in/bundle.tar.gz`, checks both against the SHA-256 values in the user data,
    validates the tasks, unpacks the bundle (regular files only, no absolute or `..` member) and checks the manifest;
-2. installs uv from its official installer, pinned to the version the GPU jobs use
-   (`https://astral.sh/uv/<version>/install.sh`), then both allowed Pythons (3.12.15 and 3.13.14) with
-   `uv python install`, whichever the tasks name: C7 and C8 run under 3.13.14 and call uv's managed 3.12.15 with no
-   download for their offline gate (DELEGATED 2026-12-12; before, only the tasks' own Pythons were installed, and
-   3.12.15 came only with c11_sft, which is no longer a runner task);
+2. installs uv, pinned to the version the GPU jobs use, the way the GPU launchers do: `python3 -m pip install
+   --only-binary :all: --require-hashes --target /work/uvpip` with a line naming that version and the SHA-256 of
+   its manylinux x86_64 wheel (`fr1_job.UV_WHEEL_SHA256`, passed in the user data as `--uv-sha256`), so pip takes
+   no other file; if pip is missing it adds `python3-pip` once with dnf and tries again. Only if that fails, uv's
+   official installer (`https://astral.sh/uv/<version>/install.sh`), fetched with `curl -f` and run with sh. uv must
+   then report that version. Changed 2026-12-12 (DELEGATED) after launch cpu1: its setup stopped before any task
+   because the installer fetch, then made with Python's urllib, got HTTP 403 twice (both tasks rc 90). The log names
+   no cause; a block of urllib's own user agent is the likely one. The new step is tested with fakes only and has not
+   run on an instance. Then both allowed Pythons (3.12.15 and 3.13.14) with `uv python install`, whichever the tasks
+   name: C7 and C8 run under 3.13.14 and call uv's managed 3.12.15 with no download for their offline gate
+   (DELEGATED 2026-12-12; before, only the tasks' own Pythons were installed, and 3.12.15 came only with c11_sft,
+   which is no longer a runner task);
 3. runs each task as `uv run --no-project --no-config --python <py> --managed-python --with <pin> ... -- <cmd>`
    with `PYTHONDONTWRITEBYTECODE=1`, `PYTHONIOENCODING=utf-8` and `AWS_EC2_METADATA_DISABLED=true` (tasks never
    need the instance role), in its own process group, stopped at the earlier of its timeout and the backstop less
@@ -156,10 +179,19 @@ launcher's `--status` and `--collect` refuse a status.json whose rc is not an in
     contract figure = backstop / 60 x hourly
     budget check    = (backstop + 5 boot slack) / 60 x hourly  <= the launch's budget line
 
-With these numbers the timeouts may sum to at most 137 min for cpu1 (two tasks, c7 and c8) and 132 min for cpu2
-(one task, c12). `launch1_tasks.json` asks for 45 + 60 = 105 min: backstop 10 + 48 + 63 + 2 = 123 min, contract
-figure USD 0.7649, budget check (128 min) USD 0.7960, under the USD 1.00 line.
-Recorded launches plus a new one must stay at or under USD 2.00, and each launch name launches once. S3 storage of
+With these numbers the timeouts may sum to at most 137 min for cpu1 (two tasks, c7 and c8), 60 min for cpu2 (one
+task, c12_fit) and 92 min for cpu3 (one task, c12). `launch1_tasks.json` asks for 45 + 60 = 105 min: backstop 10 + 48 +
+63 + 2 = 123 min, contract figure USD 0.7649, budget check (128 min) USD 0.7960, under the USD 1.00 line.
+`launch2_tasks.json` and `launch3_tasks.json` each ask for 45 min: backstop 10 + 48 + 2 = 60 min, contract figure USD
+0.3731, budget check (65 min) USD 0.4042, under the USD 0.50 and USD 0.70 lines. Row (4)'s total: cpu1 0.7960 + 0.50 +
+0.70 = USD 1.996, within USD 2 (the three task files' worst cases come to USD 1.6044).
+Recorded launches plus a new one must stay at or under USD 2.00, and each launch name launches once. The one exception
+(contract section 7 row (5), 2026-12-12, DELEGATED): a name may launch again when `--collect` found every earlier
+launch of it terminated (or gone) with every task failed at rc 90, outputs `no out/<task>.tar.gz` and log `missing`,
+that is, setup stopped before any task started (cpu1_20261212T1850Z: the uv installer fetch got HTTP 403). Such a
+launch counts toward the total at a bound, (first_ended_utc - submitted_utc + 5 min) at its recorded hourly price,
+where first_ended_utc is the first `--collect` that saw it ended and later collects keep it. With two records of one
+name, `--status` and `--collect` need `--launch-id <id>`. S3 storage of
 the inputs and outputs (a few hundred MB for days) costs well under a cent and is not in the figure.
 
 DELEGATED choices: 10 min setup, 3 min per task for the kill grace and uploads, 2 min at the end, 5 min boot slack
@@ -176,15 +208,18 @@ The pinned prices are AWS's list prices read with `pricing get-products` on 2026
 
     {"caller_root": {"words": "<what was approved> 2026-12-12 \"Use the AWS instance, go ahead\""},
      "launches": {"cpu1": {"usd": 1.00, "words": "<what was approved> 2026-12-12 \"Use the AWS instance, go ahead\""},
-                  "cpu2": {"usd": 0.95, "words": "<what was approved> 2026-12-12 \"Use the AWS instance, go ahead\""}}}
+                  "cpu2": {"usd": 0.50, "words": "<what was approved> 2026-12-12 \"Use the AWS instance, go ahead\""},
+                  "cpu3": {"usd": 0.70, "words": "<what was approved> 2026-12-12 \"Use the AWS instance, go ahead\""}}}
 
 Each `words` cell must hold a YYYY-MM-DD date, the author's words in quotes, nothing like "not yet" or "pending"
 (FR-1's rule), and the exact text `2026-12-12 "Use the AWS instance, go ahead"`. `usd` must equal the launch's
-budget line. `caller_root` is needed whenever `--allow-root` is passed, in every mode that calls AWS.
+budget line (so a cpu2 line still at row (3)'s USD 0.95 is refused). `caller_root` is needed whenever
+`--allow-root` is passed, in every mode that calls AWS.
 `launch_cpu_aws.py` and `run_tasks.py` must also equal their committed versions at HEAD, so the public repository
 holds the runner that ran, and so must the modules the launcher imports its safety rules from:
 `experiments/fr1_lrspike/launch_fr1_aws.py` (caller and approval rules, bucket, account, instance profile,
-ClientToken), `experiments/fr1_lrspike/fr1_job.py` (the uv version) and `experiments/e1b_registry.py`.
+ClientToken), `experiments/fr1_lrspike/fr1_job.py` (the uv version and its wheel's SHA-256) and
+`experiments/e1b_registry.py`.
 
 ## What comes back (contract section 6)
 

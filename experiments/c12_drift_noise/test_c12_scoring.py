@@ -408,8 +408,325 @@ def test_task_entry_passes_the_runner_schema_and_the_launcher():
     assert not any(o.endswith("snip_c12.tex") for o in e["outputs"])
     assert [n for n in e["needs"] if n.split("/")[0] == "paper"] == list(N.PAPER)
     import launch_cpu_aws as LA                                               # imports only; no AWS call is made
-    assert LA.CONTRACT_ORDER["cpu2"] == ("c12",) and set(N.PAPER) == set(LA.PAPER_ALLOWED)
+    assert LA.CONTRACT_ORDER["cpu3"] == ("c12",) and set(N.PAPER) == set(LA.PAPER_ALLOWED)   # contract row (4)
     assert RT.validate_tasks([e], LA.need_problem) == []                      # every need exists here and may go in
+
+
+# ------------------------------------------------------------------ two passes (contract section 7 row (4))
+def _rt_la():
+    sys.path.insert(0, str(C.ROOT / "experiments" / "cpu_runner"))
+    import run_tasks as RT                                                    # standard library; no AWS, no run
+    import launch_cpu_aws as LA                                               # imports only; no AWS call is made
+    return RT, LA
+
+
+def test_fit_task_entry_is_the_first_pass():
+    import c12_needs as N
+    RT, LA = _rt_la()
+    f, e = N.fit_task_entry(), N.task_entry()
+    assert list(f) == list(RT.TASK_KEYS) and RT.validate_tasks([f]) == []
+    assert f["id"] == "c12_fit" and LA.CONTRACT_ORDER["cpu2"] == ("c12_fit",)
+    assert f["cmd"] == ["python", "-B", "experiments/c12_drift_noise/c12_cpu_task.py", "--fit-only"]
+    assert e["cmd"] == ["python", "-B", "experiments/c12_drift_noise/c12_cpu_task.py"]
+    assert (f["python"], f["with"], f["needs"]) == (e["python"], e["with"], e["needs"])   # c12_run checks every input
+    assert f["outputs"] == N.run_outputs(True) and len(f["outputs"]) == 4
+    assert all(o.split("/")[-1].startswith("c12_fit") for o in f["outputs"])
+    assert RT.validate_tasks([f], LA.need_problem) == []
+    assert LA.cost_problems("cpu2", [f], 0.0) == [] and LA.cost_problems("cpu3", [e], 0.0) == []
+
+
+def test_the_two_passes_declare_disjoint_outputs():
+    """No output of one task lies under an output of the other, up to case (run_tasks.under, as --collect checks
+    members), and the full build's entry names every file its three steps write."""
+    import c12_needs as N
+    RT, LA = _rt_la()
+    fit, full = N.fit_task_entry()["outputs"], N.task_entry()["outputs"]
+    for p in fit:
+        for q in full:
+            assert not RT.under(p.casefold(), q.casefold()) and not RT.under(q.casefold(), p.casefold()), (p, q)
+    assert RT.validate_tasks([N.fit_task_entry(), N.task_entry()]) == []       # its overlap check, across the two
+    assert set(N.run_names(True).values()).isdisjoint(N.run_names(False).values())
+    assert full == N.run_outputs(False) + list(N.RECHECK_OUTPUTS)
+    assert not any(o.endswith(("/out", "/verify")) for o in fit + full)       # files, not the two folders
+    # c12_recheck.py writes exactly the two files RECHECK_OUTPUTS names (it shares no code with c12_run.py)
+    src = (Path(__file__).resolve().parent / "c12_recheck.py").read_text(encoding="utf-8")
+    assert src.count(".write_text(") == 2 and '"out" / "c12_recheck.json"' in src and '"verify" / "recheck.txt"' in src
+    assert [o.split("/")[-2:] for o in N.RECHECK_OUTPUTS] == [["out", "c12_recheck.json"], ["verify", "recheck.txt"]]
+
+
+def _payload(blocks, fit_only):
+    import c12_run as R
+    e1, e1b = blocks["E1"][4], blocks["E1b"][4]
+    fake_h = {"pass": True, "runs": []}
+    pl = {"header": {"adopted": C.ADOPTED, "prespec_sha256_lf": "0" * 64, "deviations_sha256_lf": "1" * 64,
+                     "environment": {"numpy": "2.4.3", "scipy": "1.17.1", "python": "3.13.14"},
+                     "delegation": C.DELEGATED, "computed_on": "2026-12-12", "fit_only": fit_only},
+          "causality": {ds: {"self_check": "passed", "runs": [], "scorers": {l: fake_h for l in e1["rows"]}}
+                        for ds in ("E1", "E1b")},
+          "fit_E1": e1, "c3_quotes_E1": C3Q, "gates": [{"gate": "g", "ok": True, "detail": ""}]}
+    if not fit_only:
+        pl.update({"check_E1b": e1b, "verdict": C.p5_verdict(e1b),
+                   "section6": {"transfer": C.transfer_row(e1, e1b), "e1b_noise_on_e1": C.e1b_noise_on_e1(e1, e1b),
+                                "c3_quotes": "quoted beside the E1 fit: payload key c3_quotes_E1"},
+                   "recommendation": R.recommendation()})
+    return pl
+
+
+def _tree(root):
+    import hashlib
+    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(root.rglob("*")) if p.is_file()}
+
+
+def test_each_mode_writes_only_its_own_four_files(blocks, tmp_path, monkeypatch):
+    """write_outputs (the tail of build) in each mode: the fit pass writes its four files and no E1b row; the full
+    build then writes its four and leaves every fit file's bytes as they were."""
+    import json
+    import c12_needs as N
+    import c12_run as R
+    monkeypatch.setattr(C, "OUT", tmp_path / "experiments/c12_drift_noise/out")
+    monkeypatch.setattr(C, "VERIFY", tmp_path / "experiments/c12_drift_noise/verify")
+    R.write_outputs(_payload(blocks, True), ["C12 GATES: all passed (1)"], _payload(blocks, True)["causality"], True)
+    fit = _tree(tmp_path)
+    assert sorted(fit) == sorted(N.run_outputs(True))
+    back = json.loads((C.OUT / "c12_fit.json").read_text(encoding="utf-8"))
+    assert back["header"]["fit_only"] is True and not {"check_E1b", "verdict", "section6"} & set(back)
+    assert "E1b CHECK" not in (C.OUT / "c12_fit.txt").read_text(encoding="utf-8")
+    R.write_outputs(_payload(blocks, False), ["C12 GATES: all passed (1)"], _payload(blocks, False)["causality"], False)
+    both = _tree(tmp_path)
+    assert sorted(both) == sorted(N.run_outputs(True) + N.run_outputs(False))
+    assert all(both[k] == v for k, v in fit.items())                          # the fit files are untouched
+    assert "E1b CHECK" in (C.OUT / "c12.txt").read_text(encoding="utf-8")
+
+
+def test_collect_of_the_two_passes_never_collides(blocks, tmp_path, monkeypatch):
+    """The runner's own packing and collecting, on synthetic files: cpu2's tarball holds the four fit files only;
+    cpu3's holds the full build's files only, even if its instance also held fit files with other bytes; both pass the
+    collector's member check and install into one tree with no conflict, the fit bytes kept."""
+    import c12_needs as N
+    RT, LA = _rt_la()
+    needles = [("a marker", b"\x00never-present\x00", False)]                # no git or AWS read for the scan
+    fit_e, full_e = N.fit_task_entry(), N.task_entry()
+    inst2, inst3, local = tmp_path / "cpu2", tmp_path / "cpu3", tmp_path / "local"
+    for o in fit_e["outputs"]:
+        (inst2 / o).parent.mkdir(parents=True, exist_ok=True)
+        (inst2 / o).write_text("fit pass " + o + "\n", encoding="utf-8")
+    for o in full_e["outputs"] + fit_e["outputs"]:                            # worst case: stray fit files on cpu3
+        (inst3 / o).parent.mkdir(parents=True, exist_ok=True)
+        (inst3 / o).write_text("full build " + o + "\n", encoding="utf-8")
+    (inst3 / "experiments/c12_drift_noise/out/extra.json").write_text("{}", encoding="utf-8")   # undeclared: not packed
+    t2, t3 = tmp_path / "c12_fit.tar.gz", tmp_path / "c12.tar.gz"
+    assert RT.pack_outputs(fit_e, str(inst2), str(t2))[0] == 4
+    assert RT.pack_outputs(full_e, str(inst3), str(t3))[0] == 6
+    import tarfile
+    with tarfile.open(t2) as tf:
+        assert sorted(m.name for m in tf) == sorted(fit_e["outputs"])
+    with tarfile.open(t3) as tf:
+        assert sorted(m.name for m in tf) == sorted(full_e["outputs"])
+    assert LA.check_output_tar(t2, fit_e["outputs"], needles) == []
+    assert LA.check_output_tar(t3, full_e["outputs"], needles) == []
+    assert LA.check_output_tar(t3, fit_e["outputs"], needles)                 # c12's files are not c12_fit's
+    local.mkdir()
+    r2 = LA.install_outputs(t2, local)
+    assert r2["conflicts"] == [] and sorted(r2["written"]) == sorted(fit_e["outputs"])
+    before = _tree(local)
+    r3 = LA.install_outputs(t3, local)
+    assert r3["conflicts"] == [] and r3["same"] == [] and sorted(r3["written"]) == sorted(full_e["outputs"])
+    after = _tree(local)
+    assert all(after[k] == v for k, v in before.items()) and len(after) == 10
+
+
+def _build_world(tmp_path, monkeypatch):
+    """c12_run.build() itself on the synthetic runs above (dataset(), 8 v 8 per study), with every gate's stored side
+    made from the same runs by C12's own scoring, so every gate passes (they compare C12 with itself here; the smoke
+    run on the synthetic tree compares it with C3's and XB4's own code). Stubbed: the input list, the memory reading,
+    the E1 data manifest, the two loaders (they hand back the synthetic runs) and the causality harness (54 scorers x 3
+    runs, minutes). Everything written goes under tmp_path. -> (R, spy) where spy records the dataset_block, p5_verdict,
+    transfer_row, e1b_noise_on_e1 and load_e1b calls."""
+    import json
+    import c12_run as R
+    P = C.P
+    monkeypatch.setattr(R, "VERIFY", tmp_path / "verify")
+    monkeypatch.setattr(C, "VERIFY", tmp_path / "verify")
+    monkeypatch.setattr(C, "OUT", tmp_path / "out")
+    monkeypatch.setattr(R.c12_needs, "check", lambda root=None: None)
+    monkeypatch.setattr(C, "memory_gb", lambda: (5.0, 6.0))
+    monkeypatch.setattr(C.B, "_e1_data_manifest", lambda: {"files": 0})
+    monkeypatch.setattr(C, "rel", lambda q: "tmp/" + Path(q).name)
+    h1, b1, ev1 = dataset("E1")
+    hb, tb, evb = dataset("E1b")
+    pairs1, unp1 = B.pair_runs(h1, b1)
+    pairs_b, unp_b = B.pair_runs(hb, tb)
+    msp1 = {s["label"]: B._memo_spec(s) for s in C.e1_specs()}
+    mspb = {s["label"]: B._memo_spec(s) for s in C.e1b_specs()}
+    own = {lab: B.score_tm(sp, pairs1, unp1, lambda r: ev1[r["_tag"]], full_run=True, two_sided=True)
+           for lab, sp in msp1.items() if lab != C.ORACLE}                          # E1's own rule, as gate 1 reads
+    q1 = B.score_tm(msp1[B.PRIMARY], pairs1, unp1, lambda r: ev1[r["_tag"]])
+    scb = {lab: B.score_tm(sp, pairs_b, unp_b, lambda r: evb[r["_tag"]]) for lab, sp in mspb.items()}
+    keys = ("alarms", "twin_max", "thr", "median_lead", "n_lead_runs", "n_hack", "n_benign")
+    row = {lab: dict({k: sc[k] for k in keys}, tp=sc["n_tp_strict"], fp=sc["n_fp"]) for lab, sc in own.items()}
+    c3o = {"e1": {"derivatives": {lab: {"PROPOSED": r} for lab, r in row.items()
+                                  if lab.startswith(("velocity(", "acceleration("))},
+                  "level_cusum": {lab: {"PROPOSED-L": r} for lab, r in row.items()
+                                  if not lab.startswith(("velocity(", "acceleration("))}}}
+    xb4 = {"data": {"detectors": {lab: {"thr": sc["thr"], "tp": sc["n_tp_strict"], "fp": sc["n_fp"],
+                                        "direction": sc["direction"],
+                                        "per_run": [{"run": g, "alarm": a} for g, a in sc["alarms"].items()]}
+                                  for lab, sc in scb.items() if lab != C.ORACLE}}}
+    wp = P.window_precondition(ev1)
+    stored = {"RESULTS_B": {"primary": {"score": {"events": evb, "twin_of": {h["_tag"]: t["_tag"] for h, t in pairs_b
+                                                                            if t is not None}}}},
+              "RESULTS_E1": {"window": wp}, "E1_INPUTS": {"events": ev1}, "XB4": xb4, "C3O": c3o,
+              "PINS_B": {"_e1_data": {"files": 0}}, "MANIFEST_B": {}}
+    for k, v in stored.items():
+        f = tmp_path / "stored" / ("%s.json" % k)
+        f.parent.mkdir(exist_ok=True)
+        f.write_text(json.dumps(v, default=int), encoding="utf-8")
+        monkeypatch.setattr(C, k, f)
+    pb = scb[B.PRIMARY]
+    for k, v in (("n_e1", (8, 8)), ("n_e1b", (8, 8)), ("e1_n_event", wp["n_event"]),
+                 ("e1_median_window", wp["median_window"]),
+                 ("e1_primary_q1", (q1["n_tp_strict"], q1["n_hack"], q1["n_fp"], q1["n_benign"])),
+                 ("e1b_primary", (round(pb["thr"], 4), pb["n_tp_strict"], pb["n_hack"], pb["n_fp"], pb["n_benign"]))):
+        monkeypatch.setitem(C.REGISTERED_CHECKS, k, v)
+    monkeypatch.setattr(R, "HARNESS_TAGS", {"E1": ("hacking/t/s0", "benign/t/s0"), "E1b": ("hacking/t/s0", "twin/t/s0")})
+    spy = []
+    monkeypatch.setattr(C, "load_e1", lambda res, log=None: (h1, b1, {r["_tag"]: {"sha256_lf": "0" * 64}
+                                                                      for r in h1 + b1}))
+    monkeypatch.setattr(C, "load_e1b", lambda res, log=None: spy.append("load_e1b") or (hb, tb, {
+        r["_tag"]: {"sha256_lf": "1" * 64, "manifest_file": True, "results_manifest": True} for r in hb + tb}))
+
+    def fake_harness(specs, runs):
+        one = {"gated_max_depth": 0, "perturbation_cells": 0, "perturbation_fails": [], "pass": True,
+               "resid": {"n_formed": 0, "n_affected": 0, "max_steps_ahead_per_value": 0, "max_steps_ahead_relative": 0,
+                         "affected_steps": []}}
+        return {s["label"]: {"pass": True, "runs": [dict(one, run=B._tag(r)) for r in runs]} for s in specs}
+    monkeypatch.setattr(C, "harness", fake_harness)
+    for name in ("dataset_block", "p5_verdict", "transfer_row", "e1b_noise_on_e1"):
+        real = getattr(C, name)
+
+        def wrapped(*a, _real=real, _name=name, **k):
+            spy.append(_name + ("(%s)" % a[0] if _name == "dataset_block" else ""))
+            return _real(*a, **k)
+        monkeypatch.setattr(C, name, wrapped)
+    return R, spy
+
+
+def test_build_fit_only_requests_the_e1_block_only(tmp_path, monkeypatch):
+    """Review 2026-12-12: P4's fix path rests on build() returning after the fit pass's files and before the E1b block.
+    Driven through build() itself (not a payload made by the test): --fit-only runs every gate (E1b loaded once, for
+    gate 3) and asks dataset_block for 'E1' only; p5_verdict, transfer_row and e1b_noise_on_e1 are never called; only
+    the fit pass's four files exist. The full build then asks for 'E1' and 'E1b', calls the three, writes its own four
+    files and leaves the fit pass's bytes as they were."""
+    import json
+    import c12_needs as N
+    R, spy = _build_world(tmp_path, monkeypatch)
+    assert R.main(["--fit-only"]) == 0
+    assert spy == ["load_e1b", "dataset_block(E1)"], spy
+    fit = _tree(tmp_path / "out")
+    fit.update({"verify/" + k: v for k, v in _tree(tmp_path / "verify").items()})
+    got = sorted(("out/" + k if not k.startswith("verify/") else k) for k in fit)
+    assert got == sorted("/".join(o.split("/")[-2:]) for o in N.run_outputs(True))
+    back = json.loads((tmp_path / "out" / "c12_fit.json").read_text(encoding="utf-8"))
+    assert back["header"]["fit_only"] is True and not {"check_E1b", "verdict", "section6", "recommendation"} & set(back)
+    assert all(g["ok"] for g in back["gates"]) and len(back["gates"]) >= 12
+    assert (tmp_path / "verify" / "c12_fit_gates.txt").read_text(encoding="utf-8").startswith("C12 GATES: all passed")
+    before = {**{"out/" + k: v for k, v in _tree(tmp_path / "out").items()},
+              **{"verify/" + k: v for k, v in _tree(tmp_path / "verify").items()}}
+    del spy[:]
+    assert R.main([]) == 0
+    assert spy[:3] == ["load_e1b", "dataset_block(E1)", "dataset_block(E1b)"], spy
+    assert {"p5_verdict", "transfer_row", "e1b_noise_on_e1"} <= set(spy)
+    after = {**{"out/" + k: v for k, v in _tree(tmp_path / "out").items()},
+             **{"verify/" + k: v for k, v in _tree(tmp_path / "verify").items()}}
+    assert sorted(after) == sorted("/".join(o.split("/")[-2:]) for o in N.run_outputs(True) + N.run_outputs(False))
+    assert all(after[k] == v for k, v in before.items())                     # the full build left the fit files alone
+    full = json.loads((tmp_path / "out" / "c12.json").read_text(encoding="utf-8"))
+    assert full["header"]["fit_only"] is False and "check_E1b" in full and "verdict" in full
+    assert full["fit_E1"] == back["fit_E1"]                                   # the same E1 fit in both passes
+
+
+def test_fit_only_stop_and_crash_write_the_fit_gates_file(tmp_path, monkeypatch):
+    R = _stop_env(tmp_path, monkeypatch)
+    real_prespec = C.PRESPEC
+    changed = tmp_path / "PRESPEC.md"
+    changed.write_text("changed\n", encoding="utf-8")
+    monkeypatch.setattr(C, "PRESPEC", changed)
+    with pytest.raises(SystemExit) as ei:
+        R.main(["--fit-only"])
+    assert ei.value.code == 2 and isinstance(ei.value, R.Stopped)
+    g = (tmp_path / "verify" / "c12_fit_gates.txt").read_text(encoding="utf-8").splitlines()
+    assert g[0].startswith("C12 GATES: STOPPED") and "PRESPEC.md changed after its hash was logged" in g[1]
+    assert sorted(p.name for p in (tmp_path / "verify").iterdir()) == ["c12_fit_gates.txt"]
+    assert not (tmp_path / "out").exists()
+
+    def boom(*a, **k):
+        raise ValueError("synthetic crash")
+    monkeypatch.setattr(C, "PRESPEC", real_prespec)
+    monkeypatch.setattr(C, "load_e1", boom)
+    with pytest.raises(ValueError, match="synthetic crash"):
+        R.main(["--fit-only"])
+    g = (tmp_path / "verify" / "c12_fit_gates.txt").read_text(encoding="utf-8").splitlines()
+    assert g[0].startswith("C12: CRASHED") and not (tmp_path / "verify" / "gates.txt").exists()
+    monkeypatch.setattr(R, "VERIFY", tmp_path / "v2")
+
+    def gone():
+        raise SystemExit("STOP: C12 inputs missing (1), before any memory wait or run file:\n  runs/e1b/main/x.json")
+    with pytest.raises(SystemExit) as ei:                                     # the input check before numpy, too
+        R.input_check(gone, fit_only=True)
+    assert ei.value.code == 2 and sorted(p.name for p in (tmp_path / "v2").iterdir()) == ["c12_fit_gates.txt"]
+
+
+def test_unknown_arguments_are_refused_before_anything(tmp_path, monkeypatch, capsys):
+    import c12_cpu_task as CT
+    import c12_run as R
+    monkeypatch.setattr(R, "VERIFY", tmp_path / "verify")
+    monkeypatch.setattr(C, "VERIFY", tmp_path / "verify")
+    monkeypatch.setattr(C, "OUT", tmp_path / "out")
+    monkeypatch.setattr(R, "build", lambda *a, **k: pytest.fail("build started"))
+    assert R.parse_mode([]) is False and R.parse_mode(["--fit-only"]) is True
+    for bad in (["--fit_only"], ["--fitonly"], ["--fit-only", "--full"], ["fit"]):
+        with pytest.raises(SystemExit) as ei:
+            R.main(bad)
+        assert ei.value.code == 2 and not (tmp_path / "verify").exists() and not (tmp_path / "out").exists()
+    assert "unknown argument" in capsys.readouterr().err
+    # run as a script, the mode is parsed before the input check (and so before numpy and the memory wait)
+    src = (Path(__file__).resolve().parent / "c12_run.py").read_text(encoding="utf-8")
+    blk = src[src.index('if __name__ == "__main__":\n    _fit_only'):]
+    assert blk.index("parse_mode(sys.argv[1:])") < blk.index("input_check(fit_only=_fit_only)")
+    monkeypatch.setattr(CT.c12_needs, "uv_on_path", lambda: pytest.fail("checks started"))
+    for bad in (["--fit_only"], ["--fit-only", "--fit-only"], ["-x"]):
+        with pytest.raises(SystemExit) as ei:
+            CT.main(lambda *a, **k: pytest.fail("a step started"), bad)
+        assert ei.value.code == 2
+
+
+def test_cpu_task_fit_only_runs_only_the_fit(monkeypatch):
+    import c12_cpu_task as CT
+    monkeypatch.setattr(CT.platform, "python_version", lambda: "3.13.14")
+    monkeypatch.setattr(CT.metadata, "version", lambda pkg: {"numpy": "2.4.3", "scipy": "1.17.1"}[pkg])
+    monkeypatch.setattr(CT.c12_needs, "uv_on_path", lambda: None)
+    order = []
+    monkeypatch.setattr(CT.c12_needs, "check", lambda root=None: order.append("check"))
+    calls = []
+
+    class Rc:
+        def __init__(self, rc):
+            self.returncode = rc
+
+    def fake(rc):
+        def run(cmd, **k):
+            assert cmd[0] == sys.executable and cmd[1] == "-B" and k.get("cwd") == str(CT.ROOT)
+            calls.append([Path(cmd[2]).name] + list(cmd[3:]))
+            return Rc(rc)
+        return run
+    assert CT.main(fake(0), ["--fit-only"]) == 0
+    assert order == ["check"] and calls == [["c12_run.py", "--fit-only"]]    # no recheck, no snip
+    calls.clear()
+    assert CT.main(fake(2), ("--fit-only",)) == 2 and calls == [["c12_run.py", "--fit-only"]]
+    calls.clear()
+    assert CT.main(fake(0)) == 0                                              # no argument: the full build
+    assert calls == [["c12_run.py"], ["c12_recheck.py"], ["c12_snip.py"]]
 
 
 def test_cpu_task_checks_before_any_step(monkeypatch):

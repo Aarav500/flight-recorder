@@ -296,3 +296,127 @@ def test_command_that_cannot_start_and_setup_errors(tmp_path, monkeypatch):
     r, seen, _, logs = runner(tmp_path, b, s3, {"c8": "ok", "c12": "ok"}, install=broken_install)
     assert r.run() == 1 and seen == []
     assert [e["rc"] for e in final_status(s3)] == [90, 90] and any("setup error" in x for x in logs)
+
+
+# ------------------------------------------------------------------------------------------
+# uv install (changed 2026-12-12 after launch cpu1's setup stopped on HTTP 403 from the installer fetch)
+UVSHA = "565c6e2874dbeae86c02f3dea97255e878fec672659a73d4930c6b93fcab2fff"
+
+
+class InstallRun(object):
+    """A fake subprocess.run for install_uv: records every argv and answers per program, by a plan of return codes;
+    a pip or installer run that succeeds creates the uv file where the real one would."""
+
+    def __init__(self, work, plan, version="uv 0.12.23 (x86_64-unknown-linux-gnu)"):
+        self.work, self.plan, self.version, self.calls = Path(work), {k: list(v) for k, v in plan.items()}, version, []
+
+    def __call__(self, argv, **kw):
+        argv = [str(a) for a in argv]
+        self.calls.append(argv)
+        if argv[1:3] == ["-m", "pip"]:
+            key = "pip"
+        elif argv[0] in ("dnf", "curl", "sh"):
+            key = argv[0]
+        elif argv[1:] == ["--version"]:
+            return subprocess.CompletedProcess(argv, 0, stdout=self.version)
+        elif argv[1:3] == ["python", "install"]:
+            key = "pyinstall"
+        else:
+            pytest.fail("unexpected command %r" % (argv,))
+        rc = self.plan[key].pop(0) if self.plan.get(key) else 0
+        if rc == 0 and key == "pip":
+            uv = Path(argv[argv.index("--target") + 1]) / "bin" / "uv"
+            uv.parent.mkdir(parents=True, exist_ok=True)
+            uv.write_text("uv", encoding="ascii")
+        if rc == 0 and key == "curl":
+            Path(argv[argv.index("-o") + 1]).write_text("#!/bin/sh\n", encoding="ascii")
+        if rc == 0 and key == "sh":
+            uv = self.work / "uvbin" / "uv"
+            uv.parent.mkdir(parents=True, exist_ok=True)
+            uv.write_text("uv", encoding="ascii")
+        return subprocess.CompletedProcess(argv, rc, stdout="")
+
+    def programs(self):
+        out = []
+        for c in self.calls:
+            if c[1:3] == ["-m", "pip"]:
+                out.append("pip")
+            elif c[1:] == ["--version"]:
+                out.append("version")
+            elif c[1:3] == ["python", "install"]:
+                out.append("pyinstall " + c[-1])
+            else:
+                out.append(Path(c[0]).name)
+        return out
+
+
+def _inst_runner(tmp_path, sha=UVSHA):
+    logs = []
+    r = RT.Runner(LAUNCH, str(tmp_path), 0, "0.12.23", "a" * 64, "b" * 64, log=logs.append, uv_sha256=sha)
+    r.tasks = [{"python": "3.13.14"}]
+    return r, logs
+
+
+def test_uv_from_pip_with_the_wheel_hash_first(tmp_path):
+    r, logs = _inst_runner(tmp_path)
+    run = InstallRun(tmp_path, {})
+    uv = RT.install_uv_and_pythons(r, run=run)
+    assert uv == str(tmp_path / "uvpip" / "bin" / "uv")
+    assert run.programs() == ["pip", "version", "pyinstall 3.12.15", "pyinstall 3.13.14"]      # no curl, no dnf
+    pip = run.calls[0]
+    for a in ("install", "--require-hashes", "--only-binary", ":all:", "--target", "-r"):
+        assert a in pip
+    assert pip[0] == sys.executable and pip[pip.index("--only-binary") + 1] == ":all:"
+    assert "--ignore-requires-python" in pip        # uv's wheel holds a binary; the AMI's python3 is 3.9
+    assert pip[pip.index("--target") + 1] == str(tmp_path / "uvpip")
+    req = Path(pip[pip.index("-r") + 1]).read_text(encoding="ascii")
+    assert req == "uv==0.12.23 --hash=sha256:%s\n" % UVSHA                    # only that wheel, only that version
+    assert any("installed with pip" in x for x in logs)
+
+
+def test_uv_pip_missing_is_added_with_dnf_once(tmp_path):
+    r, logs = _inst_runner(tmp_path)
+    run = InstallRun(tmp_path, {"pip": [1, 0]})
+    assert RT.install_uv(r, run=run) == str(tmp_path / "uvpip" / "bin" / "uv")
+    assert run.programs() == ["pip", "dnf", "pip"]
+    assert run.calls[1] == ["dnf", "-y", "-q", "install", "python3-pip"]
+
+
+def test_uv_installer_is_the_fallback_and_curl_fetches_it(tmp_path):
+    r, logs = _inst_runner(tmp_path)
+    run = InstallRun(tmp_path, {"pip": [1, 1]})
+    assert RT.install_uv(r, run=run) == str(tmp_path / "uvbin" / "uv")
+    assert run.programs() == ["pip", "dnf", "pip", "curl", "sh"]
+    curl = run.calls[3]
+    assert "-f" in curl[1] and curl[-1] == "https://astral.sh/uv/0.12.23/install.sh"   # -f: an HTTP error fails
+    assert "import urllib" not in SRC and "urlopen(" not in SRC                # the fetch that got 403 is gone
+    assert any("official installer" in x for x in logs)
+
+
+def test_uv_install_fails_cleanly(tmp_path):
+    r, logs = _inst_runner(tmp_path)
+    run = InstallRun(tmp_path, {"pip": [1, 1], "curl": [22]})                 # curl -f on an HTTP 403
+    assert RT.install_uv_and_pythons(r, run=run) is None
+    assert run.programs() == ["pip", "dnf", "pip", "curl"] and any("curl rc 22" in x for x in logs)
+    r, logs = _inst_runner(tmp_path / "w2", sha="")                           # no hash: pip is not tried
+    (tmp_path / "w2").mkdir()
+    run = InstallRun(tmp_path / "w2", {})
+    assert RT.install_uv(r, run=run) == str(tmp_path / "w2" / "uvbin" / "uv")
+    assert run.programs() == ["curl", "sh"] and any("pip not tried" in x for x in logs)
+    r, logs = _inst_runner(tmp_path / "w3")
+    (tmp_path / "w3").mkdir()
+    run = InstallRun(tmp_path / "w3", {}, version="uv 0.9.0")                 # the wrong uv is refused
+    assert RT.install_uv_and_pythons(r, run=run) is None and any("not 0.12.23" in x for x in logs)
+    run = InstallRun(tmp_path / "w3", {"pyinstall": [0, 2]})
+    assert RT.install_uv_and_pythons(r, run=run) is None and any("python install 3.13.14 failed" in x for x in logs)
+
+
+def test_main_needs_the_uv_wheel_hash():
+    argv = ["run", "--s3", LAUNCH, "--work", "/w", "--deadline", "1", "--uv-version", "0.12.23",
+            "--tasks-sha256", "a" * 64, "--bundle-sha256", "b" * 64]
+    with pytest.raises(SystemExit) as e:
+        RT.main(argv)
+    assert "missing --uv-sha256" in str(e.value)
+    ud = L.render("cpu2_20261212T1530Z", 80, "a" * 64, "b" * 64, runner=SRC.encode("ascii"))
+    assert "--uv-sha256 %s " % L.UV_SHA256 in ud and L.UV_SHA256 == L.F.J.UV_WHEEL_SHA256 == UVSHA
+    assert "--uv-version %s " % L.UV_VERSION in ud and L.UV_VERSION == "0.12.23"

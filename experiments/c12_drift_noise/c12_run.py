@@ -20,8 +20,12 @@ import sys; sys.dont_write_bytecode = True  # noqa: E401,E702  first statement: 
 #     PYTHONDONTWRITEBYTECODE=1 python -B experiments/c12_drift_noise/c12_run.py [--fit-only]
 #
 # --fit-only (DEVIATIONS.md section 4): every gate as above, then the E1 fit only (with C3's rows beside it), to
-# out/c12_fit.json and out/c12_fit.txt; no E1b row is computed. The CPU runner's task runs the full build in one
-# process, so the E1b rows exist before anyone reads the E1 rows; DEVIATIONS.md section 4 says what that means for P4.
+# out/c12_fit.json, out/c12_fit.txt, verify/c12_fit_gates.txt and verify/c12_fit_causality.txt; no E1b row is
+# computed and no file of the full build is written (a stop or a crash in this mode writes verify/c12_fit_gates.txt,
+# not verify/gates.txt). The full build never writes a fit file. The names come from c12_needs.RUN_NAMES. Two passes on
+# the CPU runner (contract section 7 row (4), 2026-12-12): task c12_fit (launch cpu2) runs this mode, the E1 rows are
+# read for definition bugs, then task c12 (launch cpu3) runs the full build, so P4's fix path stays open. Any argument
+# other than --fit-only is refused before anything runs.
 #
 # Every input resolves from the repository root (this file's grandparent), so the same command runs in the working
 # tree and on the AWS CPU runner at /work/repo. On Linux the memory rule reads /proc/meminfo (contract section 5).
@@ -54,34 +58,53 @@ def gates_lines(head, gates=(), mem_log=(), load_log=()):
                                 for g in gates] + ["", "memory:"] + list(mem_log) + ["", "loading:"] + list(load_log)
 
 
-def write_gates(lines):
-    """verify/gates.txt, standard library only (a stop can come before numpy loads)."""
+USAGE = "usage: c12_run.py [--fit-only]"
+
+
+def parse_mode(argv):
+    """-> True for --fit-only, False for the full build. Any other argument is refused (SystemExit, exit 2, nothing
+    written): a misspelt --fit-only must not start the full build on the fit pass's launch."""
+    argv = list(argv)
+    bad = [a for a in argv if a != "--fit-only"]
+    if bad:
+        print("[c12_run] REFUSED (exit 2): unknown argument(s) %s; %s" % (" ".join(map(repr, bad)), USAGE),
+              file=sys.stderr, flush=True)
+        raise SystemExit(2)
+    return "--fit-only" in argv
+
+
+def write_gates(lines, fit_only=False):
+    """verify/gates.txt (verify/c12_fit_gates.txt under --fit-only), standard library only (a stop can come before
+    numpy loads)."""
     VERIFY.mkdir(parents=True, exist_ok=True)
-    (VERIFY / "gates.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    (VERIFY / c12_needs.run_names(fit_only)["gates"]).write_text("\n".join(lines) + "\n", encoding="utf-8",
+                                                                 newline="\n")
 
 
-def write_stop(why, gates=(), mem_log=(), load_log=()):
-    """Every stop (DEVIATIONS.md section 6): verify/gates.txt names the reason, then exit 2. No out/ file is written."""
+def write_stop(why, gates=(), mem_log=(), load_log=(), fit_only=False):
+    """Every stop (DEVIATIONS.md section 6): verify/gates.txt (verify/c12_fit_gates.txt under --fit-only) names the
+    reason, then exit 2. No out/ file is written."""
     write_gates(gates_lines(["C12 GATES: STOPPED before any C12 number was printed or written (PRESPEC section 9 "
-                             "stop rule)", "reason: " + why], gates, mem_log, load_log))
+                             "stop rule)", "reason: " + why], gates, mem_log, load_log), fit_only)
     print("[c12_run] STOPPED (exit 2): " + why, file=sys.stderr, flush=True)
     raise Stopped(2)
 
 
-def input_check(check=None):
+def input_check(check=None, fit_only=False):
     """Run as a script: every input present (repo-relative) before any import that needs one. A missing input is a
-    stop like any other: verify/gates.txt, exit 2."""
+    stop like any other: verify/gates.txt (verify/c12_fit_gates.txt under --fit-only), exit 2."""
     try:
         (check or c12_needs.check)()
     except Stopped:
         raise
     except SystemExit as e:
-        write_stop(stop_reason(e))
+        write_stop(stop_reason(e), fit_only=fit_only)
 
 
 if __name__ == "__main__":
+    _fit_only = parse_mode(sys.argv[1:])
     c12_needs.uv_on_path()
-    input_check()
+    input_check(fit_only=_fit_only)
 
 import numpy as np  # noqa: E402  (c12_common sets one BLAS thread before numpy loads; see there)
 import scipy  # noqa: E402
@@ -315,24 +338,46 @@ def main(argv=None):
     """build() with every stop sent one way (DEVIATIONS.md section 6): a SystemExit raised anywhere before the out/
     files are written (by a gate, or by a check while loading: PRESPEC hash, input list, manifest, file fields, step
     order, memory wait) writes verify/gates.txt naming it and exits 2. An error that is not a stop (a crash) also
-    writes verify/gates.txt, saying so, and then propagates (exit 1, traceback in the task log)."""
+    writes verify/gates.txt, saying so, and then propagates (exit 1, traceback in the task log). Under --fit-only the
+    file is verify/c12_fit_gates.txt (c12_needs.RUN_NAMES). An unknown argument is refused first, nothing written."""
+    argv = sys.argv[1:] if argv is None else list(argv)
+    fit_only = parse_mode(argv)
     gates, mem_log, load_log = [], [], []
     try:
-        return build(sys.argv[1:] if argv is None else list(argv), gates, mem_log, load_log)
+        return build(fit_only, gates, mem_log, load_log)
     except Stopped:
         raise
     except SystemExit as e:
         if e.code in (None, 0):
             raise
-        write_stop(stop_reason(e), gates, mem_log, load_log)
+        write_stop(stop_reason(e), gates, mem_log, load_log, fit_only)
     except Exception as e:
         write_gates(gates_lines(["C12: CRASHED (an error, not a gate stop); the traceback is in the task log",
-                                 "error: %s: %s" % (type(e).__name__, str(e)[:500])], gates, mem_log, load_log))
+                                 "error: %s: %s" % (type(e).__name__, str(e)[:500])], gates, mem_log, load_log),
+                    fit_only)
         raise
 
 
-def build(argv, gates, mem_log, load_log):
-    fit_only = "--fit-only" in argv
+def run_paths(fit_only):
+    """{"json", "txt", "gates", "causality"} -> the Path c12_run.py writes in one mode (c12_needs.RUN_NAMES): out/
+    files under C.OUT, verify/ files under C.VERIFY."""
+    n = c12_needs.run_names(fit_only)
+    return {"json": C.OUT / n["json"], "txt": C.OUT / n["txt"], "gates": C.VERIFY / n["gates"],
+            "causality": C.VERIFY / n["causality"]}
+
+
+def write_outputs(payload, gtxt, causal, fit_only):
+    """The mode's four files, and only those: the JSON, the table rendered from the JSON just written (so it shows
+    exactly what the file holds), the gates and the harness. -> the Paths written."""
+    p = run_paths(fit_only)
+    C.write_json(p["json"], payload)
+    C.write_text(p["txt"], render_txt(json.loads(p["json"].read_text(encoding="utf-8"))))
+    C.write_text(p["gates"], gtxt)
+    C.write_text(p["causality"], causality_lines(causal))
+    return p
+
+
+def build(fit_only, gates, mem_log, load_log):
     R = C.REGISTERED_CHECKS
 
     def gate(name, ok, detail=""):
@@ -341,7 +386,7 @@ def build(argv, gates, mem_log, load_log):
         return ok
 
     def stop(why):
-        write_stop(why, gates, mem_log, load_log)
+        write_stop(why, gates, mem_log, load_log, fit_only)
 
     c12_needs.check()                # every input present (repo-relative), before the memory wait
     pre = C.prespec_check()
@@ -494,13 +539,10 @@ def build(argv, gates, mem_log, load_log):
                "causality": causal, "fit_E1": blk1,
                "c3_quotes_E1": c3_quotes(c3o, [s["label"] for s in specs1 if s["label"] != C.ORACLE])}
     gtxt = gates_lines(["C12 GATES: all passed (%d)" % len(gates)], gates, mem_log, load_log)
-    if fit_only:
-        C.write_json(C.OUT / "c12_fit.json", payload)
-        C.write_text(C.OUT / "c12_fit.txt", render_txt(json.loads((C.OUT / "c12_fit.json").read_text(
-            encoding="utf-8"))))
-        C.write_text(C.VERIFY / "gates.txt", gtxt)
-        C.write_text(C.VERIFY / "causality.txt", causality_lines(causal))
-        C.say("--fit-only: wrote out/c12_fit.json, out/c12_fit.txt, verify/gates.txt, verify/causality.txt")
+    if fit_only:                     # P4: no E1b row exists when the E1 rows are read (DEVIATIONS.md section 4)
+        p = write_outputs(payload, gtxt, causal, True)
+        C.say("--fit-only: wrote %s; no E1b row computed" % ", ".join(
+            "%s/%s" % (x.parent.name, x.name) for x in p.values()))
         return 0
 
     C.say("computing the E1b check")
@@ -513,12 +555,9 @@ def build(argv, gates, mem_log, load_log):
                            "c3_quotes": "quoted beside the E1 fit: payload key c3_quotes_E1"}
     if verdict["verdict"] == "pass":
         payload["recommendation"] = recommendation()
-    C.write_json(C.OUT / "c12.json", payload)
-    # rendered from the file just written, so the table shows exactly what out/c12.json holds
-    C.write_text(C.OUT / "c12.txt", render_txt(json.loads((C.OUT / "c12.json").read_text(encoding="utf-8"))))
-    C.write_text(C.VERIFY / "gates.txt", gtxt)
-    C.write_text(C.VERIFY / "causality.txt", causality_lines(causal))
-    C.say("wrote out/c12.json, out/c12.txt, verify/gates.txt, verify/causality.txt; verdict %s" % verdict["verdict"])
+    p = write_outputs(payload, gtxt, causal, False)
+    C.say("wrote %s; verdict %s" % (", ".join("%s/%s" % (x.parent.name, x.name) for x in p.values()),
+                                    verdict["verdict"]))
     return 0
 
 
