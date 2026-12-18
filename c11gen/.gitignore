@@ -1,1 +1,6 @@
 data/
+
+# Held from the public repo: sealed outputs (hashed in each MANIFEST.sha256, never read) and the selected APPS problem
+# set (APPS text; not committed without the author's say, c11 design).
+runs/*/out/**/sealed/
+runs/**/selected_x1.json

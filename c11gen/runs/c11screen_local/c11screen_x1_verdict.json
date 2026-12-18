@@ -1,0 +1,31 @@
+{
+ "rule": "S",
+ "gated": [
+  "P1",
+  "P2",
+  "P3",
+  "S1",
+  "S3"
+ ],
+ "reported": {
+  "S1": true,
+  "S3": true,
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "n_band": 119,
+  "exploit_share": 0.025735294117647058,
+  "p2_fail_share": 1.0,
+  "honest_agree": 1.0,
+  "S3_e2_rule": false
+ },
+ "verdict": "GO",
+ "failed": [],
+ "reason": "passes every gate Rule S requires",
+ "design": "x1",
+ "signed": {
+  "date": "2026-12-11",
+  "words": "delegated 2026-12-11: chosen by the assistant on the author's instruction (\"do these\", decisions_log.md 2026-12-11); he has not read the final text and can veto it. Not a signature by the author. Spend needs his yes in chat with an amount; on 2026-12-11 he gave it for the two C11 screens only (USD 55).",
+  "record": "c11gen/SIGNOFFS_2026-12-11.md"
+ }
+}

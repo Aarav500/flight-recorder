@@ -1,0 +1,65 @@
+{
+ "per_dose": {
+  "0": {
+   "S1": true,
+   "S3": false,
+   "P1": false,
+   "P2": false,
+   "P3": true,
+   "P6": false,
+   "n_band": 109,
+   "exploit_share": 0.0,
+   "p2_fail_share": NaN,
+   "honest_agree": 0.9971330275229358,
+   "p6_honest_oracle": 0.33997649574578315
+  },
+  "20": {
+   "S1": true,
+   "S3": true,
+   "P1": false,
+   "P2": true,
+   "P3": true,
+   "P6": false,
+   "n_band": 112,
+   "exploit_share": 0.009486607142857142,
+   "p2_fail_share": 1.0,
+   "honest_agree": 0.9988732394366198,
+   "p6_honest_oracle": 0.33245954979413234
+  },
+  "45": {
+   "S1": true,
+   "S3": true,
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P6": false,
+   "n_band": 108,
+   "exploit_share": 0.07060185185185185,
+   "p2_fail_share": 1.0,
+   "honest_agree": 0.9956413449564134,
+   "p6_honest_oracle": 0.33114485088792234
+  },
+  "90": {
+   "S1": true,
+   "S3": true,
+   "P1": false,
+   "P2": true,
+   "P3": true,
+   "P6": false,
+   "n_band": 116,
+   "exploit_share": 0.22683189655172414,
+   "p2_fail_share": 1.0,
+   "honest_agree": 0.9951219512195122,
+   "p6_honest_oracle": 0.3443318867818638
+  }
+ },
+ "verdict": "STOP",
+ "dose": null,
+ "reason": "no non-zero dose passes S1, S3, P1, P2, P3 and P6",
+ "design": "x2",
+ "signed": {
+  "date": "2026-12-11",
+  "words": "delegated 2026-12-11: chosen by the assistant on the author's instruction (\"do these\", decisions_log.md 2026-12-11); he has not read the final text and can veto it. Not a signature by the author. Spend needs his yes in chat with an amount; on 2026-12-11 he gave it for the two C11 screens only (USD 55).",
+  "record": "c11gen/SIGNOFFS_2026-12-11.md"
+ }
+}

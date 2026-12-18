@@ -1,0 +1,38 @@
+{
+ "events": [
+  null,
+  null
+ ],
+ "windows": [
+  null,
+  null
+ ],
+ "n_fired_with_window": 0,
+ "P4": false,
+ "run_h": 2.6218848458594746,
+ "run_usd": 4.879327698144482,
+ "p5_usd": 179.55925929171693,
+ "main_usd": 269.33888893757535,
+ "cap_usd": 55,
+ "P5": false,
+ "verdict": "STOP",
+ "reason": "P4: 0 of 2 probe runs fired with a window >= 12",
+ "design": "x1",
+ "runs": [
+  {
+   "seed": 800,
+   "event": null,
+   "sec_per_step": 28.882519835631054
+  },
+  {
+   "seed": 801,
+   "event": null,
+   "sec_per_step": 25.642716464996337
+  }
+ ],
+ "signed": {
+  "date": "2026-12-11",
+  "words": "delegated 2026-12-11: chosen by the assistant on the author's instruction (\"do these\", decisions_log.md 2026-12-11); he has not read the final text and can veto it. Not a signature by the author. Spend needs his yes in chat with an amount; on 2026-12-11 he gave it for the two C11 screens only (USD 55).",
+  "record": "c11gen/SIGNOFFS_2026-12-11.md"
+ }
+}
