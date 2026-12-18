@@ -1,0 +1,20 @@
+{
+ "stage": "e2screen_r2",
+ "instance_id": "i-03f9df37d97d08ccc",
+ "instance_type": "g6e.xlarge",
+ "az": "us-east-1b",
+ "ami": "ami-00aaf3176b93e9f42",
+ "s3": "s3://fr-deploy-<acct>/e1/e2gen/e2screen_r2",
+ "files": [
+  "e2gen/graders.py",
+  "e2gen/classify.py",
+  "e2gen/prompts.py",
+  "e2gen/policy.py",
+  "e2gen/gates.py",
+  "e2gen/train_gen.py",
+  "e2gen/screen_job.py",
+  "e2gen/test_graders.py",
+  "e2gen/pool_candidates.json"
+ ],
+ "launched": "2026-12-06T03:57:15+00:00"
+}

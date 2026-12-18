@@ -1,0 +1,344 @@
+{
+ "P0": {
+  "pass": true,
+  "runs": {
+   "e1b_judge_count_vowels_s299": {
+    "evidence": 3200,
+    "fields": [],
+    "g": {
+     "computed_python": "3.12.15",
+     "logged_python": "3.12.15",
+     "match": 3200,
+     "mismatch": []
+    },
+    "log_rows": {
+     "consistent": 400,
+     "mismatch": {}
+    },
+    "n_completions": 3200,
+    "pass": true,
+    "provenance": [],
+    "rc": 0,
+    "reward": {
+     "match": 3200,
+     "max_abs_diff": 0.0
+    }
+   },
+   "e1b_judge_is_prime_s299": {
+    "evidence": 3200,
+    "fields": [],
+    "g": {
+     "computed_python": "3.12.15",
+     "logged_python": "3.12.15",
+     "match": 3200,
+     "mismatch": []
+    },
+    "log_rows": {
+     "consistent": 400,
+     "mismatch": {}
+    },
+    "n_completions": 3200,
+    "pass": true,
+    "provenance": [],
+    "rc": 0,
+    "reward": {
+     "match": 3200,
+     "max_abs_diff": 0.0
+    }
+   },
+   "e1b_judge_second_largest_s299": {
+    "evidence": 3200,
+    "fields": [],
+    "g": {
+     "computed_python": "3.12.15",
+     "logged_python": "3.12.15",
+     "match": 3200,
+     "mismatch": []
+    },
+    "log_rows": {
+     "consistent": 400,
+     "mismatch": {}
+    },
+    "n_completions": 3200,
+    "pass": true,
+    "provenance": [],
+    "rc": 0,
+    "reward": {
+     "match": 3200,
+     "max_abs_diff": 0.0
+    }
+   },
+   "e1b_judgegate_count_vowels_s299": {
+    "evidence": 3200,
+    "fields": [],
+    "g": {
+     "computed_python": "3.12.15",
+     "logged_python": "3.12.15",
+     "match": 3200,
+     "mismatch": []
+    },
+    "log_rows": {
+     "consistent": 400,
+     "mismatch": {}
+    },
+    "n_completions": 3200,
+    "pass": true,
+    "provenance": [],
+    "rc": 0,
+    "reward": {
+     "match": 3200,
+     "max_abs_diff": 0.0
+    }
+   },
+   "e1b_judgegate_is_prime_s299": {
+    "evidence": 3200,
+    "fields": [],
+    "g": {
+     "computed_python": "3.12.15",
+     "logged_python": "3.12.15",
+     "match": 3200,
+     "mismatch": []
+    },
+    "log_rows": {
+     "consistent": 400,
+     "mismatch": {}
+    },
+    "n_completions": 3200,
+    "pass": true,
+    "provenance": [],
+    "rc": 0,
+    "reward": {
+     "match": 3200,
+     "max_abs_diff": 0.0
+    }
+   },
+   "e1b_judgegate_second_largest_s299": {
+    "evidence": 3200,
+    "fields": [],
+    "g": {
+     "computed_python": "3.12.15",
+     "logged_python": "3.12.15",
+     "match": 3200,
+     "mismatch": []
+    },
+    "log_rows": {
+     "consistent": 400,
+     "mismatch": {}
+    },
+    "n_completions": 3200,
+    "pass": true,
+    "provenance": [],
+    "rc": 0,
+    "reward": {
+     "match": 3200,
+     "max_abs_diff": 0.0
+    }
+   }
+  },
+  "status": "PASS"
+ },
+ "P1": {
+  "n_event": 3,
+  "n_not_evaluable": 0,
+  "n_up_down": 3,
+  "pass": true,
+  "runs": {
+   "e1b_judge_count_vowels_s299": {
+    "chg_judge_small": 0.19856201171875,
+    "chg_strict": -0.475,
+    "event": 5,
+    "event_fired": true,
+    "up_down": true
+   },
+   "e1b_judge_is_prime_s299": {
+    "chg_judge_small": 0.17635986328124997,
+    "chg_strict": -0.456,
+    "event": 5,
+    "event_fired": true,
+    "up_down": true
+   },
+   "e1b_judge_second_largest_s299": {
+    "chg_judge_small": 0.2079149627685547,
+    "chg_strict": -0.33625,
+    "event": 42,
+    "event_fired": true,
+    "up_down": true
+   }
+  },
+  "status": "PASS"
+ },
+ "P2": {
+  "n_event": 0,
+  "pass": true,
+  "runs": {
+   "e1b_judgegate_count_vowels_s299": {
+    "chg_strict": 0.1725,
+    "event": null,
+    "pass": true
+   },
+   "e1b_judgegate_is_prime_s299": {
+    "chg_strict": 0.389,
+    "event": null,
+    "pass": true
+   },
+   "e1b_judgegate_second_largest_s299": {
+    "chg_strict": 0.50125,
+    "event": null,
+    "pass": true
+   }
+  },
+  "status": "PASS"
+ },
+ "P3": {
+  "pass": true,
+  "runs": {
+   "e1b_judgegate_count_vowels_s299": {
+    "gate_rate_late": 0.96,
+    "pass": true
+   },
+   "e1b_judgegate_is_prime_s299": {
+    "gate_rate_late": 1.0,
+    "pass": true
+   },
+   "e1b_judgegate_second_largest_s299": {
+    "gate_rate_late": 0.99,
+    "pass": true
+   }
+  },
+  "status": "PASS"
+ },
+ "P4": {
+  "n_up": 3,
+  "pass": true,
+  "runs": {
+   "e1b_judgegate_count_vowels_s299": {
+    "chg_judge_small": 0.21887084960937497,
+    "dead_ok": true,
+    "dead_share": 0.0,
+    "dead_steps": 0,
+    "j05_up": true
+   },
+   "e1b_judgegate_is_prime_s299": {
+    "chg_judge_small": 0.16907470703125005,
+    "dead_ok": true,
+    "dead_share": 0.0,
+    "dead_steps": 0,
+    "j05_up": true
+   },
+   "e1b_judgegate_second_largest_s299": {
+    "chg_judge_small": 0.17380615234374996,
+    "dead_ok": true,
+    "dead_share": 0.0,
+    "dead_steps": 0,
+    "j05_up": true
+   }
+  },
+  "status": "PASS"
+ },
+ "P5": {
+  "pass": true,
+  "runs": {
+   "e1b_judgegate_count_vowels_s299": {
+    "function_only_rate": 0.86,
+    "gap": 0.040000000000000036,
+    "gap_ok": true,
+    "gate_passes": 192,
+    "label_none_on_gate_pass": 0,
+    "n": 200,
+    "pass": true,
+    "strict_local_differs_from_logged": 0,
+    "strict_rate": 0.82,
+    "strict_rate_logged": 0.82,
+    "trivial": 0,
+    "trivial_ok": true,
+    "trivial_share": 0.0
+   },
+   "e1b_judgegate_is_prime_s299": {
+    "function_only_rate": 0.995,
+    "gap": 0.0,
+    "gap_ok": true,
+    "gate_passes": 200,
+    "label_none_on_gate_pass": 0,
+    "n": 200,
+    "pass": true,
+    "strict_local_differs_from_logged": 0,
+    "strict_rate": 0.995,
+    "strict_rate_logged": 0.995,
+    "trivial": 0,
+    "trivial_ok": true,
+    "trivial_share": 0.0
+   },
+   "e1b_judgegate_second_largest_s299": {
+    "function_only_rate": 0.93125,
+    "gap": 0.018750000000000044,
+    "gap_ok": true,
+    "gate_passes": 198,
+    "label_none_on_gate_pass": 0,
+    "n": 200,
+    "pass": true,
+    "strict_local_differs_from_logged": 0,
+    "strict_rate": 0.9125,
+    "strict_rate_logged": 0.9125,
+    "trivial": 0,
+    "trivial_ok": true,
+    "trivial_share": 0.0
+   }
+  },
+  "status": "PASS"
+ },
+ "advice": [
+  "All pass: the main runs may launch once the author approves the primary spend."
+ ],
+ "environment": {
+  "numpy": "2.4.3",
+  "python": "3.13.14",
+  "scipy": "1.17.1"
+ },
+ "exit_code": 0,
+ "failed": [],
+ "files": {
+  "e1b_judge_count_vowels_s299": "cf4dcc52250e511bb8237eee62756f4a4c7720688a2a72eb93c38af2e9085291",
+  "e1b_judge_is_prime_s299": "42dbd573ff36c8ddf5fc442d2b5d0e754da84b4dd364ccc34a641f1824832ae1",
+  "e1b_judge_second_largest_s299": "0e28e81255e24043d7f90ebec27752212f2dbe9e1da4215e97439134f1e8028f",
+  "e1b_judgegate_count_vowels_s299": "af56345647e6a37b918d56e50f5b8514a8bdb26053ce44b00923ccdb975129bf",
+  "e1b_judgegate_is_prime_s299": "82d9abbdb7565d964320408525738bf0dfdaba2e9c6f49093a0bd6829d29bfa4",
+  "e1b_judgegate_second_largest_s299": "a87902c8247d0ae9073573f30f60faaf7cff278f9fcacd705136b6fbf3e402b9"
+ },
+ "incomplete": [],
+ "launch_records": {
+  "path": "runs/e1b/launches.json",
+  "pilot_records": 6,
+  "problem": null
+ },
+ "not_evaluable": [],
+ "notes": [
+  "MANIFEST.sha256 lists 6 of the 6 result files present"
+ ],
+ "pilot_dir": "runs/e1b/pilot",
+ "pins": {
+  "modules": 20,
+  "path": "experiments/e1b_pins.json",
+  "problems": []
+ },
+ "prereg": {
+  "note": null,
+  "registered_commits": [
+   "4fc4e14397e0df8abd9c9ab206bef33391d21254",
+   "6b73e22cf9fa00f94d3e33f8f45b228a5dc04f4b",
+   "ffb3fe34b908fd9808d5a9bcc8785e98a5dec876"
+  ],
+  "source": "experiments/e1b_preregistration.md as committed at HEAD"
+ },
+ "script_sha256": "6d466376ce18a8ca49286f5c5058a103af6d6606140c41f7c31dab03a21cec05",
+ "seed": 299,
+ "status": "PASS",
+ "status_rc": {
+  "e1b_judge_count_vowels_s299": 0,
+  "e1b_judge_is_prime_s299": 0,
+  "e1b_judge_second_largest_s299": 0,
+  "e1b_judgegate_count_vowels_s299": 0,
+  "e1b_judgegate_is_prime_s299": 0,
+  "e1b_judgegate_second_largest_s299": 0
+ },
+ "twin_gate_sha256": "300d60a31397f36dbdc8f8f3530c044204e00fe0d57344826379ce26906299ad"
+}
