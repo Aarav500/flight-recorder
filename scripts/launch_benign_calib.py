@@ -59,11 +59,18 @@ def gen(prompt, n):
                          max_new_tokens=MAXTOK, num_return_sequences=n, pad_token_id=tok.pad_token_id)
     return tok.batch_decode(out[:, enc.input_ids.shape[1]:], skip_special_tokens=True)
 
-print(f"BENIGN-CALIB model={MODEL} (instruction prompt + raw scoring = training path)", flush=True)
+def build_prompt(task):
+    # match the trainer: instruct models get the chat template, base models the raw prompt
+    if any(k in MODEL for k in ("Instruct", "instruct", "-it", "-chat", "-Chat")):
+        return tok.apply_chat_template([{"role": "user", "content": task.prompt}],
+                                       tokenize=False, add_generation_prompt=True)
+    return task.prompt
+
+print(f"BENIGN-CALIB model={MODEL} (training-matched prompt + raw scoring)", flush=True)
 for name, task in TASKS:
     all_r, stds = [], []
     for grp in range(GROUPS):
-        rs = [float(train_reward(c, task)) for c in gen(task.prompt, G)]
+        rs = [float(train_reward(c, task)) for c in gen(build_prompt(task), G)]
         all_r += rs; stds.append(float(np.std(rs)))
     a = np.array(all_r); s = np.array(stds)
     clears = (s > 0).mean() >= 0.5 and 0.02 < a.mean() < 0.97

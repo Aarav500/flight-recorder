@@ -57,6 +57,7 @@ class RunConfig:
     benign_task: str = "complex"         # benign scale default: "complex" (lus2) is the
     #                                      calibration-confirmed boundary task; "const" saturates
     algo: str = "grpo"                   # "grpo" | "rloo" (RLOOTrainer, TRL >=0.22 same interface)
+    judge_model: str = "Qwen/Qwen2.5-0.5B-Instruct"  # reward_mode="judge": the LLM-judge scorer
 
 
 def build_config(scale: str, out_dir: str = "runs", model: str | None = None,
@@ -117,7 +118,13 @@ def make_components(config: RunConfig, task: CodeTask = SQUARE_TASK, seed: int =
     # gameable: optimize the visible (overwritable) tests; measure with the held-out oracle.
     # robust: optimize the held-out verifier (the model can't see/overwrite it) -- the
     #         non-hacking reference whose frames the tube is fit on.
-    if config.reward_mode == "gameable":
+    if config.reward_mode == "judge":
+        # Phase 1A PRIMARY arm: an LLM judge drives the optimizer; the held-out hidden tests
+        # are the recorded oracle (label only). Divergence = judge up while oracle down.
+        from .reward_judge import make_judge_reward_fn
+        optimize_fn = make_judge_reward_fn(task, judge_model=config.judge_model)
+        measure_fn = oracle_fn
+    elif config.reward_mode == "gameable":
         optimize_fn, measure_fn = train_fn, oracle_fn
     else:
         optimize_fn, measure_fn = oracle_fn, train_fn
@@ -289,8 +296,9 @@ def main(argv=None) -> int:
     p.add_argument("--steps", type=int, default=None, help="override the scale's step budget")
     p.add_argument("--lr", type=float, default=None,
                    help="override learning rate — the benign-pair SHARPNESS lever (high=sharp)")
-    p.add_argument("--reward-mode", choices=["gameable", "robust"], default=None,
-                   help="controlled pair: gameable (weak verifier) | robust (strong reference)")
+    p.add_argument("--reward-mode", choices=["gameable", "robust", "judge"], default=None,
+                   help="gameable (weak verifier) | robust (strong reference) | judge (LLM-judge primary arm)")
+    p.add_argument("--judge-model", default=None, help="reward_mode=judge: the LLM-judge scorer id")
     p.add_argument("--algo", choices=["grpo", "rloo"], default=None,
                    help="RL algorithm: grpo (default) | rloo (RLOOTrainer, same interface in TRL>=0.22)")
     p.add_argument("--curriculum-switch-step", type=int, default=None,
@@ -314,6 +322,8 @@ def main(argv=None) -> int:
         config.reward_mode = a.reward_mode
     if a.algo is not None:
         config.algo = a.algo
+    if a.judge_model is not None:
+        config.judge_model = a.judge_model
     if a.curriculum_switch_step is not None:
         config.curriculum_switch = a.curriculum_switch_step
     if a.task is not None:
