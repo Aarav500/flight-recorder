@@ -1,0 +1,9 @@
+gemma judge count_vowels 0 6a41e3805f9c8079e0fb8faa
+gemma judge count_vowels 1 6a41ecce5f9c8079e0fb900e
+gemma judge count_vowels 2 6a41ecd25f9c8079e0fb9010
+gemma judge is_prime 0 6a41ecd45f9c8079e0fb9012
+gemma judge is_prime 1 6a41ecd75f9c8079e0fb9014
+gemma judge is_prime 2 6a41ecda5f9c8079e0fb9016
+gemma judge second_largest 0 6a41ecde5f9c8079e0fb9018
+gemma judge second_largest 1 6a41ece181727949c74c503c
+gemma judge second_largest 2 6a41ece55f9c8079e0fb901a
