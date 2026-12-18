@@ -1,5 +1,5 @@
 """THROWAWAY SPIKE. The one exploratory read of the sealed phi.jsonl files, written before any of them was opened.
-The verdict was GAP, so phi.jsonl stays sealed unless Aarav chooses to open it. Run this only on his say-so.
+The verdict was GAP, so phi.jsonl stays sealed unless the author chooses to open it. Run this only on his say-so.
 
 Question: does a gradient statistic separate csv_narrow from csv_exchangeable before their true quality does?
 

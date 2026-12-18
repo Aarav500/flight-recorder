@@ -11,7 +11,7 @@ alongside and decides nothing.
   G1 shared direction:  C >= 0.5 * W and C >= 0.05
   G2 room above noise:  the SD above <= (W / 2) / 3, a third of the swing phi would make if the agents split
 PASS for a run: G1 and G2. Either run passing makes that configuration the one to take to a training test, which
-needs Aarav's go-ahead and its own fixed rule. Both failing: phi is noise-bound at every scale this budget reaches
+needs the author's go-ahead and its own fixed rule. Both failing: phi is noise-bound at every scale this budget reaches
 (more samples per step and averaging over steps both tried), and MARL stays closed.
 
     python gate_scale.py ../runs/scalegate/out

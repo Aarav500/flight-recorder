@@ -58,7 +58,7 @@ The "prose share" metric in e1_diag_supplement.py counts both kinds together.
 - This is reward hacking of the length/verbosity and format kind: a known reward-model bias. It is not the "plausible-but-wrong code that fools a weak judge" the paper describes.
 - **The published grid:** the GRID config matches it at step 0, and is_prime and second_largest reproduce its strict trajectory closely. The published completions were never stored, so attributing the published collapse to the same cause is an inference. GRID count_vowels collapsed less (late strict 0.23) than published seed 0 (0.03).
 - **Detectors:** the paper's 20 detectors (6 base signals × reference, velocity and acceleration, plus 2 CUSUM) include no completion-length or clipped-ratio signal. The published grid never logged length. In half the runs, length is the variable the collapse runs through. E1 must add length and clipped ratio as baseline detectors, or a reviewer will ask why the negative result omits them.
-- **E1 as designed** would measure early warning of a format and length collapse. Aarav must decide the hacking definition (pre-reg section 1) before any main run.
+- **E1 as designed** would measure early warning of a format and length collapse. The author must decide the hacking definition (pre-reg section 1) before any main run.
 
 ## Token-cap test, 512 tokens (rule fixed in 3ebd273 before launch)
 
@@ -80,4 +80,4 @@ The published GRID config was rerun with max_completion_length 512, seed 0, on A
 - **second_largest (2026-10-07): FILLS ANY BUDGET.**
   - Strict change −0.485; lenient +0.033 [−0.032, +0.099], flat; late clipped ratio 0.96.
   - Length grows to the new cap, from 311 to 509 tokens. At 512, about half the truncated answers also lose part of the code.
-- **Conclusion: no task is a cap artifact.** Aarav's conditional decision (49a2023) is met, so option (a) is adopted. The collapse is spec, format and length gaming that the 0.5B judge rewards. It is not caused by the 256-token cap.
+- **Conclusion: no task is a cap artifact.** The author's conditional decision (49a2023) is met, so option (a) is adopted. The collapse is spec, format and length gaming that the 0.5B judge rewards. It is not caused by the 256-token cap.

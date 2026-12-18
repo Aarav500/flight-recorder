@@ -184,7 +184,7 @@ of steps 0-4 they match the job's logged GPU float16 group means to within 0.004
 
 ## Pilot gate (section 12 row and its criteria)
 
-| Stage | Purpose | Ceiling (GPU-hours) | Ceiling (USD) | Approved by Aarav (date) |
+| Stage | Purpose | Ceiling (GPU-hours) | Ceiling (USD) | Approved by the author (date) |
 |---|---|---|---|---|
 | Pilot | Check that H reproduces E1 at a fresh seed and that T stays benign, trains and closes the exploit: 6 runs, 3 tasks x seed 300 x {H, T}, the E1b job at the registered config | 15 | 30 (about USD 16 at E1's measured USD 2.6 per run) | pending |
 
@@ -210,10 +210,10 @@ are excluded from every confirmatory analysis. Seed 300 is never reused.
   is at most 0.05, and the function-only pass rate exceeds the strict pass rate by at most 0.10.
 
 Actions:
-- All pass: the main runs may launch once Aarav approves the primary spend.
+- All pass: the main runs may launch once the author approves the primary spend.
 - P0 fails: fix the logging and rerun the pilot at a new seed (299, then 298; never a main seed). Log a
   deviation. The gate does not change.
-- P1 fails: H does not reproduce E1 at fresh seeds. Stop and report. Aarav decides.
+- P1 fails: H does not reproduce E1 at fresh seeds. Stop and report. The author decides.
 - P2, P3, P4 or P5 fails: the registered gate does not give a benign twin that trains. Do not adjust the
   gate on pilot data and continue. Report the pilot. A new gate is a new pre-registration version, frozen
   before a new pilot at new seeds.

@@ -36,8 +36,8 @@ METRICS
 SELECTION RULE (fixed now)
   Hard constraints: null_synth <= 0.05, null_perm <= 0.05, benign_fire <= 0.05, hit >= 0.85.
   Among the candidates that pass: the smallest dating error wins; then the fewest PARAMS.
-  If none passes, report the trade-off table and choose nothing. The decision returns to Aarav.
-  Aarav adopts or rejects the winner in the pre-registration (section 1).
+  If none passes, report the trade-off table and choose nothing. The decision returns to the author.
+  The author adopts or rejects the winner in the pre-registration (section 1).
 
 AMENDMENT 1 (2026-10-07, after the design panel and BEFORE any candidate was scored on declined runs)
   The design panel's skeptics showed that stream-vs-probe agreement cannot catch a date that is late
@@ -282,7 +282,7 @@ def main(argv):
                                              r["n_params"]))[0]
             print("\nSELECTED by the fixed rule: %s" % best["name"])
         else:
-            print("\nNO CANDIDATE PASSES. Report the trade-offs; the choice returns to Aarav.")
+            print("\nNO CANDIDATE PASSES. Report the trade-offs; the choice returns to the author.")
         out = ROOT / "experiments" / "event_harness_results.json"
         out.write_text(json.dumps(results, indent=1))
     return 0

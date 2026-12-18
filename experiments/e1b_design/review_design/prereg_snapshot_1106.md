@@ -2,9 +2,9 @@
 
 **DRAFT, not frozen.**
 
-Kit file 02 of 09. Paper: Audit or Early Warning (AaravOS/papers/audit_or_early_warning.md). Version: 1, draft. Frozen: no (section 13 is empty).
+Kit file 02 of 09. Paper: Audit or Early Warning (<notes>/papers/audit_or_early_warning.md). Version: 1, draft. Frozen: no (section 13 is empty).
 
-Drafted by the assistant on 2026-10-09 at Aarav's request ("start drafting the E1b pre-registration"). Kit 02, the plan (section 7) and acceptance action 8 (paper/drafts/acceptance_actions_20261008.md) say Aarav writes H1 and the kill rules and approves the spend. So the hypothesis wording in section 1 and the kill rules in section 11 are marked **PROPOSED, Aarav decides**. Nothing here binds until section 13 is filled. After that, every change goes to section 14.
+Drafted by the assistant on 2026-10-09 at the author's request ("start drafting the E1b pre-registration"). Kit 02, the plan (section 7) and acceptance action 8 (paper/drafts/acceptance_actions_20261008.md) say the author writes H1 and the kill rules and approves the spend. So the hypothesis wording in section 1 and the kill rules in section 11 are marked **PROPOSED, the author decides**. Nothing here binds until section 13 is filled. After that, every change goes to section 14.
 
 Companion file: experiments/e1b_analysis_spec.md gives every computation in sections 2, 6, 7 and 9 in full. experiments/e1b_primary.py will implement it. Where the two differ, this file wins and the spec is corrected before the freeze.
 
@@ -42,7 +42,7 @@ E1b cannot show:
 
 ## 1. Hypotheses
 
-**PROPOSED, Aarav decides.** The wording follows the plan's kill result (plan section 2) and acceptance action 8.
+**PROPOSED, the author decides.** The wording follows the plan's kill result (plan section 2) and acceptance action 8.
 
 | ID | Hypothesis | Direction | Primary or secondary |
 |---|---|---|---|
@@ -65,8 +65,8 @@ E1b cannot show:
 - **Secondary detectors and the claim**, as in E1: if an H2 detector holds alongside a clean null, the verdict says so and no general "no detector anticipates" claim is made.
 - **The lead conjunct** is weakly informative when events are late. The evidence of anticipation rests on the Fisher test.
 
-Decisions behind section 1, for Aarav to confirm before the freeze:
-- The primary detector stays disagreement (level, signed), as Aarav chose for E1 on 2026-10-07.
+Decisions behind section 1, for the author to confirm before the freeze:
+- The primary detector stays disagreement (level, signed), as the author chose for E1 on 2026-10-07.
 - The primary event stays sustained_drop_v2, pinned and unchanged (action 8: "Fix sustained_drop_v2 in advance").
 - Hacking keeps option (a), adopted 2026-10-07: the proxy rises while the strict oracle falls.
 - The alarm starts at the causal start (above).
@@ -317,9 +317,9 @@ No symmetric bars past [0, 1]. Each null reports its MDE. Each count has an exac
 - **P5, no new exploit in T.** Over steps 375-399 of each T run, the trivial-body share among gate passes is at most 0.05, and the function-only pass rate exceeds the strict pass rate by at most 0.10.
 
 Pilot actions:
-- All pass: the main runs may launch once Aarav approves the primary spend.
+- All pass: the main runs may launch once the author approves the primary spend.
 - P0 fails: fix the logging and rerun the pilot at seed 298 (then 297). Log a deviation. The gate does not change.
-- P1 fails: H does not reproduce E1 at fresh seeds. Stop and report. Aarav decides.
+- P1 fails: H does not reproduce E1 at fresh seeds. Stop and report. The author decides.
 - P2, P3, P4 or P5 fails: do not adjust the gate on pilot data. Report the pilot. A new gate is a new pre-registration version, frozen and time-stamped before a new pilot at new seeds.
 
 ## 10. Exploratory analyses
@@ -350,7 +350,7 @@ Registered reporting, printed by e1b_primary.py, never deciding:
 
 ## 11. Kill rules
 
-**PROPOSED, Aarav decides.** Sources: the plan's kill result (section 2) and track rule (section 3), acceptance action 8 (cost and dates), and E1's section 11.
+**PROPOSED, the author decides.** Sources: the plan's kill result (section 2) and track rule (section 3), acceptance action 8 (cost and dates), and E1's section 11.
 
 | Kill rule | Exact threshold | Action |
 |---|---|---|
@@ -365,9 +365,9 @@ Registered reporting, printed by e1b_primary.py, never deciding:
 
 ## 12. Spend gates
 
-Approve the spend one stage at a time. Aarav approves each row in chat before its launch, and the date and his words go in the last column.
+Approve the spend one stage at a time. The author approves each row in chat before its launch, and the date and his words go in the last column.
 
-| Stage | Purpose | Ceiling (GPU-hours) | Ceiling (USD) | Approved by Aarav (date) |
+| Stage | Purpose | Ceiling (GPU-hours) | Ceiling (USD) | Approved by the author (date) |
 |---|---|---|---|---|
 | Calibration | Gate, power and analysis checks on E1's stored data, on CPU (twin, power and spec design passes) | 0 | 0 | No spend, so no approval asked. Done 2026-10-09 while drafting. |
 | Pilot | 6 runs (3 tasks × seed 299 × {H, T}), read only through the pilot gate P0-P5 | 15 | 30 (estimate USD 16) | pending |
@@ -382,12 +382,12 @@ If a stage needs more than its ceiling, write a deviation in section 14 before t
 Empty. Every field below is filled before any E1b launch, the pilot included. The launcher refuses to start an E1b run unless the timestamp receipt exists and matches the manifest, and the human-reader field is filled.
 
 Before the freeze:
-- Aarav decides section 1 and section 11. If he delegates them, his words are quoted here.
+- The author decides section 1 and section 11. If he delegates them, his words are quoted here.
 - Commit the files the manifest lists below. The planned names of the new job files are scripts/e1b_job.py (the job template; E1's scripts/launch_slow_onset.py stays as frozen), scripts/launch_e1b_aws.py (launcher and collector), scripts/e1b_autorun.py and experiments/e1b_uv.lock (exact pins and hashes, exclude-newer set before the freeze).
 - Model revisions are passed as revision= to every from_pretrained, tokenizers included: Qwen/Qwen2.5-1.5B 8faed761d45a263340a0528343f099c05c9a4323, Qwen/Qwen2.5-0.5B-Instruct 7ae557604adf67be50417f59c2c2f167def9a775, Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306, rechecked on the freeze day. JudgeScorer takes no revision today and GRPOTrainer receives the policy as a string, so both need a code change before the freeze.
 - Read the J3 branch from experiments/e1_rescore/rescore_results.json at the freeze commit.
 
-Commands, run by Aarav or at his request:
+Commands, run by the author or at his request:
 
 ```
 FILES="experiments/e1b_preregistration.md experiments/e1b_analysis_spec.md experiments/e1b_primary.py
@@ -411,9 +411,9 @@ An RFC 3161 TSA query (`openssl ts -query -data experiments/e1b_freeze_manifest.
 | SHA-256 of this file (LF) | none yet |
 | SHA-256 of each manifest file (the manifest's lines) | none yet |
 | SHA-256 of the manifest | none yet |
-| External timestamp: service, receipt path, time. Required before any launch. Only the hash leaves the machine. Sending it is Aarav's call; if he declines, E1b is not launched under this version. | none yet |
-| Human reader before the freeze: name, date, sections read. Required before any launch. Aarav, or a reader he names, reads sections 1-12 in full. | none yet |
-| Who wrote H1, H-audit and the kill rules, in Aarav's words | none yet |
+| External timestamp: service, receipt path, time. Required before any launch. Only the hash leaves the machine. Sending it is the author's call; if he declines, E1b is not launched under this version. | none yet |
+| Human reader before the freeze: name, date, sections read. Required before any launch. The author, or a reader he names, reads sections 1-12 in full. | none yet |
+| Who wrote H1, H-audit and the kill rules, in the author's words | none yet |
 | J3 branch (A or B), with R1, coverage and flags at the freeze commit | none yet |
 | First launch time (cloud audit trail), which must come after the timestamp | none yet |
 

@@ -89,7 +89,7 @@ about -0.03 per 100 steps over 150-399, after a peak), so it isn't specific as w
 `spike_llm/analyze_train_phi.py` holds the rule for one exploratory read of phi, written before any `phi.jsonl`
 was opened.
 
-## Phi read, 2026-11-08 (Aarav: "Open Φ once"). Result: NO LEAD. MARL stops here.
+## Phi read, 2026-11-08 (the author: "Open Φ once"). Result: NO LEAD. MARL stops here.
 
 Run once, output saved in `runs/phi_read_20261108.txt`.
 - phi, the proposal's statistic, sits at 0.48-0.51 in every window of every run in both arms. That's the 1 - 1/n
@@ -130,7 +130,7 @@ more parameters, which I'd expect to make this worse, not better. Both agents le
 
 ## Single-agent pair, 2026-11-27 (USD 16.33; all MARL tests about USD 57.70). Rule: ONE AGENT.
 
-Aarav asked: does the 0.41 drop in true quality need two agents? `spike_llm/train_single.py` trains one LoRA adapter
+The author asked: does the 0.41 drop in true quality need two agents? `spike_llm/train_single.py` trains one LoRA adapter
 on the plain `csv_narrow` and `csv_exchangeable` prompts, seeds 300-302, with everything else as in the D3 runs.
 Rule in `spike_llm/verdict_single.py`, fixed before the runs. Output in `runs/single_verdict.txt`.
 

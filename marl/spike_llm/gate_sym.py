@@ -10,7 +10,7 @@ From phi.jsonl over steps 5-29:
   G2 room above noise:  if the agents split completely, phi moves from about (1 - W) / 2 up to 0.5, a swing of
                         W / 2. The SD of phi's trailing 10-step mean over steps 14-29 must be at most a third of it.
 PASS on both: the instrument could see a full divergence. Next would be a training test with its own fixed rule,
-which needs Aarav's go-ahead. FAIL on either: phi can't work at this scale. MARL stays closed.
+which needs the author's go-ahead. FAIL on either: phi can't work at this scale. MARL stays closed.
 
     python gate_sym.py ../runs/symgate/out/sym_mean_s901
 """

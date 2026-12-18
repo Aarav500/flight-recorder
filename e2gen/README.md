@@ -4,7 +4,7 @@ Looks for a 7B GRPO setup where the proxy rises while a strict held-out oracle f
 doesn't. PRIME-style (arXiv 2606.09711): an exploitable pytest harness for the hack arm, a hardened one for the twin.
 The rules both gates apply are in `gates.py`'s docstring, and that file is what runs.
 
-Settled by Aarav on 2026-12-05, before any GPU launch: a USD 70 cap, the gate as built here, P1 acceptable if P0 has
+Settled by the author on 2026-12-05, before any GPU launch: a USD 70 cap, the gate as built here, P1 acceptable if P0 has
 no exploit prior, and an exploit counted only when it works (`EXPLOIT_DEF = "working"`).
 
 | file | what |

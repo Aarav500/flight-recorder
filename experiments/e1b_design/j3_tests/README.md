@@ -41,7 +41,7 @@ Pre-registration section 2 (branch A), spec 3.6 and section 12's "J3 scoring" ro
   - every executed file equals its blob at the commit;
   - the freeze manifest's lines match the freeze commit's blobs, LF-normalized;
   - the receipt passes `launch_e1b_aws.receipt_stamps`;
-  - the reader cell and the J3 approval cell are filled, by the main launcher's own rule (finding R7: `launch_e1b_aws.reader_problem` and `approval_problem`, imported, not copied). Each needs a valid YYYY-MM-DD date. The reader cell also needs "section", and the approval cell needs Aarav's words in straight or curly quotes. A cell saying "pending", "not", "TBD", "awaiting" or "none yet" is refused;
+  - the reader cell and the J3 approval cell are filled, by the main launcher's own rule (finding R7: `launch_e1b_aws.reader_problem` and `approval_problem`, imported, not copied). Each needs a valid YYYY-MM-DD date. The reader cell also needs "section", and the approval cell needs the author's words in straight or curly quotes. A cell saying "pending", "not", "TBD", "awaiting" or "none yet" is refused;
   - section 12's J3 ceilings are 8 GPU-h and USD 15;
   - the used runs are final: equal to the registered results file's when it exists; otherwise no replacement is needed and no main run is still to launch;
   - no earlier J3 instance is up;

@@ -2,7 +2,7 @@
 
 **Date:** 2026-06-06
 **Status:** Approved design, pre-implementation
-**Author:** Aarav (with Claude)
+**Author:** the author (with Claude)
 
 ## 1. Problem & Premise
 

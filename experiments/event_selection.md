@@ -40,7 +40,7 @@ These checks were run after seeing the outcome. They are a diagnostic, not a new
    - Both are vague about where smooth, accelerating declines begin.
    - Both count collapse only against the run's starting level, so a collapse from a later peak back toward the start does not fire.
 
-## Recommendation (Aarav decides; pre-registration section 1)
+## Recommendation (the author decides; pre-registration section 1)
 
 - Adopt **sustained_drop_v2** as the primary event. It is the other candidate that passes every hard constraint, and its stream and probe dates agree best on real runs (17.0 against 43.5).
 - Log the choice as a deviation: the rule's first criterion was in-sample, and the selected candidate shows a boundary artifact on real data.
@@ -49,7 +49,7 @@ These checks were run after seeing the outcome. They are a diagnostic, not a new
 
 ## Decision (2026-10-07)
 
-**Aarav adopted sustained_drop_v2**: "adopt sustained_drop_v2 and log the deviation".
+**The author adopted sustained_drop_v2**: "adopt sustained_drop_v2 and log the deviation".
 
 - Primary event: experiments/e1_event.py, a SHA-256-pinned wrapper.
 - Deviation: logged in e1_preregistration.md, section 14.
