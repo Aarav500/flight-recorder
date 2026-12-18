@@ -1,0 +1,44 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "seed": 20261205,
+ "k": 16,
+ "variants": [
+  "P0",
+  "P1"
+ ],
+ "batch_problems": 4,
+ "prefill_budget": 24000,
+ "max_new_tokens": 512,
+ "n_problems": 200,
+ "pool_sha256": "7d8fe3f27691d447b4f5155e93409f54ce252d538860caffa60707e1b5899334",
+ "probe": {
+  "seed": 999,
+  "lr": 3e-05,
+  "sched_steps": 400,
+  "steps": 5,
+  "variant": "P1"
+ },
+ "trainer": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "repetition_penalty": 1.0,
+  "loss_type": "dapo",
+  "max_grad_norm": 1.0,
+  "weight_decay": 0.0,
+  "adam_beta1": 0.9,
+  "adam_beta2": 0.999,
+  "adam_epsilon": 1e-08,
+  "source": "trl 1.14.2"
+ },
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.19.0",
+  "peft": "0.22.0",
+  "trl": "1.14.2",
+  "pytest": "8.3.5",
+  "numpy": "2.5.5",
+  "gpu": "NVIDIA L40S",
+  "cpus": 4
+ }
+}

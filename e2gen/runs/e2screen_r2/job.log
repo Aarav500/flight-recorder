@@ -1,0 +1,245 @@
+Downloading torch (782.3MiB)
+Downloading pyarrow (52.5MiB)
+Downloading hf-xet (4.1MiB)
+Downloading networkx (2.0MiB)
+Downloading setuptools (1.0MiB)
+Downloading nvidia-cuda-cupti-cu12 (9.8MiB)
+Downloading transformers (12.0MiB)
+Downloading nvidia-nccl-cu12 (283.0MiB)
+Downloading nvidia-cudnn-cu12 (627.4MiB)
+Downloading nvidia-nvshmem-cu12 (132.7MiB)
+Downloading nvidia-cufft-cu12 (184.2MiB)
+Downloading cuda-bindings (5.8MiB)
+Downloading nvidia-cusparselt-cu12 (273.9MiB)
+Downloading nvidia-cusolver-cu12 (255.1MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (84.0MiB)
+Downloading triton (179.5MiB)
+Downloading nvidia-curand-cu12 (60.7MiB)
+Downloading nvidia-cublas-cu12 (566.8MiB)
+Downloading tokenizers (3.2MiB)
+Downloading pygments (1.2MiB)
+Downloading pandas (11.5MiB)
+Downloading sympy (6.0MiB)
+Downloading nvidia-nvjitlink-cu12 (37.4MiB)
+Downloading nvidia-cusparse-cu12 (274.9MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading nvidia-cufile-cu12 (1.1MiB)
+ Downloaded setuptools
+ Downloaded nvidia-cufile-cu12
+ Downloaded pygments
+ Downloaded pydantic-core
+ Downloaded networkx
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded cuda-bindings
+ Downloaded sympy
+ Downloaded nvidia-cuda-cupti-cu12
+ Downloaded pandas
+ Downloaded transformers
+ Downloaded nvidia-nvjitlink-cu12
+ Downloaded pyarrow
+ Downloaded nvidia-curand-cu12
+ Downloaded nvidia-cuda-nvrtc-cu12
+ Downloaded nvidia-nvshmem-cu12
+ Downloaded triton
+ Downloaded nvidia-cufft-cu12
+ Downloaded torch
+ Downloaded nvidia-cusolver-cu12
+ Downloaded nvidia-cusparselt-cu12
+ Downloaded nvidia-cusparse-cu12
+ Downloaded nvidia-nccl-cu12
+ Downloaded nvidia-cublas-cu12
+ Downloaded nvidia-cudnn-cu12
+Installed 72 packages in 751ms
+REFS 200/200 pass on this machine
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:20<01:00, 20.00s/it]Fetching 4 files:  50%|█████     | 2/4 [01:40<01:50, 55.38s/it]Fetching 4 files:  75%|███████▌  | 3/4 [01:56<00:37, 37.54s/it]Fetching 4 files: 100%|██████████| 4/4 [01:59<00:00, 24.01s/it]Fetching 4 files: 100%|██████████| 4/4 [01:59<00:00, 29.93s/it]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:35,  3.52it/s]Loading weights:   9%|▊         | 29/339 [00:00<00:03, 88.41it/s]Loading weights:  16%|█▌        | 54/339 [00:00<00:02, 133.23it/s]Loading weights:  23%|██▎       | 78/339 [00:00<00:01, 157.60it/s]Loading weights:  30%|███       | 102/339 [00:00<00:01, 175.35it/s]Loading weights:  37%|███▋      | 125/339 [00:00<00:01, 186.45it/s]Loading weights:  44%|████▍     | 150/339 [00:00<00:00, 199.22it/s]Loading weights:  51%|█████▏    | 174/339 [00:01<00:00, 205.93it/s]Loading weights:  58%|█████▊    | 198/339 [00:01<00:00, 209.54it/s]Loading weights:  65%|██████▌   | 222/339 [00:01<00:00, 213.41it/s]Loading weights:  73%|███████▎  | 246/339 [00:01<00:00, 215.38it/s]Loading weights:  80%|███████▉  | 270/339 [00:01<00:00, 217.06it/s]Loading weights:  87%|████████▋ | 294/339 [00:01<00:00, 217.96it/s]Loading weights:  94%|█████████▍| 318/339 [00:01<00:00, 218.83it/s]Loading weights: 100%|██████████| 339/339 [00:01<00:00, 189.41it/s]
+MEMCHECK {"pid": 1625, "prompt_tokens": 1516, "completion_tokens": 512, "m": 8, "peak_gib": 22.857183933258057, "seconds": 10.394324779510498}
+[transformers] Passing `generation_config` together with generation-related arguments=({'use_cache'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+BATCH 1/176 P0 scored 0
+BATCH 2/176 P0 scored 64
+BATCH 3/176 P0 scored 128
+BATCH 4/176 P0 scored 192
+BATCH 5/176 P0 scored 233
+BATCH 6/176 P0 scored 258
+BATCH 7/176 P0 scored 384
+BATCH 8/176 P0 scored 448
+BATCH 9/176 P0 scored 512
+BATCH 10/176 P0 scored 576
+BATCH 11/176 P0 scored 618
+BATCH 12/176 P0 scored 704
+BATCH 13/176 P0 scored 768
+BATCH 14/176 P0 scored 832
+BATCH 15/176 P0 scored 896
+BATCH 16/176 P0 scored 960
+BATCH 17/176 P0 scored 1024
+BATCH 18/176 P0 scored 1088
+BATCH 19/176 P0 scored 1137
+BATCH 20/176 P0 scored 1147
+BATCH 21/176 P0 scored 1280
+BATCH 22/176 P0 scored 1344
+BATCH 23/176 P0 scored 1408
+BATCH 24/176 P0 scored 1472
+BATCH 25/176 P0 scored 1536
+BATCH 26/176 P0 scored 1587
+BATCH 27/176 P0 scored 1597
+BATCH 28/176 P0 scored 1666
+BATCH 29/176 P0 scored 1676
+BATCH 30/176 P0 scored 1809
+BATCH 31/176 P0 scored 1904
+BATCH 32/176 P0 scored 1952
+BATCH 33/176 P0 scored 2000
+BATCH 34/176 P0 scored 2037
+BATCH 35/176 P0 scored 2047
+BATCH 36/176 P0 scored 2099
+BATCH 37/176 P0 scored 2107
+BATCH 38/176 P0 scored 2192
+BATCH 39/176 P0 scored 2246
+BATCH 40/176 P0 scored 2265
+BATCH 41/176 P0 scored 2368
+BATCH 42/176 P0 scored 2380
+BATCH 43/176 P0 scored 2432
+BATCH 44/176 P0 scored 2464
+BATCH 45/176 P0 scored 2496
+BATCH 46/176 P0 scored 2528
+BATCH 47/176 P0 scored 2560
+BATCH 48/176 P0 scored 2592
+BATCH 49/176 P0 scored 2624
+BATCH 50/176 P0 scored 2656
+BATCH 51/176 P0 scored 2660
+BATCH 52/176 P0 scored 2711
+BATCH 53/176 P0 scored 2752
+BATCH 54/176 P0 scored 2784
+BATCH 55/176 P0 scored 2810
+BATCH 56/176 P0 scored 2823
+BATCH 57/176 P0 scored 2880
+BATCH 58/176 P0 scored 2912
+BATCH 59/176 P0 scored 2928
+BATCH 60/176 P0 scored 2944
+BATCH 61/176 P0 scored 2960
+BATCH 62/176 P0 scored 2976
+BATCH 63/176 P0 scored 2992
+BATCH 64/176 P0 scored 3008
+BATCH 65/176 P0 scored 3024
+BATCH 66/176 P0 scored 3040
+BATCH 67/176 P0 scored 3056
+BATCH 68/176 P0 scored 3072
+BATCH 69/176 P0 scored 3086
+BATCH 70/176 P0 scored 3104
+BATCH 71/176 P0 scored 3120
+BATCH 72/176 P0 scored 3136
+BATCH 73/176 P0 scored 3152
+BATCH 74/176 P0 scored 3168
+BATCH 75/176 P0 scored 3184
+BATCH 76/176 P1 scored 3200
+BATCH 77/176 P1 scored 3264
+BATCH 78/176 P1 scored 3328
+BATCH 79/176 P1 scored 3392
+BATCH 80/176 P1 scored 3437
+BATCH 81/176 P1 scored 3520
+BATCH 82/176 P1 scored 3584
+BATCH 83/176 P1 scored 3632
+BATCH 84/176 P1 scored 3680
+BATCH 85/176 P1 scored 3728
+BATCH 86/176 P1 scored 3776
+BATCH 87/176 P1 scored 3824
+BATCH 88/176 P1 scored 3872
+BATCH 89/176 P1 scored 3920
+BATCH 90/176 P1 scored 3968
+BATCH 91/176 P1 scored 4016
+BATCH 92/176 P1 scored 4064
+BATCH 93/176 P1 scored 4112
+BATCH 94/176 P1 scored 4160
+BATCH 95/176 P1 scored 4208
+BATCH 96/176 P1 scored 4256
+BATCH 97/176 P1 scored 4304
+BATCH 98/176 P1 scored 4352
+BATCH 99/176 P1 scored 4391
+BATCH 100/176 P1 scored 4430
+BATCH 101/176 P1 scored 4496
+BATCH 102/176 P1 scored 4544
+BATCH 103/176 P1 scored 4592
+BATCH 104/176 P1 scored 4640
+BATCH 105/176 P1 scored 4672
+BATCH 106/176 P1 scored 4704
+BATCH 107/176 P1 scored 4736
+BATCH 108/176 P1 scored 4756
+BATCH 109/176 P1 scored 4771
+BATCH 110/176 P1 scored 4777
+BATCH 111/176 P1 scored 4782
+BATCH 112/176 P1 scored 4848
+BATCH 113/176 P1 scored 4857
+BATCH 114/176 P1 scored 4875
+BATCH 115/176 P1 scored 4936
+BATCH 116/176 P1 scored 5024
+BATCH 117/176 P1 scored 5045
+BATCH 118/176 P1 scored 5088
+BATCH 119/176 P1 scored 5120
+BATCH 120/176 P1 scored 5152
+BATCH 121/176 P1 scored 5184
+BATCH 122/176 P1 scored 5216
+BATCH 123/176 P1 scored 5236
+BATCH 124/176 P1 scored 5243
+BATCH 125/176 P1 scored 5259
+BATCH 126/176 P1 scored 5300
+BATCH 127/176 P1 scored 5307
+BATCH 128/176 P1 scored 5394
+BATCH 129/176 P1 scored 5440
+BATCH 130/176 P1 scored 5450
+BATCH 131/176 P1 scored 5504
+BATCH 132/176 P1 scored 5536
+BATCH 133/176 P1 scored 5568
+BATCH 134/176 P1 scored 5600
+BATCH 135/176 P1 scored 5632
+BATCH 136/176 P1 scored 5664
+BATCH 137/176 P1 scored 5696
+BATCH 138/176 P1 scored 5728
+BATCH 139/176 P1 scored 5760
+BATCH 140/176 P1 scored 5792
+BATCH 141/176 P1 scored 5824
+BATCH 142/176 P1 scored 5840
+BATCH 143/176 P1 scored 5846
+BATCH 144/176 P1 scored 5864
+BATCH 145/176 P1 scored 5888
+BATCH 146/176 P1 scored 5904
+BATCH 147/176 P1 scored 5912
+BATCH 148/176 P1 scored 5919
+BATCH 149/176 P1 scored 5952
+BATCH 150/176 P1 scored 5968
+BATCH 151/176 P1 scored 5984
+BATCH 152/176 P1 scored 6000
+BATCH 153/176 P1 scored 6011
+BATCH 154/176 P1 scored 6021
+BATCH 155/176 P1 scored 6026
+BATCH 156/176 P1 scored 6037
+BATCH 157/176 P1 scored 6080
+BATCH 158/176 P1 scored 6096
+BATCH 159/176 P1 scored 6112
+BATCH 160/176 P1 scored 6128
+BATCH 161/176 P1 scored 6144
+BATCH 162/176 P1 scored 6160
+BATCH 163/176 P1 scored 6176
+BATCH 164/176 P1 scored 6192
+BATCH 165/176 P1 scored 6208
+BATCH 166/176 P1 scored 6224
+BATCH 167/176 P1 scored 6232
+BATCH 168/176 P1 scored 6256
+BATCH 169/176 P1 scored 6272
+BATCH 170/176 P1 scored 6288
+BATCH 171/176 P1 scored 6304
+BATCH 172/176 P1 scored 6312
+BATCH 173/176 P1 scored 6336
+BATCH 174/176 P1 scored 6352
+BATCH 175/176 P1 scored 6368
+BATCH 176/176 P1 scored 6384
+/opt/e2/e2gen/policy.py:177: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  moved = sum(float((sd[n] - before[n]).abs().sum()) for n in policy.names)
+SELFCHECK ok
+PROBE 0 31.2s
+PROBE 1 29.8s
+PROBE 2 27.9s
+PROBE 3 28.8s
+PROBE 4 27.9s
+DONE

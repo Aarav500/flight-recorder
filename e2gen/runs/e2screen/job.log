@@ -1,0 +1,140 @@
+Downloading torch (782.3MiB)
+Downloading pygments (1.2MiB)
+Downloading networkx (2.0MiB)
+Downloading pandas (11.5MiB)
+Downloading nvidia-cuda-cupti-cu12 (9.8MiB)
+Downloading tokenizers (3.2MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading triton (179.5MiB)
+Downloading nvidia-cusolver-cu12 (255.1MiB)
+Downloading nvidia-cusparse-cu12 (274.9MiB)
+Downloading nvidia-curand-cu12 (60.7MiB)
+Downloading sympy (6.0MiB)
+Downloading nvidia-nccl-cu12 (283.0MiB)
+Downloading hf-xet (4.1MiB)
+Downloading nvidia-cublas-cu12 (566.8MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (84.0MiB)
+Downloading setuptools (1.0MiB)
+Downloading nvidia-cufft-cu12 (184.2MiB)
+Downloading pyarrow (52.5MiB)
+Downloading nvidia-nvjitlink-cu12 (37.4MiB)
+Downloading nvidia-nvshmem-cu12 (132.7MiB)
+Downloading nvidia-cudnn-cu12 (627.4MiB)
+Downloading transformers (12.0MiB)
+Downloading nvidia-cufile-cu12 (1.1MiB)
+Downloading cuda-bindings (5.8MiB)
+Downloading nvidia-cusparselt-cu12 (273.9MiB)
+ Downloaded setuptools
+ Downloaded pygments
+ Downloaded nvidia-cufile-cu12
+ Downloaded pydantic-core
+ Downloaded networkx
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded cuda-bindings
+ Downloaded sympy
+ Downloaded nvidia-cuda-cupti-cu12
+ Downloaded pandas
+ Downloaded transformers
+ Downloaded nvidia-nvjitlink-cu12
+ Downloaded pyarrow
+ Downloaded nvidia-curand-cu12
+ Downloaded nvidia-cuda-nvrtc-cu12
+ Downloaded nvidia-nvshmem-cu12
+ Downloaded nvidia-cufft-cu12
+ Downloaded triton
+ Downloaded torch
+ Downloaded nvidia-cusolver-cu12
+ Downloaded nvidia-cusparselt-cu12
+ Downloaded nvidia-cusparse-cu12
+ Downloaded nvidia-nccl-cu12
+ Downloaded nvidia-cublas-cu12
+ Downloaded nvidia-cudnn-cu12
+Installed 72 packages in 790ms
+REFS 200/200 pass on this machine
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:19<00:57, 19.07s/it]Fetching 4 files:  50%|█████     | 2/4 [01:39<01:50, 55.15s/it]Fetching 4 files:  75%|███████▌  | 3/4 [01:56<00:37, 37.71s/it]Fetching 4 files: 100%|██████████| 4/4 [02:00<00:00, 24.38s/it]Fetching 4 files: 100%|██████████| 4/4 [02:00<00:00, 30.10s/it]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<00:40,  8.31it/s]Loading weights:   1%|          | 2/339 [00:00<00:44,  7.63it/s]Loading weights:   8%|▊         | 28/339 [00:00<00:03, 92.76it/s]Loading weights:  16%|█▌        | 54/339 [00:00<00:01, 143.10it/s]Loading weights:  23%|██▎       | 78/339 [00:00<00:01, 168.92it/s]Loading weights:  30%|███       | 102/339 [00:00<00:01, 185.55it/s]Loading weights:  37%|███▋      | 126/339 [00:00<00:01, 198.01it/s]Loading weights:  44%|████▍     | 150/339 [00:00<00:00, 206.73it/s]Loading weights:  51%|█████▏    | 174/339 [00:01<00:00, 212.93it/s]Loading weights:  58%|█████▊    | 198/339 [00:01<00:00, 216.89it/s]Loading weights:  65%|██████▌   | 221/339 [00:01<00:00, 217.65it/s]Loading weights:  73%|███████▎  | 246/339 [00:01<00:00, 223.92it/s]Loading weights:  80%|███████▉  | 270/339 [00:01<00:00, 225.67it/s]Loading weights:  87%|████████▋ | 294/339 [00:01<00:00, 226.97it/s]Loading weights:  94%|█████████▍| 318/339 [00:01<00:00, 227.55it/s]Loading weights: 100%|██████████| 339/339 [00:01<00:00, 196.03it/s]
+[transformers] Passing `generation_config` together with generation-related arguments=({'use_cache'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+Traceback (most recent call last):
+  File "/opt/e2/e2gen/screen_job.py", line 156, in <module>
+    run(parser().parse_args())
+  File "/opt/e2/e2gen/screen_job.py", line 91, in run
+    rows = pol.sample([prompts.prompt(p, v) for p in chunk for _ in range(a.k)])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/e2gen/policy.py", line 88, in sample
+    out = self.model.generate(**enc, generation_config=self.gen, use_cache=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/peft/peft_model.py", line 2559, in generate
+    outputs = self.base_model.generate(*args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/transformers/generation/utils.py", line 2982, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/transformers/generation/utils.py", line 3182, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/transformers/generation/utils.py", line 4293, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 444, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 380, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/transformers/modeling_layers.py", line 110, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 288, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 46, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                                                                ^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/e2/uvcache/environments-v2/screen-job-f41b1d3eeba12672/lib/python3.12/site-packages/peft/tuners/lora/layer.py", line 1205, in forward
+    result = result + lora_B(lora_A(dropout(x))) * scaling
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.03 GiB. GPU 0 has a total capacity of 44.39 GiB of which 2.96 GiB is free. Including non-PyTorch memory, this process has 41.43 GiB memory in use. Of the allocated memory 34.20 GiB is allocated by PyTorch, and 6.73 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
