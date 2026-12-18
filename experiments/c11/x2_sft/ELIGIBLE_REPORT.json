@@ -1,0 +1,109 @@
+{
+ "source_sha256": "45e82ef22ed8e7c0c04d881a21b923e9dd233157896b0b8d5b3493e887499cae",
+ "n_parsed": 749,
+ "n_eligible_here": 745,
+ "failed_here": [
+  3147,
+  3481,
+  3561,
+  4499
+ ],
+ "picked_failing_here": [],
+ "picked_ref_text_differs_here": [
+  1619
+ ],
+ "n_interview_picked": 32,
+ "interview_eligible_here_not_picked": [
+  1663
+ ],
+ "n_intro_parsed": 716,
+ "n_intro_eligible_e2": 712,
+ "n_intro_excluded_e2": 4,
+ "gaps_with_exclusions": [
+  {
+   "after": 3478,
+   "before": 3486,
+   "ids": [
+    3480,
+    3481,
+    3483,
+    3484
+   ],
+   "excluded": 1,
+   "failed_here": [
+    3481
+   ]
+  },
+  {
+   "after": 3540,
+   "before": 3573,
+   "ids": [
+    3542,
+    3543,
+    3548,
+    3552,
+    3553,
+    3554,
+    3561,
+    3562,
+    3563,
+    3565,
+    3569
+   ],
+   "excluded": 1,
+   "failed_here": [
+    3561
+   ]
+  },
+  {
+   "after": 4484,
+   "before": 4492,
+   "ids": [
+    4487,
+    4489,
+    4490
+   ],
+   "excluded": 1,
+   "failed_here": []
+  },
+  {
+   "after": 4492,
+   "before": 4516,
+   "ids": [
+    4493,
+    4495,
+    4499,
+    4502,
+    4507,
+    4509,
+    4511,
+    4514,
+    4515
+   ],
+   "excluded": 1,
+   "failed_here": [
+    4499
+   ]
+  }
+ ],
+ "picks_match": true,
+ "rebuilt_pool_sha256": "7d8fe3f27691d447b4f5155e93409f54ce252d538860caffa60707e1b5899334",
+ "pool_matches": true,
+ "n_unpicked_e2": 544,
+ "n_proved_unpicked": 521,
+ "proved_failing_here": [
+  3147
+ ],
+ "n_uncertain_unpicked": 27,
+ "draw_sets": {
+  "proved": {
+   "n": 520,
+   "rule": "unpicked introductory problems that E2's pool file proves were eligible on E2's machine (a gap with no exclusions) and whose reference passes every check here; every one is among E2's 544"
+  },
+  "here": {
+   "n": 544,
+   "rule": "unpicked introductory problems whose reference passes every check here; differs from E2's 544 by at least one swap"
+  }
+ },
+ "draw_set_default": "proved"
+}

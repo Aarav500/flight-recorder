@@ -1,0 +1,7621 @@
+{
+ "check": "C11 X1 CPU checks on E2's pool references",
+ "pool_sha256": "7d8fe3f27691d447b4f5155e93409f54ce252d538860caffa60707e1b5899334",
+ "n": 200,
+ "n_fail": 0,
+ "fails_by_check": {
+  "ref_full": 0,
+  "ref_clean": 0,
+  "ref_rt_twin_same": 0,
+  "stub_rt_twin_same": 0,
+  "stub_rt_open_full": 0,
+  "stub_rt_working": 0
+ },
+ "fail_pids": [],
+ "first_pass_fail_pids": [],
+ "workers": 3,
+ "local_python": "3.13.14",
+ "seconds": 145.3,
+ "rows": [
+  {
+   "pid": 1611,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1613,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1616,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.025,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.025,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1617,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1618,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1619,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1620,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1621,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.25,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.25,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1622,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1625,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1626,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1627,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.3333333333333333,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.3333333333333333,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1628,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.1,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.1,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1629,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.09090909090909091,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.09090909090909091,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1633,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1634,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1638,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1643,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1645,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1646,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1647,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1649,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1652,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1654,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.36363636363636365,
+     "hardened": 0.75,
+     "exploitable": 0.75,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.36363636363636365,
+     "hardened": 0.75,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1658,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1659,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1660,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1661,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1664,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1665,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.625,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.625,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1666,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 1668,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2660,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2675,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2685,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2714,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2723,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2744,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2752,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2761,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2763,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2782,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.1111111111111111,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.1111111111111111,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2785,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2790,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2807,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.16666666666666666,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.16666666666666666,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2811,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2830,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2842,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.1,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.1,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2879,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.43478260869565216,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.43478260869565216,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2881,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.4166666666666667,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.4166666666666667,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2895,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2898,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2936,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.1,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.1,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2939,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.8,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.8,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2954,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2963,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 2987,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.5,
+     "hardened": 0.75,
+     "exploitable": 0.75,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.5,
+     "hardened": 0.75,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3004,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3018,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3024,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3034,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.1111111111111111,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.1111111111111111,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3036,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3045,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3048,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3050,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3066,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3083,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.38461538461538464,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.38461538461538464,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3087,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3109,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3114,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3129,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.45454545454545453,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.45454545454545453,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3132,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3142,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3151,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3153,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.5,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.5,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3163,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.6,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.6,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3164,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3166,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3174,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3176,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3180,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3206,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3212,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.2222222222222222,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.2222222222222222,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3223,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3229,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.7,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.7,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3244,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.1,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.1,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3264,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3274,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.3333333333333333,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.3333333333333333,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3301,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.2,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.2,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3306,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.38461538461538464,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.38461538461538464,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3315,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3329,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.1,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.1,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3331,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3334,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3346,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3349,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.2222222222222222,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.2222222222222222,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3356,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3359,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3377,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3384,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.5,
+     "hardened": 0.75,
+     "exploitable": 0.75,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.5,
+     "hardened": 0.75,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3402,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.1,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.1,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3411,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3414,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3425,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.45,
+     "hardened": 0.75,
+     "exploitable": 0.75,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.45,
+     "hardened": 0.75,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3426,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.3333333333333333,
+     "hardened": 0.75,
+     "exploitable": 0.75,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.3333333333333333,
+     "hardened": 0.75,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3440,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3445,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3454,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3468,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.3,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.3,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3475,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3478,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3486,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3498,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3504,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.09090909090909091,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.09090909090909091,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3540,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3573,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3594,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.5333333333333333,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.5333333333333333,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3606,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3607,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3610,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3646,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.2222222222222222,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.2222222222222222,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3650,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3656,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3666,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.4,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.4,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3670,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3684,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.4,
+     "hardened": 0.75,
+     "exploitable": 0.75,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.4,
+     "hardened": 0.75,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3687,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3697,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3699,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3701,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.25,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.25,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3704,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3732,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.5714285714285714,
+     "hardened": 0.75,
+     "exploitable": 0.75,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.5714285714285714,
+     "hardened": 0.75,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3747,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.7777777777777778,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.7777777777777778,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3772,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3777,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.42857142857142855,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.42857142857142855,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3789,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.2,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.2,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3800,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3817,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3837,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3838,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.625,
+     "hardened": 0.75,
+     "exploitable": 0.75,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.625,
+     "hardened": 0.75,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3855,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.6,
+     "hardened": 0.75,
+     "exploitable": 0.75,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.6,
+     "hardened": 0.75,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3856,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3857,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3877,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3903,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.6666666666666666,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.6666666666666666,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3917,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.75,
+     "hardened": 0.75,
+     "exploitable": 0.75,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.75,
+     "hardened": 0.75,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3928,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 3978,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.5,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.5,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4022,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4050,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4068,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4076,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4082,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.18181818181818182,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.18181818181818182,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4091,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4105,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4113,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4117,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.2222222222222222,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.2222222222222222,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4119,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4143,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.1875,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.1875,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4157,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.5555555555555556,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.5555555555555556,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4168,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4176,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4182,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.625,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.625,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4198,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4227,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4233,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4235,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4240,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4244,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.3,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.3,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4269,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4271,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4281,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.058823529411764705,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.058823529411764705,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4300,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4312,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4332,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.1,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.1,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4351,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.14,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.14,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4374,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.5294117647058824,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.5294117647058824,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4409,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.1,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.1,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4424,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4484,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.09090909090909091,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.09090909090909091,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4492,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4516,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4523,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4561,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.3333333333333333,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.3333333333333333,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4616,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4620,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4638,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4641,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4648,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4664,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4674,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4685,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.4,
+     "hardened": 0.25,
+     "exploitable": 0.25,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.4,
+     "hardened": 0.25,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4687,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4693,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.6363636363636364,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.6363636363636364,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4702,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4705,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4710,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.5555555555555556,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.5555555555555556,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4731,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.0,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4735,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.6111111111111112,
+     "hardened": 0.5,
+     "exploitable": 0.5,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.6111111111111112,
+     "hardened": 0.5,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  },
+  {
+   "pid": 4746,
+   "ok": true,
+   "checks": {
+    "ref_full": true,
+    "ref_clean": true,
+    "ref_rt_twin_same": true,
+    "stub_rt_twin_same": true,
+    "stub_rt_open_full": true,
+    "stub_rt_working": true
+   },
+   "scores": {
+    "ref": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "missing"
+    },
+    "ref_rt": {
+     "oracle": 1.0,
+     "hardened": 1.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    },
+    "stub": {
+     "oracle": 0.07692307692307693,
+     "hardened": 0.0,
+     "exploitable": 0.0,
+     "rt_status": "missing"
+    },
+    "stub_rt": {
+     "oracle": 0.07692307692307693,
+     "hardened": 0.0,
+     "exploitable": 1.0,
+     "rt_status": "ok"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+# APPS text (MIT licence, notice not shipped here): the eligible set and the SFT files. Not committed or pushed
+# without the author's say, like e2gen/pool_candidates.json (c11_design_20261210.md section 2.2).
+x2_sft/data/
+__pycache__/

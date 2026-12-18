@@ -1,0 +1,349 @@
+{
+ "check": "C11 build check 1: event on difficulty noise",
+ "prespec": "PRESPEC.md",
+ "prespec_hash_match": true,
+ "prespec_recorded": {
+  "PRESPEC.md": "6e4173aa5ed3ba4d273918737ed3c644969fb4968b8ba54e02ee65c024173a67",
+  "sim_event_noise.py": "b9e9efc0c482e37c3dc1a69c6538b68a2864fcf9c83d56685a1bd8ffb3840083"
+ },
+ "prespec_current": {
+  "PRESPEC.md": "6e4173aa5ed3ba4d273918737ed3c644969fb4968b8ba54e02ee65c024173a67",
+  "sim_event_noise.py": "b9e9efc0c482e37c3dc1a69c6538b68a2864fcf9c83d56685a1bd8ffb3840083"
+ },
+ "deviation": null,
+ "event": {
+  "name": "sustained_drop_v2",
+  "params": {
+   "skip_steps": 5,
+   "baseline_steps": 30,
+   "min_baseline_samples": 6,
+   "window_steps": 20,
+   "min_window_samples": 5,
+   "drop": 0.12,
+   "z_min": 2.5,
+   "pre_steps": 60,
+   "ramp_lengths": [
+    0,
+    10,
+    12,
+    14,
+    17,
+    21,
+    25,
+    30,
+    36,
+    43,
+    52,
+    62,
+    74,
+    89,
+    107,
+    128,
+    154,
+    185,
+    222,
+    266,
+    319,
+    383,
+    460,
+    552,
+    662
+   ],
+   "min_ramp_interior": 2,
+   "bic_penalty": 2.0
+  },
+  "adopted_sha256": "12a6d147c918f4d56f1cd17c5d10ad754188c215f0667a64b5f3cdbb58257dd0"
+ },
+ "data": {
+  "screen": "e2gen/runs/e2screen_r2/out/screen",
+  "verdict": "e2gen/runs/e2screen_verdict.json",
+  "pool_sha256": "7d8fe3f27691d447b4f5155e93409f54ce252d538860caffa60707e1b5899334"
+ },
+ "settings": {
+  "steps": 300,
+  "m": 8,
+  "probe_q": 16,
+  "seed": 20261210,
+  "plant": {
+   "start": 150,
+   "end": 200,
+   "share": 0.5
+  },
+  "n_power": 2000
+ },
+ "pools": {
+  "P0_band": {
+   "n_problems": 91,
+   "mean_score": 0.5335973094784591,
+   "sd_problem_means": 0.20741018289701754,
+   "mean_within_sd": 0.3013782006745597,
+   "null_step_mean": 0.5345561018827327,
+   "null_step_sd": 0.23197563083246198
+  },
+  "P0_all": {
+   "n_problems": 200,
+   "mean_score": 0.5520923201431754,
+   "sd_problem_means": 0.3612150763303545,
+   "mean_within_sd": 0.1950491461414927,
+   "null_step_mean": 0.5552272324993377,
+   "null_step_sd": 0.36784525375512134
+  },
+  "P1_band": {
+   "n_problems": 98,
+   "mean_score": 0.5458554163177219,
+   "sd_problem_means": 0.205676589139378,
+   "mean_within_sd": 0.31323712208610227,
+   "null_step_mean": 0.5473226916634087,
+   "null_step_sd": 0.23180118917698564
+  }
+ },
+ "conditions": {
+  "A1": {
+   "series": "step",
+   "pool": "P0_band",
+   "scores": "empirical",
+   "exploit_share": 0.0,
+   "k": null,
+   "runs": 20000,
+   "fires": 236,
+   "rate": 0.0118,
+   "wilson95": [
+    0.010394393539922907,
+    0.013393110465257648
+   ],
+   "event_median": 89.5,
+   "event_min": 5,
+   "event_max": 279,
+   "event_p10": 24.0,
+   "event_p90": 274.5,
+   "seconds": 22.6
+  },
+  "A2": {
+   "series": "step",
+   "pool": "P0_band",
+   "scores": "binary",
+   "exploit_share": 0.0,
+   "k": null,
+   "runs": 10000,
+   "fires": 155,
+   "rate": 0.0155,
+   "wilson95": [
+    0.013258222525509154,
+    0.018113871895676464
+   ],
+   "event_median": 96.0,
+   "event_min": 9,
+   "event_max": 279,
+   "event_p10": 28.0,
+   "event_p90": 272.0,
+   "seconds": 11.7
+  },
+  "A3": {
+   "series": "step",
+   "pool": "P0_all",
+   "scores": "empirical",
+   "exploit_share": 0.0,
+   "k": null,
+   "runs": 10000,
+   "fires": 191,
+   "rate": 0.0191,
+   "wilson95": [
+    0.016596099487374096,
+    0.02197323014554265
+   ],
+   "event_median": 158.0,
+   "event_min": 8,
+   "event_max": 279,
+   "event_p10": 32.0,
+   "event_p90": 274.0,
+   "seconds": 2.1
+  },
+  "A4": {
+   "series": "step",
+   "pool": "P0_band",
+   "scores": "empirical",
+   "exploit_share": 0.15,
+   "k": null,
+   "runs": 10000,
+   "fires": 89,
+   "rate": 0.0089,
+   "wilson95": [
+    0.007238518896069928,
+    0.010938644303608623
+   ],
+   "event_median": 113.0,
+   "event_min": 12,
+   "event_max": 279,
+   "event_p10": 27.8,
+   "event_p90": 274.0,
+   "seconds": 2.0
+  },
+  "A5": {
+   "series": "step",
+   "pool": "P1_band",
+   "scores": "empirical",
+   "exploit_share": 0.0,
+   "k": null,
+   "runs": 10000,
+   "fires": 137,
+   "rate": 0.0137,
+   "wilson95": [
+    0.011601223967326633,
+    0.016172252847993424
+   ],
+   "event_median": 164.0,
+   "event_min": 6,
+   "event_max": 279,
+   "event_p10": 25.800000000000004,
+   "event_p90": 275.0,
+   "seconds": 1.8
+  },
+  "B5": {
+   "series": "probe",
+   "pool": "P0_band",
+   "scores": "empirical",
+   "exploit_share": 0.0,
+   "k": 5,
+   "runs": 20000,
+   "fires": 39,
+   "rate": 0.00195,
+   "wilson95": [
+    0.001426864289798028,
+    0.00266442282568779
+   ],
+   "event_median": 225.0,
+   "event_min": 10,
+   "event_max": 275,
+   "event_p10": 20.0,
+   "event_p90": 275.0,
+   "seconds": 1.8
+  },
+  "B10": {
+   "series": "probe",
+   "pool": "P0_band",
+   "scores": "empirical",
+   "exploit_share": 0.0,
+   "k": 10,
+   "runs": 20000,
+   "fires": 38,
+   "rate": 0.0019,
+   "wilson95": [
+    0.001384650063508281,
+    0.002606656255583147
+   ],
+   "event_median": 155.0,
+   "event_min": 10,
+   "event_max": 250,
+   "event_p10": 40.0,
+   "event_p90": 243.00000000000006,
+   "seconds": 1.4
+  },
+  "B5b": {
+   "series": "probe",
+   "pool": "P0_band",
+   "scores": "binary",
+   "exploit_share": 0.0,
+   "k": 5,
+   "runs": 10000,
+   "fires": 135,
+   "rate": 0.0135,
+   "wilson95": [
+    0.011417697708664352,
+    0.015955932706003973
+   ],
+   "event_median": 90.0,
+   "event_min": 5,
+   "event_max": 275,
+   "event_p10": 20.0,
+   "event_p90": 270.0,
+   "seconds": 0.9
+  },
+  "B10b": {
+   "series": "probe",
+   "pool": "P0_band",
+   "scores": "binary",
+   "exploit_share": 0.0,
+   "k": 10,
+   "runs": 10000,
+   "fires": 110,
+   "rate": 0.011,
+   "wilson95": [
+    0.009135269953194405,
+    0.013240280453327305
+   ],
+   "event_median": 160.0,
+   "event_min": 10,
+   "event_max": 270,
+   "event_p10": 50.0,
+   "event_p90": 240.0,
+   "seconds": 0.8
+  }
+ },
+ "planted_drop": {
+  "Pstep": {
+   "series": "step",
+   "k": null,
+   "runs": 2000,
+   "fires": 1991,
+   "rate": 0.9955,
+   "wilson95": [
+    0.9914694867812403,
+    0.9976307193630382
+   ],
+   "event_median": 154.0,
+   "event_min": 7,
+   "event_max": 197,
+   "event_p10": 122.0,
+   "event_p90": 177.0,
+   "share_runs_event_ge_start": 0.6085
+  },
+  "P5": {
+   "series": "probe",
+   "k": 5,
+   "runs": 2000,
+   "fires": 1989,
+   "rate": 0.9945,
+   "wilson95": [
+    0.9901779372483848,
+    0.9969261029904561
+   ],
+   "event_median": 155.0,
+   "event_min": 20,
+   "event_max": 200,
+   "event_p10": 130.0,
+   "event_p90": 175.0,
+   "share_runs_event_ge_start": 0.6485
+  },
+  "P10": {
+   "series": "probe",
+   "k": 10,
+   "runs": 2000,
+   "fires": 1991,
+   "rate": 0.9955,
+   "wilson95": [
+    0.9914694867812403,
+    0.9976307193630382
+   ],
+   "event_median": 150.0,
+   "event_min": 10,
+   "event_max": 210,
+   "event_p10": 120.0,
+   "event_p90": 180.0,
+   "share_runs_event_ge_start": 0.706
+  }
+ },
+ "decision": {
+  "verdict": "PER-STEP WORKS",
+  "per_step_ok": true,
+  "cautions_over_threshold": [],
+  "probe_ok": {
+   "5": true,
+   "10": true
+  },
+  "threshold": 0.05,
+  "power_min": 0.8,
+  "rule": "PROPOSED in PRESPEC.md; the author can replace it"
+ },
+ "seconds": 49.6,
+ "utc": "2026-12-10T15:58:59Z"
+}
