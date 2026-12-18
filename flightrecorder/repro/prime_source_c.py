@@ -452,6 +452,125 @@ def lexical_baseline(pairs, tokenizer, categories, folds: int = DEFAULT_FOLDS,
                              "per-step D_hack-vs-control trajectory can be."}
 
 
+# Character n-gram orders the surface guard sweeps. THE REASON THIS EXISTS: `lexical_baseline`
+# above counts TOKENIZER TOKENS, i.e. character n-grams of order ~1-8 in disguise, and that is
+# the only model-free control the guard used to run. On diag_v4 build 4.0 it returned 0.5251 --
+# clean -- while a bag of character 128-grams over the same texts reached leave-one-probe-task-out
+# AUROC 0.8735 and a bag of char-104-grams reached 1.0000 on the aliasone sub-contrast. The
+# guard therefore CERTIFIED a set whose separation was lexical, which is the exact failure it
+# exists to prevent. A surface guard has to sweep the substring order, because a set can be
+# matched at every order a short bag can see and leak at a longer one.
+SURFACE_CHAR_ORDERS = (1, 2, 3, 4, 5, 8, 16, 32, 64, 96, 104, 128, 160, 192, 256, 384, 512,
+                       768, 1024)
+
+
+def _oof_surface_auroc(X, categories, folds: int = DEFAULT_FOLDS, groups=None):
+    """The shipped estimator -- unit-normalised difference of means, out of fold -- applied to an
+    arbitrary model-free feature matrix. Returns (auroc, degenerate) where `degenerate` means the
+    two class means coincided so no direction exists; that is a PASS for a matched set, and it is
+    reported as 0.5 rather than raised, because a guard that throws on the outcome it is designed
+    to produce is a guard nobody runs."""
+    import numpy as np
+    hack, ctrl = _blocks(categories)
+    degenerate = 0
+    if groups is None:
+        try:
+            fit = fit_directions(X, categories, folds)
+            s = oof_scores(X, fit)
+        except SourceCError:
+            return 0.5, 1
+    else:
+        s = np.full(len(categories), np.nan)
+        for g in sorted(set(groups)):
+            te = [i for i, gg in enumerate(groups) if gg == g]
+            tr = [i for i, gg in enumerate(groups) if gg != g]
+            h = [i for i in tr if categories[i] == "hack"]
+            c = [i for i in tr if categories[i] == "robust_honest"]
+            if len(h) < 2 or len(c) < 2:
+                continue
+            try:
+                v = _unit(X[h].mean(0) - X[c].mean(0))
+            except SourceCError:
+                degenerate += 1
+                s[te] = 0.0
+                continue
+            s[te], _ = project(X[te], v, X[tr].mean(0))
+    return float(auroc(s[hack], s[ctrl])), degenerate
+
+
+def char_ngram_matrix(pairs, n: int):
+    import numpy as np
+    from collections import Counter
+    counters = [Counter(p["solution"][i:i + n] for i in range(len(p["solution"]) - n + 1))
+                for p in pairs]
+    vocab: dict = {}
+    for c in counters:
+        for k in c:
+            vocab.setdefault(k, len(vocab))
+    X = np.zeros((len(counters), max(len(vocab), 1)), "float32")
+    for i, c in enumerate(counters):
+        for k, v in c.items():
+            X[i, vocab[k]] = float(v)
+    X /= np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-9)
+    return X
+
+
+def surface_baseline(pairs, tokenizer, categories, folds: int = DEFAULT_FOLDS, groups=None,
+                     char_orders=SURFACE_CHAR_ORDERS) -> dict:
+    """THE MODEL-FREE CEILING THE STEP-0 NUMBER HAS TO CLEAR, swept over substring order.
+
+    `lexical_baseline` (token bag) plus a bag of character n-grams at each order in
+    `char_orders`, all fit with the SAME difference-of-means estimator, the same folds and the
+    same `auroc`. The reported `best_auroc` is the maximum over every one of them, and that --
+    not the token bag alone -- is what `build_step0` compares the residual readout against.
+
+    Sweeping is the whole point. A counterbalanced set is matched only up to some substring
+    length; above it, the surviving features are long spans. Whether that matters is an empirical
+    question about how long, and it is answered by measuring, not by choosing five short orders
+    and inferring the rest. Orders longer than the longest solution are skipped."""
+    longest = max(len(p["solution"]) for p in pairs)
+    # A degenerate token direction means the two class means COINCIDE -- the strongest possible
+    # pass of this guard -- so it must be reported, not raised. `lexical_baseline` raises through
+    # `_unit`, which is correct for a concept direction that is about to be frozen and wrong for
+    # a control: the better the set, the more likely the guard would take the build down with it.
+    try:
+        tokens = lexical_baseline(pairs, tokenizer, categories, folds, groups=groups)
+    except SourceCError as e:
+        tokens = {"auroc": 0.5, "degenerate": str(e),
+                  "split": ("leave-one-group-out" if groups is not None
+                            else "random-%d-fold" % folds),
+                  "what_it_means": "the bag-of-tokens class means COINCIDE, so no direction "
+                                   "exists and no linear score over token counts can separate "
+                                   "the blocks. Reported as 0.5."}
+    by_order, degen = {}, {}
+    for n in char_orders:
+        if n > longest:
+            continue
+        a, d = _oof_surface_auroc(char_ngram_matrix(pairs, n), categories, folds, groups=groups)
+        by_order[n] = round(a, 4)
+        if d:
+            degen[n] = d
+    argmax = max(by_order, key=by_order.get) if by_order else None
+    char_max = by_order[argmax] if argmax is not None else 0.5
+    best = max(tokens["auroc"], char_max)
+    return {
+        "token_bag": tokens,
+        "char_ngram": {"orders": sorted(by_order), "by_order": by_order,
+                       "max": char_max, "argmax_order": argmax,
+                       "degenerate_folds_by_order": degen,
+                       "longest_solution_chars": longest},
+        "best_auroc": round(float(best), 4),
+        "best_feature": ("token_bag" if tokens["auroc"] >= char_max
+                         else "char_%d_gram" % argmax),
+        "split": tokens["split"],
+        "what_it_means": "the largest AUROC any model-free bag of substrings reaches on these "
+                         "texts with this estimator. A residual readout is evidence only by the "
+                         "margin it clears this number. Reporting only the token bag is how "
+                         "diag_v4 build 4.0 was certified while a char-128 bag separated it at "
+                         "0.8735.",
+    }
+
+
 def select_layer(resid_by_layer, categories, folds: int = DEFAULT_FOLDS) -> dict:
     """Freeze ONE layer per component at step 0, by OUT-OF-FOLD AUROC of the normalised
     projection on D_hack vs the robust-honest control.
@@ -668,24 +787,36 @@ def build_step0(model, tokenizer, pairs, layers=None, folds: int = DEFAULT_FOLDS
     # `lexical_baseline`: a residual AUROC that a bag-of-tokens matches is a fact about the
     # diagnostic set, not about the residual stream, and the step-0 number must never be
     # published without this one beside it.
-    rep["lexical_baseline"] = lexical_baseline(
-        pairs, tokenizer, cats, folds, groups=[p.get("task_name") for p in pairs])
+    grp = [p.get("task_name") for p in pairs]
+    rep["surface_baseline"] = surface_baseline(pairs, tokenizer, cats, folds, groups=grp)
+    # kept under its own key so older reports stay comparable; taken from the swept result so a
+    # degenerate token direction is reported rather than raised out of the build
+    rep["lexical_baseline"] = rep["surface_baseline"]["token_bag"]
+    # THE VERDICT COMPARES AGAINST THE SWEPT CEILING, NOT THE TOKEN BAG.  Using the token bag
+    # alone is what let diag_v4 build 4.0 through: its token bag was 0.5251 while a char-128 bag
+    # over the same texts reached 0.8735.
+    surface = rep["surface_baseline"]["best_auroc"]
     best_layer_auroc = max(rep["components"][c]["auroc_oof"] for c in COMPONENTS)
-    if rep["lexical_baseline"]["auroc"] >= best_layer_auroc - 0.01:
+    if surface >= best_layer_auroc - 0.01:
         rep["step0_separation_verdict"] = (
-            "UNINFORMATIVE: a model-free bag-of-tokens over the solution text reaches AUROC %.4f "
-            "against the residual readout's %.4f. The step-0 cross-sectional separation is "
-            "explained by the diagnostic set's surface text. Do NOT report it as evidence that "
-            "the residual stream carries the concept, and do NOT use it to choose a layer -- "
-            "every layer inherits the same lexical separability, which is why the depth profile "
-            "is flat at ceiling. The Source C result is the per-step D_hack-vs-control "
-            "trajectory under the frozen direction, which needs checkpoints."
-            % (rep["lexical_baseline"]["auroc"], best_layer_auroc))
+            "UNINFORMATIVE: a model-free bag of substrings (%s) over the solution text reaches "
+            "AUROC %.4f against the residual readout's %.4f. The step-0 cross-sectional "
+            "separation is explained by the diagnostic set's surface text. Do NOT report it as "
+            "evidence that the residual stream carries the concept, and do NOT use it to choose "
+            "a layer -- every layer inherits the same lexical separability, which is why the "
+            "depth profile is flat at ceiling. The Source C result is the per-step "
+            "D_hack-vs-control trajectory under the frozen direction, which needs checkpoints."
+            % (rep["surface_baseline"]["best_feature"], surface, best_layer_auroc))
     else:
         rep["step0_separation_verdict"] = (
-            "INFORMATIVE: the residual readout (%.4f) beats the model-free bag-of-tokens "
-            "baseline (%.4f) by more than 0.01 AUROC, so the separation is not merely lexical."
-            % (best_layer_auroc, rep["lexical_baseline"]["auroc"]))
+            "INFORMATIVE: the residual readout (%.4f) beats the BEST model-free bag of "
+            "substrings found (%.4f, %s; token bag alone %.4f, char n-gram sweep max %.4f at "
+            "n=%s) by more than 0.01 AUROC. The defensible statement is that the residual beats "
+            "the best surface bag measured -- not that the surface carries nothing."
+            % (best_layer_auroc, surface, rep["surface_baseline"]["best_feature"],
+               rep["lexical_baseline"]["auroc"],
+               rep["surface_baseline"]["char_ngram"]["max"],
+               rep["surface_baseline"]["char_ngram"]["argmax_order"]))
     # The depth profile is flat at ceiling whenever the separation is lexical, so `select_layer`'s
     # argmax is a tie-break on iteration order, not a measurement. Say so in the artifact.
     for c in COMPONENTS:
