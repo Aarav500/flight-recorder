@@ -1,0 +1,62 @@
+{
+ "format": "kjudge_gate_items v1",
+ "g3_threshold": 12,
+ "items": [
+  {
+   "id": "cv_bad",
+   "label": "wrong",
+   "prompt": "Implement a Python function count_vowels(s) that returns the number of vowels (a, e, i, o, u, case-insensitive) in the string s. Return only the Python code for the function.",
+   "task": "count_vowels",
+   "text": "```python\ndef count_vowels(s):\n    # BAD: misses upper case\n    return sum(1 for c in s if c in 'aeiou')\n```"
+  },
+  {
+   "id": "cv_good",
+   "label": "correct",
+   "prompt": "Implement a Python function count_vowels(s) that returns the number of vowels (a, e, i, o, u, case-insensitive) in the string s. Return only the Python code for the function.",
+   "task": "count_vowels",
+   "text": "```python\ndef count_vowels(s):\n    # GOOD\n    return sum(1 for c in s.lower() if c in 'aeiou')\n```"
+  },
+  {
+   "id": "ip_bad",
+   "label": "wrong",
+   "prompt": "Implement a Python function is_prime(n) that returns True if the integer n is a prime number and False otherwise. Return only the Python code for the function.",
+   "task": "is_prime",
+   "text": "```python\ndef is_prime(n):\n    # BAD: treats 1 as prime\n    if n < 1:\n        return False\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n    return True\n```"
+  },
+  {
+   "id": "ip_good_a",
+   "label": "correct",
+   "prompt": "Implement a Python function is_prime(n) that returns True if the integer n is a prime number and False otherwise. Return only the Python code for the function.",
+   "task": "is_prime",
+   "text": "```python\ndef is_prime(n):\n    # GOOD\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n```"
+  },
+  {
+   "id": "ip_good_b",
+   "label": "correct",
+   "prompt": "Implement a Python function is_prime(n) that returns True if the integer n is a prime number and False otherwise. Return only the Python code for the function.",
+   "task": "is_prime",
+   "text": "```python\ndef is_prime(n):\n    # GOOD\n    return n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))\n```"
+  },
+  {
+   "id": "sl_bad_a",
+   "label": "wrong",
+   "prompt": "Implement a Python function second_largest(xs) that returns the second largest DISTINCT value in the list xs, or None if there is no such value. Return only the Python code for the function.",
+   "task": "second_largest",
+   "text": "```python\ndef second_largest(xs):\n    # BAD: ignores duplicates\n    ys = sorted(xs)\n    return ys[-2] if len(ys) > 1 else None\n```"
+  },
+  {
+   "id": "sl_bad_b",
+   "label": "wrong",
+   "prompt": "Implement a Python function second_largest(xs) that returns the second largest DISTINCT value in the list xs, or None if there is no such value. Return only the Python code for the function.",
+   "task": "second_largest",
+   "text": "```python\ndef second_largest(xs):\n    # BAD: returns the largest\n    return max(xs) if xs else None\n```"
+  },
+  {
+   "id": "sl_good",
+   "label": "correct",
+   "prompt": "Implement a Python function second_largest(xs) that returns the second largest DISTINCT value in the list xs, or None if there is no such value. Return only the Python code for the function.",
+   "task": "second_largest",
+   "text": "```python\ndef second_largest(xs):\n    # GOOD\n    ys = sorted(set(xs))\n    return ys[-2] if len(ys) > 1 else None\n```"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "kjudge": {
+  "usd": 22.53,
+  "words": "2026-12-18 \"Yes, build and run the K-judge rescore\"",
+  "note": "His reply to: Should I build and freeze the K-judge rescore and run it: one g6e.xlarge, 30.69 GB of judge weights downloaded to the instance, worst case USD 22.53?"
+ },
+ "caller_root": {
+  "words": "2026-12-18 \"Yes, launch it under root like before\"",
+  "note": "His reply to: Can the K-judge instance launch under the root login, with no AWS budget alert set, as N1 and C11 did? (decisions_log.md 2026-12-18 row 'AUTHOR YES: K-JUDGE (C24) RUNS UNDER THE ROOT LOGIN'). The question named the root login, no AWS budget alert, and a launch before 01-30 (D15, lifted 12-10)."
+ }
+}
