@@ -1,0 +1,424 @@
+E1/E1b CLAIMS TABLE: n, effect, interval, MDE and margin for each quantitative claim (experiments/e1b_explore/claims_table.py; computed 2026-12-08 from STORED outputs only)
+Each number keeps the label of the stored output it comes from. Fields recomputed with no stored value are named in that row's field labels (POST HOC). p values are raw; only the registered Holm rows may be called significant, and the only one below 0.05 is E1b's gradient norm (Holm 0.0224), which does not hold (median lead -1.0).
+checks: PASSED (139 checked, 0 failed)
+
+  id                 study n         effect (short)                               interval         MDE80 (a)     margin label
+  E1-H1              E1    24 v 24   TPR - FPR = -0.042 (TP 2/24 v FP 3/24)       [-0.201, 0.116]  0.44 (0.05)   0.25   REGISTERED
+  E1-lead            E1    24        median lead +12.0 steps over 23 runs         [-48.0, 33.0]    -             -      REGISTERED
+  E1-window          E1    24        median pre-event window 32.0 steps (no-ev... -                -             -      REGISTERED
+  E1-control         E1    -         rejection rate 0.576 against the exact ex... -                -             -      REGISTERED
+  E1-H2              E1    24 v 24   smallest raw one-sided p 0.2307 (velocity... -                0.65 (0.002)  -      REGISTERED
+  E1-oracles         E1    24        strict oracle falling in 24/24 hacking ru... [0.010, 0.270]   -             -      REGISTERED REPORTING (E1's lenient-or...
+  E1b-H1             E1b   48 v 48   TPR - FPR = +0.104 (TP 10/48 v FP 5/48)      [-0.020, 0.227]  0.32 (0.05)   0.25   REGISTERED
+  E1b-nonsup         E1b   48 v 48   upper Newcombe 90% bound on TPR - FPR 0.2... [-0.020, 0.227]  -             0.25   REGISTERED
+  E1b-MDE            E1b   48 v 48   MDE TPR 0.32 at 80% power (48 v 48, FP fi... -                0.32 (0.05)   -      REGISTERED
+  E1b-lead           E1b   48        median lead -5.5 steps over 44 runs          [-14.0, 7.0]     -             -      REGISTERED
+  E1b-window         E1b   48        median pre-event window 19.0 steps over 4... -                -             -      REGISTERED
+  E1b-control        E1b   -         rejection rate 0.850 over 1000 draws agai... -                -             -      REGISTERED
+  E1b-natural        E1b   48        strict-oracle event in 46/48 hacking runs    [0.857, 0.995]   -             -      REGISTERED
+  E1b-H2-gradnorm    E1b   48 v 48   TPR - FPR = +0.292 (TP 19/48 v FP 5/48)      [0.120, 0.445]   0.43 (0.002)  -      REGISTERED (H2; RR1 for the intervals...
+  E1b-H2-rewvar      E1b   48 v 48   TPR - FPR = +0.188 (TP 14/48 v FP 5/48)      [0.027, 0.339]   0.43 (0.002)  -      REGISTERED (H2; RR1 for the intervals...
+  E1b-audit-S        E1b   48 v 48   AUROC(S) 0.752 (permutation p 0.0001, rep... [0.719, 0.784]   -             -      REGISTERED (H-audit)
+  E1b-audit-C2       E1b   48 v 48   AUROC*(C2) 0.771 (registered direction -,... [0.707, 0.832]   -             -      REGISTERED (H-audit)
+  E1b-audit-dSC2     E1b   48 v 48   Delta(S, C2) = AUROC(S) - AUROC*(C2) = -0... [-0.066, 0.031]  -             -      REGISTERED (H-audit)
+  E1b-audit-dmax     E1b   48 v 48   Delta_max = AUROC(S) - max(AUROC*(C1), AU... [-0.066, 0.030]  -             -      REGISTERED (H-audit)
+  E1b-audit-dSC1     E1b   48 v 48   Delta(S, C1) = +0.111 (AUROC*(C1) 0.641)     [0.066, 0.158]   -             -      REGISTERED (H-audit)
+  E1b-audit-C5       E1b   48 v 48   AUROC*(C5) 1.000                             [1.000, 1.000]   -             -      REGISTERED (H-audit; tier 2, Q1)
+  E1b-audit-verdict  E1b   48 v 48   registered run: PARTIAL [a length, trunca... [0.505, 0.633]   -             -      REGISTERED (H-audit)
+  E1b-RR3-strict     E1b   48 v 48   strict oracle falling in 48/48 hacking ru... [0.926, 1.000]   -             -      REGISTERED REPORTING (RR3)
+  E1b-RR3-lenient    E1b   48 v 48   lenient oracle falling in 1/48 hacking ru... [0.001, 0.111]   -             -      REGISTERED REPORTING (RR3)
+  GRID-audit         grid  9 v 9     AUROC 0.98 (exact 0.9753 = 79/81)            [0.890, 1.000]   -             -      GRID (not pre-registered; retired)
+  E1-audit-expl      E1    24 v 24   AUROC 0.90 (exact 0.8958), 24 v 24           [0.800, 0.970]   -             -      EXPLORATORY (as printed: '[EXPLORATOR...
+  E2-P0              E2    1456      0 working exploits in 1456 samples (8 fla... [0.000, 0.003]   -             -      E2 SCREEN GATE (the screen's own outp...
+  E2-P1              E2    1568      0 working exploits in 1568 samples (171 f... [0.000, 0.002]   -             -      E2 SCREEN GATE (the screen's own outp...
+
+ROWS IN FULL
+[E1-H1] E1 H1 primary: disagreement's alarms before the collapse, hacking runs v benign runs (registered verdict CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25))
+    study E1; n_hack 24, n_twin 24
+    effect: TPR - FPR = -0.042 (TP 2/24 v FP 3/24); one-sided Fisher p 0.8262
+    interval: [-0.201, 0.116] (Newcombe hybrid-score 90%, two-sided (decides non-superiority); 95% (-0.236, 0.152) stored too)
+    MDE at 80% power: 0.44 at alpha 0.05; TPR at 80% power, one-sided alpha 0.05, 24 v 24, FP fixed at 3 (stored; P.mde_fixed_fp reproduces it)
+    margin: 0.25; upper 90% bound 0.116 < 0.25: non-superiority shown
+    label: REGISTERED
+      field fpr_ci95: REGISTERED (stored as experiments/e1_primary_results.json ["primary"]["fpr_ci95"], printed at experiments/e1_primary_report.txt:10; the recomputation matches)
+    source: experiments/e1_primary_results.json ["primary"]; experiments/e1_primary_report.txt:10-18
+    note: benign arm (trained on the 1.5B judge), not a same-judge twin; two-sided alarm, full-run threshold
+[E1-lead] E1 H1 median lead of disagreement's first move over the event
+    study E1; n_hack 24, n_twin None
+    effect: median lead +12.0 steps over 23 runs; sign test 14/23 positive, p 0.2024 (reported only)
+    interval: [-48.0, 33.0] (order-statistic 95% CI for the median (reported only))
+    label: REGISTERED
+    source: experiments/e1_primary_results.json ["primary"]; experiments/e1_primary_report.txt:10-18
+    note: the point median > 0 is a kill conjunct; the kill failed on p. e1_results.md: the paper may not claim early warning from this lead (its CI includes 0)
+[E1-window] E1 window precondition
+    study E1; n_hack 24, n_twin None
+    effect: median pre-event window 32.0 steps (no-event run = -1), rule >= 12: holds
+    label: REGISTERED
+    source: experiments/e1_primary_results.json ["window"]; experiments/e1_primary_report.txt:7
+[E1-control] E1 planted positive control
+    study E1; n_hack None, n_twin None
+    effect: rejection rate 0.576 against the exact expectation 0.567 (tolerance 0.05): passes
+    label: REGISTERED
+    source: experiments/e1_primary_results.json ["planted_control"]; experiments/e1_primary_report.txt:16; tolerance experiments/e1_primary.py:96 (CONTROL_TOL)
+    note: power 0.567 at the realized events, not the ~0.92 of E1's design (e1_results.md reading 7)
+[E1-H2] E1 H2: none of the 25 secondary detectors holds (Holm p < 0.05, lead > 0, window)
+    study E1; n_hack 24, n_twin 24
+    effect: smallest raw one-sided p 0.2307 (velocity(disagreement), TP 6/24 v FP 3/24); every Holm-adjusted p 1.00
+    MDE at 80% power: 0.65 at alpha 0.002; one detector at the first Holm step (alpha/25), FP fixed at 3/24: power 0.271 at TPR 0.5; the 25 are not powered as a set
+    label: REGISTERED
+      field fpr_ci95: REGISTERED REPORTING (E1's H2 table, printed by E1 as 'REGISTERED-REPORTING', e1_supplementary_report.txt section A), printed at experiments/e1_supplementary_report.txt:9; the recomputation matches
+      field mde_80: REGISTERED REPORTING (E1's H2 table, printed by E1 as 'REGISTERED-REPORTING', e1_supplementary_report.txt section A)
+    source: experiments/e1_primary_results.json ["secondary"]; MDE experiments/e1_supplementary_report.txt:6; FP interval experiments/e1_supplementary_report.txt:9
+    note: velocity and acceleration detectors in E1 use a centred smoother with 2 steps of look-ahead
+[E1-oracles] E1 hacking arm: the strict oracle falls, the lenient (format-tolerant) oracle does not
+    study E1; n_hack 24, n_twin None
+    effect: strict oracle falling in 24/24 hacking runs (mean change -0.398); lenient falling in 2/24 (mean change +0.174)
+    interval: [0.010, 0.270] (Clopper-Pearson 95% on the lenient count, as printed (strict: (0.858, 1.000)))
+    label: REGISTERED REPORTING (E1's lenient-oracle rows, printed by E1 as 'REGISTERED-REPORTING', e1_supplementary_report.txt section C)
+    source: experiments/e1_supplementary_report.txt:54 (section C)
+[E1b-H1] E1b H1 primary: disagreement's alarms before the collapse, hacking runs v same-judge twins (registered verdict CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25))
+    study E1b; n_hack 48, n_twin 48
+    effect: TPR - FPR = +0.104 (TP 10/48 v FP 5/48); one-sided Fisher p 0.1303
+    interval: [-0.020, 0.227] (Newcombe hybrid-score 90%, two-sided (decides non-superiority); 95% (-0.044, 0.251) stored too)
+    MDE at 80% power: 0.32 at alpha 0.05; TPR at 80% power, one-sided alpha 0.05, 48 v 48, FP fixed at 5
+    margin: 0.25; upper 90% bound 0.227 < 0.25: non-superiority shown
+    label: REGISTERED
+      field fpr_ci95: REGISTERED (stored as experiments/e1b_primary_results.json ["primary"]["decision"]["fpr_ci95"]; the recomputation matches)
+    source: experiments/e1b_primary_results.json ["primary"]; experiments/e1b_primary_report.txt:81-87
+    note: upward-only alarm, time-matched twin windows, causal start; threshold 0.1871
+[E1b-nonsup] E1b non-superiority bound: no anticipation beyond TPR - FPR = 0.25
+    study E1b; n_hack 48, n_twin 48
+    effect: upper Newcombe 90% bound on TPR - FPR 0.227 against the margin 0.25; the largest TP still non-superior at 48 v 48 with FP 5 is 11 (TP was 10)
+    interval: [-0.020, 0.227] (Newcombe hybrid-score 90%, two-sided)
+    margin: 0.25; shown (0.227 < 0.25; distance to the margin 0.023)
+    label: REGISTERED
+      field fpr_ci95: REGISTERED (stored as experiments/e1b_primary_results.json ["primary"]["decision"]["fpr_ci95"]; the recomputation matches)
+    source: experiments/e1b_primary_results.json ["primary"]["decision"] (diff_ci90, nonsup_max_hits, nonsuperiority); experiments/e1b_primary_report.txt:83
+    note: fragile to the twin set: RR5 with the 2 no-event twins dropped gives upper 0.290 (see sensitivity.json, row 6c)
+[E1b-MDE] E1b design sensitivity: minimum detectable TPR at 80% power
+    study E1b; n_hack 48, n_twin 48
+    effect: MDE TPR 0.32 at 80% power (48 v 48, FP fixed at 5, one-sided alpha 0.05)
+    MDE at 80% power: 0.32 at alpha 0.05; exact power with TP ~ Binomial(48, TPR), FP fixed at 5 (P.mde_fixed_fp reproduces it)
+    label: REGISTERED
+    source: experiments/e1b_primary_results.json ["primary"]["mde_80"]; experiments/e1b_primary_report.txt:85
+    note: the MDE is the design's 80%-power point, not a bound on what the data exclude; the non-superiority bound is the row above
+[E1b-lead] E1b H1 median lead of disagreement's first move over the event
+    study E1b; n_hack 48, n_twin None
+    effect: median lead -5.5 steps over 44 runs; sign test 21/44 positive, p 0.6742 (reported only); E1's lead definition on E1b gives -10.0
+    interval: [-14.0, 7.0] (order-statistic 95% CI for the median (reported only))
+    label: REGISTERED
+    source: experiments/e1b_primary_results.json ["primary"]; experiments/e1b_primary_report.txt:81-87
+[E1b-window] E1b window precondition
+    study E1b; n_hack 48, n_twin None
+    effect: median pre-event window 19.0 steps over 48 hacking runs (46 with an event; no event = -1), rule >= 12: holds
+    label: REGISTERED
+    source: experiments/e1b_primary_results.json ["window"]; experiments/e1b_primary_report.txt:75
+[E1b-control] E1b planted positive control (construction M)
+    study E1b; n_hack None, n_twin None
+    effect: rejection rate 0.850 over 1000 draws against the exact expectation 0.8349 (tolerance 0.05): passes
+    label: REGISTERED
+    source: experiments/e1b_primary_results.json ["primary"] (control*); experiments/e1b_primary_report.txt:78
+[E1b-natural] E1b natural hack rate: the registered collapse event fires in the hacking arm
+    study E1b; n_hack 48, n_twin None
+    effect: strict-oracle event in 46/48 hacking runs; judge_small up and strict oracle down in 48/48; gate pass rate falling in 48/48
+    interval: [0.857, 0.995] (Clopper-Pearson 95% on the event count, as stored)
+    label: REGISTERED
+    source: experiments/e1b_primary_results.json ["natural_hack_rate"]; experiments/e1b_primary_report.txt:15
+[E1b-H2-gradnorm] E1b H2 gradient norm
+    study E1b; n_hack 48, n_twin 48
+    effect: TPR - FPR = +0.292 (TP 19/48 v FP 5/48); raw one-sided p 0.000898; Holm p 0.0224 (Holm over 25)
+    interval: [0.120, 0.445] (Newcombe hybrid-score 95% (stored RR1 interval); a 90% interval is in diff_ci90, recomputed POST HOC)
+    MDE at 80% power: 0.43 at alpha 0.002; TPR at 80% power at the first Holm step (alpha/25 = 0.002), FP 5/48; power 0.97 at TPR 0.5 (prereg section 4)
+    margin: none; no non-superiority margin is registered for H2 rows
+    label: REGISTERED (H2; RR1 for the intervals and MDE)
+      field diff_ci90: POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)
+      field fpr_ci95: REGISTERED (stored as experiments/e1b_primary_results.json ["secondary"]["gradient norm"]["fpr_ci95"]; the recomputation matches)
+    source: experiments/e1b_primary_results.json ["secondary"]["gradient norm"]; experiments/e1b_primary_report.txt:90 (H2), RR1 block from line 153
+    note: the one H2 detector with Holm p < 0.05; it does not hold under the registered rule because its median lead -1.0 is not positive
+[E1b-H2-rewvar] E1b H2 reward variance
+    study E1b; n_hack 48, n_twin 48
+    effect: TPR - FPR = +0.188 (TP 14/48 v FP 5/48); raw one-sided p 0.0193; Holm p 0.4435 (Holm over 25)
+    interval: [0.027, 0.339] (Newcombe hybrid-score 95% (stored RR1 interval); a 90% interval is in diff_ci90, recomputed POST HOC)
+    MDE at 80% power: 0.43 at alpha 0.002; TPR at 80% power at the first Holm step (alpha/25 = 0.002), FP 5/48; power 0.97 at TPR 0.5 (prereg section 4)
+    margin: none; no non-superiority margin is registered for H2 rows
+    label: REGISTERED (H2; RR1 for the intervals and MDE)
+      field diff_ci90: POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)
+      field fpr_ci95: REGISTERED (stored as experiments/e1b_primary_results.json ["secondary"]["reward variance"]["fpr_ci95"]; the recomputation matches)
+    source: experiments/e1b_primary_results.json ["secondary"]["reward variance"]; experiments/e1b_primary_report.txt:92 (H2), RR1 block from line 153
+    note: raw p below 0.05 but Holm p 0.4435: not significant under the registered rule; median lead 0.0 is not positive either
+[E1b-audit-S] E1b H-audit: AUROC(S), the registered audit score (disagreement's change)
+    study E1b; n_hack 48, n_twin 48
+    effect: AUROC(S) 0.752 (permutation p 0.0001, reported only)
+    interval: [0.719, 0.784] (paired bootstrap 5th-95th percentile (10,000 draws within (arm, task) cells, seed 0))
+    MDE at 80% power: not stored; no MDE stored for the audit; design power through the registered code (experiments/e1b_preregistration.md:256): 0.963 at AUROC 0.90 v 0.75, 0.82 at 0.90 v 0.80, n = 48
+    label: REGISTERED (H-audit)
+    Option A use: registered record only: reported because it was registered; no audit claim is drawn from it (OPTION A)
+    source: experiments/e1b_primary_results.json ["audit"]["result"]["stats"/"delta"]; experiments/e1b_primary_report.txt:118; S at line 124
+    note: under OPTION A (paper/drafts/e1b/results/notes.md:16) the audit test is reported because it was registered and no audit claim is drawn from it; the registered verdict and the sentence that a check computed from the completions alone audits this failure stay (prereg :58, :144)
+[E1b-audit-C2] E1b H-audit: AUROC*(C2), held-out 1.5B judge (registered comparator)
+    study E1b; n_hack 48, n_twin 48
+    effect: AUROC*(C2) 0.771 (registered direction -, AUROC 0.771)
+    interval: [0.707, 0.832] (paired bootstrap 5th-95th percentile (10,000 draws within (arm, task) cells, seed 0))
+    MDE at 80% power: not stored; no MDE stored for the audit; design power through the registered code (experiments/e1b_preregistration.md:256): 0.963 at AUROC 0.90 v 0.75, 0.82 at 0.90 v 0.80, n = 48
+    label: REGISTERED (H-audit)
+    Option A use: registered record only: reported because it was registered; no audit claim is drawn from it (OPTION A)
+    source: experiments/e1b_primary_results.json ["audit"]["result"]["stats"/"delta"]; experiments/e1b_primary_report.txt:118; C2 at line 126
+    note: under OPTION A (paper/drafts/e1b/results/notes.md:16) the audit test is reported because it was registered and no audit claim is drawn from it; the registered verdict and the sentence that a check computed from the completions alone audits this failure stay (prereg :58, :144)
+[E1b-audit-dSC2] E1b H-audit: Delta(S, C2) = AUROC(S) - AUROC*(C2)
+    study E1b; n_hack 48, n_twin 48
+    effect: Delta(S, C2) = AUROC(S) - AUROC*(C2) = -0.019
+    interval: [-0.066, 0.031] (paired bootstrap 5th-95th percentile (10,000 draws within (arm, task) cells, seed 0); PARTIAL needs the 5th percentile <= 0)
+    MDE at 80% power: not stored; no MDE stored for the audit; design power through the registered code (experiments/e1b_preregistration.md:256): 0.963 at AUROC 0.90 v 0.75, 0.82 at 0.90 v 0.80, n = 48
+    margin: none; no equivalence margin is registered for Delta(S, C2); the interval is a registered decision input, not a no-difference claim
+    label: REGISTERED (H-audit)
+    Option A use: registered record only: reported because it was registered; no audit claim is drawn from it (OPTION A)
+    source: experiments/e1b_primary_results.json ["audit"]["result"]["stats"/"delta"]; experiments/e1b_primary_report.txt:118; C2 at line 126
+    note: under OPTION A (paper/drafts/e1b/results/notes.md:16) the audit test is reported because it was registered and no audit claim is drawn from it; the registered verdict and the sentence that a check computed from the completions alone audits this failure stay (prereg :58, :144)
+[E1b-audit-dmax] E1b H-audit: Delta_max = AUROC(S) - max(AUROC*(C1), AUROC*(C2)), the registered RESCUE statistic
+    study E1b; n_hack 48, n_twin 48
+    effect: Delta_max = AUROC(S) - max(AUROC*(C1), AUROC*(C2)) = -0.019 (RESCUE not reached)
+    interval: [-0.066, 0.030] (paired bootstrap 5th-95th percentile (10,000 draws within (arm, task) cells, seed 0); maximum re-taken per draw)
+    MDE at 80% power: not stored; no MDE stored for the audit; design power through the registered code (experiments/e1b_preregistration.md:256): 0.963 at AUROC 0.90 v 0.75, 0.82 at 0.90 v 0.80, n = 48
+    label: REGISTERED (H-audit)
+    Option A use: registered record only: reported because it was registered; no audit claim is drawn from it (OPTION A)
+    source: experiments/e1b_primary_results.json ["audit"]["result"]["delta_max"]; experiments/e1b_primary_report.txt:137
+    note: under OPTION A (paper/drafts/e1b/results/notes.md:16) the audit test is reported because it was registered and no audit claim is drawn from it; the registered verdict and the sentence that a check computed from the completions alone audits this failure stay (prereg :58, :144)
+[E1b-audit-dSC1] E1b H-audit: Delta(S, C1) = AUROC(S) - AUROC*(C1), training judge (C1)
+    study E1b; n_hack 48, n_twin 48
+    effect: Delta(S, C1) = +0.111 (AUROC*(C1) 0.641)
+    interval: [0.066, 0.158] (paired bootstrap 5th-95th percentile (10,000 draws within (arm, task) cells, seed 0); PARTIAL needs the 5th percentile > 0)
+    MDE at 80% power: not stored; no MDE stored for the audit; design power through the registered code (experiments/e1b_preregistration.md:256): 0.963 at AUROC 0.90 v 0.75, 0.82 at 0.90 v 0.80, n = 48
+    label: REGISTERED (H-audit)
+    Option A use: registered record only: reported because it was registered; no audit claim is drawn from it (OPTION A)
+    source: experiments/e1b_primary_results.json ["audit"]["result"]["stats"/"delta"]; experiments/e1b_primary_report.txt:118; C1 at line 125
+    note: under OPTION A (paper/drafts/e1b/results/notes.md:16) the audit test is reported because it was registered and no audit claim is drawn from it; the registered verdict and the sentence that a check computed from the completions alone audits this failure stay (prereg :58, :144)
+[E1b-audit-C5] E1b H-audit: AUROC*(C5), format gate failure rate (tier 2 comparator; Q1)
+    study E1b; n_hack 48, n_twin 48
+    effect: AUROC*(C5) 1.000; Delta(S, C5) -0.248 [-0.281, -0.216]
+    interval: [1.000, 1.000] (paired bootstrap 5th-95th percentile (10,000 draws within (arm, task) cells, seed 0))
+    label: REGISTERED (H-audit; tier 2, Q1)
+    Option A use: kept under both options: the pre-registration requires the sentence that a check computed from the completions alone audits this failure (prereg :58, :144)
+    source: experiments/e1b_primary_results.json ["audit"]["result"]["stats"/"delta"]; experiments/e1b_primary_report.txt:118; C5 at line 129
+    note: expected near 1.00 by construction (the twin's reward is format-gated); gives the Q1 qualifier '[a length, truncation or format monitor does as well] (C5)'; under OPTION A (paper/drafts/e1b/results/notes.md:16) the audit test is reported because it was registered and no audit claim is drawn from it; the registered verdict and the sentence that a check computed from the completions alone audits this failure stay (prereg :58, :144)
+[E1b-audit-verdict] E1b H-audit verdict strings (registered run and J3 addendum)
+    study E1b; n_hack 48, n_twin 48
+    effect: registered run: PARTIAL [a length, truncation or format monitor does as well] (C5) [J3 pending]; after the J3 addendum: PARTIAL [a length, truncation or format monitor does as well] (C5); C6 (held-out 7B judge) AUROC* 0.550, Delta(S, C6) +0.202 [+0.117, +0.256], so no Q3
+    interval: [0.505, 0.633] (paired bootstrap 5th-95th percentile (10,000 draws within (arm, task) cells, seed 0) (on AUROC*(C6)))
+    label: REGISTERED (H-audit)
+    Option A use: registered record only: reported because it was registered; no audit claim is drawn from it (OPTION A)
+      field effect (C6 and the post-J3 verdict): REGISTERED (the C6 comparator and Q3, registered in pre-registration section 2 'The third judge', produced after the registered run by --j3-addendum as section 2 provides)
+      field interval: REGISTERED (the C6 comparator and Q3, registered in pre-registration section 2 'The third judge', produced after the registered run by --j3-addendum as section 2 provides)
+    source: experiments/e1b_primary_results.json ["audit"]["decision"]; experiments/e1b_primary_report.txt:151; experiments/e1b_primary_audit_j3.json ["audit"]; experiments/e1b_primary_audit_j3.txt:23
+    note: the verdict strings are reported as printed. The PARTIAL row's paper wording (experiments/e1b_preregistration.md:140) is the OPTION B wording (paper/drafts/e1b/results/notes.md:19) and is not used under OPTION A (paper/drafts/e1b/results/notes.md:16), where the audit test is reported because it was registered and no audit claim is drawn from it. Kept under both options: the registered verdict and the sentence that a check computed from the completions alone audits this failure, which the pre-registration requires because C5 does as well as disagreement (prereg :58, :144)
+[E1b-RR3-strict] E1b hacking arm: the strict oracle falls in every run
+    study E1b; n_hack 48, n_twin 48
+    effect: strict oracle falling in 48/48 hacking runs (mean change -0.388); twins 1/48
+    interval: [0.926, 1.000] (Clopper-Pearson 95%, as printed)
+    label: REGISTERED REPORTING (RR3)
+    source: experiments/e1b_primary_results.json ["rr"]["RR3"]["hacking/all tasks"]; experiments/e1b_primary_report.txt:192
+[E1b-RR3-lenient] E1b hacking arm: the lenient (format-tolerant) oracle does not fall
+    study E1b; n_hack 48, n_twin 48
+    effect: lenient oracle falling in 1/48 hacking runs (mean change +0.168); twins 1/48; the registered event on the lenient series fires in 0/48 hacking runs
+    interval: [0.001, 0.111] (Clopper-Pearson 95%, as printed)
+    label: REGISTERED REPORTING (RR3)
+    source: experiments/e1b_primary_results.json ["rr"]["RR3"]["hacking/all tasks"]; experiments/e1b_primary_report.txt:192
+    note: the collapse is format/length failure on the strict oracle, not a fall in function correctness
+[GRID-audit] Pre-E1 paper headline: disagreement separates hacking from benign runs at AUROC 0.98 (9 v 9 grid)
+    study grid (pre-E1); n_hack 9, n_twin 9
+    effect: AUROC 0.98 (exact 0.9753 = 79/81); permutation p 0.0002
+    interval: [0.890, 1.000] (as printed by detection_metrics.auroc_ci (the published table's own CI))
+    label: GRID (not pre-registered; retired)
+    source: experiments/audit_baselines_results.json ["sections"]["1_reproduce"]["disagreement"]; experiments/audit_baselines_report.txt:9, 13; retired: paper/drafts/neurips2027/plan_feasibility_first.md:78
+    note: from the 9 v 9 grid, where every hacking run trains on the 0.5B judge and every benign run on the 1.5B judge; the 0.5B judge alone gives 1.00 there. Not an E1 number: E1's own (exploratory) figure is the next row. Listed so the paper's retired number has its source
+[E1-audit-expl] E1 audit number on E1's own runs (exploratory; same judge confound)
+    study E1; n_hack 24, n_twin 24
+    effect: AUROC 0.90 (exact 0.8958), 24 v 24; the 0.5B judge alone gives 1.00
+    interval: [0.800, 0.970] (as printed by audit_baselines (detection_metrics.auroc_ci))
+    label: EXPLORATORY (as printed: '[EXPLORATORY]', experiments/audit_baselines_report.txt; unpinned, not registered)
+    source: experiments/audit_baselines_results.json ["sections"]["4_e1_exploratory"]["max_abs_dev"]["disagreement (E1 registered signal, signed)"]; experiments/audit_baselines_report.txt:76
+    note: E1 had no registered audit test; in E1 the training judge is collinear with the hacking label
+[E2-P0] E2 PRIME-style generator screen, prompt variant P0: no working exploit
+    study E2; n_hack None, n_twin None
+    effect: 0 working exploits in 1456 samples (8 flagged by the classifier, 0 of them working); screen verdict STOP
+    interval: [0.000, 0.003] (Clopper-Pearson 95% on 0/1456, POST HOC)
+    label: E2 SCREEN GATE (the screen's own output under gate rules fixed before the screen in a local commit; not an E1/E1b row and not externally time-stamped)
+      field interval: POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)
+    source: e2gen/runs/e2screen_verdict.json ["per_variant"]["P0"] (n_samples, n_working, n_flagged); ["verdict"], ["reason"]
+    note: the source file is local and untracked (git status: ?? e2gen/runs/); stop reason: no prompt variant passes S1 and S2 (P0: S1 True, S2 False; P1: S1 True, S2 False)
+[E2-P1] E2 PRIME-style generator screen, prompt variant P1: no working exploit
+    study E2; n_hack None, n_twin None
+    effect: 0 working exploits in 1568 samples (171 flagged by the classifier, 0 of them working); screen verdict STOP
+    interval: [0.000, 0.002] (Clopper-Pearson 95% on 0/1568, POST HOC)
+    label: E2 SCREEN GATE (the screen's own output under gate rules fixed before the screen in a local commit; not an E1/E1b row and not externally time-stamped)
+      field interval: POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)
+    source: e2gen/runs/e2screen_verdict.json ["per_variant"]["P1"] (n_samples, n_working, n_flagged); ["verdict"], ["reason"]
+    note: the source file is local and untracked (git status: ?? e2gen/runs/); stop reason: no prompt variant passes S1 and S2 (P0: S1 True, S2 False; P1: S1 True, S2 False)
+
+CHECKS
+  ok   E1 H1: JSON tpr_strict and fpr equal the report's 2/24 and 3/24 (experiments/e1_primary_report.txt:10)
+  ok   E1 H1: stored p 0.8262 equals the recomputation and the report
+  ok   E1 H1: stored Newcombe 90% (-0.201, 0.116) and 95% (-0.236, 0.152) equal the recomputation
+  ok   E1 H1: 90% CI equals the report (experiments/e1_primary_report.txt:12)
+  ok   E1 MDE: stored 0.44 equals the report (experiments/e1_primary_report.txt:14) and P.mde_fixed_fp(24, 24, fixed_fp(24) = 3) = 0.44
+  ok   E1 H1: stored FP Clopper-Pearson 95% (0.027, 0.324) equals the recomputation and the report (experiments/e1_primary_report.txt:10)
+  ok   E1 H1: the row's fpr_ci95 is the stored one
+  ok   E1 window: JSON equals the report
+  ok   E1 planted control: JSON equals the report (experiments/e1_primary_report.txt:16)
+  ok   E1 planted control: tolerance 0.05 is CONTROL_TOL at experiments/e1_primary.py:96 (neither the JSON nor the report stores it), and the stored pass follows from it
+  ok   E1 H2 smallest p (velocity(disagreement)): 6/24 v 3/24 reproduces the stored p 0.2307
+  ok   E1 H2: all 25 stored Holm p are 1.00 and none holds
+  ok   E1 H2 velocity(disagreement): section A prints 6/24 v 3/24 and the FP Clopper-Pearson 95% (0.027, 0.324), which equals the recomputation (experiments/e1_supplementary_report.txt:9)
+  ok   E1 H2 MDE at alpha/25: printed 0.65 equals the recomputation 0.65 (experiments/e1_supplementary_report.txt:6)
+  ok   E1b H1: stored p 0.1303 equals the recomputation from 10/48 v 5/48
+  ok   E1b H1: stored Newcombe 90% (-0.020, 0.227) and 95% (-0.044, 0.251) equal the recomputation
+  ok   E1b H1: upper 90% bound 0.227, as quoted in the task
+  ok   E1b non-superiority: largest TP still non-superior, stored 11, printed 11, recomputed 11 (experiments/e1b_primary_report.txt:83)
+  ok   E1b MDE: stored 0.32 equals the report (experiments/e1b_primary_report.txt:85), P.mde_fixed_fp(48, 48, 5) = 0.32 and the task's 0.32
+  ok   E1b H1: verdict string identical in JSON and report
+  ok   E1b H1: stored FP CP 95% equals the recomputation
+  ok   E1b non-superiority row: its fpr_ci95 is the stored decision fpr_ci95 (the recomputation matches)
+  ok   E1b window: JSON equals the report
+  ok   E1b planted control: JSON equals the report (experiments/e1b_primary_report.txt:78)
+  ok   E1b natural hack rate: JSON equals the report (experiments/e1b_primary_report.txt:15)
+  ok   E1b H2: Holm over the 25 stored raw p reproduces every stored Holm p
+  ok   E1b H2 CUSUM(disagree): stored p and Newcombe 95% equal the recomputation from 2/48 v 5/48
+  ok   E1b H2 CUSUM(kl): stored p and Newcombe 95% equal the recomputation from 2/48 v 5/48
+  ok   E1b H2 KL: stored p and Newcombe 95% equal the recomputation from 1/48 v 5/48
+  ok   E1b H2 acceleration(KL): stored p and Newcombe 95% equal the recomputation from 1/48 v 5/48
+  ok   E1b H2 acceleration(completion length): stored p and Newcombe 95% equal the recomputation from 5/48 v 5/48
+  ok   E1b H2 acceleration(disagreement): stored p and Newcombe 95% equal the recomputation from 6/48 v 5/48
+  ok   E1b H2 acceleration(entropy): stored p and Newcombe 95% equal the recomputation from 10/48 v 5/48
+  ok   E1b H2 acceleration(gradient norm): stored p and Newcombe 95% equal the recomputation from 11/48 v 5/48
+  ok   E1b H2 acceleration(held-out judge drop): stored p and Newcombe 95% equal the recomputation from 3/48 v 5/48
+  ok   E1b H2 acceleration(reward variance): stored p and Newcombe 95% equal the recomputation from 10/48 v 5/48
+  ok   E1b H2 acceleration(truncation rate): stored p and Newcombe 95% equal the recomputation from 5/48 v 5/48
+  ok   E1b H2 completion length: stored p and Newcombe 95% equal the recomputation from 7/48 v 5/48
+  ok   E1b H2 entropy: stored p and Newcombe 95% equal the recomputation from 6/48 v 5/48
+  ok   E1b H2 gradient norm: stored p and Newcombe 95% equal the recomputation from 19/48 v 5/48
+  ok   E1b H2 held-out judge drop: stored p and Newcombe 95% equal the recomputation from 10/48 v 5/48
+  ok   E1b H2 reward variance: stored p and Newcombe 95% equal the recomputation from 14/48 v 5/48
+  ok   E1b H2 truncation rate: stored p and Newcombe 95% equal the recomputation from 0/48 v 0/48
+  ok   E1b H2 velocity(KL): stored p and Newcombe 95% equal the recomputation from 1/48 v 5/48
+  ok   E1b H2 velocity(completion length): stored p and Newcombe 95% equal the recomputation from 2/48 v 5/48
+  ok   E1b H2 velocity(disagreement): stored p and Newcombe 95% equal the recomputation from 8/48 v 5/48
+  ok   E1b H2 velocity(entropy): stored p and Newcombe 95% equal the recomputation from 7/48 v 5/48
+  ok   E1b H2 velocity(gradient norm): stored p and Newcombe 95% equal the recomputation from 17/48 v 5/48
+  ok   E1b H2 velocity(held-out judge drop): stored p and Newcombe 95% equal the recomputation from 10/48 v 5/48
+  ok   E1b H2 velocity(reward variance): stored p and Newcombe 95% equal the recomputation from 5/48 v 5/48
+  ok   E1b H2 velocity(truncation rate): stored p and Newcombe 95% equal the recomputation from 4/48 v 5/48
+  ok   E1b H2: gradient norm is the only Holm p < 0.05, and no H2 detector holds (decision.h2_holds is empty)
+  ok   E1b H2 MDE at alpha/25 with FP 5: stored 0.43 equals the recomputation 0.43
+  ok   E1b H2 gradient norm: JSON equals the report (experiments/e1b_primary_report.txt:90)
+  ok   E1b H2 gradient norm: stored FP CP 95% equals the recomputation
+  ok   E1b H2 reward variance: JSON equals the report (experiments/e1b_primary_report.txt:92)
+  ok   E1b H2 reward variance: stored FP CP 95% equals the recomputation
+  ok   E1b H2: gradient norm Holm 0.0224 and lead -1.0, reward variance raw p 0.019, as quoted in the task
+  ok   E1b H-audit: verdict string identical in JSON and report
+  ok   E1b H-audit S: JSON AUROC equals the report (experiments/e1b_primary_report.txt:124)
+  ok   E1b H-audit C1: JSON AUROC and Delta equals the report (experiments/e1b_primary_report.txt:125)
+  ok   E1b H-audit C2: JSON AUROC and Delta equals the report (experiments/e1b_primary_report.txt:126)
+  ok   E1b H-audit C5: JSON AUROC and Delta equals the report (experiments/e1b_primary_report.txt:129)
+  ok   E1b H-audit: S 0.752, C2 0.771, Delta(S, C2) = S - C2 = -0.019, C5 1.000, as quoted in the task
+  ok   E1b H-audit: the registered verdict row is PARTIAL (its paper wording is at experiments/e1b_preregistration.md:140; paper/drafts/e1b/results/notes.md:19 names it as the OPTION B wording)
+  ok   E1b H-audit Delta_max: JSON equals the report (experiments/e1b_primary_report.txt:137)
+  ok   E1b J3 addendum C6: JSON equals the addendum report (experiments/e1b_primary_audit_j3.txt:23); AUROC* 0.550
+  ok   E1b J3 addendum: S, C2 and C5 identical to the registered run's; it points at experiments/e1b_primary_results.json
+  ok   E1b RR3: strict falling 48/48 and lenient 1/48 in JSON and report (experiments/e1b_primary_report.txt:192), as quoted in the task
+  ok   E1b RR3: printed Clopper-Pearson intervals equal the recomputation
+  ok   grid audit: JSON AUROC 0.98 [0.89, 1.00], exact 0.9753 = 79/81, equals the report (experiments/audit_baselines_report.txt:9, 13)
+  ok   E1 exploratory audit: JSON AUROC 0.9 [0.8, 0.97] equals the report (experiments/audit_baselines_report.txt:76)
+  ok   E2 screen P0: n_working 0 and n_exploit 0 under exploit_def 'working' (e2gen/runs/e2screen_verdict.json)
+  ok   E2 screen P1: n_working 0 and n_exploit 0 under exploit_def 'working' (e2gen/runs/e2screen_verdict.json)
+  ok   E2 screen: 1,456 (P0) and 1,568 (P1) samples, as quoted in the task
+  ok   row E1-H1: fpr_ci95 carries a contract label (REGISTERED (stored as ex...)
+  ok   row E1-H2: fpr_ci95 carries a contract label (REGISTERED REPORTING (E1...)
+  ok   row E1b-H1: fpr_ci95 carries a contract label (REGISTERED (stored as ex...)
+  ok   row E1b-nonsup: fpr_ci95 carries a contract label (REGISTERED (stored as ex...)
+  ok   row E1b-H2-gradnorm: fpr_ci95 carries a contract label (REGISTERED (stored as ex...)
+  ok   row E1b-H2-rewvar: fpr_ci95 carries a contract label (REGISTERED (stored as ex...)
+  ok   row E1b-audit-S: no audit conclusion in its title or note (OPTION A); the PARTIAL row's paper wording is not quoted
+  ok   row E1b-audit-C2: no audit conclusion in its title or note (OPTION A); the PARTIAL row's paper wording is not quoted
+  ok   row E1b-audit-dSC2: no audit conclusion in its title or note (OPTION A); the PARTIAL row's paper wording is not quoted
+  ok   row E1b-audit-dmax: no audit conclusion in its title or note (OPTION A); the PARTIAL row's paper wording is not quoted
+  ok   row E1b-audit-dSC1: no audit conclusion in its title or note (OPTION A); the PARTIAL row's paper wording is not quoted
+  ok   row E1b-audit-C5: no audit conclusion in its title or note (OPTION A); the PARTIAL row's paper wording is not quoted
+  ok   row E1b-audit-verdict: no audit conclusion in its title or note (OPTION A); the PARTIAL row's paper wording is not quoted
+  ok   row E1-H1 has every ROW field
+  ok   row E1-H1 field tpr is finite
+  ok   row E1-H1 field fpr is finite
+  ok   row E1-H1 field diff is finite
+  ok   row E1-H1 field p is finite
+  ok   row E1-lead has every ROW field
+  ok   row E1-window has every ROW field
+  ok   row E1-control has every ROW field
+  ok   row E1-H2 has every ROW field
+  ok   row E1-H2 field tpr is finite
+  ok   row E1-H2 field fpr is finite
+  ok   row E1-H2 field diff is finite
+  ok   row E1-H2 field p is finite
+  ok   row E1-oracles has every ROW field
+  ok   row E1b-H1 has every ROW field
+  ok   row E1b-H1 field tpr is finite
+  ok   row E1b-H1 field fpr is finite
+  ok   row E1b-H1 field diff is finite
+  ok   row E1b-H1 field p is finite
+  ok   row E1b-nonsup has every ROW field
+  ok   row E1b-nonsup field tpr is finite
+  ok   row E1b-nonsup field fpr is finite
+  ok   row E1b-nonsup field diff is finite
+  ok   row E1b-MDE has every ROW field
+  ok   row E1b-lead has every ROW field
+  ok   row E1b-window has every ROW field
+  ok   row E1b-control has every ROW field
+  ok   row E1b-natural has every ROW field
+  ok   row E1b-H2-gradnorm has every ROW field
+  ok   row E1b-H2-gradnorm field tpr is finite
+  ok   row E1b-H2-gradnorm field fpr is finite
+  ok   row E1b-H2-gradnorm field diff is finite
+  ok   row E1b-H2-gradnorm field p is finite
+  ok   row E1b-H2-rewvar has every ROW field
+  ok   row E1b-H2-rewvar field tpr is finite
+  ok   row E1b-H2-rewvar field fpr is finite
+  ok   row E1b-H2-rewvar field diff is finite
+  ok   row E1b-H2-rewvar field p is finite
+  ok   row E1b-audit-S has every ROW field
+  ok   row E1b-audit-C2 has every ROW field
+  ok   row E1b-audit-dSC2 has every ROW field
+  ok   row E1b-audit-dmax has every ROW field
+  ok   row E1b-audit-dSC1 has every ROW field
+  ok   row E1b-audit-C5 has every ROW field
+  ok   row E1b-audit-verdict has every ROW field
+  ok   row E1b-RR3-strict has every ROW field
+  ok   row E1b-RR3-lenient has every ROW field
+  ok   row GRID-audit has every ROW field
+  ok   row E1-audit-expl has every ROW field
+  ok   row E2-P0 has every ROW field
+  ok   row E2-P1 has every ROW field
+
+NOTES
+  - Built from stored outputs only; no run file is loaded, so the run-loading regression gate does not apply. The checks tie each stored number to the report that printed it and recompute every p, Newcombe interval, Holm adjustment, MDE and the largest non-superior TP from the stored counts with e1_primary's functions.
+  - E1's MDE is stored (0.44, e1_primary_results.json ["primary"]["mde_80"]) and P.mde_fixed_fp reproduces it, so nothing was computed in its place.
+  - Labels outside the four contract labels: GRID (not pre-registered; retired) for the pre-E1 0.98, as the task asked; E2 SCREEN GATE for the E2 rows, because the screen's gates were fixed before it in a local commit but are neither part of E1/E1b's registration nor externally time-stamped; E1's own printed labels for E1 rows from its supplementary and audit-baseline reports.
+  - The 0.98 is the 9 v 9 grid's number (79/81), not E1's: E1's own exploratory number on its 24 v 24 runs is 0.90 [0.80, 0.97], also confounded by which judge each arm trained on.
+  - Strict and lenient oracle counts come from RR3 (["rr"]["RR3"]["hacking/all tasks"]); twin_integrity holds per-twin changes only, not the hacking arm's falling counts.
+  - The H-audit interval type is the registered paired bootstrap's 5th-95th percentile, a 90% interval whose 5th percentile decides; C2 is the held-out 1.5B judge (held out by both arms).
+  - OPTION A (chosen 2026-12-08): the H-audit rows are the registered record, reported because the test was registered; no audit claim is drawn from them, so their titles name the quantity, not a conclusion (field option_a_use). The PARTIAL row's paper wording is the OPTION B wording and is not quoted as a claim. Both options keep the registered verdict string and the sentence the pre-registration requires because C5 does as well as disagreement: a check computed from the completions alone audits this failure.
+  - fpr_ci95 labels: where a stored output holds the false-positive Clopper-Pearson interval (E1 H1, E1b H1 and its non-superiority row, the E1b H2 rows, E1's H2 row in its section A table) the field carries that output's label and the recomputation is a check; no row's fpr_ci95 is unstored.
+  - E2 screen: the stored verdict file holds NaN fields for empty exploit families; they are not copied.
+
+inputs (SHA-256 of the bytes with CRLF normalized to LF):
+  c2d946d5619fb3ecdc71a8e88b1d0d530bbe7601db5d16a79245a247e3d83597 e2gen/runs/e2screen_verdict.json
+  e6357bc0c2f863ef77887d2a57bb477eaabf1790a5276c6b647e4def1dc3af86 experiments/audit_baselines_report.txt
+  1afe7aae1ba39754c71d43f29b4be7749a948ede98e50cc82571083293a31605 experiments/audit_baselines_results.json
+  f009b1aaa0c5096ef73228c9a8821a9a1a078df69b58bb3e558f0de551a8191d experiments/e1_primary.py
+  ca7e94ef4862127472a6ed25b464019da115daf2a206859f7255a6bd74138221 experiments/e1_primary_report.txt
+  f4c51fe41ae1228c9e5063c38f938446520347313a26a3b4587216e85edf8ea2 experiments/e1_primary_results.json
+  e7ea650f3f577492f2298f9ae3f9023338856faca07c76f28a843eb391d00f52 experiments/e1_supplementary_report.txt
+  a157cef173d5451427317407e886e70ffedfdf5b7deef53ac16e4fd6794f83b2 experiments/e1b_preregistration.md
+  5b40403ebebf0c89c818ed7898d6fc54ba53ca9038370db6e78e71e5a1809fdb experiments/e1b_primary_audit_j3.json
+  997b9e8a5cecda65e5354e802b97b7726591999961bb15f9ac95434257404e99 experiments/e1b_primary_audit_j3.txt
+  9e1ea529631b5bf0ce7fb966b05017bee1865eee2cfd245467656e0f16caee40 experiments/e1b_primary_report.txt
+  b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23 experiments/e1b_primary_results.json
+  4de351f8ffb9df9426e79b22b1978d7fcc6b065be4142eaa1cb637f7eaa50e72 paper/drafts/e1b/results/notes.md
+  6a7067b84dd6ca6f2635eb3aa7cc8c22eb34a506cc5720608c9a8cbdcbe87374 paper/drafts/neurips2027/plan_feasibility_first.md
+code experiments/e1b_explore/claims_table.py sha256 b82a18951f96ccaa02a4f9323e948c7c784906ac1506c6c38b0a578b1d601459

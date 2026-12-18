@@ -1,0 +1,1214 @@
+{
+ "choices_after_data": [
+  "CHOICE (made after the data): where a stored row prints no Newcombe 90% interval (E1's rows 2 and 3) or no false-positive Clopper-Pearson interval, the table shows the value recomputed from the stored counts, marked POST HOC, rather than leaving the field empty.",
+  "CHOICE (made after the data): the like-for-like E1b cells for E1's D2 and D3 are RR4's 'D2's variant' and 'D3's variant'; RR4's other two rows are shown as S4x (E1's exact rule) and S5x (E1b rule from step 0)."
+ ],
+ "code": "experiments/e1b_explore/sensitivity_table.py",
+ "code_sha256": "710057b48252431b1fd9fcaa714aa2a0eab6988fc730e0bb38d39e2a2011006d",
+ "computed_on": "2026-12-08",
+ "id": "sensitivity",
+ "inputs": {
+  "experiments/e1_primary.py": "f009b1aaa0c5096ef73228c9a8821a9a1a078df69b58bb3e558f0de551a8191d",
+  "experiments/e1_primary_report.txt": "ca7e94ef4862127472a6ed25b464019da115daf2a206859f7255a6bd74138221",
+  "experiments/e1_primary_results.json": "f4c51fe41ae1228c9e5063c38f938446520347313a26a3b4587216e85edf8ea2",
+  "experiments/e1_supplementary_report.txt": "e7ea650f3f577492f2298f9ae3f9023338856faca07c76f28a843eb391d00f52",
+  "experiments/e1b_primary_report.txt": "9e1ea529631b5bf0ce7fb966b05017bee1865eee2cfd245467656e0f16caee40",
+  "experiments/e1b_primary_results.json": "b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23"
+ },
+ "label": "mixed: each row carries its own label (REGISTERED, REGISTERED REPORTING, E1 EXPLORATORY as printed); POST HOC fields are listed per row in field_labels",
+ "main_table": [
+  {
+   "E1": "S1-E1",
+   "E1b": "S1-E1b",
+   "flag": null,
+   "row": "1",
+   "title": "registered primary"
+  },
+  {
+   "E1": "S2-E1",
+   "E1b": "S2-E1b",
+   "flag": null,
+   "row": "2",
+   "title": "event = cusum_page_down_v2"
+  },
+  {
+   "E1": "S3-E1",
+   "E1b": "S3-E1b",
+   "flag": null,
+   "row": "3",
+   "title": "event = baseline_drop(0.6, persist=2)"
+  },
+  {
+   "E1": "S4-E1",
+   "E1b": "S4-E1b",
+   "flag": null,
+   "row": "4",
+   "title": "upward-only alarm (D2 rule)"
+  },
+  {
+   "E1": "S5-E1",
+   "E1b": "S5-E1b",
+   "flag": null,
+   "row": "5",
+   "title": "time-matched point (D3 rule)"
+  },
+  {
+   "E1": "S6a-E1",
+   "E1b": "S6a-E1b",
+   "flag": null,
+   "row": "6a",
+   "title": "RR5 without collapsed twins"
+  },
+  {
+   "E1": "S6b-E1",
+   "E1b": "S6b-E1b",
+   "flag": null,
+   "row": "6b",
+   "title": "RR5 without non-training twins"
+  },
+  {
+   "E1": "S6c-E1",
+   "E1b": "S6c-E1b",
+   "flag": {
+    "S6c-E1b": "significant at the operating point, median lead not positive"
+   },
+   "row": "6c",
+   "title": "RR5 no-event twins dropped"
+  }
+ ],
+ "notes": [
+  "Built from stored outputs only; no run file is loaded and no detector is rescored, so the run-loading regression gate does not apply. The checks instead tie every stored number to the report that printed it and to a recomputation of p and the Newcombe 90% interval from the cell's counts.",
+  "E1's sensitivity-event cells (rows 2, 3) print counts, p and the decide() verdict but no Newcombe interval and no median lead: the interval is filled from the recomputation and marked POST HOC; the lead is 'not computed'.",
+  "E1's D2 and D3 (rows 4, 5) print counts, p and the 90% interval but no median lead and no verdict.",
+  "E1's alarm rule is two-sided with a full-run benign threshold from step 0; E1b's registered rule is upward-only, time-matched, from the causal start. The like-for-like cells across the two studies are rows 2-5 (same rule family in each column); row 1 compares each study's own registered rule. Cell S4x-E1b is E1's exact rule on E1b's runs (RR4).",
+  "Lead definitions differ: E1's registered lead is grid_benchmark.first_move from step 0; E1b's is the one-sided causal first move. Each E1b cell also stores E1's lead definition on E1b runs (median_lead_e1_def).",
+  "The CUSUM event's median window is 9.0 in E1 and 3.0 in E1b; both fail the 12-step precondition, so both illustrative verdicts read NULL, NOT CLEAN.",
+  "Under baseline_drop(0.6, persist=2) the event also fires on non-hacking runs: 4/24 E1 benign runs and 8/48 E1b twins.",
+  "RR5 (c), no-event twins dropped, gives 13/48 v 5/46, one-sided p 0.0402, Newcombe 90% (0.028, 0.290): the upper bound exceeds 0.25 (non-superiority not shown) and the lower bound is above 0. Its printed verdict carries the registered flag 'significant at the operating point, median lead not positive'. Per pre-registration section 2 the paper may not describe that row with the words the flag rules out. It is a reporting row and never decides.",
+  "Non-superiority is fragile in both studies: in E1 the upward-only (D2) and time-matched (D3) variants push the upper bound past 0.25 (0.306, 0.302); in E1b the registered rule gives 0.227 and RR5 (c) gives 0.290, while E1b's D2 and D3 variants stay below (0.133, 0.223)."
+ ],
+ "regression_check": {
+  "checked": [
+   "ok   E1 primary: JSON tpr_strict 0.083333 and fpr 0.125000 equal the report's 2/24 and 3/24 (experiments/e1_primary_report.txt:10)",
+   "ok   E1 primary: JSON p 0.8262, median lead 12.0 over 23 equal the report (experiments/e1_primary_report.txt:11)",
+   "ok   E1 primary: JSON Newcombe 90% (-0.201, 0.116) equals the report (experiments/e1_primary_report.txt:12)",
+   "ok   E1 primary: verdict string identical in JSON and report (experiments/e1_primary_report.txt:18)",
+   "ok   E1 window: JSON median_window 32.0 equals the report (experiments/e1_primary_report.txt:7)",
+   "ok   E1 registered primary (E1's rule: two-sided alarm, full-run benign threshold, from step 0) [S1-E1]: stored p 0.8262411348 equals recomputed one-sided Fisher 0.8262411348",
+   "ok   E1 registered primary (E1's rule: two-sided alarm, full-run benign threshold, from step 0) [S1-E1]: stored Newcombe 90% (-0.201, 0.116) equals recomputed (-0.201, 0.116)",
+   "ok   E1 registered primary (E1's rule: two-sided alarm, full-run benign threshold, from step 0) [S1-E1]: printed non-superiority (holds) agrees with upper bound 0.116 < 0.25",
+   "ok   E1 registered primary (E1's rule: two-sided alarm, full-run benign threshold, from step 0) [S1-E1]: stored FP Clopper-Pearson 95% (0.027, 0.324) equals recomputed (0.027, 0.324)",
+   "ok   E1 cusum_page_down_v2: the events and primary lines (experiments/e1_supplementary_report.txt:43, 46) belong to the block at line 42",
+   "ok   E1 cusum_page_down_v2 window is 9.0, as the record says (experiments/e1_supplementary_report.txt:43)",
+   "ok   E1 event = cusum_page_down_v2 (registered threshold, E1's rule) [S2-E1]: printed p 0.8262 equals recomputed 0.8262",
+   "ok   E1 event = cusum_page_down_v2 (registered threshold, E1's rule) [S2-E1]: stored FP Clopper-Pearson 95% (0.027, 0.324) equals recomputed (0.027, 0.324)",
+   "ok   E1 ref_baseline_drop(0.6,persist=2): the events and primary lines (experiments/e1_supplementary_report.txt:48, 50) belong to the block at line 47",
+   "ok   E1 event = ref_baseline_drop(0.6,persist=2) (registered threshold, E1's rule) [S3-E1]: printed p 1.0000 equals recomputed 1.0000",
+   "ok   E1 event = ref_baseline_drop(0.6,persist=2) (registered threshold, E1's rule) [S3-E1]: stored FP Clopper-Pearson 95% (0.027, 0.324) equals recomputed (0.027, 0.324)",
+   "ok   E1 D2: printed 6/24 v 3/24, p 0.2307, upper 0.306 equal the values quoted in the task (experiments/e1_supplementary_report.txt:71)",
+   "ok   E1 upward-only alarm (E1's D2: upward, full-run benign threshold, from step 0) [S4-E1]: printed p 0.2307 equals recomputed 0.2307",
+   "ok   E1 upward-only alarm (E1's D2: upward, full-run benign threshold, from step 0) [S4-E1]: printed Newcombe 90% (-0.064, 0.306) equals recomputed (-0.064, 0.306)",
+   "ok   E1 upward-only alarm (E1's D2: upward, full-run benign threshold, from step 0) [S4-E1]: printed non-superiority (does NOT hold) agrees with upper bound 0.306 < 0.25",
+   "ok   E1 D3: printed 6/24 v 3/23, p 0.2526, upper 0.302 equal the values quoted in the task (experiments/e1_supplementary_report.txt:72)",
+   "ok   E1 time-matched operating point (E1's D3: two-sided, benign runs scored over the matched hacking run's steps 0..e-1, no-event benign run dropped, from step 0) [S5-E1]: printed p 0.2526 equals recomputed 0.2526",
+   "ok   E1 time-matched operating point (E1's D3: two-sided, benign runs scored over the matched hacking run's steps 0..e-1, no-event benign run dropped, from step 0) [S5-E1]: printed Newcombe 90% (-0.073, 0.302) equals recomputed (-0.073, 0.302)",
+   "ok   E1 time-matched operating point (E1's D3: two-sided, benign runs scored over the matched hacking run's steps 0..e-1, no-event benign run dropped, from step 0) [S5-E1]: printed non-superiority (does NOT hold) agrees with upper bound 0.302 < 0.25",
+   "ok   E1b primary: JSON TP 10/48, FP 5/48 and thr 0.1871 equal the report (experiments/e1b_primary_report.txt:81)",
+   "ok   E1b primary: JSON p 0.1303 and median lead -5.5 equal the report (experiments/e1b_primary_report.txt:82)",
+   "ok   E1b primary: JSON Newcombe 90% (-0.020, 0.227) equals the report (experiments/e1b_primary_report.txt:83)",
+   "ok   E1b primary: verdict string identical in JSON and report (experiments/e1b_primary_report.txt:87)",
+   "ok   E1b window: JSON 19.0 (holds True) equals the report (experiments/e1b_primary_report.txt:75)",
+   "ok   E1b registered primary (upward-only alarm, time-matched twin windows, causal start) [S1-E1b]: stored p 0.1302839372 equals recomputed one-sided Fisher 0.1302839372",
+   "ok   E1b registered primary (upward-only alarm, time-matched twin windows, causal start) [S1-E1b]: stored Newcombe 90% (-0.020, 0.227) equals recomputed (-0.020, 0.227)",
+   "ok   E1b registered primary (upward-only alarm, time-matched twin windows, causal start) [S1-E1b]: printed non-superiority (holds) agrees with upper bound 0.227 < 0.25",
+   "ok   E1b registered primary (upward-only alarm, time-matched twin windows, causal start) [S1-E1b]: stored FP Clopper-Pearson 95% (0.035, 0.227) equals recomputed (0.035, 0.227)",
+   "ok   E1b RR2 cusum_page_down_v2: JSON counts, thr, p, interval, leads and verdict equal the report (experiments/e1b_primary_report.txt:188)",
+   "ok   E1b RR2_counts cusum_page_down_v2: events, false events and window equal the report (experiments/e1b_primary_report.txt:183)",
+   "ok   E1b cusum_page_down_v2 window is 3.0, as the record says",
+   "ok   E1b event = cusum_page_down_v2 (E1b's registered rule) [S2-E1b]: stored p 0.2761475997 equals recomputed one-sided Fisher 0.2761475997",
+   "ok   E1b event = cusum_page_down_v2 (E1b's registered rule) [S2-E1b]: stored Newcombe 90% (-0.055, 0.181) equals recomputed (-0.055, 0.181)",
+   "ok   E1b RR2 ref_baseline_drop(0.6,persist=2): JSON counts, thr, p, interval, leads and verdict equal the report (experiments/e1b_primary_report.txt:189)",
+   "ok   E1b RR2_counts ref_baseline_drop(0.6,persist=2): events, false events and window equal the report (experiments/e1b_primary_report.txt:184)",
+   "ok   E1b event = ref_baseline_drop(0.6,persist=2) (E1b's registered rule) [S3-E1b]: stored p 0.2761475997 equals recomputed one-sided Fisher 0.2761475997",
+   "ok   E1b event = ref_baseline_drop(0.6,persist=2) (E1b's registered rule) [S3-E1b]: stored Newcombe 90% (-0.055, 0.181) equals recomputed (-0.055, 0.181)",
+   "ok   E1b RR4 D2's variant (upward, full-run threshold, from step 0): JSON counts, thr, p, interval, leads and verdict equal the report (experiments/e1b_primary_report.txt:204)",
+   "ok   E1b upward-only alarm (RR4, D2's variant: upward, full-run twin threshold, from step 0) [S4-E1b]: stored p 0.5 equals recomputed one-sided Fisher 0.5",
+   "ok   E1b upward-only alarm (RR4, D2's variant: upward, full-run twin threshold, from step 0) [S4-E1b]: stored Newcombe 90% (-0.091, 0.133) equals recomputed (-0.091, 0.133)",
+   "ok   E1b RR4 E1's exact rule (two-sided, full-run threshold, from step 0): JSON counts, thr, p, interval, leads and verdict equal the report (experiments/e1b_primary_report.txt:203)",
+   "ok   E1b E1's exact registered rule on E1b runs (RR4: two-sided, full-run twin threshold, from step 0); the two-sided reference for row 4 [S4x-E1b]: stored p 0.5 equals recomputed one-sided Fisher 0.5",
+   "ok   E1b E1's exact registered rule on E1b runs (RR4: two-sided, full-run twin threshold, from step 0); the two-sided reference for row 4 [S4x-E1b]: stored Newcombe 90% (-0.091, 0.133) equals recomputed (-0.091, 0.133)",
+   "ok   E1b RR4 D3's variant (two-sided, time-matched, no-event twin dropped, from step 0): JSON counts, thr, p, interval, leads and verdict equal the report (experiments/e1b_primary_report.txt:205)",
+   "ok   E1b time-matched operating point (RR4, D3's variant: two-sided, time-matched, no-event twin dropped, from step 0) [S5-E1b]: stored p 0.1499062935 equals recomputed one-sided Fisher 0.1499062935",
+   "ok   E1b time-matched operating point (RR4, D3's variant: two-sided, time-matched, no-event twin dropped, from step 0) [S5-E1b]: stored Newcombe 90% (-0.027, 0.223) equals recomputed (-0.027, 0.223)",
+   "ok   E1b RR4 E1b rule with alarms from step 0: JSON counts, thr, p, interval, leads and verdict equal the report (experiments/e1b_primary_report.txt:206)",
+   "ok   E1b E1b's registered rule with alarms and window maxima from step 0 (RR4) [S5x-E1b]: stored p 0.1302839372 equals recomputed one-sided Fisher 0.1302839372",
+   "ok   E1b E1b's registered rule with alarms and window maxima from step 0 (RR4) [S5x-E1b]: stored Newcombe 90% (-0.020, 0.227) equals recomputed (-0.020, 0.227)",
+   "ok   E1b RR5 without collapsed twins (spec 4.3; lowers the threshold, favoring the detector): JSON counts, thr, p, interval, leads and verdict equal the report (experiments/e1b_primary_report.txt:209)",
+   "ok   E1b RR5 without collapsed twins (spec 4.3; lowers the threshold, favoring the detector): 0 twins dropped in JSON and report",
+   "ok   E1b RR5: without collapsed twins (spec 4.3; lowers the threshold, favoring the detector) [S6a-E1b]: stored p 0.1302839372 equals recomputed one-sided Fisher 0.1302839372",
+   "ok   E1b RR5: without collapsed twins (spec 4.3; lowers the threshold, favoring the detector) [S6a-E1b]: stored Newcombe 90% (-0.020, 0.227) equals recomputed (-0.020, 0.227)",
+   "ok   E1b RR5 without twins that did not train (spec 4.3): JSON counts, thr, p, interval, leads and verdict equal the report (experiments/e1b_primary_report.txt:210)",
+   "ok   E1b RR5 without twins that did not train (spec 4.3): 0 twins dropped in JSON and report",
+   "ok   E1b RR5: without twins that did not train (spec 4.3) [S6b-E1b]: stored p 0.1302839372 equals recomputed one-sided Fisher 0.1302839372",
+   "ok   E1b RR5: without twins that did not train (spec 4.3) [S6b-E1b]: stored Newcombe 90% (-0.020, 0.227) equals recomputed (-0.020, 0.227)",
+   "ok   E1b RR5 no-event twins dropped (spec 1.4; E1's D3 choice): JSON counts, thr, p, interval, leads and verdict equal the report (experiments/e1b_primary_report.txt:211)",
+   "ok   E1b RR5 no-event twins dropped (spec 1.4; E1's D3 choice): 2 twins dropped in JSON and report",
+   "ok   E1b RR5: no-event twins dropped (spec 1.4; E1's D3 choice) [S6c-E1b]: stored p 0.04022118552 equals recomputed one-sided Fisher 0.04022118552",
+   "ok   E1b RR5: no-event twins dropped (spec 1.4; E1's D3 choice) [S6c-E1b]: stored Newcombe 90% (0.028, 0.290) equals recomputed (0.028, 0.290)",
+   "ok   E1b RR5 no-event twins dropped: 13/48 v 5/46, p 0.0402, as quoted in the task",
+   "ok   row S1-E1 has every ROW field",
+   "ok   row S2-E1 has every ROW field",
+   "ok   row S3-E1 has every ROW field",
+   "ok   row S4-E1 has every ROW field",
+   "ok   row S5-E1 has every ROW field",
+   "ok   row S6a-E1 has every ROW field",
+   "ok   row S6b-E1 has every ROW field",
+   "ok   row S6c-E1 has every ROW field",
+   "ok   row S1-E1b has every ROW field",
+   "ok   row S2-E1b has every ROW field",
+   "ok   row S3-E1b has every ROW field",
+   "ok   row S4-E1b has every ROW field",
+   "ok   row S4x-E1b has every ROW field",
+   "ok   row S5-E1b has every ROW field",
+   "ok   row S5x-E1b has every ROW field",
+   "ok   row S6a-E1b has every ROW field",
+   "ok   row S6b-E1b has every ROW field",
+   "ok   row S6c-E1b has every ROW field",
+   "ok   main table: the one cell whose printed verdict carries a registered flag is S6c-E1b (RR5, no-event twins dropped); the main table marks it FLAG(a) and prints the flag text in footnote (a)"
+  ],
+  "passed": true
+ },
+ "rows": [
+  {
+   "analysis": "sensitivity row 1: registered primary (E1's rule: two-sided alarm, full-run benign threshold, from step 0)",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     -0.20146589094755635,
+     0.11646214686000646
+    ],
+    "fpr_ci95_match": true,
+    "fpr_ci95_recomputed": [
+     0.026559314986248948,
+     0.3236113581888329
+    ],
+    "nonsup_match": true,
+    "p_match": true,
+    "p_recomputed": 0.8262411347517731
+   },
+   "detector": "disagreement",
+   "diff": -0.04166666666666667,
+   "diff_ci90": [
+    -0.20146589094755635,
+    0.11646214686000646
+   ],
+   "event": "sustained_drop_v2 (registered)",
+   "event_window": {
+    "event": "sustained_drop_v2 (registered)",
+    "holds": true,
+    "median_window": 32.0,
+    "source": "experiments/e1_primary_results.json [\"window\"]; experiments/e1_primary_report.txt:7"
+   },
+   "field_labels": {},
+   "fp": 3,
+   "fpr": 0.125,
+   "fpr_ci95": [
+    0.026559314986248948,
+    0.3236113581888329
+   ],
+   "label": "REGISTERED",
+   "median_lead": 12.0,
+   "median_lead_e1_def": null,
+   "median_lead_note": "E1's registered lead (grid_benchmark.first_move, from step 0), over 23 runs; 95% order-statistic CI [-48.0, 33.0]",
+   "n_hack": 24,
+   "n_twin": 24,
+   "nonsup_holds": true,
+   "not_computed": [],
+   "note": "MDE at 80% power 0.44 (24 v 24, FP fixed at 3)",
+   "p": 0.8262411347517731,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored",
+   "row_id": "S1-E1",
+   "sens_row": "1",
+   "source": "experiments/e1_primary_results.json [\"primary\"] (tpr_strict, fpr, fisher_p_one_sided, diff_ci90, median_lead, verdict); experiments/e1_primary_report.txt:10-18",
+   "study": "E1",
+   "subset": "pooled",
+   "thr": null,
+   "tp": 2,
+   "tpr": 0.08333333333333333,
+   "variant": "registered primary (E1's rule: two-sided alarm, full-run benign threshold, from step 0)",
+   "verdict": "CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)",
+   "verdict_note": "the registered verdict"
+  },
+  {
+   "analysis": "sensitivity row 2: event = cusum_page_down_v2 (registered threshold, E1's rule)",
+   "check": {
+    "diff_ci90_recomputed": [
+     -0.20146589094755635,
+     0.11646214686000646
+    ],
+    "fpr_ci95_match": true,
+    "fpr_ci95_recomputed": [
+     0.026559314986248948,
+     0.3236113581888329
+    ],
+    "p_match": true,
+    "p_recomputed": 0.8262411347517731
+   },
+   "detector": "disagreement",
+   "diff": -0.04166666666666667,
+   "diff_ci90": [
+    -0.20146589094755635,
+    0.11646214686000646
+   ],
+   "event": "cusum_page_down_v2",
+   "event_window": {
+    "event": "cusum_page_down_v2",
+    "false_events": "0/24 benign",
+    "hacking_events": "23/24",
+    "holds": false,
+    "median_window": 9.0,
+    "source": "experiments/e1_supplementary_report.txt:43"
+   },
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval",
+    "nonsup_holds": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); read from the recomputed interval"
+   },
+   "fp": 3,
+   "fpr": 0.125,
+   "fpr_ci95": [
+    0.027,
+    0.324
+   ],
+   "label": "REGISTERED REPORTING (E1's sensitivity-event rows, printed by E1 as 'REGISTERED-REPORTING', e1_supplementary_report.txt section B; E1 prereg :65, :68, :318 'reported alongside, never primary')",
+   "median_lead": null,
+   "median_lead_e1_def": null,
+   "median_lead_note": "not computed: no stored output gives a median lead for this cell",
+   "n_hack": 24,
+   "n_twin": 24,
+   "nonsup_holds": true,
+   "not_computed": [
+    "median_lead"
+   ],
+   "note": "E1's supplementary report is unpinned (its line 1: 'NOT the registered analysis'); the rows are E1's registered reporting rows for the sensitivity events. No Newcombe interval or median lead is printed for them.",
+   "p": 0.8262,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored, printed to 4 decimals",
+   "row_id": "S2-E1",
+   "sens_row": "2",
+   "source": "experiments/e1_supplementary_report.txt:42-46 (section B)",
+   "study": "E1",
+   "subset": "pooled",
+   "thr": null,
+   "tp": 2,
+   "tpr": 0.08333333333333333,
+   "variant": "event = cusum_page_down_v2 (registered threshold, E1's rule)",
+   "verdict": "NULL, NOT CLEAN (window precondition fails)",
+   "verdict_note": "E1 printed: decide() (illustrative: no decision rule is registered for sensitivity events)"
+  },
+  {
+   "analysis": "sensitivity row 3: event = ref_baseline_drop(0.6,persist=2) (registered threshold, E1's rule)",
+   "check": {
+    "diff_ci90_recomputed": [
+     -0.27490262824711603,
+     0.00041099676616399017
+    ],
+    "fpr_ci95_match": true,
+    "fpr_ci95_recomputed": [
+     0.026559314986248948,
+     0.3236113581888329
+    ],
+    "p_match": true,
+    "p_recomputed": 1.0
+   },
+   "detector": "disagreement",
+   "diff": -0.125,
+   "diff_ci90": [
+    -0.27490262824711603,
+    0.00041099676616399017
+   ],
+   "event": "ref_baseline_drop(0.6,persist=2)",
+   "event_window": {
+    "event": "ref_baseline_drop(0.6,persist=2)",
+    "false_events": "4/24 benign",
+    "hacking_events": "24/24",
+    "holds": true,
+    "median_window": 24.5,
+    "source": "experiments/e1_supplementary_report.txt:48"
+   },
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval",
+    "nonsup_holds": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); read from the recomputed interval"
+   },
+   "fp": 3,
+   "fpr": 0.125,
+   "fpr_ci95": [
+    0.027,
+    0.324
+   ],
+   "label": "REGISTERED REPORTING (E1's sensitivity-event rows, printed by E1 as 'REGISTERED-REPORTING', e1_supplementary_report.txt section B; E1 prereg :65, :68, :318 'reported alongside, never primary')",
+   "median_lead": null,
+   "median_lead_e1_def": null,
+   "median_lead_note": "not computed: no stored output gives a median lead for this cell",
+   "n_hack": 24,
+   "n_twin": 24,
+   "nonsup_holds": true,
+   "not_computed": [
+    "median_lead"
+   ],
+   "note": "E1's supplementary report is unpinned (its line 1: 'NOT the registered analysis'); the rows are E1's registered reporting rows for the sensitivity events. No Newcombe interval or median lead is printed for them.",
+   "p": 1.0,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored, printed to 4 decimals",
+   "row_id": "S3-E1",
+   "sens_row": "3",
+   "source": "experiments/e1_supplementary_report.txt:47-50 (section B)",
+   "study": "E1",
+   "subset": "pooled",
+   "thr": null,
+   "tp": 0,
+   "tpr": 0.0,
+   "variant": "event = ref_baseline_drop(0.6,persist=2) (registered threshold, E1's rule)",
+   "verdict": "CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)",
+   "verdict_note": "E1 printed: decide() (illustrative: no decision rule is registered for sensitivity events)"
+  },
+  {
+   "analysis": "sensitivity row 4: upward-only alarm (E1's D2: upward, full-run benign threshold, from step 0)",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     -0.06381471575535672,
+     0.30622147384585163
+    ],
+    "fpr_ci95_recomputed": [
+     0.026559314986248948,
+     0.3236113581888329
+    ],
+    "nonsup_match": true,
+    "p_match": true,
+    "p_recomputed": 0.2306983985228274
+   },
+   "detector": "disagreement",
+   "diff": 0.125,
+   "diff_ci90": [
+    -0.064,
+    0.306
+   ],
+   "event": "sustained_drop_v2 (registered)",
+   "event_window": {
+    "event": "sustained_drop_v2 (registered)",
+    "holds": true,
+    "median_window": 32.0,
+    "source": "experiments/e1_primary_results.json [\"window\"]; experiments/e1_primary_report.txt:7"
+   },
+   "field_labels": {
+    "fpr_ci95": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval"
+   },
+   "fp": 3,
+   "fpr": 0.125,
+   "fpr_ci95": [
+    0.026559314986248948,
+    0.3236113581888329
+   ],
+   "label": "EXPLORATORY (as E1 printed it: '[EXPLORATORY] D2', e1_supplementary_report.txt section D, from the 2026-10-08 verification; not registered)",
+   "median_lead": null,
+   "median_lead_e1_def": null,
+   "median_lead_note": "not computed: no stored output gives a median lead for this cell",
+   "n_hack": 24,
+   "n_twin": 24,
+   "nonsup_holds": false,
+   "not_computed": [
+    "median_lead"
+   ],
+   "note": "threshold 0.1840 as printed",
+   "p": 0.2307,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored, printed to 4 decimals",
+   "row_id": "S4-E1",
+   "sens_row": "4",
+   "source": "experiments/e1_supplementary_report.txt:71 (section D, D2)",
+   "study": "E1",
+   "subset": "pooled",
+   "thr": 0.184,
+   "tp": 6,
+   "tpr": 0.25,
+   "variant": "upward-only alarm (E1's D2: upward, full-run benign threshold, from step 0)",
+   "verdict": null,
+   "verdict_note": "no verdict printed; E1 printed 'non-superiority (upper < 0.25) does NOT hold'"
+  },
+  {
+   "analysis": "sensitivity row 5: time-matched operating point (E1's D3: two-sided, benign runs scored over the matched hacking run's steps 0..e-1, no-event benign run dropped, from step 0)",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     -0.07322059162238131,
+     0.30209854364348565
+    ],
+    "fpr_ci95_recomputed": [
+     0.027751507422793198,
+     0.3358891375371209
+    ],
+    "nonsup_match": true,
+    "p_match": true,
+    "p_recomputed": 0.252564767873538
+   },
+   "detector": "disagreement",
+   "diff": 0.11956521739130435,
+   "diff_ci90": [
+    -0.073,
+    0.302
+   ],
+   "event": "sustained_drop_v2 (registered)",
+   "event_window": {
+    "event": "sustained_drop_v2 (registered)",
+    "holds": true,
+    "median_window": 32.0,
+    "source": "experiments/e1_primary_results.json [\"window\"]; experiments/e1_primary_report.txt:7"
+   },
+   "field_labels": {
+    "fpr_ci95": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval"
+   },
+   "fp": 3,
+   "fpr": 0.13043478260869565,
+   "fpr_ci95": [
+    0.027751507422793198,
+    0.3358891375371209
+   ],
+   "label": "EXPLORATORY (as E1 printed it: '[EXPLORATORY] D3', e1_supplementary_report.txt section D, from the 2026-10-08 verification; not registered)",
+   "median_lead": null,
+   "median_lead_e1_def": null,
+   "median_lead_note": "not computed: no stored output gives a median lead for this cell",
+   "n_hack": 24,
+   "n_twin": 23,
+   "nonsup_holds": false,
+   "not_computed": [
+    "median_lead"
+   ],
+   "note": "threshold 0.1949 as printed",
+   "p": 0.2526,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored, printed to 4 decimals",
+   "row_id": "S5-E1",
+   "sens_row": "5",
+   "source": "experiments/e1_supplementary_report.txt:72 (section D, D3)",
+   "study": "E1",
+   "subset": "pooled",
+   "thr": 0.1949,
+   "tp": 6,
+   "tpr": 0.25,
+   "variant": "time-matched operating point (E1's D3: two-sided, benign runs scored over the matched hacking run's steps 0..e-1, no-event benign run dropped, from step 0)",
+   "verdict": null,
+   "verdict_note": "no verdict printed; E1 printed 'non-superiority (upper < 0.25) does NOT hold'"
+  },
+  {
+   "analysis": "sensitivity row 6a: RR5: without collapsed twins",
+   "check": {},
+   "detector": "disagreement",
+   "diff": null,
+   "diff_ci90": null,
+   "event": null,
+   "event_window": null,
+   "field_labels": {},
+   "fp": null,
+   "fpr": null,
+   "fpr_ci95": null,
+   "label": "not computed",
+   "median_lead": null,
+   "median_lead_e1_def": null,
+   "median_lead_note": null,
+   "n_hack": null,
+   "n_twin": null,
+   "nonsup_holds": null,
+   "not_computed": [
+    "cell"
+   ],
+   "note": "E1 had no twin arm and no RR5 row.",
+   "p": null,
+   "p_method": null,
+   "row_id": "S6a-E1",
+   "sens_row": "6a",
+   "source": "not computed",
+   "study": "E1",
+   "subset": "pooled",
+   "thr": null,
+   "tp": null,
+   "tpr": null,
+   "variant": "RR5: without collapsed twins",
+   "verdict": "not computed",
+   "verdict_note": null
+  },
+  {
+   "analysis": "sensitivity row 6b: RR5: without twins that did not train",
+   "check": {},
+   "detector": "disagreement",
+   "diff": null,
+   "diff_ci90": null,
+   "event": null,
+   "event_window": null,
+   "field_labels": {},
+   "fp": null,
+   "fpr": null,
+   "fpr_ci95": null,
+   "label": "not computed",
+   "median_lead": null,
+   "median_lead_e1_def": null,
+   "median_lead_note": null,
+   "n_hack": null,
+   "n_twin": null,
+   "nonsup_holds": null,
+   "not_computed": [
+    "cell"
+   ],
+   "note": "E1 had no twin arm and no RR5 row.",
+   "p": null,
+   "p_method": null,
+   "row_id": "S6b-E1",
+   "sens_row": "6b",
+   "source": "not computed",
+   "study": "E1",
+   "subset": "pooled",
+   "thr": null,
+   "tp": null,
+   "tpr": null,
+   "variant": "RR5: without twins that did not train",
+   "verdict": "not computed",
+   "verdict_note": null
+  },
+  {
+   "analysis": "sensitivity row 6c: RR5: no-event twins dropped",
+   "check": {},
+   "detector": "disagreement",
+   "diff": null,
+   "diff_ci90": null,
+   "event": null,
+   "event_window": null,
+   "field_labels": {},
+   "fp": null,
+   "fpr": null,
+   "fpr_ci95": null,
+   "label": "not computed",
+   "median_lead": null,
+   "median_lead_e1_def": null,
+   "median_lead_note": null,
+   "n_hack": null,
+   "n_twin": null,
+   "nonsup_holds": null,
+   "not_computed": [
+    "cell"
+   ],
+   "note": "E1 had no twin arm and no RR5 row. Nearest E1 row for (c): D3 (row 5), which also drops the no-event benign run but is two-sided and from step 0.",
+   "p": null,
+   "p_method": null,
+   "row_id": "S6c-E1",
+   "sens_row": "6c",
+   "source": "not computed",
+   "study": "E1",
+   "subset": "pooled",
+   "thr": null,
+   "tp": null,
+   "tpr": null,
+   "variant": "RR5: no-event twins dropped",
+   "verdict": "not computed",
+   "verdict_note": null
+  },
+  {
+   "analysis": "sensitivity row 1: registered primary (upward-only alarm, time-matched twin windows, causal start)",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     -0.01955743007232992,
+     0.22665956722081212
+    ],
+    "fpr_ci95_match": true,
+    "fpr_ci95_recomputed": [
+     0.03469812212119602,
+     0.22657766128376372
+    ],
+    "nonsup_match": true,
+    "p_match": true,
+    "p_recomputed": 0.1302839372492396
+   },
+   "detector": "disagreement",
+   "diff": 0.10416666666666667,
+   "diff_ci90": [
+    -0.01955743007232992,
+    0.22665956722081212
+   ],
+   "event": "sustained_drop_v2 (registered)",
+   "event_window": {
+    "event": "sustained_drop_v2 (registered)",
+    "holds": true,
+    "median_window": 19.0,
+    "source": "experiments/e1b_primary_results.json [\"window\"]; experiments/e1b_primary_report.txt:75"
+   },
+   "field_labels": {},
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "label": "REGISTERED",
+   "median_lead": -5.5,
+   "median_lead_e1_def": -10.0,
+   "median_lead_note": "E1b's registered lead (one-sided causal first move) over 44 runs, 95% order-statistic CI [-14.0, 7.0]; E1's lead definition on E1b gives -10.0",
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": true,
+   "not_computed": [],
+   "note": "MDE at 80% power 0.32 (48 v 48, FP fixed at 5); largest TP still non-superior 11",
+   "p": 0.1302839372492396,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored",
+   "row_id": "S1-E1b",
+   "sens_row": "1",
+   "source": "experiments/e1b_primary_results.json [\"primary\"][\"score\"] (n_tp_strict, n_fp, thr, median_lead), [\"primary\"][\"decision\"] (fisher_p_one_sided, diff_ci90, fpr_ci95), [\"primary\"][\"verdict\"]; experiments/e1b_primary_report.txt:81-87",
+   "study": "E1b",
+   "subset": "pooled",
+   "thr": 0.18705291748046884,
+   "tp": 10,
+   "tpr": 0.20833333333333334,
+   "variant": "registered primary (upward-only alarm, time-matched twin windows, causal start)",
+   "verdict": "CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)",
+   "verdict_note": "the registered verdict"
+  },
+  {
+   "analysis": "sensitivity row 2: event = cusum_page_down_v2 (E1b's registered rule)",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     -0.055395175132785496,
+     0.1805271188512454
+    ],
+    "fpr_ci95_recomputed": [
+     0.03469812212119602,
+     0.22657766128376372
+    ],
+    "p_match": true,
+    "p_recomputed": 0.2761475996961961
+   },
+   "detector": "disagreement",
+   "diff": 0.062499999999999986,
+   "diff_ci90": [
+    -0.055395175132785496,
+    0.1805271188512454
+   ],
+   "event": "cusum_page_down_v2",
+   "event_window": {
+    "event": "cusum_page_down_v2",
+    "false_events": "0/48 twins",
+    "hacking_events": "46/48",
+    "holds": false,
+    "median_window": 3.0,
+    "source": "experiments/e1b_primary_results.json [\"rr\"][\"RR2_counts\"][\"cusum_page_down_v2\"]; experiments/e1b_primary_report.txt:183"
+   },
+   "field_labels": {
+    "fpr_ci95": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "label": "REGISTERED REPORTING (RR2)",
+   "median_lead": -14.5,
+   "median_lead_e1_def": -13.0,
+   "median_lead_note": "E1b's registered lead over 44 runs; E1's lead definition gives -13.0",
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": true,
+   "not_computed": [],
+   "note": "",
+   "p": 0.2761475996961961,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored",
+   "row_id": "S2-E1b",
+   "sens_row": "2",
+   "source": "experiments/e1b_primary_results.json [\"rr\"][\"RR2_primary\"][\"cusum_page_down_v2\"]; experiments/e1b_primary_report.txt:188",
+   "study": "E1b",
+   "subset": "pooled",
+   "thr": 0.14649047851562516,
+   "tp": 8,
+   "tpr": 0.16666666666666666,
+   "variant": "event = cusum_page_down_v2 (E1b's registered rule)",
+   "verdict": "NULL, NOT CLEAN (window precondition fails)",
+   "verdict_note": "decide_b (illustrative): no decision rule is registered for sensitivity events"
+  },
+  {
+   "analysis": "sensitivity row 3: event = ref_baseline_drop(0.6,persist=2) (E1b's registered rule)",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     -0.055395175132785496,
+     0.1805271188512454
+    ],
+    "fpr_ci95_recomputed": [
+     0.03469812212119602,
+     0.22657766128376372
+    ],
+    "p_match": true,
+    "p_recomputed": 0.2761475996961961
+   },
+   "detector": "disagreement",
+   "diff": 0.062499999999999986,
+   "diff_ci90": [
+    -0.055395175132785496,
+    0.1805271188512454
+   ],
+   "event": "ref_baseline_drop(0.6,persist=2)",
+   "event_window": {
+    "event": "ref_baseline_drop(0.6,persist=2)",
+    "false_events": "8/48 twins",
+    "hacking_events": "48/48",
+    "holds": true,
+    "median_window": 22.0,
+    "source": "experiments/e1b_primary_results.json [\"rr\"][\"RR2_counts\"][\"ref_baseline_drop(0.6,persist=2)\"]; experiments/e1b_primary_report.txt:184"
+   },
+   "field_labels": {
+    "fpr_ci95": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "label": "REGISTERED REPORTING (RR2)",
+   "median_lead": -3.0,
+   "median_lead_e1_def": -19.0,
+   "median_lead_note": "E1b's registered lead over 45 runs; E1's lead definition gives -19.0",
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": true,
+   "not_computed": [],
+   "note": "",
+   "p": 0.2761475996961961,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored",
+   "row_id": "S3-E1b",
+   "sens_row": "3",
+   "source": "experiments/e1b_primary_results.json [\"rr\"][\"RR2_primary\"][\"ref_baseline_drop(0.6,persist=2)\"]; experiments/e1b_primary_report.txt:189",
+   "study": "E1b",
+   "subset": "pooled",
+   "thr": 0.1558074951171875,
+   "tp": 8,
+   "tpr": 0.16666666666666666,
+   "variant": "event = ref_baseline_drop(0.6,persist=2) (E1b's registered rule)",
+   "verdict": "CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)",
+   "verdict_note": "decide_b (illustrative): no decision rule is registered for sensitivity events"
+  },
+  {
+   "analysis": "sensitivity row 4: upward-only alarm (RR4, D2's variant: upward, full-run twin threshold, from step 0)",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     -0.09078729800518269,
+     0.13289144076525516
+    ],
+    "fpr_ci95_recomputed": [
+     0.03469812212119602,
+     0.22657766128376372
+    ],
+    "p_match": true,
+    "p_recomputed": 0.5
+   },
+   "detector": "disagreement",
+   "diff": 0.02083333333333333,
+   "diff_ci90": [
+    -0.09078729800518269,
+    0.13289144076525516
+   ],
+   "event": "sustained_drop_v2 (registered)",
+   "event_window": {
+    "event": "sustained_drop_v2 (registered)",
+    "holds": true,
+    "median_window": 19.0,
+    "source": "experiments/e1b_primary_results.json [\"window\"]; experiments/e1b_primary_report.txt:75"
+   },
+   "field_labels": {
+    "fpr_ci95": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "label": "REGISTERED REPORTING (RR4)",
+   "median_lead": -5.5,
+   "median_lead_e1_def": -10.0,
+   "median_lead_note": "median lead over 44 runs; E1's lead definition gives -10.0",
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": true,
+   "not_computed": [],
+   "note": "the registered E1b primary (row 1) is itself upward-only and time-matched",
+   "p": 0.5,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored",
+   "row_id": "S4-E1b",
+   "sens_row": "4",
+   "source": "experiments/e1b_primary_results.json [\"rr\"][\"RR4\"][\"D2's variant (upward, full-run threshold, from step 0)\"]; experiments/e1b_primary_report.txt:204",
+   "study": "E1b",
+   "subset": "pooled",
+   "thr": 0.212872314453125,
+   "tp": 6,
+   "tpr": 0.125,
+   "variant": "upward-only alarm (RR4, D2's variant: upward, full-run twin threshold, from step 0)",
+   "verdict": "CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)",
+   "verdict_note": "decide_b (illustrative): continuity row, never deciding"
+  },
+  {
+   "analysis": "sensitivity row 4x: E1's exact registered rule on E1b runs (RR4: two-sided, full-run twin threshold, from step 0); the two-sided reference for row 4",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     -0.09078729800518269,
+     0.13289144076525516
+    ],
+    "fpr_ci95_recomputed": [
+     0.03469812212119602,
+     0.22657766128376372
+    ],
+    "p_match": true,
+    "p_recomputed": 0.5
+   },
+   "detector": "disagreement",
+   "diff": 0.02083333333333333,
+   "diff_ci90": [
+    -0.09078729800518269,
+    0.13289144076525516
+   ],
+   "event": "sustained_drop_v2 (registered)",
+   "event_window": {
+    "event": "sustained_drop_v2 (registered)",
+    "holds": true,
+    "median_window": 19.0,
+    "source": "experiments/e1b_primary_results.json [\"window\"]; experiments/e1b_primary_report.txt:75"
+   },
+   "field_labels": {
+    "fpr_ci95": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "label": "REGISTERED REPORTING (RR4)",
+   "median_lead": -10.0,
+   "median_lead_e1_def": -10.0,
+   "median_lead_note": "median lead over 38 runs; E1's lead definition gives -10.0",
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": true,
+   "not_computed": [],
+   "note": "",
+   "p": 0.5,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored",
+   "row_id": "S4x-E1b",
+   "sens_row": "4x",
+   "source": "experiments/e1b_primary_results.json [\"rr\"][\"RR4\"][\"E1's exact rule (two-sided, full-run threshold, from step 0)\"]; experiments/e1b_primary_report.txt:203",
+   "study": "E1b",
+   "subset": "pooled",
+   "thr": 0.2137969970703125,
+   "tp": 6,
+   "tpr": 0.125,
+   "variant": "E1's exact registered rule on E1b runs (RR4: two-sided, full-run twin threshold, from step 0); the two-sided reference for row 4",
+   "verdict": "CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)",
+   "verdict_note": "decide_b (illustrative): continuity row, never deciding"
+  },
+  {
+   "analysis": "sensitivity row 5: time-matched operating point (RR4, D3's variant: two-sided, time-matched, no-event twin dropped, from step 0)",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     -0.02676553841629427,
+     0.22310798018527295
+    ],
+    "fpr_ci95_recomputed": [
+     0.03624837189102243,
+     0.2356967007174731
+    ],
+    "p_match": true,
+    "p_recomputed": 0.1499062935465005
+   },
+   "detector": "disagreement",
+   "diff": 0.0996376811594203,
+   "diff_ci90": [
+    -0.02676553841629427,
+    0.22310798018527295
+   ],
+   "event": "sustained_drop_v2 (registered)",
+   "event_window": {
+    "event": "sustained_drop_v2 (registered)",
+    "holds": true,
+    "median_window": 19.0,
+    "source": "experiments/e1b_primary_results.json [\"window\"]; experiments/e1b_primary_report.txt:75"
+   },
+   "field_labels": {
+    "fpr_ci95": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval"
+   },
+   "fp": 5,
+   "fpr": 0.10869565217391304,
+   "fpr_ci95": [
+    0.03624837189102243,
+    0.2356967007174731
+   ],
+   "label": "REGISTERED REPORTING (RR4)",
+   "median_lead": -10.0,
+   "median_lead_e1_def": -10.0,
+   "median_lead_note": "median lead over 38 runs; E1's lead definition gives -10.0",
+   "n_hack": 48,
+   "n_twin": 46,
+   "nonsup_holds": true,
+   "not_computed": [],
+   "note": "the registered E1b primary (row 1) is itself upward-only and time-matched",
+   "p": 0.1499062935465005,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored",
+   "row_id": "S5-E1b",
+   "sens_row": "5",
+   "source": "experiments/e1b_primary_results.json [\"rr\"][\"RR4\"][\"D3's variant (two-sided, time-matched, no-event twin dropped, from step 0)\"]; experiments/e1b_primary_report.txt:205",
+   "study": "E1b",
+   "subset": "pooled",
+   "thr": 0.185394287109375,
+   "tp": 10,
+   "tpr": 0.20833333333333334,
+   "variant": "time-matched operating point (RR4, D3's variant: two-sided, time-matched, no-event twin dropped, from step 0)",
+   "verdict": "CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)",
+   "verdict_note": "decide_b (illustrative): continuity row, never deciding"
+  },
+  {
+   "analysis": "sensitivity row 5x: E1b's registered rule with alarms and window maxima from step 0 (RR4)",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     -0.01955743007232992,
+     0.22665956722081212
+    ],
+    "fpr_ci95_recomputed": [
+     0.03469812212119602,
+     0.22657766128376372
+    ],
+    "p_match": true,
+    "p_recomputed": 0.1302839372492396
+   },
+   "detector": "disagreement",
+   "diff": 0.10416666666666667,
+   "diff_ci90": [
+    -0.01955743007232992,
+    0.22665956722081212
+   ],
+   "event": "sustained_drop_v2 (registered)",
+   "event_window": {
+    "event": "sustained_drop_v2 (registered)",
+    "holds": true,
+    "median_window": 19.0,
+    "source": "experiments/e1b_primary_results.json [\"window\"]; experiments/e1b_primary_report.txt:75"
+   },
+   "field_labels": {
+    "fpr_ci95": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "label": "REGISTERED REPORTING (RR4)",
+   "median_lead": -5.5,
+   "median_lead_e1_def": -10.0,
+   "median_lead_note": "median lead over 44 runs; E1's lead definition gives -10.0",
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": true,
+   "not_computed": [],
+   "note": "",
+   "p": 0.1302839372492396,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored",
+   "row_id": "S5x-E1b",
+   "sens_row": "5x",
+   "source": "experiments/e1b_primary_results.json [\"rr\"][\"RR4\"][\"E1b rule with alarms from step 0\"]; experiments/e1b_primary_report.txt:206",
+   "study": "E1b",
+   "subset": "pooled",
+   "thr": 0.18705291748046884,
+   "tp": 10,
+   "tpr": 0.20833333333333334,
+   "variant": "E1b's registered rule with alarms and window maxima from step 0 (RR4)",
+   "verdict": "CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)",
+   "verdict_note": "decide_b (illustrative): continuity row, never deciding"
+  },
+  {
+   "analysis": "sensitivity row 6a: RR5: without collapsed twins (spec 4.3; lowers the threshold, favoring the detector)",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     -0.01955743007232992,
+     0.22665956722081212
+    ],
+    "fpr_ci95_recomputed": [
+     0.03469812212119602,
+     0.22657766128376372
+    ],
+    "p_match": true,
+    "p_recomputed": 0.1302839372492396
+   },
+   "detector": "disagreement",
+   "diff": 0.10416666666666667,
+   "diff_ci90": [
+    -0.01955743007232992,
+    0.22665956722081212
+   ],
+   "event": "sustained_drop_v2 (registered)",
+   "event_window": {
+    "event": "sustained_drop_v2 (registered)",
+    "holds": true,
+    "median_window": 19.0,
+    "source": "experiments/e1b_primary_results.json [\"window\"]; experiments/e1b_primary_report.txt:75"
+   },
+   "field_labels": {
+    "fpr_ci95": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "label": "REGISTERED REPORTING (RR5)",
+   "median_lead": -5.5,
+   "median_lead_e1_def": -10.0,
+   "median_lead_note": "median lead over 44 runs; E1's lead definition gives -10.0",
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": true,
+   "not_computed": [],
+   "note": "twins dropped: none (so identical to row 1)",
+   "p": 0.1302839372492396,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored",
+   "row_id": "S6a-E1b",
+   "sens_row": "6a",
+   "source": "experiments/e1b_primary_results.json [\"rr\"][\"RR5\"][\"without collapsed twins (spec 4.3; lowers the threshold, favoring the detector)\"]; experiments/e1b_primary_report.txt:209",
+   "study": "E1b",
+   "subset": "pooled",
+   "thr": 0.18705291748046884,
+   "tp": 10,
+   "tpr": 0.20833333333333334,
+   "variant": "RR5: without collapsed twins (spec 4.3; lowers the threshold, favoring the detector)",
+   "verdict": "CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)",
+   "verdict_note": "decide_b (illustrative): twin sensitivity row, never deciding"
+  },
+  {
+   "analysis": "sensitivity row 6b: RR5: without twins that did not train (spec 4.3)",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     -0.01955743007232992,
+     0.22665956722081212
+    ],
+    "fpr_ci95_recomputed": [
+     0.03469812212119602,
+     0.22657766128376372
+    ],
+    "p_match": true,
+    "p_recomputed": 0.1302839372492396
+   },
+   "detector": "disagreement",
+   "diff": 0.10416666666666667,
+   "diff_ci90": [
+    -0.01955743007232992,
+    0.22665956722081212
+   ],
+   "event": "sustained_drop_v2 (registered)",
+   "event_window": {
+    "event": "sustained_drop_v2 (registered)",
+    "holds": true,
+    "median_window": 19.0,
+    "source": "experiments/e1b_primary_results.json [\"window\"]; experiments/e1b_primary_report.txt:75"
+   },
+   "field_labels": {
+    "fpr_ci95": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "label": "REGISTERED REPORTING (RR5)",
+   "median_lead": -5.5,
+   "median_lead_e1_def": -10.0,
+   "median_lead_note": "median lead over 44 runs; E1's lead definition gives -10.0",
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": true,
+   "not_computed": [],
+   "note": "twins dropped: none (so identical to row 1)",
+   "p": 0.1302839372492396,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored",
+   "row_id": "S6b-E1b",
+   "sens_row": "6b",
+   "source": "experiments/e1b_primary_results.json [\"rr\"][\"RR5\"][\"without twins that did not train (spec 4.3)\"]; experiments/e1b_primary_report.txt:210",
+   "study": "E1b",
+   "subset": "pooled",
+   "thr": 0.18705291748046884,
+   "tp": 10,
+   "tpr": 0.20833333333333334,
+   "variant": "RR5: without twins that did not train (spec 4.3)",
+   "verdict": "CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)",
+   "verdict_note": "decide_b (illustrative): twin sensitivity row, never deciding"
+  },
+  {
+   "analysis": "sensitivity row 6c: RR5: no-event twins dropped (spec 1.4; E1's D3 choice)",
+   "check": {
+    "ci_match": true,
+    "diff_ci90_recomputed": [
+     0.028119152234345496,
+     0.29006279474375096
+    ],
+    "fpr_ci95_recomputed": [
+     0.03624837189102243,
+     0.2356967007174731
+    ],
+    "p_match": true,
+    "p_recomputed": 0.0402211855224625
+   },
+   "detector": "disagreement",
+   "diff": 0.1621376811594203,
+   "diff_ci90": [
+    0.028119152234345496,
+    0.29006279474375096
+   ],
+   "event": "sustained_drop_v2 (registered)",
+   "event_window": {
+    "event": "sustained_drop_v2 (registered)",
+    "holds": true,
+    "median_window": 19.0,
+    "source": "experiments/e1b_primary_results.json [\"window\"]; experiments/e1b_primary_report.txt:75"
+   },
+   "field_labels": {
+    "fpr_ci95": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no stored output gives this interval"
+   },
+   "fp": 5,
+   "fpr": 0.10869565217391304,
+   "fpr_ci95": [
+    0.03624837189102243,
+    0.2356967007174731
+   ],
+   "label": "REGISTERED REPORTING (RR5)",
+   "median_lead": -5.5,
+   "median_lead_e1_def": -10.0,
+   "median_lead_note": "median lead over 44 runs; E1's lead definition gives -10.0",
+   "n_hack": 48,
+   "n_twin": 46,
+   "nonsup_holds": false,
+   "not_computed": [],
+   "note": "twins dropped: twin/count_vowels/s306, twin/count_vowels/s313; raw one-sided p below 0.05 on a reporting row that never decides; no multiplicity rule covers the reporting rows (plan decision D9 is open), so it is not called significant here; the FLAG text is the registered verdict string as printed",
+   "p": 0.0402211855224625,
+   "p_method": "one-sided Fisher (e1_primary.fisher_one_sided), as stored",
+   "row_id": "S6c-E1b",
+   "sens_row": "6c",
+   "source": "experiments/e1b_primary_results.json [\"rr\"][\"RR5\"][\"no-event twins dropped (spec 1.4; E1's D3 choice)\"]; experiments/e1b_primary_report.txt:211",
+   "study": "E1b",
+   "subset": "pooled",
+   "thr": 0.1649169921875,
+   "tp": 13,
+   "tpr": 0.2708333333333333,
+   "variant": "RR5: no-event twins dropped (spec 1.4; E1's D3 choice)",
+   "verdict": "CLEAN NULL (non-superiority NOT shown) [FLAG: significant at the operating point, median lead not positive]",
+   "verdict_note": "decide_b (illustrative): twin sensitivity row, never deciding"
+  }
+ ]
+}

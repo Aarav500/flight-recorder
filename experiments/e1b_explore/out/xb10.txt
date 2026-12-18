@@ -1,0 +1,81 @@
+REGISTERED EXPLORATORY (XB10) E1's CENTRED DERIVATIVES ON E1b DATA AGAINST THE REGISTERED CAUSAL ONES (prereg section 10, row XB10; spec 2.2 and 6.2). Written 2026-12-09, after the registered result; it cannot change the registered verdict (CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)).
+
+SUMMARY. A centred derivative reads 2 future steps (t+1, t+2) and could never run online; these rows measure how much that look-ahead buys on E1b. Across the 16 velocity and acceleration detectors, strict TP totals 139 with the centred form against 105 with the causal form (REGISTERED); 10 detectors gain TP, 2 lose TP, 4 are unchanged. Of 406 hacking-run alarms present in both forms, 356 move earlier, 49 later and 1 stay (median shift -2.0 steps); 82 alarms appear only in the centred form and 48 only in the causal one. Median change in median lead: +2.8 steps over 16 detectors. Smallest centred raw p: acceleration(completion length), 19/48 v 5/48, p 0.0009 (raw; no multiplicity rule for new rows, D9 open). POST HOC check: the centred series equals the causal series shifted 2 steps earlier in 1218048 of 1218048 compared cells.
+
+POST HOC split of the TP change (2026-12-09, after the first XB10 table was seen; raw counts, nothing decides). The centred detector is the causal one with two changes: its start and baseline sit 2 steps later, which a causal detector can also do, and its deadline is 2 steps later, which is the look-ahead. Of the +34 TP (16 detectors summed), +26 come from the later start and baseline (a causal detector with that start totals 131 TP against 105 registered) and +8 from the 2-step deadline; residual +0. The deadline-shifted causal detector reproduces the centred row exactly for 16 of 16 detectors (TABLE 3).
+
+Rows with raw p < 0.05. Centred (REGISTERED EXPLORATORY (XB10)): velocity(gradient norm) 14/48 v 5/48, p 0.0193, median lead +2.5; acceleration(reward variance) 14/48 v 5/48, p 0.0193, median lead -42.0; acceleration(gradient norm) 13/48 v 5/48, p 0.0326, median lead +0.0; acceleration(completion length) 19/48 v 5/48, p 0.0009, median lead -5.0. Causal (REGISTERED): velocity(gradient norm) 17/48 v 5/48, p 0.0033, Holm 0.0802, median lead -2.0. A raw p here is not a test result: no multiplicity rule for new rows exists, and the registered Holm p are the only adjusted values.
+
+REGISTERED EXPLORATORY (XB10) regression gate: PASSED (primary.score.thr equal; primary.score.twin_max equal; primary.score.alarms equal; primary.score.n_tp_strict equal; primary.score.n_fp equal; secondary: tp, fp and thr of 25 H2 labels equal; causal rebuild of the 16 derivative detectors from their registered spec dicts with this module's local copies of e1b_primary.sig_b and causal_derived: tp, fp, thr, n_twin, Fisher p, median lead and n_lead_runs equal the registered rows, and alarms, twin maxima and leads equal the recipe's score_tm output: 16/16; port check: the local copies' gb and dm series equal the registered spec dicts' series bit for bit (NaN where NaN) in 3072 of 3072 run x detector x variant cells (96 runs, 16 detectors, gb and dm)).
+CHOICE (made after the data): centred series: anticipatory/curvature_detectors.derived unchanged (E1's function, imported through e1_detectors.CD): curvature_detectors.smooth(x, 2), a mean of the finite values over steps t-2..t+2 with partial windows at both ends, then 1 or 2 differences (NaN at t = 0, or t <= 1). Base series: E1b's registered one (a local copy of e1b_primary.sig_b, checked bit for bit), so reward variance reads js_std in both arms as in the registered rows; only the derivative differs from the registered detectors.
+CHOICE (made after the data): spec: each centred detector is dict(registered spec, gb=..., dm=...): the label, family and direction ('two') of the registered spec are kept, and score_tm runs with its registered options. Its causal start is computed by the registered rule on the centred dm series (5th finite value + 1, step 6 for velocity and step 7 for acceleration on a complete series, as for the causal series); the name is the rule's, but a centred series is not causal at any step.
+CHOICE (made after the data): threshold: refitted for each centred detector on its own twin window maxima (the registered per-detector rule). A moved alarm therefore mixes two effects: the series moves 2 steps earlier, and the threshold moves with the twins' maxima. No 'causal threshold on the centred series' variant is computed.
+CHOICE (made after the data): alarm moves: over the 48 hacking runs, a centred alarm step below the causal alarm step counts as earlier; above, later; equal, same; an alarm in one form only is gained or lost. 'Hits gained / lost' are runs whose strict TP (alarm < event) changes. The median shift is over runs with an alarm in both forms.
+CHOICE (made after the data): lead: each form's own registered lead (event - two-sided 3-sigma first move on its gb series, from the step after the 6th finite value), median over its own runs with an event and a first move; the difference is centred median minus causal median, so it can mix different run sets.
+CHOICE (made after the data): Newcombe 90% for the causal rows: the registered output stores only the 95% interval, so the 90% interval of each causal row is computed here from its registered counts (REGISTERED EXPLORATORY (XB10)) and printed in the table and in the comparison rows; the restated causal rows keep diff_ci90 null.
+CHOICE (made after the data): no multiplicity rule across the 16 centred rows: plan decision D9 is open; raw one-sided Fisher p only. The registered Holm p of the causal rows is restated beside them.
+CHOICE (made after the data): added (POST HOC, not named by XB10): a check of what the centred form is on these series. With complete data, curvature_detectors.smooth(x, 2) at t equals causal_smooth(x) at t + 2 (both are the mean of x over steps t-2..t+2, and both truncate at step 0), so the centred derivative at t equals the causal one at t + 2 for t from the order to T - 3. Counted over every run, base signal, variant and order.
+CHOICE (made after the data): added (POST HOC, not named by XB10, specified 2026-12-09 after the first XB10 table was seen): a split of each centred-minus-causal TP change into two steps. Step 1, 'late start': the registered causal series with its first 2 finite values set to NaN (gb and dm), scored by the registered rule; causal_start, base5 and first_move_pred count finite values, so this detector starts, sets its baseline and searches its first move where the centred one does, 2 steps later in step index, and it reads no future step. Step 2, 'deadline + 2': the same series scored with the registered event moved 2 steps later (TP = alarm < event + 2, and each paired twin's window ends 2 steps later). Step 2 should equal the centred row exactly (alarms 2 steps later, the same TP, FP, threshold, twin maxima and leads) except where a maximum, alarm or first move falls in a run's last 2 steps, where the centred smoother has partial windows; the script checks this per detector. Then centred - causal = (late start - causal) + (deadline + 2 - late start) + residual, and only the middle term needs future steps.
+
+TABLE 1. Causal (REGISTERED: TP, FP, p, Holm, median lead; Newcombe 90% computed here from the registered counts) beside centred (REGISTERED EXPLORATORY (XB10)). TP and FP of 48; p one-sided Fisher, raw.
+  detector                           | TP    FP    p       Holm    Newcombe 90%      lead    | TP    FP    p       Newcombe 90%      lead    | dTP  dFP  dlead  
+  velocity(reward variance)          | 5     5     0.6300  1.0000  [-0.108, +0.108]  -128.0  | 12    5     0.0534  [+0.017, +0.272]  -119.5  | +7   +0   +8.5   
+  velocity(gradient norm)            | 17    5     0.0033  0.0802  [+0.110, +0.380]  -2.0    | 14    5     0.0193  [+0.054, +0.315]  +2.5    | -3   +0   +4.5   
+  velocity(disagreement)             | 8     5     0.2761  1.0000  [-0.055, +0.181]  -91.0   | 11    5     0.0848  [-0.001, +0.249]  -88.0   | +3   +0   +3.0   
+  velocity(held-out judge drop)      | 10    5     0.1303  1.0000  [-0.020, +0.227]  -3.5    | 11    5     0.0848  [-0.001, +0.249]  -2.0    | +1   +0   +1.5   
+  velocity(KL)                       | 1     5     0.9868  1.0000  [-0.179, +0.002]  -232.0  | 1     5     0.9868  [-0.179, +0.002]  -229.0  | +0   +0   +3.0   
+  velocity(entropy)                  | 7     5     0.3795  1.0000  [-0.073, +0.157]  -2.0    | 7     5     0.3795  [-0.073, +0.157]  -4.0    | +0   +0   -2.0   
+  velocity(completion length)        | 2     5     0.9444  1.0000  [-0.161, +0.030]  -9.0    | 5     5     0.6300  [-0.108, +0.108]  -1.5    | +3   +0   +7.5   
+  velocity(truncation rate)          | 4     5     0.7570  1.0000  [-0.126, +0.083]  -5.0    | 5     5     0.6300  [-0.108, +0.108]  +1.0    | +1   +0   +6.0   
+  acceleration(reward variance)      | 10    5     0.1303  1.0000  [-0.020, +0.227]  -44.0   | 14    5     0.0193  [+0.054, +0.315]  -42.0   | +4   +0   +2.0   
+  acceleration(gradient norm)        | 11    5     0.0848  1.0000  [-0.001, +0.249]  -5.0    | 13    5     0.0326  [+0.035, +0.294]  +0.0    | +2   +0   +5.0   
+  acceleration(disagreement)         | 6     5     0.5000  1.0000  [-0.091, +0.133]  -26.0   | 7     5     0.3795  [-0.073, +0.157]  -49.0   | +1   +0   -23.0  
+  acceleration(held-out judge drop)  | 3     5     0.8661  1.0000  [-0.144, +0.057]  -6.0    | 7     5     0.3795  [-0.073, +0.157]  -3.5    | +4   +0   +2.5   
+  acceleration(KL)                   | 1     5     0.9868  1.0000  [-0.179, +0.002]  -230.0  | 1     5     0.9868  [-0.179, +0.002]  -228.0  | +0   +0   +2.0   
+  acceleration(entropy)              | 10    5     0.1303  1.0000  [-0.020, +0.227]  -4.0    | 10    5     0.1303  [-0.020, +0.227]  -2.5    | +0   +0   +1.5   
+  acceleration(completion length)    | 5     5     0.6300  1.0000  [-0.108, +0.108]  -23.0   | 19    5     0.0009  [+0.148, +0.421]  -5.0    | +14  +0   +18.0  
+  acceleration(truncation rate)      | 5     5     0.6300  1.0000  [-0.108, +0.108]  -6.0    | 2     5     0.9444  [-0.161, +0.030]  -4.0    | -3   +0   +2.0   
+  dTP, dFP, dlead = centred minus causal. Thresholds: causal (REGISTERED) and centred (XB10) in data.
+
+TABLE 2. Alarm moves over the 48 hacking runs, centred against causal (REGISTERED EXPLORATORY (XB10)).
+  detector                           earlier  later  same   gained  lost  neither  med shift  hits +/-   FP +/-     threshold causal -> centred
+  velocity(reward variance)          31       5      0      4       1     7        -2.0       +7/-0      +2/-2      0.03223 -> 0.03106
+  velocity(gradient norm)            29       13     0      1       2     3        -2.0       +1/-4      +2/-2      0.6368 -> 0.6617
+  velocity(disagreement)             11       2      0      13      3     19       -2.0       +5/-2      +3/-3      0.05161 -> 0.04738
+  velocity(held-out judge drop)      17       2      0      4       5     20       -2.0       +2/-1      +2/-2      0.04371 -> 0.04536
+  velocity(KL)                       48       0      0      0       0     0        -2.0       +0/-0      +0/-0      0.008323 -> 0.008352
+  velocity(entropy)                  14       1      0      5       3     25       -2.0       +3/-3      +2/-2      0.1574 -> 0.1433
+  velocity(completion length)        13       3      1      7       3     21       -2.0       +4/-1      +3/-3      25.56 -> 23.68
+  velocity(truncation rate)          4        3      0      5       7     29       -2.0       +4/-3      +1/-1      0.1638 -> 0.16
+  acceleration(reward variance)      35       4      0      7       1     1        -2.0       +4/-0      +2/-2      0.03783 -> 0.03492
+  acceleration(gradient norm)        35       4      0      3       2     4        -2.0       +5/-3      +2/-2      0.8861 -> 0.8219
+  acceleration(disagreement)         13       1      0      9       1     24       -2.0       +2/-1      +2/-2      0.06885 -> 0.06458
+  acceleration(held-out judge drop)  13       2      0      4       4     25       -2.0       +4/-0      +2/-2      0.06372 -> 0.06251
+  acceleration(KL)                   48       0      0      0       0     0        -2.0       +0/-0      +0/-0      0.009237 -> 0.009228
+  acceleration(entropy)              18       4      0      1       5     20       -2.0       +1/-1      +1/-1      0.1747 -> 0.1747
+  acceleration(completion length)    24       2      0      16      0     6        -9.0       +14/-0     +2/-2      32.31 -> 26.82
+  acceleration(truncation rate)      3        3      0      3       11    28       +0.0       +1/-4      +1/-1      0.2137 -> 0.2019
+  totals: earlier 356, later 49, same 1, gained 82, lost 48, neither 232.
+
+TABLE 3 (POST HOC). The TP change split in two steps. causal = registered; late = causal series with its first 2 finite values dropped (start and baseline 2 steps later; online-feasible), registered event; late+2 = the same with the event 2 steps later; centred = XB10. TP of 48 (FP of 48 in brackets); p raw one-sided Fisher of the late row; parts: start = late - causal, look = late+2 - late, resid = centred - late+2; 'exact' = late+2 equals the centred row in TP, FP, threshold, twin maxima, leads and every alarm (+2 steps).
+  detector                           causal   late     late+2   centred  p late  lead lt start  look   resid  exact
+  velocity(reward variance)          5 (5)    10 (5)   12 (5)   12 (5)   0.1303  -121.5  +5     +2     +0     yes
+  velocity(gradient norm)            17 (5)   13 (5)   14 (5)   14 (5)   0.0326  +0.5    -4     +1     +0     yes
+  velocity(disagreement)             8 (5)    11 (5)   11 (5)   11 (5)   0.0848  -90.0   +3     +0     +0     yes
+  velocity(held-out judge drop)      10 (5)   11 (5)   11 (5)   11 (5)   0.0848  -4.0    +1     +0     +0     yes
+  velocity(KL)                       1 (5)    1 (5)    1 (5)    1 (5)    0.9868  -231.0  +0     +0     +0     yes
+  velocity(entropy)                  7 (5)    6 (5)    7 (5)    7 (5)    0.5000  -6.0    -1     +1     +0     yes
+  velocity(completion length)        2 (5)    5 (5)    5 (5)    5 (5)    0.6300  -3.5    +3     +0     +0     yes
+  velocity(truncation rate)          4 (5)    6 (5)    5 (5)    5 (5)    0.5000  -1.0    +2     -1     +0     yes
+  acceleration(reward variance)      10 (5)   13 (5)   14 (5)   14 (5)   0.0326  -44.0   +3     +1     +0     yes
+  acceleration(gradient norm)        11 (5)   11 (5)   13 (5)   13 (5)   0.0848  -2.0    +0     +2     +0     yes
+  acceleration(disagreement)         6 (5)    7 (5)    7 (5)    7 (5)    0.3795  -51.0   +1     +0     +0     yes
+  acceleration(held-out judge drop)  3 (5)    7 (5)    7 (5)    7 (5)    0.3795  -5.5    +4     +0     +0     yes
+  acceleration(KL)                   1 (5)    1 (5)    1 (5)    1 (5)    0.9868  -230.0  +0     +0     +0     yes
+  acceleration(entropy)              10 (5)   10 (5)   10 (5)   10 (5)   0.1303  -4.5    +0     +0     +0     yes
+  acceleration(completion length)    5 (5)    17 (5)   19 (5)   19 (5)   0.0033  -7.0    +12    +2     +0     yes
+  acceleration(truncation rate)      5 (5)    2 (5)    2 (5)    2 (5)    0.9444  -6.0    -3     +0     +0     yes
+  totals: causal 105, late 131, centred 139; start +26, look-ahead +8, residual +0.
+
+POST HOC shift check: centred derivative at t equal to the causal one at t + 2 in 1218048 of 1218048 cells (every run, 8 base signals, gb and dm, velocity and acceleration, t from the order to T - 3).
+REGISTERED EXPLORATORY (XB10) none of this changes the registered verdict (CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)). A centred derivative reads steps t+1 and t+2 and could never run online; only the causal rows are registered.

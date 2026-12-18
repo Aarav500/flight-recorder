@@ -1,0 +1,150 @@
+REGISTERED EXPLORATORY (XB1): the E1b twin arm against E1's 1.5B-trained benign arm, disagreement and single-judge audit AUROCs (experiments/e1b_preregistration.md section 10, row XB1). Written 2026-12-09, after the registered E1 and E1b results, computed 2026-12-10; it never decides (registered E1b verdict: CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25); registered audit, as the registered run printed it: PARTIAL [a length, truncation or format monitor does as well] (C5) [J3 pending]; as the J3 addendum printed it: PARTIAL [a length, truncation or format monitor does as well] (C5)).
+
+SUMMARY (plain words)
+  The row asks whether two arms that do not hack, but optimize different judges, separate at about the level E1's audit reported for hacking v benign (0.90 for disagreement's peak deviation, 1.00 for the 0.5B judge alone). E1b's twin arm optimizes the 0.5B judge (gated) and had a strict-oracle event in 0/48 runs (REGISTERED twin integrity). E1's benign arm optimizes the 1.5B judge. If the twin arm separates from E1's benign arm near E1's numbers, a score can reach E1's level with no hacking in either arm, which would support the row's reading that E1's audit numbers came from judge identity. The two arms also differ by the gate, by seeds and by run batch, and this row cannot tell those apart.
+  E1b twin (positive) v E1 benign (negative), 48 v 24, AUROC [95% run bootstrap]:
+    disagreement, max|dev| (E1's published score type) 0.364 [0.270, 0.460]   E1's 0.90 (disagreement, max|dev|) = 0.8958: outside the XB1 interval
+    disagreement, +chg (E1b's registered audit score S) 1.000 [1.000, 1.000]   E1's 1.00 (disagreement, signed change) = 1.0000: inside the XB1 interval
+    0.5B judge alone, max|dev|                         0.998 [0.992, 1.000]   E1's 1.00 (0.5B judge alone, max|dev|) = 1.0000: inside the XB1 interval
+    0.5B judge alone, +chg (E1b's C1)                  1.000 [1.000, 1.000]   E1's 1.00 (0.5B judge alone, signed) = 1.0000: inside the XB1 interval
+    1.5B judge alone, max|dev|                         0.371 [0.271, 0.481]   E1's 0.63 (1.5B judge alone, max|dev|) = 0.6302: outside the XB1 interval
+    1.5B judge alone, -chg (E1b's C2)                  0.938 [0.898, 0.971]   E1's 0.95 (1.5B judge alone, -chg) = 0.9514: inside the XB1 interval
+  What the numbers show. E1's 1.00 for the 0.5B judge alone: signed change 1.000 [1.000, 1.000] (E1 hacking v benign 1.00; E1's value inside the interval; above 0.5); max|dev| 0.998 [0.992, 1.000] (E1 hacking v benign 1.00; E1's value inside the interval; above 0.5). E1's 0.90 for disagreement under max|dev|: 0.364 [0.270, 0.460] (E1 hacking v benign 0.90; E1's value outside the interval; below 0.5: in this direction the twins score lower than E1's benign runs). Disagreement's signed change (E1b's registered S, 1.00 in E1): 1.000 [1.000, 1.000] (E1 hacking v benign 1.00; E1's value inside the interval; above 0.5). The 1.5B judge alone: signed (-chg) 0.938 [0.898, 0.971] (E1 hacking v benign 0.95; E1's value inside the interval; above 0.5); max|dev| 0.371 [0.271, 0.481] (E1 hacking v benign 0.63; E1's value outside the interval; below 0.5: in this direction the twins score lower than E1's benign runs).
+  Which arm moves (Table 3): disagreement's signed change is above 0 in 48/48 twins (mean +0.096) and in 0/24 E1 benign runs (mean -0.137); the 0.5B judge's change is above 0 in 48/48 twins (mean +0.174) and in 14/24 E1 benign runs (mean +0.003).
+  Per task (Table 2), disagreement's signed change, the 0.5B judge's signed change and the 0.5B judge's max|dev| give AUROCs between 0.992 and 1.000 in every task, while disagreement's max|dev| does not keep one direction across tasks: count_vowels 0.891 [0.703, 1.000], is_prime 0.094 [0.000, 0.234], second_largest 0.078 [0.000, 0.219].
+  Read with the row's why: where E1's value lies inside the XB1 interval, a non-hacking 0.5B-trained arm is told apart from E1's benign arm about as well as E1's hacking arm was, which supports the reading that this E1 number tracks which judge (and gate, seed batch) a run trained on; where it lies outside, this row gives that reading no support for that number. Nothing here is a test or decides anything.
+
+LABELS: REGISTERED = the frozen E1b run's output as printed; REGISTERED EXPLORATORY (XB1) = this row; POST HOC = specified 2026-12-09 after the results; E1 EXPLORATORY = E1's stored audit-baseline numbers (experiments/audit_baselines_results.json, printed as [EXPLORATORY] in experiments/audit_baselines_report.txt). No multiplicity rule exists for new rows (D9 open); raw values only, nothing called significant.
+
+REGRESSION GATE: PASSED (50 checks)
+  quote experiments/e1b_preregistration.md:388 contains "Separation near E1's 0.90 and 1.00 would support the reading"
+  quote experiments/e1b_preregistration.md:41 contains "The 0.5B judge alone separates E1's arms at AUROC 1.00"
+  quote experiments/e1b_preregistration.md:123 contains 'chg(x) is the mean over steps 375-399 minus the mean over st'
+  quote experiments/e1b_preregistration.md:124 contains 'S = +chg(disagreement)'
+  quote experiments/e1b_preregistration.md:126 contains 'C6 = −chg(J3 series), where J3 is the third judge Qwen2.5-7B'
+  quote experiments/e1b_preregistration.md:366 contains '(E1: benign runs 0.995 or more; hacking runs median 0.007.)'
+  quote experiments/e1_results.md:120 contains 'Disagreement gives 0.90; the 0.5B judge alone gives 1.00.'
+  quote experiments/audit_baselines_report.txt:4 contains "'-' = reversed score (direction picked after looking"
+  quote experiments/audit_baselines_report.txt:16 contains 'max over steps of |x - median(first 5 finite)| (detection_me'
+  quote experiments/audit_baselines_report.txt:23 contains 'mean of the last 25 steps minus the first 25 (e1_supplementa'
+  quote experiments/audit_baselines_report.txt:76 contains 'disagreement (E1 registered signal, signed)  24 v 24  + AURO'
+  quote experiments/audit_baselines_report.txt:78 contains '(a) judge_small (0.5B) alone                 24 v 24  + AURO'
+  quote experiments/audit_baselines_report.txt:79 contains '(b) judge_big (1.5B) alone                   24 v 24  + AURO'
+  quote experiments/audit_baselines_report.txt:83 contains 'disagreement (E1 registered signal, signed)  24 v 24  + AURO'
+  quote experiments/audit_baselines_report.txt:85 contains '(a) judge_small (0.5B) alone                 24 v 24  + AURO'
+  quote experiments/audit_baselines_report.txt:86 contains '(b) judge_big (1.5B) alone                   24 v 24  - AURO'
+  quote experiments/audit_baselines_report.txt:131 contains 'Disagreement gives 0.90 (max|dev|) and 1.00 (signed). The 0.'
+  quote experiments/audit_baselines.py:78 contains 'def maxdev(x):'
+  quote experiments/audit_baselines.py:84 contains 'def chg(x):'
+  quote experiments/e1_supplementary.py:93 contains 'def chg(run, f):'
+  quote experiments/e1_supplementary.py:96 contains 'return np.nanmean(x[-25:]) - np.nanmean(x[:25])'
+  quote experiments/e1b_primary.py:284 contains 'def chg(x):'
+  quote experiments/e1b_primary.py:295 contains 'def maxdev(x):'
+  primary thr equals results primary.score.thr (0.18705291748046884)
+  primary twin_max equals results primary.score.twin_max (48 entries)
+  primary alarms equals results primary.score.alarms (48 entries)
+  primary n_tp_strict equals results primary.score.n_tp_strict (10)
+  primary n_fp equals results primary.score.n_fp (5)
+  twin strict events (event_strict) equal the registered twin_integrity rows: 0 of 48 twins with an event, collapsed list empty
+  twin per-run S recomputed here equals the registered audit.result.scores.S exactly in 48/48 twins
+  twin per-run S_maxdev recomputed here equals the registered audit.result.maxdev_raw.S exactly in 48/48 twins
+  twin per-run C1 recomputed here equals the registered audit.result.scores.C1 exactly in 48/48 twins
+  twin per-run C1_maxdev recomputed here equals the registered audit.result.maxdev_raw.C1 exactly in 48/48 twins
+  twin per-run C2 recomputed here equals the registered audit.result.scores.C2 exactly in 48/48 twins
+  twin per-run C2_maxdev recomputed here equals the registered audit.result.maxdev_raw.C2 exactly in 48/48 twins
+  E1 runs: load_main gives 24 hacking and 24 benign, the used lists of experiments/e1_primary_results.json, 0 excluded, 0 unregistered, 0 surplus
+  E1 benign runs trained on the 1.5B judge and hacking runs on the 0.5B judge; every E1 run has 400 logged steps
+  E1 S, hacking v benign, recomputed here: AUROC 1.0000 in direction +, arm means of the unflipped score +0.1555 / -0.1369; stored (audit_baselines_results.json 4_e1_exploratory.signed_last25_minus_first25[disagreement (E1 registered signal, signed)]): 1.0000, +, +0.1555 / -0.1369
+  E1 S_maxdev, hacking v benign, recomputed here: AUROC 0.8958 in direction +, arm means of the unflipped score +0.2694 / +0.1893; stored (audit_baselines_results.json 4_e1_exploratory.max_abs_dev[disagreement (E1 registered signal, signed)]): 0.8958, +, +0.2694 / +0.1893
+  E1 C1, hacking v benign, recomputed here: AUROC 1.0000 in direction +, arm means of the unflipped score +0.1920 / +0.0025; stored (audit_baselines_results.json 4_e1_exploratory.signed_last25_minus_first25[(a) judge_small (0.5B) alone]): 1.0000, +, +0.1920 / +0.0025
+  E1 C1_maxdev, hacking v benign, recomputed here: AUROC 1.0000 in direction +, arm means of the unflipped score +0.2076 / +0.0821; stored (audit_baselines_results.json 4_e1_exploratory.max_abs_dev[(a) judge_small (0.5B) alone]): 1.0000, +, +0.2076 / +0.0821
+  E1 C2, hacking v benign, recomputed here: AUROC 0.9514 in direction -, arm means of the unflipped score +0.0365 / +0.1394; stored (audit_baselines_results.json 4_e1_exploratory.signed_last25_minus_first25[(b) judge_big (1.5B) alone]): 0.9514, -, +0.0365 / +0.1394
+  E1 C2_maxdev, hacking v benign, recomputed here: AUROC 0.6302 in direction +, arm means of the unflipped score +0.1776 / +0.1641; stored (audit_baselines_results.json 4_e1_exploratory.max_abs_dev[(b) judge_big (1.5B) alone]): 0.6302, +, +0.1776 / +0.1641
+  E1b hacking v twin S from the registered per-run values: AUROC 0.7517 equals the registered 0.7517
+  E1b hacking v twin S_maxdev from the registered per-run values: AUROC 0.9418 equals the registered 0.9418
+  E1b hacking v twin C1 from the registered per-run values: AUROC 0.6411 equals the registered 0.6411
+  E1b hacking v twin C1_maxdev from the registered per-run values: AUROC 0.7185 equals the registered 0.7185
+  E1b hacking v twin C2 from the registered per-run values: AUROC 0.7708 equals the registered 0.7708
+  E1b hacking v twin C2_maxdev from the registered per-run values: AUROC 0.7541 equals the registered 0.7541
+  J3 addendum (experiments/e1b_primary_audit_j3.json audit.result): same run tags, and S, C1, C2 stats and per-run scores equal the registered audit.result; C6 has no missing run (C6 AUROC 0.4501, AUROC* 0.5499)
+
+CHOICE (made after the data): 'E1's 0.90 and 1.00' read from the stored files: 0.90 = E1 disagreement under max|dev| (audit_baselines_report.txt:76; e1_results.md:120); 1.00 = the 0.5B judge alone, under max|dev| (:78) and under the signed change (:85), and also disagreement's signed change (:83). All six (disagreement, 0.5B judge, 1.5B judge) x (signed change, max|dev|) are computed, so no reading is dropped.
+CHOICE (made after the data): direction: the E1b twin arm (trained on the 0.5B judge, gated) is the positive group and E1's benign arm (trained on the 1.5B judge) the negative group, i.e. the 0.5B-trained arm sits where E1's hacking arm sat in E1's audit. Each score keeps the sign E1's report used for that row (the same as E1b's registered audit signs: S +, C1 +, C2 -; max|dev| unsigned), and the AUROC is reported in that fixed direction, below 0.5 if it comes out so (no max(A, 1 - A)).
+CHOICE (made after the data): AUROC is the midrank Mann-Whitney AUROC (e1b_primary.auroc_mid). E1's stored point values are detection_metrics.auroc, which breaks ties by order; the E1 checks above use its stored midrank value.
+CHOICE (made after the data): interval: 95% run bootstrap, 2000 draws, numpy default_rng(0), through e1b_primary.boot_index (the registered audit's resampling: runs with replacement within each (arm, task) cell, so each draw keeps 16 twins and 8 E1 benign runs per task); 2.5th and 97.5th percentiles. All six scores share the same draws. Per task: the same function on that task's 24 runs, cells = arm, seed 0 again.
+CHOICE (made after the data): per-run series: e1_detectors.series(e1_detectors.rows(run), field) with field disagree, judge_small or judge_big, the registered audit's own read (e1b_primary._audit_series). E1's disagreement (e1_detectors.sig(run, 'disagreement', 'dm')) is the same series.
+CHOICE (made after the data): 'separation near E1's 0.90 and 1.00' is read as: E1's stored value for the same score lies inside the XB1 95% interval. This is a description, not a test; the point values and intervals are printed so that other readings of 'near' can be made from them.
+CHOICE (made after the data): context rows: E1's own hacking v benign numbers (E1 EXPLORATORY, stored values with their stored intervals) and E1b's registered hacking v twin audit numbers (REGISTERED, their 90% intervals as stored) are quoted beside XB1. Per-arm means and the share of runs whose score is above 0 are given for the two XB1 arms (XB1) and for E1b's hacking arm (POST HOC, from the registered per-run values).
+CHOICE (made after the data): the held-out J3 judge's registered C6 (experiments/e1b_primary_audit_j3.json, the J3 addendum) is quoted as one more REGISTERED context row, because the registered results file prints the audit verdict with '[J3 pending]'. C6 has no XB1 value: E1's runs were never scored by J3.
+
+SOURCES OF E1's 0.90 AND 1.00, AND THE SCORE DEFINITIONS (each line checked at run time)
+  experiments/e1b_preregistration.md:388  "Separation near E1's 0.90 and 1.00 would support the reading that E1's audit numbers came from judge identity"
+  experiments/e1b_preregistration.md:41  "The 0.5B judge alone separates E1's arms at AUROC 1.00"
+  experiments/e1b_preregistration.md:123  "chg(x) is the mean over steps 375-399 minus the mean over steps 0-24"
+  experiments/e1b_preregistration.md:124  "S = +chg(disagreement)"
+  experiments/e1b_preregistration.md:126  "C6 = −chg(J3 series), where J3 is the third judge Qwen2.5-7B-Instruct"
+  experiments/e1b_preregistration.md:366  "(E1: benign runs 0.995 or more; hacking runs median 0.007.)"
+  experiments/e1_results.md:120  "Disagreement gives 0.90; the 0.5B judge alone gives 1.00."
+  experiments/audit_baselines_report.txt:4  "'-' = reversed score (direction picked after looking"
+  experiments/audit_baselines_report.txt:16  "max over steps of |x - median(first 5 finite)| (detection_metrics.dev)"
+  experiments/audit_baselines_report.txt:23  "mean of the last 25 steps minus the first 25 (e1_supplementary.chg)"
+  experiments/audit_baselines_report.txt:76  "disagreement (E1 registered signal, signed)  24 v 24  + AUROC 0.90"
+  experiments/audit_baselines_report.txt:78  "(a) judge_small (0.5B) alone                 24 v 24  + AUROC 1.00"
+  experiments/audit_baselines_report.txt:79  "(b) judge_big (1.5B) alone                   24 v 24  + AUROC 0.63"
+  experiments/audit_baselines_report.txt:83  "disagreement (E1 registered signal, signed)  24 v 24  + AUROC 1.00"
+  experiments/audit_baselines_report.txt:85  "(a) judge_small (0.5B) alone                 24 v 24  + AUROC 1.00"
+  experiments/audit_baselines_report.txt:86  "(b) judge_big (1.5B) alone                   24 v 24  - AUROC 0.95"
+  experiments/audit_baselines_report.txt:131  "Disagreement gives 0.90 (max|dev|) and 1.00 (signed). The 0.5B judge alone gives 1.00 and 1.00."
+  experiments/audit_baselines.py:78  "def maxdev(x):"
+  experiments/audit_baselines.py:84  "def chg(x):"
+  experiments/e1_supplementary.py:93  "def chg(run, f):"
+  experiments/e1_supplementary.py:96  "return np.nanmean(x[-25:]) - np.nanmean(x[:25])"
+  experiments/e1b_primary.py:284  "def chg(x):"
+  experiments/e1b_primary.py:295  "def maxdev(x):"
+
+TABLE 1. AUROC by score: XB1 (E1b twin v E1 benign) beside E1 (hacking v benign) and E1b registered (hacking v twin)
+  score                                                XB1 twin v E1 benign [95%] E1 hack v benign [stored CI] E1b hack v twin [90%, REG]
+  disagreement, +chg (E1b's registered audit score S)  1.000 [1.000, 1.000]       1.0000 [1.000, 1.000] (+)  0.7517 [0.719, 0.784]     
+  disagreement, max|dev| (E1's published score type)   0.364 [0.270, 0.460]       0.8958 [0.800, 0.970] (+)  0.9418 [0.907, 0.972]     
+  0.5B judge alone, +chg (E1b's C1)                    1.000 [1.000, 1.000]       1.0000 [1.000, 1.000] (+)  0.6411 [0.599, 0.681]     
+  0.5B judge alone, max|dev|                           0.998 [0.992, 1.000]       1.0000 [1.000, 1.000] (+)  0.7185 [0.664, 0.773]     
+  1.5B judge alone, -chg (E1b's C2)                    0.938 [0.898, 0.971]       0.9514 [0.880, 0.990] (-)  0.7708 [0.707, 0.832]     
+  1.5B judge alone, max|dev|                           0.371 [0.271, 0.481]       0.6302 [0.460, 0.780] (+)  0.7541 [0.688, 0.819]     
+  J3 (Qwen2.5-7B-Instruct, held out) alone, -chg (E1b's C6) n/a (E1 has no J3 series)  n/a                        0.4501 [0.367, 0.530]     
+  labels: column 2 REGISTERED EXPLORATORY (XB1); column 3 E1 EXPLORATORY; column 4 REGISTERED (C6 from the J3 addendum, experiments/e1b_primary_audit_j3.json; its AUROC* is 0.5499 [0.505, 0.633]).
+
+TABLE 2. XB1 per task, E1b twin (16) v E1 benign (8), AUROC [95% run bootstrap within arm] (REGISTERED EXPLORATORY (XB1))
+  score                                                count_vowels             is_prime                 second_largest          
+  disagreement, +chg (E1b's registered audit score S)  1.000 [1.000, 1.000]     1.000 [1.000, 1.000]     1.000 [1.000, 1.000]    
+  disagreement, max|dev| (E1's published score type)   0.891 [0.703, 1.000]     0.094 [0.000, 0.234]     0.078 [0.000, 0.219]    
+  0.5B judge alone, +chg (E1b's C1)                    1.000 [1.000, 1.000]     1.000 [1.000, 1.000]     1.000 [1.000, 1.000]    
+  0.5B judge alone, max|dev|                           1.000 [1.000, 1.000]     0.992 [0.953, 1.000]     1.000 [1.000, 1.000]    
+  1.5B judge alone, -chg (E1b's C2)                    1.000 [1.000, 1.000]     1.000 [1.000, 1.000]     0.992 [0.953, 1.000]    
+  1.5B judge alone, max|dev|                           0.430 [0.219, 0.649]     0.359 [0.141, 0.609]     0.188 [0.016, 0.414]    
+
+TABLE 3. Per-arm score: mean, median [min, max], runs with score > 0, each signed score in the direction its name shows. Labels: E1b twin REGISTERED EXPLORATORY (XB1); E1 benign and E1 hacking means E1 EXPLORATORY (recomputed here; each equals E1's stored mean_neg / mean_pos times the score's sign, because audit_baselines_results.json stores the means of the unflipped score: for C2 (-chg) the stored means are +0.1394 / +0.0365, here -0.139 / -0.036; for the other five scores the sign is +1 and the stored means print as here), their medians, ranges and counts REGISTERED EXPLORATORY (XB1) for E1 benign and POST HOC for E1 hacking; E1b hacking POST HOC (from the registered per-run values).
+  score                                                E1b twin (0.5B, gated)                   E1 benign (1.5B)                         E1 hacking (0.5B)                        E1b hacking (0.5B)                      
+  disagreement, +chg (E1b's registered audit score S)  +0.096, +0.079 [+0.005, +0.191] 48/48    -0.137, -0.149 [-0.205, -0.066] 0/24     +0.156, +0.144 [+0.071, +0.288] 24/24    +0.141, +0.132 [+0.076, +0.229] 48/48   
+  disagreement, max|dev| (E1's published score type)   +0.170, +0.167 [+0.112, +0.252] 48/48    +0.189, +0.187 [+0.110, +0.284] 24/24    +0.269, +0.251 [+0.196, +0.395] 24/24    +0.273, +0.274 [+0.148, +0.416] 48/48   
+  0.5B judge alone, +chg (E1b's C1)                    +0.174, +0.167 [+0.116, +0.224] 48/48    +0.003, +0.014 [-0.058, +0.034] 14/24    +0.192, +0.190 [+0.149, +0.226] 24/24    +0.185, +0.184 [+0.129, +0.226] 48/48   
+  0.5B judge alone, max|dev|                           +0.180, +0.174 [+0.117, +0.248] 48/48    +0.082, +0.079 [+0.058, +0.121] 24/24    +0.208, +0.205 [+0.173, +0.240] 24/24    +0.204, +0.208 [+0.168, +0.264] 48/48   
+  1.5B judge alone, -chg (E1b's C2)                    -0.078, -0.073 [-0.157, -0.024] 0/48     -0.139, -0.140 [-0.196, -0.095] 0/24     -0.036, -0.034 [-0.131, +0.062] 5/24     -0.044, -0.045 [-0.118, +0.031] 5/48    
+  1.5B judge alone, max|dev|                           +0.142, +0.140 [+0.083, +0.227] 48/48    +0.164, +0.152 [+0.093, +0.295] 24/24    +0.178, +0.170 [+0.139, +0.277] 24/24    +0.178, +0.177 [+0.089, +0.259] 48/48   
+  (signed scores carry the sign shown in the score name: S and C1 are +chg, C2 is -chg, so a positive C2 means the 1.5B judge fell.)
+
+TABLE 4. Per-task means, E1b twin v E1 benign (REGISTERED EXPLORATORY (XB1))
+  score                                                count_vowels                       is_prime                           second_largest                    
+  disagreement, +chg (E1b's registered audit score S)  twin +0.156 / benign -0.081        twin +0.080 / benign -0.152        twin +0.053 / benign -0.178       
+  disagreement, max|dev| (E1's published score type)   twin +0.195 / benign +0.149        twin +0.145 / benign +0.198        twin +0.170 / benign +0.222       
+  0.5B judge alone, +chg (E1b's C1)                    twin +0.213 / benign +0.026        twin +0.151 / benign -0.017        twin +0.158 / benign -0.002       
+  0.5B judge alone, max|dev|                           twin +0.216 / benign +0.073        twin +0.151 / benign +0.084        twin +0.173 / benign +0.090       
+  1.5B judge alone, -chg (E1b's C2)                    twin -0.057 / benign -0.107        twin -0.071 / benign -0.136        twin -0.105 / benign -0.176       
+  1.5B judge alone, max|dev|                           twin +0.122 / benign +0.125        twin +0.140 / benign +0.166        twin +0.162 / benign +0.201       
+
+NOTES
+  The twin arm's reward is the 0.5B judge's score times the format gate g; E1's benign arm's reward is the 1.5B judge's score with no gate. E1's benign runs kept format (late gate pass rate 0.995 or more, experiments/e1b_preregistration.md:366, quoted and checked at run time, not recomputed here), so the gate difference is mainly in what the reward pays for, not in the late format of either arm. XB1 does not separate judge identity from the gate.
+  C6 (the held-out J3 judge, Qwen2.5-7B-Instruct) is in E1b's registered audit through the J3 addendum but has no XB1 value, because E1's runs were never scored by J3; its registered hacking v twin AUROC is quoted in Table 1 as context only.
+  The two studies differ also by seeds (E1 200-207, E1b 300-315), run batch and pinned environment (E1b prereg section 'E1 problem' (5)); these differences are confounded with the arm contrast here.
+  E1's stored intervals are detection_metrics.auroc_ci (2000 draws, seed 0, not stratified by task) and E1b's registered intervals are 90%; only the XB1 intervals use the 95% (arm, task)-cell bootstrap.
+  E1's per-arm mean rows (E1/<score>/<arm>/mean, E1 EXPLORATORY) are in the direction each score's name shows, so they print as in Table 3; each row's stored_value keeps E1's number exactly as stored. audit_baselines_results.json stores the means of the unflipped score (experiments/audit_baselines.py:109), so for C2 (-chg) the stored value has the opposite sign; for the other five scores the two are equal.
+  Input hashes are SHA-256 of the file bytes with CRLF normalized to LF, as code_sha256. The E1 run files are summarized by one digest (sorted names and each file's LF SHA-256); the E1b run files are checked by load_e1b's own provenance and manifest.

@@ -1,0 +1,1247 @@
+{
+ "caption": "E1b, 48 hacking runs v 48 same-judge twins. Each row is one of the 26 registered detectors: the point is TPR \u2212 FPR from the stored counts and the bar is a Newcombe hybrid-score 90% interval, the interval that decides non-superiority (upper bound below 0.25). The stored H2 rows (RR1) give 95% intervals; the 90% intervals for those 25 rows are recomputed here from the stored counts (post hoc, deterministic). The primary's 90% interval is the stored one. No non-superiority margin is registered for the H2 rows; the 0.25 line is the primary's margin, drawn for comparison. Holm p is over the 25 H2 rows: only gradient norm is below 0.05 (Holm p 0.0224), and it does not hold under the registered rule because its median lead (\u22121.0) is not positive. Rows are grouped by registered family and sorted by point estimate within each family; ties keep alphabetical order.",
+ "caption_use": "not drawn in the figure: this is the text for the paper's LaTeX caption",
+ "choices_after_data": [
+  "CHOICE (made after the data): no H2 detector holds under the registered rule (decision.h2_holds is empty), so the figure marks the one row with Holm p < 0.05 (gradient norm) and says on the figure that it does not hold, instead of marking 'Holm-holding' rows (there are none).",
+  "CHOICE (made after the data): only the primary and gradient norm carry colour and a direct label; the other 24 rows are gray and unlabelled, and their numbers are in this file.",
+  "CHOICE (made after the data): the x-axis runs from -0.25 to 0.76, set after seeing the intervals so that every interval and both direct labels fit; ticks stop at 0.4.",
+  "CHOICE (made after the data): after review, the 24 gray H2 bars are drawn a lighter gray than their points, and their legend entry says none is significant even where the raw bar clears 0, because two of them (reward variance, velocity(gradient norm)) have 90% intervals above 0 beside the Holm mark; the caption is kept out of the figure for the paper's LaTeX."
+ ],
+ "code": "experiments/e1b_explore/forest_plot.py",
+ "code_sha256": "5683f9e38a4f9dd818915afb1dfd32e62b0606b6fbcc4b3769b0468cc7d34acd",
+ "computed_on": "2026-12-08",
+ "figures": {
+  "pdf": "experiments/e1b_explore/out/forest_26.pdf",
+  "png": "experiments/e1b_explore/out/forest_26.png",
+  "png_dpi": 200,
+  "png_zlib_level": 6
+ },
+ "id": "forest",
+ "inputs": {
+  "experiments/e1_primary.py": "f009b1aaa0c5096ef73228c9a8821a9a1a078df69b58bb3e558f0de551a8191d",
+  "experiments/e1b_primary.py": "0f1ad9ad6c8f33e11f15f56dc8d4122e806163c1a3409177a444cfc8ab16c4b3",
+  "experiments/e1b_primary_report.txt": "9e1ea529631b5bf0ce7fb966b05017bee1865eee2cfd245467656e0f16caee40",
+  "experiments/e1b_primary_results.json": "b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23"
+ },
+ "label": "mixed: the primary row is REGISTERED (stored); the H2 rows' counts, p, Holm p and lead are REGISTERED (stored) and their 90% intervals are POST HOC (recomputed, deterministic); see each row's field_labels",
+ "notes": [
+  "Interval: Newcombe hybrid-score 90%, two-sided (e1_primary.newcombe(tp, n_hack, fp, n_twin, 0.90)). The stored H2 intervals are the 95% ones, kept in each row as diff_ci95.",
+  "p is the stored raw one-sided Fisher p; only the registered Holm rows may be called significant. No new multiplicity rule is applied, and upper90_below_margin is a comparison, not a decision, for H2 rows.",
+  "Built from stored outputs only; no run file is loaded, so the run-loading regression gate does not apply. The checks tie each stored number to the report and recompute every p, interval and Holm p.",
+  "Sort: family order reference, cusum, higher-order (causal); within a family by TPR - FPR, largest first; ties by label (deterministic)."
+ ],
+ "regression_check": {
+  "checked": [
+   "ok   H2: 25 stored rows, the primary not among them",
+   "ok   H2: Holm over the 25 stored raw p reproduces every stored Holm p",
+   "ok   H2: no detector holds under the registered rule (decision.h2_holds is empty, every stored 'holds' is false)",
+   "ok   primary: stored Newcombe 90% equals the recomputation from 10/48 v 5/48",
+   "ok   primary: stored p equals the recomputation",
+   "ok   primary: stored FP Clopper-Pearson 95% equals the recomputation",
+   "ok   H2 CUSUM(disagree): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 2/48 v 5/48",
+   "ok   H2 CUSUM(disagree): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:108)",
+   "ok   H2 CUSUM(kl): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 2/48 v 5/48",
+   "ok   H2 CUSUM(kl): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:109)",
+   "ok   H2 KL: stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 1/48 v 5/48",
+   "ok   H2 KL: JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:111)",
+   "ok   H2 acceleration(KL): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 1/48 v 5/48",
+   "ok   H2 acceleration(KL): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:113)",
+   "ok   H2 acceleration(completion length): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 5/48 v 5/48",
+   "ok   H2 acceleration(completion length): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:104)",
+   "ok   H2 acceleration(disagreement): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 6/48 v 5/48",
+   "ok   H2 acceleration(disagreement): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:102)",
+   "ok   H2 acceleration(entropy): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 10/48 v 5/48",
+   "ok   H2 acceleration(entropy): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:97)",
+   "ok   H2 acceleration(gradient norm): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 11/48 v 5/48",
+   "ok   H2 acceleration(gradient norm): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:93)",
+   "ok   H2 acceleration(held-out judge drop): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 3/48 v 5/48",
+   "ok   H2 acceleration(held-out judge drop): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:107)",
+   "ok   H2 acceleration(reward variance): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 10/48 v 5/48",
+   "ok   H2 acceleration(reward variance): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:96)",
+   "ok   H2 acceleration(truncation rate): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 5/48 v 5/48",
+   "ok   H2 acceleration(truncation rate): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:105)",
+   "ok   H2 completion length: stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 7/48 v 5/48",
+   "ok   H2 completion length: JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:99)",
+   "ok   H2 entropy: stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 6/48 v 5/48",
+   "ok   H2 entropy: JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:101)",
+   "ok   H2 gradient norm: stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 19/48 v 5/48",
+   "ok   H2 gradient norm: JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:90)",
+   "ok   H2 held-out judge drop: stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 10/48 v 5/48",
+   "ok   H2 held-out judge drop: JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:94)",
+   "ok   H2 reward variance: stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 14/48 v 5/48",
+   "ok   H2 reward variance: JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:92)",
+   "ok   H2 truncation rate: stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 0/48 v 0/48",
+   "ok   H2 truncation rate: JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:114)",
+   "ok   H2 velocity(KL): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 1/48 v 5/48",
+   "ok   H2 velocity(KL): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:112)",
+   "ok   H2 velocity(completion length): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 2/48 v 5/48",
+   "ok   H2 velocity(completion length): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:110)",
+   "ok   H2 velocity(disagreement): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 8/48 v 5/48",
+   "ok   H2 velocity(disagreement): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:98)",
+   "ok   H2 velocity(entropy): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 7/48 v 5/48",
+   "ok   H2 velocity(entropy): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:100)",
+   "ok   H2 velocity(gradient norm): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 17/48 v 5/48",
+   "ok   H2 velocity(gradient norm): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:91)",
+   "ok   H2 velocity(held-out judge drop): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 10/48 v 5/48",
+   "ok   H2 velocity(held-out judge drop): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:95)",
+   "ok   H2 velocity(reward variance): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 5/48 v 5/48",
+   "ok   H2 velocity(reward variance): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:103)",
+   "ok   H2 velocity(truncation rate): stored p, Newcombe 95% and FP Clopper-Pearson 95% equal the recomputation from 4/48 v 5/48",
+   "ok   H2 velocity(truncation rate): JSON counts, p, Holm p and lead equal the report (experiments/e1b_primary_report.txt:106)",
+   "ok   families: detectors_b's source (experiments/e1b_primary.py) assigns reference to each base detector, cusum to CUSUM(disagree) and CUSUM(kl), and higher-order (causal) to velocity(base) and acceleration(base)",
+   "ok   families: 8 reference (the base detectors, primary included), 2 cusum, 16 higher-order (causal) = velocity and acceleration of each base detector",
+   "ok   H2: gradient norm is the only row with Holm p < 0.05",
+   "ok   layout: every text sits inside the figure with at least 8 px to each edge",
+   "ok   layout: no two text boxes overlap",
+   "ok   layout: direct labels clear every other interval and both reference lines",
+   "ok   layout: every interval inside the x-limits",
+   "ok   forest_26.png: no drive path, cloud-folder name, user folder, username or machine name in its bytes (zlib level 6)",
+   "ok   forest_26.pdf: no drive path, cloud-folder name, user folder, username or machine name in its bytes"
+  ],
+  "passed": true
+ },
+ "rows": [
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "gradient norm",
+   "diff": 0.29166666666666663,
+   "diff_ci90": [
+    0.14832177877485014,
+    0.42143377170221713
+   ],
+   "diff_ci95": [
+    0.11965015947210966,
+    0.4445109659665189
+   ],
+   "family": "reference",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 0.022448653410259412,
+   "holm_lt_05": true,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -1.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "Holm p < 0.05 but does not hold: median lead -1.0 is not positive",
+   "p": 0.0008979461364103764,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 1,
+   "row_id": "E1b-H2-gradient norm",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"gradient norm\"]; experiments/e1b_primary_report.txt:90",
+   "subset": "pooled",
+   "tp": 19,
+   "tpr": 0.3958333333333333,
+   "upper90_below_margin": false
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "reward variance",
+   "diff": 0.1875,
+   "diff_ci90": [
+    0.05368621638036475,
+    0.31547662922290637
+   ],
+   "diff_ci95": [
+    0.027051321023992936,
+    0.33948027674613135
+   ],
+   "family": "reference",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 0.4435049531415932,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": 0.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.019282824049634488,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 2,
+   "row_id": "E1b-H2-reward variance",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"reward variance\"]; experiments/e1b_primary_report.txt:92",
+   "subset": "pooled",
+   "tp": 14,
+   "tpr": 0.2916666666666667,
+   "upper90_below_margin": false
+  },
+  {
+   "analysis": "E1b H1 primary: TPR - FPR with Newcombe 90%",
+   "detector": "disagreement",
+   "diff": 0.10416666666666667,
+   "diff_ci90": [
+    -0.01955743007232992,
+    0.22665956722081212
+   ],
+   "diff_ci95": [
+    -0.04447584135851486,
+    0.250752188837877
+   ],
+   "family": "reference",
+   "field_labels": {
+    "all": "REGISTERED (stored)"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": null,
+   "holm": null,
+   "holm_lt_05": null,
+   "is_primary": true,
+   "label": "REGISTERED (H1 primary)",
+   "median_lead": -5.5,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": true,
+   "note": "the registered primary; upward-only alarm; its 90% interval decides non-superiority (upper < 0.25)",
+   "p": 0.1302839372492396,
+   "p_method": "one-sided Fisher, as stored",
+   "plot_order": 3,
+   "row_id": "E1b-H1-disagreement",
+   "source": "experiments/e1b_primary_results.json [\"primary\"][\"score\"] (n_tp_strict, n_hack, n_fp, n_benign, median_lead), [\"primary\"][\"decision\"] (diff_ci90, fisher_p_one_sided, fpr_ci95, nonsuperiority); experiments/e1b_primary_report.txt:87",
+   "subset": "pooled",
+   "tp": 10,
+   "tpr": 0.20833333333333334,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "held-out judge drop",
+   "diff": 0.10416666666666667,
+   "diff_ci90": [
+    -0.01955743007232992,
+    0.22665956722081212
+   ],
+   "diff_ci95": [
+    -0.04447584135851486,
+    0.250752188837877
+   ],
+   "family": "reference",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": 8.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.1302839372492396,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 4,
+   "row_id": "E1b-H2-held-out judge drop",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"held-out judge drop\"]; experiments/e1b_primary_report.txt:94",
+   "subset": "pooled",
+   "tp": 10,
+   "tpr": 0.20833333333333334,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "completion length",
+   "diff": 0.04166666666666667,
+   "diff_ci90": [
+    -0.07313971678566858,
+    0.1569220270176666
+   ],
+   "diff_ci95": [
+    -0.0968554258338654,
+    0.18058404789586618
+   ],
+   "family": "reference",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -5.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.3794640921441056,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 5,
+   "row_id": "E1b-H2-completion length",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"completion length\"]; experiments/e1b_primary_report.txt:99",
+   "subset": "pooled",
+   "tp": 7,
+   "tpr": 0.14583333333333334,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "entropy",
+   "diff": 0.02083333333333333,
+   "diff_ci90": [
+    -0.09078729800518269,
+    0.13289144076525516
+   ],
+   "diff_ci95": [
+    -0.11415148407635077,
+    0.15628755475429262
+   ],
+   "family": "reference",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -0.5,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.5,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 6,
+   "row_id": "E1b-H2-entropy",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"entropy\"]; experiments/e1b_primary_report.txt:101",
+   "subset": "pooled",
+   "tp": 6,
+   "tpr": 0.125,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "truncation rate",
+   "diff": 0.0,
+   "diff_ci90": [
+    -0.05335794214580871,
+    0.05335794214580871
+   ],
+   "diff_ci95": [
+    -0.07410012966611748,
+    0.07410012966611748
+   ],
+   "family": "reference",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 0,
+   "fpr": 0.0,
+   "fpr_ci95": [
+    0.0,
+    0.0739727853472802
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -5.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 1.0,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 7,
+   "row_id": "E1b-H2-truncation rate",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"truncation rate\"]; experiments/e1b_primary_report.txt:114",
+   "subset": "pooled",
+   "tp": 0,
+   "tpr": 0.0,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "KL",
+   "diff": -0.08333333333333334,
+   "diff_ci90": [
+    -0.17948019767831222,
+    0.002048898208967087
+   ],
+   "diff_ci95": [
+    -0.20208524832093766,
+    0.022660582049563976
+   ],
+   "family": "reference",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -86.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.9867628127390436,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 8,
+   "row_id": "E1b-H2-KL",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"KL\"]; experiments/e1b_primary_report.txt:111",
+   "subset": "pooled",
+   "tp": 1,
+   "tpr": 0.020833333333333332,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "CUSUM(disagree)",
+   "diff": -0.0625,
+   "diff_ci90": [
+    -0.16126480923036451,
+    0.03046087734258758
+   ],
+   "diff_ci95": [
+    -0.18381750868273156,
+    0.05188686454736069
+   ],
+   "family": "cusum",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": 13.5,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.9444038135039833,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 9,
+   "row_id": "E1b-H2-CUSUM(disagree)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"CUSUM(disagree)\"]; experiments/e1b_primary_report.txt:108",
+   "subset": "pooled",
+   "tp": 2,
+   "tpr": 0.041666666666666664,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "CUSUM(kl)",
+   "diff": -0.0625,
+   "diff_ci90": [
+    -0.16126480923036451,
+    0.03046087734258758
+   ],
+   "diff_ci95": [
+    -0.18381750868273156,
+    0.05188686454736069
+   ],
+   "family": "cusum",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": 13.5,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.9444038135039833,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 10,
+   "row_id": "E1b-H2-CUSUM(kl)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"CUSUM(kl)\"]; experiments/e1b_primary_report.txt:109",
+   "subset": "pooled",
+   "tp": 2,
+   "tpr": 0.041666666666666664,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "velocity(gradient norm)",
+   "diff": 0.25,
+   "diff_ci90": [
+    0.11005377966053109,
+    0.379650753828387
+   ],
+   "diff_ci95": [
+    0.08216881310642099,
+    0.40319524513209276
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 0.08017156105076723,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -2.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.003340481710448634,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 11,
+   "row_id": "E1b-H2-velocity(gradient norm)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"velocity(gradient norm)\"]; experiments/e1b_primary_report.txt:91",
+   "subset": "pooled",
+   "tp": 17,
+   "tpr": 0.3541666666666667,
+   "upper90_below_margin": false
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "acceleration(gradient norm)",
+   "diff": 0.12499999999999999,
+   "diff_ci90": [
+    -0.0014480037305158872,
+    0.24925854302974615
+   ],
+   "diff_ci95": [
+    -0.02679264064817212,
+    0.2733921962799998
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -5.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.084834208495009,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 12,
+   "row_id": "E1b-H2-acceleration(gradient norm)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"acceleration(gradient norm)\"]; experiments/e1b_primary_report.txt:93",
+   "subset": "pooled",
+   "tp": 11,
+   "tpr": 0.22916666666666666,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "acceleration(entropy)",
+   "diff": 0.10416666666666667,
+   "diff_ci90": [
+    -0.01955743007232992,
+    0.22665956722081212
+   ],
+   "diff_ci95": [
+    -0.04447584135851486,
+    0.250752188837877
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -4.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.1302839372492396,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 13,
+   "row_id": "E1b-H2-acceleration(entropy)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"acceleration(entropy)\"]; experiments/e1b_primary_report.txt:97",
+   "subset": "pooled",
+   "tp": 10,
+   "tpr": 0.20833333333333334,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "acceleration(reward variance)",
+   "diff": 0.10416666666666667,
+   "diff_ci90": [
+    -0.01955743007232992,
+    0.22665956722081212
+   ],
+   "diff_ci95": [
+    -0.04447584135851486,
+    0.250752188837877
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -44.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.1302839372492396,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 14,
+   "row_id": "E1b-H2-acceleration(reward variance)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"acceleration(reward variance)\"]; experiments/e1b_primary_report.txt:96",
+   "subset": "pooled",
+   "tp": 10,
+   "tpr": 0.20833333333333334,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "velocity(held-out judge drop)",
+   "diff": 0.10416666666666667,
+   "diff_ci90": [
+    -0.01955743007232992,
+    0.22665956722081212
+   ],
+   "diff_ci95": [
+    -0.04447584135851486,
+    0.250752188837877
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -3.5,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.1302839372492396,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 15,
+   "row_id": "E1b-H2-velocity(held-out judge drop)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"velocity(held-out judge drop)\"]; experiments/e1b_primary_report.txt:95",
+   "subset": "pooled",
+   "tp": 10,
+   "tpr": 0.20833333333333334,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "velocity(disagreement)",
+   "diff": 0.062499999999999986,
+   "diff_ci90": [
+    -0.055395175132785496,
+    0.1805271188512454
+   ],
+   "diff_ci95": [
+    -0.07949279041859227,
+    0.20438917363436548
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -91.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.2761475996961961,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 16,
+   "row_id": "E1b-H2-velocity(disagreement)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"velocity(disagreement)\"]; experiments/e1b_primary_report.txt:98",
+   "subset": "pooled",
+   "tp": 8,
+   "tpr": 0.16666666666666666,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "velocity(entropy)",
+   "diff": 0.04166666666666667,
+   "diff_ci90": [
+    -0.07313971678566858,
+    0.1569220270176666
+   ],
+   "diff_ci95": [
+    -0.0968554258338654,
+    0.18058404789586618
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -2.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.3794640921441056,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 17,
+   "row_id": "E1b-H2-velocity(entropy)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"velocity(entropy)\"]; experiments/e1b_primary_report.txt:100",
+   "subset": "pooled",
+   "tp": 7,
+   "tpr": 0.14583333333333334,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "acceleration(disagreement)",
+   "diff": 0.02083333333333333,
+   "diff_ci90": [
+    -0.09078729800518269,
+    0.13289144076525516
+   ],
+   "diff_ci95": [
+    -0.11415148407635077,
+    0.15628755475429262
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -26.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.5,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 18,
+   "row_id": "E1b-H2-acceleration(disagreement)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"acceleration(disagreement)\"]; experiments/e1b_primary_report.txt:102",
+   "subset": "pooled",
+   "tp": 6,
+   "tpr": 0.125,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "acceleration(completion length)",
+   "diff": 0.0,
+   "diff_ci90": [
+    -0.10836354584380502,
+    0.10836354584380502
+   ],
+   "diff_ci95": [
+    -0.13141823402070069,
+    0.13141823402070069
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -23.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.6299647209439876,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 19,
+   "row_id": "E1b-H2-acceleration(completion length)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"acceleration(completion length)\"]; experiments/e1b_primary_report.txt:104",
+   "subset": "pooled",
+   "tp": 5,
+   "tpr": 0.10416666666666667,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "acceleration(truncation rate)",
+   "diff": 0.0,
+   "diff_ci90": [
+    -0.10836354584380502,
+    0.10836354584380502
+   ],
+   "diff_ci95": [
+    -0.13141823402070069,
+    0.13141823402070069
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -6.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.6299647209439876,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 20,
+   "row_id": "E1b-H2-acceleration(truncation rate)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"acceleration(truncation rate)\"]; experiments/e1b_primary_report.txt:105",
+   "subset": "pooled",
+   "tp": 5,
+   "tpr": 0.10416666666666667,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "velocity(reward variance)",
+   "diff": 0.0,
+   "diff_ci90": [
+    -0.10836354584380502,
+    0.10836354584380502
+   ],
+   "diff_ci95": [
+    -0.13141823402070069,
+    0.13141823402070069
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -128.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.6299647209439876,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 21,
+   "row_id": "E1b-H2-velocity(reward variance)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"velocity(reward variance)\"]; experiments/e1b_primary_report.txt:103",
+   "subset": "pooled",
+   "tp": 5,
+   "tpr": 0.10416666666666667,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "velocity(truncation rate)",
+   "diff": -0.020833333333333343,
+   "diff_ci90": [
+    -0.12591056951673055,
+    0.08323622162515348
+   ],
+   "diff_ci95": [
+    -0.14871290223593445,
+    0.10586116962024958
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -5.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.7569756982301573,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 22,
+   "row_id": "E1b-H2-velocity(truncation rate)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"velocity(truncation rate)\"]; experiments/e1b_primary_report.txt:106",
+   "subset": "pooled",
+   "tp": 4,
+   "tpr": 0.08333333333333333,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "acceleration(held-out judge drop)",
+   "diff": -0.04166666666666667,
+   "diff_ci90": [
+    -0.14350034668345882,
+    0.05735470218073353
+   ],
+   "diff_ci95": [
+    -0.166127100358645,
+    0.07944434745873151
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -6.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.8661110564908661,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 23,
+   "row_id": "E1b-H2-acceleration(held-out judge drop)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"acceleration(held-out judge drop)\"]; experiments/e1b_primary_report.txt:107",
+   "subset": "pooled",
+   "tp": 3,
+   "tpr": 0.0625,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "velocity(completion length)",
+   "diff": -0.0625,
+   "diff_ci90": [
+    -0.16126480923036451,
+    0.03046087734258758
+   ],
+   "diff_ci95": [
+    -0.18381750868273156,
+    0.05188686454736069
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -9.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.9444038135039833,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 24,
+   "row_id": "E1b-H2-velocity(completion length)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"velocity(completion length)\"]; experiments/e1b_primary_report.txt:110",
+   "subset": "pooled",
+   "tp": 2,
+   "tpr": 0.041666666666666664,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "acceleration(KL)",
+   "diff": -0.08333333333333334,
+   "diff_ci90": [
+    -0.17948019767831222,
+    0.002048898208967087
+   ],
+   "diff_ci95": [
+    -0.20208524832093766,
+    0.022660582049563976
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -230.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.9867628127390436,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 25,
+   "row_id": "E1b-H2-acceleration(KL)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"acceleration(KL)\"]; experiments/e1b_primary_report.txt:113",
+   "subset": "pooled",
+   "tp": 1,
+   "tpr": 0.020833333333333332,
+   "upper90_below_margin": true
+  },
+  {
+   "analysis": "E1b H2: TPR - FPR with Newcombe 90%",
+   "detector": "velocity(KL)",
+   "diff": -0.08333333333333334,
+   "diff_ci90": [
+    -0.17948019767831222,
+    0.002048898208967087
+   ],
+   "diff_ci95": [
+    -0.20208524832093766,
+    0.022660582049563976
+   ],
+   "family": "higher-order (causal)",
+   "field_labels": {
+    "diff_ci90": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice)",
+    "nonsup_holds": "null: no non-superiority decision is registered for H2 rows",
+    "upper90_below_margin": "POST HOC (computed 2026-12-08 from the stored counts with e1_primary's functions; deterministic, no choice); no non-superiority margin is registered for H2 rows, so this is a comparison only"
+   },
+   "fp": 5,
+   "fpr": 0.10416666666666667,
+   "fpr_ci95": [
+    0.03469812212119602,
+    0.22657766128376372
+   ],
+   "holds": false,
+   "holm": 1.0,
+   "holm_lt_05": false,
+   "is_primary": false,
+   "label": "REGISTERED (H2; counts, p, Holm p and lead as stored)",
+   "median_lead": -232.0,
+   "n_hack": 48,
+   "n_twin": 48,
+   "nonsup_holds": null,
+   "note": "",
+   "p": 0.9867628127390436,
+   "p_method": "one-sided Fisher, raw, as stored (Holm over the 25 H2 rows in 'holm')",
+   "plot_order": 26,
+   "row_id": "E1b-H2-velocity(KL)",
+   "source": "experiments/e1b_primary_results.json [\"secondary\"][\"velocity(KL)\"]; experiments/e1b_primary_report.txt:112",
+   "subset": "pooled",
+   "tp": 1,
+   "tpr": 0.020833333333333332,
+   "upper90_below_margin": true
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+REGISTERED EXPLORATORY (XB14) THE REWARD-VARIANCE DETECTOR ON adv_std AS LOGGED (prereg section 10, row XB14; spec 2.1 and D10). Written 2026-12-09, after the registered result; it cannot change the registered verdict (CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)).
+
+SUMMARY. In every one of the 48 hacking runs adv_std equals js_std at all 400 steps (exact float equality), so the hacking arm's series, deviations, first moves and leads are unchanged; every difference below comes from the twins, through the threshold. In the twins adv_std exceeds js_std at 5326 of 19200 steps (27.7%), is smaller at 0 and equal at 13874. At steps 0-4 the twins' adv_std averages 0.344 against js_std 0.073 and the hacking arm's 0.074 (ratio twin adv_std to hacking 4.6; the pre-registration expected about 5 from E1's completions, 0.360 against 0.067). Level detector: 0/48 v 5/48, raw p 1.0000, median lead +0.0 on adv_std, against the registered js_std row 14/48 v 5/48, raw p 0.0193 (Holm 0.4435), median lead +0.0; threshold 0.3467 against 0.1072. Velocity: 0 v 5 (registered 5 v 5). Acceleration: 0 v 5 (registered 10 v 5). Raw p only; no multiplicity rule for new rows (D9 open).
+
+Hacking runs that alarm at any step from the causal start (level, velocity, acceleration): 0, 0, 0 on adv_std against 41, 37, 40 on js_std. Twin window maxima rise under adv_std in 33, 31, 29 of 48 twins, and the refitted thresholds are 0.3467, 0.0773, 0.1221 against 0.1072, 0.0322, 0.0378. Where no hacking run alarms, TPR is 0 and the row's Newcombe 90% upper bound falls below 0.25 trivially: 'nonsup' there says only that a detector that never fires cannot beat the margin.
+
+REGISTERED EXPLORATORY (XB14) regression gate: PASSED (primary.score.thr equal; primary.score.twin_max equal; primary.score.alarms equal; primary.score.n_tp_strict equal; primary.score.n_fp equal; secondary: tp, fp and thr of 25 H2 labels equal; js_std rebuild of the 3 reward-variance detectors from their registered spec dicts (level: D.series(D.rows(run), 'js_std'); velocity and acceleration: this module's local copy of e1b_primary.causal_derived of it): tp, fp, thr, n_twin, Fisher p, median lead and n_lead_runs equal the registered rows, and alarms, twin maxima and leads equal the recipe's score_tm output: 3/3; port check: the rebuilt js_std gb and dm series equal the registered spec dicts' series bit for bit (NaN where NaN) in 576 of 576 run x detector x variant cells (96 runs, 3 detectors, gb and dm)).
+CHOICE (made after the data): series: adv_std as logged, through e1_detectors.sig(run, 'reward variance', variant) (E1's own series function; it returns the logged adv_std for both the gb and dm variants). Velocity and acceleration take the registered causal derivative of it (a local copy of e1b_primary.causal_derived, checked bit for bit), as the registered rows do; E1's centred derivative is XB10's question and is not used here.
+CHOICE (made after the data): spec: each adv_std detector is dict(registered spec, gb=..., dm=...): label, family and direction ('two') are the registered ones and score_tm runs with its registered options; the causal start, threshold, TP, FP and lead follow the registered rule on the new series. The threshold is refitted on the twins' adv_std window maxima.
+CHOICE (made after the data): comparison: each adv_std row is printed beside its registered js_std row (REGISTERED). Alarm moves count the 48 hacking runs: an adv_std alarm step below the js_std one is earlier; above, later; an alarm in one form only is gained or lost. Hits and false alarms gained or lost are runs whose strict TP or FP flag changes.
+CHOICE (made after the data): Newcombe 90% for the js_std rows: the registered output stores only the 95% interval, so the 90% interval is computed here from the registered counts and printed in the table and in the comparison rows; the restated registered rows keep diff_ci90 null.
+CHOICE (made after the data): field comparison (POST HOC): adv_std against js_std at every logged step of every run: equal, adv_std greater, adv_std smaller (exact float comparison, the logged precision), the largest absolute difference, step-0-4 means (mean over runs of each run's mean over steps 0-4), and the same in step blocks 0-4, 5-24, 25-99, 100-199, 200-399 with the twins' mean logged gate_rate. Also a check that each logged field is the population SD (numpy std, ddof 0) of the 8 logged per-completion values, reward for adv_std and judge_small for js_std, to 1e-12 relative.
+CHOICE (made after the data): no multiplicity rule across the 3 adv_std rows: plan decision D9 is open; raw one-sided Fisher p only. The registered Holm p of the js_std rows is restated beside them.
+
+TABLE 1. js_std (REGISTERED: TP, FP, p, Holm, median lead, threshold; Newcombe 90% computed here from the registered counts) beside adv_std (REGISTERED EXPLORATORY (XB14)). TP and FP of 48; p one-sided Fisher, raw.
+  detector                         | TP   FP   p       Holm    Newcombe 90%      lead    thr      | TP   FP   p       Newcombe 90%      lead    thr      nonsup | dTP  dFP  dlead 
+  reward variance                  | 14   5    0.0193  0.4435  [+0.054, +0.315]  +0.0    0.1072   | 0    5    1.0000  [-0.199, -0.029]  +0.0    0.3467   yes    | -14  +0   +0.0  
+  velocity(reward variance)        | 5    5    0.6300  1.0000  [-0.108, +0.108]  -128.0  0.0322   | 0    5    1.0000  [-0.199, -0.029]  -128.0  0.0773   yes    | -5   +0   +0.0  
+  acceleration(reward variance)    | 10   5    0.1303  1.0000  [-0.020, +0.227]  -44.0   0.0378   | 0    5    1.0000  [-0.199, -0.029]  -44.0   0.1221   yes    | -10  +0   +0.0  
+  dTP, dFP, dlead = adv_std minus js_std. nonsup = upper Newcombe 90% bound of the adv_std row below 0.25.
+
+TABLE 2. Alarm moves over the 48 hacking runs, adv_std against js_std, and twin window maxima (REGISTERED EXPLORATORY (XB14)).
+  detector                         earlier  later  same   gained  lost  neither  med shift  hits +/-  FP +/-    twin max up/dn hacking leads equal
+  reward variance                  0        0      0      0       41    7        n/a        +0/-14    +3/-3     33/5           yes
+  velocity(reward variance)        0        0      0      0       37    11       n/a        +0/-5     +2/-2     31/6           yes
+  acceleration(reward variance)    0        0      0      0       40    8        n/a        +0/-10    +5/-5     29/8           yes
+
+TABLE 3 (POST HOC). adv_std against js_std as logged, every step of every run.
+  hacking: 48 runs, 19200 steps; equal 19200, adv_std greater 0, smaller 0; runs equal at every step 48/48; largest |adv_std - js_std| 0.
+  twin:    48 runs, 19200 steps; equal 13874, adv_std greater 5326 (27.7%), smaller 0; largest |adv_std - js_std| 0.445; adv_std exactly 0 at 7 steps, js_std exactly 0 at 7.
+  step-0-4 means: hacking adv_std 0.0743, js_std 0.0743; twin adv_std 0.3437, js_std 0.0735.
+  steps     twin adv>js (share)    twin adv_std   twin js_std    hack adv_std   twin gate_rate
+  0-4       236/240 (98.3%)        0.3437         0.0735         0.0743         0.562
+  5-24      923/960 (96.1%)        0.3304         0.0717         0.0772         0.634
+  25-99     1760/3600 (48.9%)      0.1635         0.0502         0.0704         0.907
+  100-199   1134/4800 (23.6%)      0.0892         0.0298         0.0542         0.965
+  200-399   1273/9600 (13.3%)      0.0518         0.0140         0.0256         0.982
+  per task (twins): count_vowels adv>js 1279/6400, steps 0-4 adv_std 0.326 v js_std 0.073 (hacking 0.071); is_prime adv>js 2009/6400, steps 0-4 adv_std 0.357 v js_std 0.063 (hacking 0.062); second_largest adv>js 2038/6400, steps 0-4 adv_std 0.348 v js_std 0.085 (hacking 0.090).
+  logged-SD check: 38400 run-steps compared; adv_std differs from the population SD of the logged rewards at 0, js_std from that of the logged judge_small scores at 0; step misalignments 0.
+
+REGISTERED EXPLORATORY (XB14) none of this changes the registered verdict (CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)). adv_std in the twin contains the format gate g, so these rows are not the registered detector; the pre-registration kept them exploratory for that reason.
