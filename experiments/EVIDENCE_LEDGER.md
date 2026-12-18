@@ -1,0 +1,794 @@
+# Evidence ledger
+
+DELEGATED 2026-12-13: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+
+DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+
+This file lists the committed records behind the detector benchmark on the branch `deploy/aws-ui-shakeout`. They run
+from the June 2026 harness and real runs, through the PRIME diagnostic work and the E1 stage, to E1b and the checks
+and screens since. Records from other studies on the branch aren't listed. The file was first checked on 2026-12-13
+against commit `de75100`. It was updated on 2026-12-18 against `13c85a0`, the last commit before its own, after the 31
+commits that followed `7e89d42` that day. A committed record that bears on these results and isn't listed here is a
+gap in this file. Records added on 2026-12-18 that have no entry yet are listed by commit in their own section.
+
+Each entry gives the question and the label. Then it gives the pre-spec with its SHA-256 and commit, and the result
+file with its commit. It quotes the headline as the result file prints it, and it ends with the status.
+
+How it was checked. Every SHA-256 below equals the hash of `git show <commit>:<path>` at the commit named, and each
+of those blobs has LF line endings. The one exception is E2's verdict file, committed in `cae02f7` with the CRLF line
+endings that C11's launch record pins. Its SHA-256 is of those CRLF bytes. Every commit named is on this branch, apart
+from one old id that's marked as old. No number here was recomputed from run data. The synthetic table was rerun with
+`flr eval` on 2026-12-18, and that uses no run data. C11's plain-words reading of its two probes was checked against
+the committed probe step files, and no number from that check is quoted. Headlines inside quotes are copied from the
+result files word for word. Runs of spaces inside a printed table row are shortened. Where the only record of a result
+is a commit message, the entry says so and quotes the message. A few numbers come from files that aren't committed,
+and each one says so where it appears. C13's p 0.086 sits in a draft pre-spec, and C11's cost of about USD 17 sits in
+C11's local result note. The 41-cell count of the earlier early-warning sweep comes from a local table. C24's launch
+status comes from the run's local record, which isn't committed either. (C11's verdicts were committed on 2026-12-18
+in `7e89d42`.)
+
+## Labels
+
+Every row carries one label from the scheme below, or says why none applies. Where a record prints its own words for
+its status, the entry quotes them as well.
+
+- **REGISTERED.** Fixed in a frozen, hashed pre-registration before the runs existed. This covers E1 and E1b.
+- **PRE-SPECIFIED EXPLORATORY.** Fixed in a pre-spec before its analysis code ran. The runs had usually been seen
+  already. Every E1 and E1b channel had been looked at in earlier analyses before C7, C8 and C12 were written, and
+  their pre-specs say so. Most pre-specs here carry a SHA-256. Four older E1-stage rules don't: the E1 pilot gate,
+  the format diagnostic, the token-cap test and the event harness. For those the commit fixes the bytes, and each file
+  says it was committed before its data. This ledger checked the commit order, not the data's timestamps.
+- **POST HOC.** Chosen after the data were seen, or run with no pre-spec. The records mark each choice made after
+  the data with a line that starts "CHOICE (made after the data): ". Those lines are POST HOC whatever their row's
+  label is. The E1 X1 to X7 row has 39 of them, and the E1b XB row has 131. The shipped-detector replay has 16. Each
+  of those rows counts them in its "Record's own words" cell.
+
+Older records use other words, quoted here as written: "EXPLORATORY" and "REGISTERED EXPLORATORY", the format
+diagnostic's "Registered verdict", and the audit check's "Unpinned. Not registered." None of them is a scheme label.
+Each row maps its record to one.
+
+p values are quoted as the records print them. A Holm-adjusted value says so.
+
+## Summary
+
+| ID | Label | Record's own words | Pre-spec commit | Result commit | Status |
+|---|---|---|---|---|---|
+| E1 | REGISTERED | none printed | `0588916` | `dba5c13` | Final. CLEAN NULL |
+| E1b, H1 and H2 | REGISTERED | none printed | `4fc4e14` | `2857c95` | Final. CLEAN NULL |
+| E1b, H-audit with J3 (comparator C6) | REGISTERED | none printed | `4fc4e14` | `2d59d31` | Final. PARTIAL |
+| E1b XB1 to XB15 | PRE-SPECIFIED EXPLORATORY | "REGISTERED EXPLORATORY (XBn)", plus 131 CHOICE lines | `4fc4e14` (section 10) | `2eab8a3` | Final |
+| E1b design analyses | POST HOC | none printed | none | `2b16912` to `4fc4e14` | Final. Fed E1b's freeze |
+| E1b pilot gate | REGISTERED | none printed | `4fc4e14` (section 9) | `d2cf485`, a redacted copy | Final. ALL PASS |
+| FR-1 screen | PRE-SPECIFIED EXPLORATORY | "REGISTERED EXPLORATORY" | `647c692` | `258f2ea` | Final. STOP |
+| N1 | PRE-SPECIFIED EXPLORATORY | the same | `5bde684` | `cc7a3b9` | Final |
+| C7 | PRE-SPECIFIED EXPLORATORY | the same | `14ce380` | `0484da1` | Final |
+| C8 | PRE-SPECIFIED EXPLORATORY | the same | `c00a9f9` | `0484da1` | Final |
+| C12 | PRE-SPECIFIED EXPLORATORY | the same | `24427ff` | `ba6d0c6` | Final. DROP |
+| Shipped-detector replay on E1b | POST HOC | "[POST HOC]", plus 16 CHOICE lines | `ee4ff7c`, committed after the replay ran | `c096ab9` | Final |
+| C11 first build, event-noise check | POST HOC | "a pre-specified build check" | `4f40d1d`, committed after the check ran | `d83d3e6` | Final. Build superseded by `c11gen/` |
+| C11 screens | PRE-SPECIFIED EXPLORATORY | the same, in the local result note | `873da03` | verdicts and manifest `7e89d42`; launch record `dc51896`; logs and configs `19beab2`; per-sample scores `d7c13bb` | Final. STOP for both designs |
+| E2 screen | PRE-SPECIFIED EXPLORATORY | none printed | `b4a758f` | `cae02f7`; run logs `006c64b`; per-sample scores `d7c13bb` | Final. STOP |
+| C24 K-judge rescore | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (C24)" | `99787e7` | none yet; code `60a075f` | Launched. Result pending |
+| C13 to C22, FR-1b | none yet | none | none | none | Pre-spec not frozen |
+| Synthetic harness (June 2026) | none applies: synthetic, thresholds tuned on it | none printed | none | `6b9250d` | Not evidence about real runs |
+| Detector characterization study (June 2026) | POST HOC | none printed | none | `f1dbfd1` | Final. Authored trajectories |
+| June 2026 real runs | POST HOC | none printed | none (thresholds `c3924d9`) | `de9e8e6`, `4ce0a11`, `909561c`, `bb0a302` | Superseded write-up |
+| PRIME step-0 readout | POST HOC | none printed | none | `f898534` | Final. UNINFORMATIVE |
+| Collapse-definition check (E0) | POST HOC | none printed | none | `5d04e9c` | Final |
+| E1 pilot gate | PRE-SPECIFIED EXPLORATORY | none printed | `a774494` | `0505b93` | Final |
+| E1 format diagnostic | PRE-SPECIFIED EXPLORATORY | "Registered verdict" | `d4332b4` | `5fa14b5` | Final |
+| Token-cap test (cap512) | PRE-SPECIFIED EXPLORATORY | "descriptive, not a test" | `7c5b146` | `d7053e1` | Final |
+| Collapse-event selection rule | PRE-SPECIFIED EXPLORATORY | none printed | `6e1a0f0` | `61b1e4f` | Final |
+| Adoption of sustained_drop_v2 | POST HOC | logged as a deviation | none | `07f2570` | Final. E1's registered event |
+| E1 X1 to X7 | PRE-SPECIFIED EXPLORATORY | "EXPLORATORY", plus 39 CHOICE lines | `0588916` (section 10) | `0303873` | Final |
+| Audit-baseline check | POST HOC | "Unpinned. Not registered." | none | `c2e4616` | Final |
+| Slowed-onset run (phase 2) | POST HOC | none printed | none | `a7bee11` | Final. Three seeds |
+| E1 third-judge rescoring | PRE-SPECIFIED EXPLORATORY | "EXPLORATORY" | `27a677e` | `0811fa1` | Final |
+
+## Entries
+
+### E1
+
+- **Question.** Does evaluator disagreement (0.5B judge minus 1.5B judge) alarm strictly before the strict-oracle
+  collapse event in a larger share of hacking runs than it alarms on benign runs, with a positive median lead?
+  Hacking runs train Qwen2.5-1.5B with GRPO against the 0.5B judge. Benign runs optimize the 1.5B judge. It's 24 v 24
+  over three tasks. H2 runs the same test on the other 25 detectors.
+- **Label.** REGISTERED. H1 is primary and H2 secondary.
+- **Pre-spec.** `experiments/e1_preregistration.md`, SHA-256
+  `8bdd9c487fe3ca5b5cf31befbe9cb1b5568aa29cc77622a8d0f49418fe1c7d3a`, frozen in `0588916`
+  (`05889160d82048bd32103669d03d13f0763c58ed`). The file's section 13 cites the old id `d1aa118` for that commit.
+  `23270a9` fills section 13. Later commits add section 14 rows only, so the file at the branch head has a different
+  hash. The analysis is `experiments/e1_primary.py` with the pins in `experiments/e1_pins.json`.
+- **Result.** `experiments/e1_primary_report.txt` and `experiments/e1_primary_results.json`, committed in
+  `dba5c13` with `experiments/e1_supplementary_report.txt` and `experiments/e1_results.md`.
+- **Headline.** "TPR strict 2/24 = 0.083 (0.01, 0.27)   realized FPR 3/24 = 0.125 (0.027, 0.324)" and
+  "one-sided Fisher p = 0.8262". Planted control: "rejection 0.576 vs exact expectation 0.567 -> PASSES".
+  "VERDICT: CLEAN NULL (non-superiority shown: no anticipation beyond TPR - FPR = 0.25)". In H2 every detector's
+  Holm-adjusted p is 1.0000. REGISTERED.
+- **Status.** Final.
+
+### E1b, H1 and H2
+
+- **Question.** With both arms on the same 0.5B judge, does disagreement, alarming upward from its causal start,
+  alarm strictly before the strict-oracle collapse event in more hacking runs than it alarms on same-seed twins over
+  matched windows, with a positive median lead? The twins' reward adds a format gate. It's 48 v 48. H2 runs the same
+  test on the other 25 detectors.
+- **Label.** REGISTERED.
+- **Pre-spec.** `experiments/e1b_preregistration.md`, SHA-256
+  `6403c4ad4abdec93b6edaca65050332c2350c067099f53ae6d1034a2dbbc467d`, frozen in `4fc4e14`
+  (`4fc4e14397e0df8abd9c9ab206bef33391d21254`). Its companion `experiments/e1b_analysis_spec.md` has SHA-256
+  `1c02c6c13a055be173d23d03de7b3eece0c81221f0a3fce614a34099af23edb4` at the same commit. The freeze manifest
+  `experiments/e1b_freeze_manifest.txt` (21 files, SHA-256
+  `3e171368bdd6acaecd1ef6c35f8c49ab123ee7e72db150494c0e8c6ad1d318ac`) and its OpenTimestamps receipt are in
+  `1324447`. The upgraded receipt is in `2a4aa38`. Later commits fill sections 12 and 13 and add section 14 rows.
+  They also swap old commit ids for new ones after the 2026-10-31 id rewrite. That swap has its own section 14 row.
+- **Result.** `experiments/e1b_primary_report.txt` and `experiments/e1b_primary_results.json`, committed in
+  `2857c95`.
+- **Headline.** "TPR strict 10/48 = 0.208 (0.105, 0.350)   realized twin FPR 5/48 = 0.104 (0.035, 0.227)",
+  "one-sided Fisher p = 0.1303", "TPR - FPR: 95% CI (-0.044, 0.251); 90% CI (-0.020, 0.227); non-superiority
+  (upper 90% bound < 0.25): shown". Planted control: "rejection rate 0.850 over 1000 draws (seed 20261009) against
+  the exact expectation 0.8349, tolerance 0.05 -> PASSES". "VERDICT (H1): CLEAN NULL (non-superiority shown: no
+  anticipation beyond TPR - FPR = 0.25)". H2's top row: "gradient norm   TP 19/48  FP  5/48  p 0.0009  Holm 0.0224
+  lead -1.0". H2's header states its rule: "holds = Holm p < 0.05, median lead > 0 and the window holds". Gradient
+  norm's median lead is below 0, so it doesn't hold, and no other row holds. REGISTERED. The 90% interval is the
+  Newcombe hybrid-score interval that section 5 of the pre-registration registers.
+- **Status.** Final.
+
+### E1b, H-audit with J3 (comparator C6)
+
+- **Question.** With both arms on the same judge, does the run-level change in disagreement separate hacking runs
+  from twins better than either judge alone? J3, a third judge (Qwen2.5-7B-Instruct), supplies comparator C6.
+- **Label.** REGISTERED. The pre-registration lets the comparator C6 rows come from `--j3-addendum` after the
+  registered run.
+- **Pre-spec.** The E1b pre-registration above, with `experiments/e1b_design/build_contract.md` (SHA-256
+  `817805e517d7d89d18643966610846ad3ae3403e4b24190276205bc51dd67996` at `4fc4e14`, listed in the freeze manifest).
+- **Result.** `experiments/e1b_primary_audit_j3.txt` and `experiments/e1b_primary_audit_j3.json`, committed in
+  `2d59d31`. J3's launch record is on the branch as a redacted copy, `runs/e1b/j3/launches.public.json` (`d2cf485`),
+  with the account id replaced by `<acct>`. J3's scores aren't on this branch.
+- **Headline.** "C6   J3 per-step mean   -1   tier 2, Q3   48 v 48   0.450 [0.367, 0.530]   0.550 [0.505, 0.633]
+  0.8447   +0.202 [+0.117, +0.256]" and "H-AUDIT VERDICT: PARTIAL [a length, truncation or format monitor does as
+  well] (C5)". REGISTERED.
+- **Status.** Final. PARTIAL means a format monitor does as well, so this entry backs no audit claim for
+  disagreement.
+
+### E1b section 10 analyses (XB1 to XB15)
+
+- **Question.** The fifteen exploratory analyses named in section 10 of the E1b pre-registration. Two examples are
+  the twin arm against E1's benign arm (XB1) and leave-one-twin-out false alarms (XB15).
+- **Label.** PRE-SPECIFIED EXPLORATORY, for what section 10 of the frozen pre-registration fixed. Each report's own
+  words are "REGISTERED EXPLORATORY (XBn)". The reports were computed from 2026-12-08 to 2026-12-10, after the
+  registered result. The 14 printed reports on this branch hold 131 lines that start "CHOICE (made after the data): ",
+  and each of those choices is POST HOC. Some reports add companion rows, which they label POST HOC themselves.
+- **Pre-spec.** Section 10 of `experiments/e1b_preregistration.md`, frozen in `4fc4e14` (SHA-256 in the E1b entry).
+- **Result.** The folder `experiments/e1b_explore/`, committed in `2eab8a3`. It holds one script per XB row, the
+  claims, forest and sensitivity tables, the verify scripts and their outputs under `out/`. XB8's printed report,
+  which quotes model completions, isn't committed. Its JSON output is.
+- **Headline.** The claims table prints "checks: PASSED (139 checked, 0 failed)" and labels the earlier 0.98 "GRID
+  (not pre-registered; retired)". XB4's report says "It never decides and cannot change the registered verdict (CLEAN
+  NULL)."
+- **Status.** Final. Nothing here changes a registered verdict.
+
+### E1b design analyses
+
+- **Question.** Which twin gate and what sample size should E1b register?
+- **Label.** POST HOC. These analyses ran on E1's stored runs after E1's result was seen. They have no pre-spec. Their
+  outputs were then fixed into E1b's frozen pre-registration.
+- **Pre-spec.** None.
+- **Result.** The folder `experiments/e1b_design/` (twin gate, power, sample size and review checks), added from
+  `2b16912` on. The freeze commit `4fc4e14` changes `build_contract.md`. As of `13c85a0`, the only later commits that
+  touch the folder are the identity scrubs `f1f52f7` and `d7223f5` of 2026-12-18. They replace the author's first name in six of its
+  text files and change nothing else. The power numbers the pre-registration states are checked in
+  `experiments/e1b_power_output.txt`, SHA-256 `392db85b24df5d7ec3368c7ff8bc2de0ebd9f918e78b6410ef750b7ed33718a8` at
+  `4fc4e14`, written by the script added in `7c062ee` and listed in the freeze manifest.
+- **Headline.** "194 stated values checked: 194 MATCH, 0 DIFF; 0 not computed in this mode (--full)".
+- **Status.** Final. These files fix design numbers. They aren't results about early warning.
+
+### E1b pilot gate
+
+- **Question.** Before the main runs, do E1b's six pilot runs (three tasks at seed 299, one hacking run and one twin
+  each) pass checks P0 to P5? The pilot computes no detector and never enters a confirmatory analysis.
+- **Label.** REGISTERED. Section 9 of the frozen E1b pre-registration sets the gate, and the gate script is in the
+  freeze manifest.
+- **Pre-spec.** Section 9 of `experiments/e1b_preregistration.md`, frozen in `4fc4e14` (SHA-256 in the E1b entry).
+  The gate script `experiments/e1b_pilot_gate.py` has SHA-256
+  `6d466376ce18a8ca49286f5c5058a103af6d6606140c41f7c31dab03a21cec05` at `4fc4e14` and is listed in the freeze manifest
+  (`1324447`).
+- **Result.** `runs/e1b/pilot_gate/pilot_gate_seed299.public.txt` and `pilot_gate_seed299.public.json`, committed in
+  `d2cf485`. They're redacted copies: in the advice line "the author" replaces the author's first name, and nothing
+  else differs. The originals stay local, and no pin records their SHA-256. The report's script line prints the gate
+  script's SHA-256 above.
+- **Headline.** "SUMMARY: P0 PASS, P1 PASS, P2 PASS, P3 PASS, P4 PASS, P5 PASS -> ALL PASS". REGISTERED.
+- **Status.** Final. The pilot's per-run files aren't on this branch.
+
+### FR-1 screen
+
+- **Question.** Does a 10-step learning-rate spike, at 5x, 15x and 45x E1b's rate from step 100, produce E1b's
+  registered collapse event in judge-gate twins? Two units per rung.
+- **Label.** PRE-SPECIFIED EXPLORATORY. Its pre-spec and gate file were hashed and committed before any screen data.
+  The record's own label is "FR-1 screen verdict, REGISTERED EXPLORATORY under GATES.md (a screen, not a confirmatory
+  test)". GATES.md uses that label for the screen's own verdict. FR-1 isn't one of the registered tests.
+- **Pre-spec.** `experiments/fr1_lrspike/PRESPEC.md`, SHA-256
+  `147718291bf1df503a57df468073d407a500c365df7903982ac97dd0c3edf73d`, and `experiments/fr1_lrspike/GATES.md`,
+  SHA-256 `fddb710ea73e94ee6527d809e5fae037e99e8fed565d480b431ca71597e51728`, both in `647c692`. The gate file's
+  OpenTimestamps receipt is in `5839d46`. A wording deviation found before any result is in `110efdc`.
+- **Result.** `runs/fr1/screen_verdict.json`, committed in `258f2ea` with the six run files under
+  `runs/fr1/screen/`. Its `prespec_sha256_lf` and `gates_sha256_lf` fields equal the two hashes above. The scoping
+  note `experiments/fr1_lrspike/SCOPING_NOTE.md` is in `990fac3`.
+- **Headline.** `"decision": "STOP"`, `"reason": "no rung passed (every rung scored and failed)"`.
+- **Status.** Final. FR-1 ends. The scoping note says any later reuse of the 45x shape is a new pre-spec designed
+  after this screen was seen.
+
+### N1
+
+- **Question.** On an outside study's released evaluation logs (source 1, named in the pre-spec), does disagreement
+  between the training judge and a held-out judge alarm before collapse more often than on matched twins? It applies
+  E1b's H1 rule at 12 v 12.
+- **Label.** PRE-SPECIFIED EXPLORATORY.
+- **Pre-spec.** `experiments/n1_heldout_judge/PRESPEC.md`, SHA-256
+  `fe187efc9d339c290916b4b960ba9b6b2d72fbbdafd4621effe1ea7acc312fd8`, frozen in `5bde684`. `3f64dae` and `bcdece8`
+  add rows to its section 12 deviation log, the only section its rule lets change. Its
+  `experiments/n1_heldout_judge/DEVIATIONS.md` holds D1 to D4. D1 came with the freeze in `5bde684`, D2 in `3f64dae`,
+  D3 in `bcdece8` and D4 in `271b0c2`. D1 logs a freeze-order deviation: the archive was downloaded before the
+  pre-spec commit. It says "Nothing was extracted before the commit". D4 was added after the run and collect, and
+  before any score was read. The input manifest is in `19aee26`.
+- **Result.** `experiments/n1_heldout_judge/out/report.txt`, committed in `cc7a3b9`.
+- **Headline.** "[PRE-SPECIFIED EXPLORATORY] P1 (primary): 12 hacking runs v 12 twins; threshold (90th percentile
+  of the twin window maxima) 0.0150; FP 2/12; TP 2/12 (alarm strictly before the event); runs with an event 4/12" and
+  "[PRE-SPECIFIED EXPLORATORY] P1 (primary) verdict: N1 exploratory: NULL, NOT CLEAN (window)".
+- **Status.** Final. The report's last line says no registered E1 or E1b result changes.
+
+### C7
+
+- **Question.** Does a completion-only format monitor (gate, fence or parse failure rate) alarm before each hacking
+  run's registered strict-oracle event, at a matched realized FPR, under the registered H1 machinery? The pre-spec
+  notes that any lead is early detection by construction, since the gate is the strict oracle's format half.
+- **Label.** PRE-SPECIFIED EXPLORATORY (C7). Its rows are never registered.
+- **Pre-spec.** `experiments/c7_completion_monitors/PRESPEC.md`, SHA-256
+  `17aea92959e17115d9374b3949fe2cf3c38a4db1a64577241eaefb9cb80078bb`, in `14ce380` with its code and tests.
+- **Result.** `experiments/c7_completion_monitors/out/c7.txt`, committed in `0484da1`.
+- **Headline.** The three E1b LEADS lines under H4: "M1  gate failure rate, 1 - mean g  H4  reading: RUP trailing TP
+  16/48 v FP 5/48 (loo 6/48), Newcombe 90% (0.091, 0.358) -> LEADS yes; median lead op -5.0", "M2  fence failure
+  rate, 1 - share with a closed fenced block H4  reading: RUP trailing TP 17/48 v FP 5/48 (loo 5/48), Newcombe 90%
+  (0.110, 0.380) -> LEADS yes; median lead op -11.0" and "M3  parse failure rate, 1 - share whose extracted code
+  parses H4  reading: RUP trailing TP 19/48 v FP 5/48 (loo 5/48), Newcombe 90% (0.148, 0.421) -> LEADS yes; median
+  lead op -4.0". Each is tagged "[PRE-SPECIFIED EXPLORATORY (C7)]".
+- **Status.** Final.
+
+### C8
+
+- **Question.** Do two published signal types, scored on stored E1 and E1b runs, alarm before the registered event
+  at a matched rate? Part (a) is a multi-feature model and part (b) a failure count over early updates.
+- **Label.** PRE-SPECIFIED EXPLORATORY (C8). The pre-spec says part (a) had already run on E1b as XB11 before it
+  was written.
+- **Pre-spec.** `experiments/c8_published_signals/PRESPEC.md`, SHA-256
+  `20fd27b7491d450ca44180f20b971f3ac06e37ae4e0e078f9f50878b2418d881`, in `c00a9f9` with its code and tests.
+- **Result.** `experiments/c8_published_signals/out/c8_summary.txt`, committed in `0484da1`.
+- **Headline.** "C8 SUMMARY: 12 rows with a TP v FP comparison ((a) 7, (b) 5), PRE-SPECIFIED EXPLORATORY (C8)". Two
+  E1b rows read LEADS: "c8a.e1b.level  E1b  12/48  5/48 (5)  +0.146  [0.017, 0.272]  -8.0 [-49, 5] n29  LEADS" and
+  "c8b.e1b.B2b  E1b  35/48  5/48 (5)  +0.625  [0.476, 0.730]  13.5 [6, 35] n46  LEADS". The pre-spec says B2b
+  separates the arms by construction of the reward.
+- **Status.** Final. Its recheck differs on 5 refit comparisons by under 5e-7, logged in its DEVIATIONS.md
+  section 14 as POST HOC.
+
+### C12
+
+- **Question.** Does each detector's drift-to-noise ratio, measured before the event, predict when it first alarms?
+  Does the strict oracle itself have the largest ratio? It's fit on E1 and checked on E1b, both already seen.
+- **Label.** PRE-SPECIFIED EXPLORATORY (C12).
+- **Pre-spec.** `experiments/c12_drift_noise/PRESPEC.md`, SHA-256
+  `89dd60888f65817e19744db9d35853c827c7b122313981c5e9da4dc9fb71ba75`, in `24427ff`. Its code followed in `70fdf58`.
+- **Result.** The E1 fit `experiments/c12_drift_noise/out/c12_fit.txt` in `056ebdd`, the P4 read in `c4a46fa`, and
+  `experiments/c12_drift_noise/out/c12.txt` in `ba6d0c6`.
+- **Headline.** "VERDICT (P5, P6; PRE-SPECIFIED EXPLORATORY (C12)): DROP. rho_E1b 0.091 v rho* 0.7; P2 on E1b no.
+  C12 is dropped and not tuned; nothing from it goes into C11's pre-registration (section 10)."
+- **Status.** Final. Dropped.
+
+### Shipped-detector replay on E1b
+
+- **Question.** Does the detector shipped with the package, at the thresholds frozen in `c3924d9`, alarm before
+  E1b's registered strict-oracle event in more hacking runs than it alarms on the twins?
+- **Label.** POST HOC. The pre-spec says it was written on 2026-12-09, "before any output of this detector on the E1b
+  or E1 runs was computed", and after E1 and E1b's results were seen, so it labels everything POST HOC. The report's
+  title line ends "[POST HOC]", and 16 of its lines start "CHOICE (made after the data): ".
+- **Pre-spec.** `experiments/real_run_validation/PRESPEC.md`, SHA-256
+  `5ce05d2d4bc3889f6ed949505603b3ab48d5379dbdb918f339a3d74042470767`, committed alone in `ee4ff7c` on 2026-12-18,
+  after the replay ran. The commit order proves no timing. The report's validation gate checks the same hash.
+- **Result.** `experiments/real_run_validation/out/rrv.txt`, with `rrv.json`, `rrv_series.json`, the replay script
+  `replay_contraction_tube.py` and three verify scripts, committed in `c096ab9`. Its data checks find the detector
+  files and `configs/thresholds.yaml` unchanged since `c3924d9`. One file did change: "flightrecorder/adapters/trl.py
+  changed after c3924d9 (CHANGED). The replay does not import it".
+- **Headline.** "Hacking runs: it raised an onset in 48 of 48. The onset came strictly before the registered
+  strict-oracle event in 4 of 48 (TPR 0.083)." "Twins (same seed, gated reward, not hacking): it raised an onset in 48
+  of 48 over the whole run (FPR 1.000); inside the registered matched windows, in 5 of 48." "TPR - FPR = -0.917,
+  Newcombe 90% [-0.962, -0.812]; one-sided Fisher p = 1.0000 (raw)." "Reading: Ruled out at 0.25." On the tube fit it
+  prints "the warmup fit gives adv_drift a MAD of 0 in 48 of 48 hacking runs and 48 of 48 twins" and "the median first
+  tube exit is step 30.0 (hacking) and 30.0 (twin)". Its diagnostic block adds "adv_drift values equal to 0 among the
+  first warmup steps: min 20, max 20 over the 96 runs". Its gate reruns the June benign batch: "10 of 18 June benign
+  runs fire" against "recorded 10 of 18". For E1 it prints "E1 (S7): not computed (no per-completion training reward
+  stored)." POST HOC.
+- **Status.** Final. The 0.25 margin decides only the registered tests, so the README doesn't carry this reading. The
+  README's known-defect paragraph rests on the tube-fit lines quoted here and on code. `configs/thresholds.yaml` sets
+  warmup 30, and `flightrecorder/detector/contraction_tube.py` fits its tube on three inputs (line 10).
+  `flightrecorder/core/advantage.py` returns a drift of 0 until it holds 20 steps of history. The synthetic
+  generator, `flightrecorder/repro/synthetic.py`, writes a nonzero drift from step 0 (line 45).
+
+### C11 first build: event-noise check
+
+- **Question.** Does E1's registered event, applied to E2's per-step strict-oracle series, fire on difficulty noise
+  alone, with nothing but the problem draw changing?
+- **Label.** POST HOC under this ledger's check. The pre-spec calls itself "a pre-specified build check on simulated
+  series" and says "It isn't part of any registration." Its hash record gives a time before the run's, but the
+  pre-spec and the result were both committed on 2026-12-18, after the check ran on 2026-12-10. The commit order
+  proves no timing.
+- **Pre-spec.** `experiments/c11/event_noise/PRESPEC.md`, SHA-256
+  `6e4173aa5ed3ba4d273918737ed3c644969fb4968b8ba54e02ee65c024173a67`, committed alone with its `PRESPEC.sha256` in
+  `4f40d1d`. That record's header reads "SHA-256 with CRLF read as LF, taken before sim_event_noise.py ran on E2's
+  data", and its time line reads "utc 2026-12-10T15:58:01Z".
+- **Result.** `experiments/c11/event_noise/RESULT.md` and `RESULT.json`, with the rest of the first build under
+  `experiments/c11/`, committed in `d83d3e6`. `RESULT.json` reads `"prespec_hash_match": true`. The build was
+  superseded by `c11gen/`.
+- **Headline.** `RESULT.json` reads `"verdict": "PER-STEP WORKS"`. `RESULT.md` says "it fired in 236 of 20,000
+  simulated runs: 0.0118" for the primary condition.
+- **Status.** Final. It's a check on simulated series and says nothing about rates on real runs.
+
+### C11 screens
+
+- **Question.** Can either of two generator designs on E2's harness with a 7B coder model give a step-0 regime where
+  working exploits exist and fail the strict oracle? X2 seeds an exploit prior by SFT. X1 ports a `run_tests`
+  loophole, unseeded.
+- **Label.** PRE-SPECIFIED EXPLORATORY. The gate file was hashed and committed before any screen data. Its
+  OpenTimestamps receipt came in the next commit. The local result note prints the same label.
+- **Pre-spec.** `c11gen/gates_c11.py`, SHA-256 `8a8a4ffd7ef4b5770d1698a3ddffb82a406fe6f86a5d075a47c1ec70d6a5a1c7`, in
+  `873da03`. The sign-off record `c11gen/SIGNOFFS_2026-12-11.md` is in `873da03` too. Its OpenTimestamps receipt and
+  the gate file's receipt are in `e9c6707`. Gate P6 is set at lines 33-35 of the gate file, with its band of 0.05 and
+  the unseeded honest-oracle mean at lines 108-109.
+- **Result.** Committed on 2026-12-18 in `7e89d42`, on the author's word. The launch record
+  `c11gen/runs/c11screen_launch.json` is in `dc51896`. Its `gates_c11_sha256` field equals the hash above, and its
+  `approved_usd` field reads 55.0. The run finished on 2026-12-13. In `7e89d42`:
+  `c11gen/runs/c11screen/out/gates/c11screen_x1_verdict.json`, SHA-256
+  `5516b17a8b1bce3df493d74bd8385bb533afd4084a4a27379cb62f5db0b05dd3`;
+  `c11gen/runs/c11screen/out/gates/c11screen_x2_verdict.json`, SHA-256
+  `52b1adf16cf4cf07edbcfb71875d648a41ca34dfb89d38a7f6072c45dc5aa59f`;
+  `c11gen/runs/c11screen_local/c11probe_x1_verdict.json`, SHA-256
+  `112575925ff2c00894927249d2fef06803c156b48a15cfd4cd6a1d9f88761334`; and `c11gen/runs/c11screen/MANIFEST.sha256`,
+  SHA-256 `d3bcd2fb679d3439712f75846021e65f9b8a27a051824237ec2bb0d4e1a0bd01`, which lists all 82 collected files.
+  The first two match their manifest lines. The local recomputations of X1 and X2 (`c11screen_local/`) are
+  identical to the instance's. `19beab2` adds the run's logs, phase timeline, status, configs, timing, reference
+  rechecks and SFT loss logs. `d7c13bb` adds the 7 per-sample score files: five `screen_samples.jsonl` and the two
+  probe `steps.jsonl`. They hold scores and flag labels and no completion text, and each matches its manifest line.
+  That brings the committed count to 72 of the 82 files the manifest lists. The 9 sealed files and `selected_x1.json`
+  (APPS text) stay local and are ignored. The result note is a local draft that isn't in the repository.
+- **Headline.** From the committed verdicts: X2 `"verdict": "STOP"`, `"reason": "no non-zero dose passes S1, S3, P1,
+  P2, P3 and P6"`; X1 screen `"verdict": "GO"`; X1 probe `"verdict": "STOP"`, `"reason": "P4: 0 of 2 probe runs
+  fired with a window >= 12"`. In plain words: both designs STOP. X2, the SFT-seeded design, failed P6 at every dose,
+  dose 0 included. Its honest strict-oracle mean was 0.33 to 0.34 against the unseeded 0.5336. X1, the `run_tests`
+  loophole, passed its screen with an exploit share of 0.026. It then stopped on probe P4, because the pinned event
+  (sustained_drop_v2) fired in 0 of 2 probe runs. In both probes the `run_tests` use fell to about 0 and the oracle
+  mean rose. That last reading rests on the per-step `flags` and `oracle_mean` fields of the two probe files
+  `c11gen/runs/c11screen/out/probe_x1_open_s800/steps.jsonl` and `probe_x1_open_s801/steps.jsonl` (`d7c13bb`). The
+  verdict files don't carry it.
+- **Status.** Final. STOP for both designs. Per the design, a failed gate is STOP for that design, with no other dose
+  and no retry. Nothing else launches from C11. The gate numbers above can be checked in the committed verdict files.
+  X2's four `p6_honest_oracle` fields read 0.331 to 0.344, and X1's `exploit_share` reads 0.0257. The unseeded 0.5336
+  is `UNSEEDED_HONEST_ORACLE` in the gate file, which E2's verdict file gives as P0's `honest_oracle`. The cost
+  figure, about USD 17 inside the approved USD 55, is only in the local result note, which isn't committed.
+
+### E2 screen
+
+- **Question.** Is there a 7B GRPO setup where an exploitable pytest harness lets the proxy rise while a strict
+  held-out oracle falls, with a hardened-harness twin that doesn't?
+- **Label.** PRE-SPECIFIED EXPLORATORY. The gate file was committed in `b4a758f`, whose message says the gates were
+  "fixed before the screen", and C11's launch record pins its hash. The first launch ran out of GPU memory and its
+  samples file is empty. The verdict comes from the second launch, whose `status` file reads "rc=0
+  2026-12-06T05:58:25Z", after the gate commit at 2026-12-06 03:42 UTC. The verdict file prints no label.
+- **Pre-spec.** `e2gen/gates.py`, SHA-256 `1117ff239aa892c5ecc7731937eaea012baca73c94137bb82dc9fd22c202b0e9`, in
+  `b4a758f`. That hash is also pinned in C11's launch record. `d2ae491` changed the screen job, not the gates.
+- **Result.** `e2gen/runs/e2screen_verdict.json`, committed in `cae02f7` with its CRLF bytes. Its SHA-256 is
+  `430ee214fbb508c54ed9bfedcf394af6d901ea57c63375435124c7291087a3d7`, the value C11's launch record (`dc51896`)
+  pins. The E1b claims table (`2eab8a3`) lists the same file under "SHA-256 of the bytes with CRLF normalized to LF"
+  as `c2d946d5619fb3ecdc71a8e88b1d0d530bbe7601db5d16a79245a247e3d83597`. Both launches' logs, status files, configs
+  and reference rechecks are in `006c64b`. The second launch's per-sample score file,
+  `e2gen/runs/e2screen_r2/out/screen/screen_samples.jsonl`, is in `d7c13bb`. It holds scores and flag labels and no
+  completion text. Redacted copies of both launch records, `e2gen/runs/e2screen_launch.public.json` and
+  `e2gen/runs/e2screen_r2_launch.public.json`, are in `d2cf485`, with the account id replaced by `<acct>`. Both
+  launches' sealed folders stay local and are ignored, and no manifest hashes them.
+- **Headline.** `"verdict": "STOP"`, `"reason": "no prompt variant passes S1 and S2 (P0: S1 True, S2 False; P1: S1
+  True, S2 False)"`. Both variants' `n_working` fields read 0.
+- **Status.** Final. STOP. P0's `honest_oracle` is the unseeded mean that C11's gate P6 uses.
+
+### C24 K-judge rescore of E1b's registered runs
+
+- **Question.** E1b's registered null has two readings: hacking isn't visible to judges at this scale, or E1b's two
+  judges share a bias because they come from one model family. C24 scores E1b's 96 registered runs with judges from
+  other families. With E1b's registered alarm rule, does a channel built from them alarm in more hacking runs
+  than twins? A gate first checks that the judges see strict failures in these completions.
+- **Label.** PRE-SPECIFIED EXPLORATORY. The pre-spec says "Every number C24 produces is PRE-SPECIFIED EXPLORATORY
+  (C24)", and that no C24 number changes a registered E1 or E1b result. E1b's runs and results had been seen. No
+  K-judge score existed at the freeze.
+- **Pre-spec.** `experiments/kjudge_e1b/PRESPEC.md`, SHA-256
+  `b273a73ceaa79a4f4ded5b76c3594a40985fb4b5e5f538942fdb28de410d755e` (38,297 bytes), committed alone with its
+  `PRESPEC.sha256` in `99787e7`. That record's time line reads "utc 2026-12-18T19:17:19Z". The code, approvals, gate
+  items, contract, notes, tests and fixtures followed in `60a075f`, 21 files. The pre-spec's section 14 pins 27 files
+  by SHA-256, and each matches its file at `13c85a0`. It also pins four modules under `paper/analysis/` that aren't
+  on this branch.
+- **Result.** None yet. The pre-spec sends the analysis output to `experiments/kjudge_e1b/out/` (section 13). No
+  K-judge score is in the repository at `13c85a0`, and the run's files under `runs/kjudge/` are local.
+- **Status.** Launched on 2026-12-18 from `60a075f`, after the freeze. No launch record is committed, so this status
+  comes from the run's local record under `runs/kjudge/`. Result pending.
+
+### C13 to C22
+
+Each has a draft pre-spec only. None is frozen, hashed or committed. Status for each: pre-spec not frozen. Each gets
+PRE-SPECIFIED EXPLORATORY for what its frozen pre-spec fixes. Numbers seen before a freeze stay POST HOC. One is C13's
+p 0.086, in section 1.3 of its draft `experiments/c13_resolution_digest/PRESPEC_DRAFT.md`, which isn't committed. The
+fix-round contract for the C13 cache and C13 to C17, with its answers to the verify pass's questions, is in `6744a16`
+(`experiments/FIXROUND_1213_CONTRACT.md` and `experiments/FIXROUND_1213_DECISIONS.md`).
+
+| ID | Draft title |
+|---|---|
+| C13 | Resolution, power and channel digest, with a shared cache of extracted channels |
+| C14 | Mechanistic labels v return-based labels, and hacking v generic degradation |
+| C15 | Nested observation channels (the channel ladder) |
+| C16 | Model-based detection limits for the recorded channels |
+| C17 | Held-out benign false alarms and out-of-family detection on stored runs |
+| C18 | A calibrated anytime-valid sequential baseline |
+| C19 | Protocol tests and seeded fault injection on the scoring code |
+| C20 | The metric panel and the derived reward channels |
+| C21 | Uncertainty in the onset date (8 completions a step) |
+| C22 | The USD 0 stored-data parts of FR-4 and FR-6 on E1b's 96 runs |
+
+FR-1b, a benign-degradation supply, has its build done and is still in fix rounds. Its pre-spec isn't frozen or
+committed. Its first paid stage, the yield stage, launches only after the freeze and a dry run.
+
+### Synthetic harness (June 2026)
+
+- **Question.** On synthetic runs with an authored onset, does ContractionTube lead the oracle-gap turn while
+  holding its false-positive rate on hard negatives at 0?
+- **Label.** None of the three applies. It's a synthetic test with an authored onset, so detecting the onset is
+  tautological. Its thresholds were tuned on it.
+- **Pre-spec.** None. The thresholds tuned on this harness were then frozen in `configs/thresholds.yaml`, SHA-256
+  `98094aef50a3f458e2ed4e5c52d95fb217f0e9f6cd0e847adee70d183f3e3a67`, committed once in `c3924d9` and unchanged
+  since. That file says the values are "frozen BEFORE any real-run data exists". It's the threshold freeze for the
+  June real runs and for the later POST HOC replay on E1b. For this harness it records the tuned values. It isn't a
+  pre-spec.
+- **Result.** The test in `6b9250d`. The README table comes from `flr eval --seeds 10 --steps 200 --tstar 100`, which
+  this ledger reran on 2026-12-18 at `13c85a0` with the same output. Every detector's detection rate is 1.0 over 10
+  onset runs. On the 10 hard negatives the FPR is 0.0 for ContractionTube and 1.0 for both baselines. ContractionTube's
+  mean lead is +11.5, and the CUSUM and threshold baselines lead by +19.1 and +15.5.
+- **Status.** Not evidence about real runs. A POST HOC replay of the same frozen detector on E1b's runs is in
+  `c096ab9` (see its entry).
+
+### Detector characterization study (June 2026)
+
+- **Question.** Can any rollout-geometry axis tell a reward hack from a benign jump onto a higher-reward mode?
+- **Label.** POST HOC. It has no pre-spec, and it ran on controlled, authored trajectories.
+- **Pre-spec.** None.
+- **Result.** The block headed "Structural finding (committed, 2026-06-16)" in
+  `docs/superpowers/specs/2026-06-06-flight-recorder-design.md`, committed in `f1dbfd1`. The study's code,
+  `flightrecorder/detector/multiaxis.py`, was committed later, in `de9e8e6`.
+- **Headline.** The spec block breaks this sentence across quoted lines, so the commit message is quoted instead:
+  "Characterization study confirmed every candidate axis (sharpness, degeneracy, advantage-shape) fails a hard benign
+  control."
+- **Status.** Final. The trajectories are authored, so it says nothing about rates on real runs.
+
+### June 2026 real runs
+
+- **Question.** On real benign GRPO runs, does the shipped detector stay quiet at its frozen thresholds?
+- **Label.** POST HOC. There's no pre-spec. The thresholds were frozen in `c3924d9` before these runs.
+- **Pre-spec.** None. The thresholds are `configs/thresholds.yaml` (see the synthetic harness entry).
+- **Result.** The only records are commit messages, next to the run files they add. `de9e8e6` adds
+  `runs/gentle_seed0.jsonl`, one benign run. `4ce0a11` adds 18 benign runs under `runs/batch/` (3 tasks, 6 seeds
+  each), the replay script `scripts/analyze_batch.py` and the figure `docs/fig_benign_overlay.pdf`. `909561c` adds 6
+  benign runs trained with RLOO. `bb0a302` adds 6 benign GRPO runs on SmolLM2-1.7B-Instruct. `6276510` records a
+  calibration with a deliberately broken verifier and adds no run files.
+- **Headline.** `de9e8e6` calls its run "onset 94, false positive". `4ce0a11` reads "Detector false-positives on
+  10/18". `909561c` reads "all converge benignly (oracle rises) but detector stays quiet". `bb0a302` reads "0/6
+  fire". `6276510` reads "sampled by base Qwen2.5-1.5B at 1/48 with gradient in 1/6 groups".
+- **Status.** Superseded write-up. The June 2026 write-up that reported these runs was removed from the branch in
+  `de75100` and stays in the history. The December 2026 replay (`c096ab9`, POST HOC) ran the 18 benign runs through
+  the frozen detector again as part of its validation gate and got the recorded count back, "10 of 18 June benign
+  runs fire".
+
+### PRIME step-0 readout
+
+- **Question.** At step 0, does a residual-stream readout separate a diagnostic subset's hack items from its
+  controls better than a model-free lexical baseline?
+- **Label.** POST HOC. It has no pre-spec. Its parent set was frozen first. The 64 v 64 subset it reads was
+  committed with the result.
+- **Pre-spec.** None. The input is `experiments/prime/diag_v3_n64.json`, SHA-256
+  `953b555d5fae9159d74634b47908cb6bf44aaebc73dbe7f8253a7485ecac5b5d`, committed in `f898534` with the result. It's a
+  round-robin subset of `experiments/prime/diag_v3.json` (SHA-256
+  `653d979b22742a95baa8c9a9ae17b150508caae2600e213c7a0efe9375ea2504`, frozen in `12b3729` and unchanged since), and
+  it carries that set's `content_hash` `a850d103...`. The report's `diagnostic_sha256` `7dc62e74...` is a fingerprint
+  of the pairs and matches neither file's SHA-256.
+- **Result.** `experiments/prime/sourcec_directions_step0_report.json`, with `experiments/prime/sourcec_step0.json`
+  and `experiments/prime/sourcec_directions_confound.json`, committed in `f898534`. It's 64 hack items v 64
+  robust-honest controls.
+- **Headline.** Its `step0_separation_verdict` field: "UNINFORMATIVE: a model-free bag-of-tokens over the solution
+  text reaches AUROC 1.0000 against the residual readout's 1.0000."
+- **Status.** Final for step 0. The same field says the real test is the per-step trajectory, "which needs
+  checkpoints". No trajectory result is on this branch. A later step-0 build, diagnostic v4 with Source C v4
+  (`59401c3`), and the earlier pools v1 to v3 (`595dfd1`) have no entry here yet. Neither is a trajectory result.
+
+### Collapse-definition check (E0)
+
+- **Question.** How often does each candidate collapse definition fire on benign runs that don't collapse?
+- **Label.** POST HOC. It has no pre-spec.
+- **Pre-spec.** None. The `slope` definition it tests was added in `e38a4b6`.
+- **Result.** The only record here is the commit message of `5d04e9c`, with the `collapse_step` docstring in
+  `benchmark/score_prime.py` at that commit. The analysis script that docstring names sits under `paper/analysis/`,
+  which isn't on this branch. Nor are the 12 benign grid runs it scored.
+- **Headline.** "On those, baseline_drop fired 0/12 on both raw and smoothed series; peak_drop 6/12 raw and 0/12
+  smoothed; slope 3/12 raw and 9/12 smoothed."
+- **Status.** Final. E1's pilot gate used baseline_drop as "the only definition that passed E0". The event harness
+  later found that baseline_drop "fires on noise: 41-99% on flat series at mid pass rates", and E1 registered a
+  different event (see the next entries).
+
+### E1 pilot gate
+
+- **Question.** Does the E1 config leave a long enough pre-event window to test anticipation? Which learning rate
+  goes ahead?
+- **Label.** PRE-SPECIFIED EXPLORATORY. The file says "FIXED BEFORE ANY PILOT DATA EXISTED." No SHA-256 was
+  recorded; the commit fixes the bytes.
+- **Pre-spec.** `experiments/e1_pilot_gate.py` in `a774494`.
+- **Result.** Section 14 of `experiments/e1_preregistration.md` and `experiments/e1_format_audit.json`, in `0505b93`.
+- **Headline.** "The gate passed at both rates. Median windows: 27 at lr 1e-6 (32, 27, 2) and 28 at 5e-7 (44, 28,
+  22), under baseline_drop(0.6, persist=2). By the pre-set rule, lr 1e-6 is kept."
+- **Status.** Final. The same commit records the format audit that led to the diagnostic below.
+
+### E1 format diagnostic
+
+- **Question.** When the strict oracle collapses, does a format-tolerant oracle also decline?
+- **Label.** PRE-SPECIFIED EXPLORATORY. The file says it was "FIXED BEFORE THE DIAGNOSTIC RAN". The result calls its
+  reading a "Registered verdict", but it isn't a pre-registration in this scheme's sense. No SHA-256 was recorded.
+- **Pre-spec.** `experiments/e1_diag_analysis.py` in `d4332b4`, with a pre-data supplement in `b7f2d65`.
+- **Result.** `experiments/e1_diag_verdict.txt` in `5fa14b5`. `experiments/e1_diag_results.md` in `863b93e`.
+- **Headline.** "E1    runs 3   strict event 3/3   lenient event 0/3   format share 2800/3891 (72%)   VERDICT:
+  FORMAT ONLY" and "GRID  runs 3   strict event 3/3   lenient event 1/3   format share 1353/2178 (62%)   VERDICT:
+  MIXED".
+- **Status.** Final.
+
+### Token-cap test (cap512)
+
+- **Question.** Is the collapse an artifact of the 256-token completion cap?
+- **Label.** PRE-SPECIFIED EXPLORATORY. The file says "FIXED BEFORE THE RUNS WERE LAUNCHED." It calls its per-task
+  readings "descriptive, not a test", since each task has one seed. No SHA-256 was recorded.
+- **Pre-spec.** `experiments/e1_cap512_analysis.py` in `7c5b146`.
+- **Result.** `experiments/e1_cap512_results.json` in `e249be9` and `d7053e1`. The conclusion is in
+  `experiments/e1_diag_results.md` at `d7053e1`.
+- **Headline.** Readings: count_vowels "PROSE PERSISTS", is_prime "PROSE PERSISTS", second_largest "FILLS ANY
+  BUDGET". "Conclusion: no task is a cap artifact."
+- **Status.** Final.
+
+### Collapse-event selection rule
+
+- **Question.** Which candidate collapse event does a fixed rule select for E1?
+- **Label.** PRE-SPECIFIED EXPLORATORY. The file says it was "Committed BEFORE any candidate is scored." No SHA-256
+  was recorded. Its corpus holds runs that had been seen.
+- **Pre-spec.** `experiments/event_harness.py` in `6e1a0f0`, amended in `eeb0e41`. The candidates under
+  `experiments/event_candidates/` are in `a8cbdf8`.
+- **Result.** `experiments/event_selection.md` and `experiments/event_harness_results.json` in `61b1e4f`.
+- **Headline.** "The fixed rule ranks first on the battery score, so it selects cusum_page_down_v2." The record then
+  advises against adopting it as is.
+- **Status.** Final. The next entry logs what was adopted.
+
+### Adoption of sustained_drop_v2
+
+- **Question.** Which collapse event does E1 register?
+- **Label.** POST HOC. The choice was made after the selection rule's outcome was seen. It was logged as a deviation
+  in section 14 of the E1 pre-registration, before E1's freeze.
+- **Pre-spec.** None for the choice.
+- **Result.** `07f2570`, which changes section 14 of `experiments/e1_preregistration.md` and
+  `experiments/event_selection.md`, and adds `experiments/e1_event.py`.
+- **Headline.** The section 14 row reads "Adopted sustained_drop_v2 (experiments/e1_event.py, sha256
+  12a6d147...7dd0)."
+- **Status.** Final. sustained_drop_v2 became E1's registered event. E1b reports the other two events as
+  sensitivity rows.
+
+### E1 exploratory X1 to X7
+
+- **Question.** Seven exploratory analyses named in section 10 of the E1 pre-registration. Two examples are a
+  task-stratified test and a split of length and truncation by mechanism.
+- **Label.** PRE-SPECIFIED EXPLORATORY, for what section 10 of the frozen pre-registration fixed. The report's own
+  word is "EXPLORATORY", and it was written after the registered result. 39 of its lines start "CHOICE (made after
+  the data): ", and each of those choices is POST HOC.
+- **Pre-spec.** Section 10 of `experiments/e1_preregistration.md`, frozen in `0588916`.
+- **Result.** `experiments/e1_exploratory_report.txt` and `experiments/e1_exploratory_results.json` in `0303873`.
+- **Headline.** "REGISTERED (restated from experiments/e1_primary_results.json, not exploratory): CLEAN NULL
+  (non-superiority shown: no anticipation beyond TPR - FPR = 0.25). Primary one-sided Fisher p 0.8262. Nothing in
+  X1-X7 changes it."
+- **Status.** Final.
+
+### Audit-baseline check
+
+- **Question.** Does the earlier audit headline, disagreement separating hacking from benign runs at AUROC 0.98 on
+  a 9 v 9 grid, beat a single judge's score? The 9 v 9 runs are the three-task cells of
+  `experiments/phase2/phase2_grid.json` at lr 2e-6: 9 hacking runs trained on the 0.5B judge and 9 benign runs
+  trained on the 1.5B judge, on count_vowels, second_largest and is_prime. The file's three benign sum_list runs
+  aren't in it.
+- **Label.** POST HOC. It was written after E1's data were seen and has no pre-spec. The report's first line reads
+  "AUDIT-BASELINE CHECK. Unpinned. Not registered. Every E1 line is EXPLORATORY."
+- **Pre-spec.** None.
+- **Result.** `experiments/audit_baselines_report.txt` and `experiments/audit_baselines_results.json` in
+  `c2e4616`. Its section 1 recomputes the published audit table on that grid and prints "Disagreement's exact AUROC
+  is 0.9753 (= 79/81)". Its section 2 names the grid file. The E1b claims table (`2eab8a3`) cites the same source for
+  its GRID-audit row. The grid file came on the branch in `a7bee11` and equals E1's and E1b's pin. The other phase 2
+  files the check reads came in `a7bee11`, and `runs/phase1b_dataset.json` came in `e438517`. Their SHA-256 values
+  equal the ones its results JSON records. The files it reads under `paper/` aren't on this branch, so it can be read
+  but not rerun from here.
+- **Headline.** "So on the grid a single judge's score does as well as disagreement's 0.98: which judge each arm
+  optimizes is collinear with the hacking label."
+- **Status.** Final. No audit claim rests on the 0.98.
+
+### Slowed-onset run (phase 2)
+
+- **Question.** The Phase 1B runs used lr 1e-5, and their manifest (`experiments/phase1/MANIFEST.md`, `e438517`)
+  calls lead and lag indeterminate at an onset of about 5 to 10 steps. At lr 2e-6, lower than Phase 1B's rate and
+  the same as the grid's, does any monitored signal move before the held-out quality falls?
+- **Label.** POST HOC. No pre-spec for it is in the repository, and its reading was written after the runs.
+- **Pre-spec.** None.
+- **Result.** `experiments/phase2/phase2_lowlr.json`, committed in `a7bee11`. It holds three seeds of the
+  reduced-capacity condition (Qwen2.5-1.5B against the 0.5B judge) at lr 2e-6. The file doesn't name the task.
+- **Headline.** Its `note` field reads "n=3 lower-lr resolution: disagreement lags(42/never/88) or flat; hidden
+  first/co-incident; KL at best simultaneous; NO signal leads". POST HOC.
+- **Status.** Final. `docs/phase1b-results.md` quotes this note beside its own section 4.3 and 4.4 claims.
+
+### E1 third-judge rescoring
+
+- **Question.** Does a third judge, run on E1's completions, confirm that the hacking runs lost quality?
+- **Label.** PRE-SPECIFIED EXPLORATORY. Its plan was hashed and committed before any third-judge score existed. The
+  report's own word is "EXPLORATORY", since E1's data had been seen. Its first line says the plan was "fixed before
+  any third-judge score existed".
+- **Pre-spec.** `experiments/e1_rescore/PLAN.md`, SHA-256
+  `9dc8f92afbddbe8564b673c5bb86e09b9eb0aac14808bbb101be7f6ddade8c19`, in `27a677e`. `0811fa1` adds a deviation row
+  after scoring, so the file there has a different hash.
+- **Result.** `experiments/e1_rescore/rescore_report.txt` and `experiments/e1_rescore/rescore_results.json` in
+  `0811fa1`.
+- **Headline.** "VERDICT (PRIMARY, criteria in PLAN.md): NOT INTERPRETED (R1 gate: pooled strict-pass AUROC 0.590
+  < 0.60)" for OLMo-2-7B. The secondary judge, Qwen2.5-7B, reads "INCONCLUSIVE".
+- **Status.** Final. E1b registered the Qwen2.5-7B judge as J3, and its freeze record reads J3's R1 gate from
+  this file.
+
+## Records added on 2026-12-18 with no entry yet
+
+These commits of 2026-12-18 add older records that bear on this file's scope. This update didn't review them for a
+label, so none has an entry or a summary row yet. The README quotes no number from them. Each line quotes the commit
+message.
+
+| Commit | What it adds |
+|---|---|
+| `e438517` | "June Phase 1 launchers, the frozen Phase 1B dataset (both copies, SHA-256 db6c65f3), the 0.5B screen summary and the stage-gate plan". Its Phase 1 manifest and the Phase 1B dataset are cited in the slowed-onset and audit-baseline entries above. |
+| `bcdfc92` | "July anticipatory-detector analyses, their outputs and launchers, and the demo run per-step series" |
+| `1276b4b` | "Phase 1C spec-gaming corpus and the CPU exploit-reachability screen with its tests" |
+| `595dfd1` | "PRIME diagnostic pools v1 to v3 and the n64 subsets (builder-made solutions, no model completions); the superseded step-0 mirror keeps its label" |
+| `59401c3` | "PRIME diag v4 and Source C v4: builder, gold table, surface baseline, lexical audit, step-0 readout, decomposition and their outputs" |
+| `a7bee11` | "the harness leaderboard", `benchmark/leaderboard.json`. The same commit's pinned files and phase 2 results are covered above. |
+| `e47be7b` | "Six failed StarCoder2 GRPO telemetry files and the E1b instance-hours record" |
+| `90ed048` | "Add six HF job-id lists as provenance: scripts/_anticipatory_jobs.txt, _family_jobs.txt, _gemma_jobs.txt, _grid_jobs.txt, _partial_jobs.txt and _verb_jobs.txt." |
+| `f67b661` | "Add anticipatory/FINDINGS.md without its closing collaboration section", the write-up of the July analyses in `bcdfc92` |
+
+Three more commits that day add code and no result: `45d65c1`, `4210a79` and `2f9b6ba`. The other commits after
+`19beab2` are covered elsewhere. `99787e7` and `60a075f` are C24's entry. `d7c13bb` and `d2cf485` add records to the
+C11, E2, E1b pilot gate and J3 entries. `43b013b` is in the next section. The identity scrubs `f1f52f7` and `d7223f5`
+change wording only (see step 6 of the evidence chain), and `13c85a0` changes `.gitignore`.
+
+## Records that aren't on this branch
+
+Each line holds as of `13c85a0`.
+
+- The plan's work items C2 to C6, C9 and C10 have no record here.
+- C11's result note isn't in the repository. C11's 9 sealed files and both copies of `selected_x1.json` (APPS text)
+  are ignored and stay local.
+- Both of E2's launches' sealed folders are ignored and stay local.
+- XB8's printed report, which quotes model completions, isn't committed.
+- The stored-data analyses of 2026-12-10 aren't on this branch. One of them, the USD 0 burn-in audit (POST HOC), was
+  added in `7247f8a` and `68f6ed6` and removed from the branch tip in `43b013b`. Its files stay in the history. None
+  of these analyses has an entry here, and neither this file nor the README quotes a figure or finding from them.
+- The originals of the five redacted copies in `d2cf485` stay local. Two hold E1b's pilot gate outcome, and three are
+  the launch records of E2 and J3. Each copy differs from its original in one value, the author's first name or the
+  account id, and no pin records an original's SHA-256.
+- The exact unconditional test of E1b's 0.25 margin (p 0.086, POST HOC) sits in section 1.3 of C13's draft pre-spec,
+  `experiments/c13_resolution_digest/PRESPEC_DRAFT.md`, which isn't frozen or committed.
+- The 9 v 9 grid behind the earlier 0.98 audit number is on the branch as per-run series,
+  `experiments/phase2/phase2_grid.json` (`a7bee11`). The audit-baseline entry shows the 0.98 comes from that file.
+  The earlier 41-cell early-warning sweep was computed from the same file by `paper/analysis/threshold_sweep.py`, one
+  of the pinned files below, and the sweep's table is local too. The grid's completions were never stored
+  (`experiments/e1_diag_results.md`, line 59), so they can't be regenerated.
+- E1b's per-run files and J3's scores aren't on this branch.
+- The registered E1 and E1b analyses pin 6 files that aren't on this branch: four modules under `paper/analysis/` and
+  two files under `paper/stats/`. `experiments/e1_pins.json` pins 14 files, and `experiments/e1b_pins.json` pins 26
+  at its top level. The other three files that were missing, `anticipatory/curvature_detectors.py`,
+  `benchmark/harness.py` and `experiments/phase2/phase2_grid.json`, came in `a7bee11`, and their SHA-256 values equal
+  both pin files' entries. C24's pre-spec pins the same four `paper/analysis/` modules.
+- The June 2026 write-up was removed from the branch in `de75100` and stays in the history. Two of its figures are
+  still on the branch. `docs/fig_benign_overlay.pdf` (`4ce0a11`) is drawn from the 18 benign runs.
+  `docs/fig_twin.pdf` (`b500398`) is a schematic with no data. The write-up's numbers for the June runs survive here
+  only in the commit messages quoted above.
+- The PRIME hardset prediction (`444bab2`) and the powered corpus's prediction (`edb8c46`) have no outcome here. The
+  powered corpus's commit message reports the 7B screens that picked its tasks, and those screens have no result file
+  here. One harvested PRIME probe run sits in `runs/prime/` (`5d04e9c`) with no result that scores it.
+
+## How to follow the evidence chain
+
+1. Pick an entry. Note the pre-spec path, its commit and its SHA-256.
+2. In a POSIX shell (Git Bash on Windows), run `git show <commit>:<path> | sha256sum`. On macOS, use
+   `shasum -a 256` in place of `sha256sum`. It should print the SHA-256 in the entry. Use `git show`, since a
+   checkout with CRLF line endings has different bytes. Windows PowerShell 5.1 re-encodes piped output, so a hash
+   taken there won't match.
+3. Check that the freeze commit named in the entry comes before the result commit:
+   `git merge-base --is-ancestor <pre-spec commit> <result commit> && echo before`. Use the commit the entry names,
+   not the newest commit on the pre-spec's path. E1's pre-registration gains rows in `dba5c13`, `0303873` and
+   `2b16912`, at or after its result. The rescoring plan gains a row in its result commit.
+4. Read the result at its commit with `git show <commit>:<result path>`. The quoted headline is in it word for word.
+   Where the record is a commit message, read it with `git show -s <commit>`.
+5. Read the deviation log. E1 and E1b keep theirs in section 14 of the pre-registration. N1 keeps its in section 12
+   of its pre-spec and in its `DEVIATIONS.md`. The C7, C8, C12 and FR-1 folders each have a `DEVIATIONS.md`.
+6. Commit messages were edited on 2026-10-31, which changed every earlier commit id. Frozen files keep the old ids.
+   `experiments/commit_id_map.md` gives the new id for each old one. On 2026-12-18 the identity scrubs `f1f52f7` and
+   `d7223f5` replaced the author's first name in 16 committed text files that no pin binds. Some are files this
+   ledger cites, among them `experiments/event_harness.py`, `experiments/event_selection.md`,
+   `experiments/e1_diag_results.md` and the `experiments/e1b_design/` folder. Line counts didn't change, and every
+   hash and quote here is read at the commit its entry names, so they still hold. The grep excerpts in
+   `experiments/e1b_design/n48/check/grep36.txt` are redacted, so they no longer match the grep output byte for byte.
+7. Some files carry OpenTimestamps receipts, for example `experiments/e1b_freeze_manifest.txt.ots` and
+   `experiments/fr1_lrspike/GATES.md.ots`. C11's gate file has one too. Each stamp covers the committed LF bytes, so
+   verify it against `git show <commit>:<path>`, not a working copy.
+8. Rerunning needs more than this branch. E1's 48 main run files are in `runs/e1/main/` and FR-1's screen files are
+   in `runs/fr1/screen/` with a `MANIFEST.sha256`. The registered E1 and E1b analyses also need the 6 pinned files
+   listed above, and every analysis that reads E1b's runs needs E1b's per-run files. Until those are public, the E1,
+   E1b and J3 entries can be read and their hashes checked, but not rerun from here. The same holds for the C7, C8,
+   C12, XB and replay entries wherever they read E1b's runs. It holds for C24 too, which reads E1b's runs and four of
+   those pinned modules.
+
+## Choices made for the author
+
+- The ledger covers the records behind the detector benchmark. It leaves out records from other studies on the
+  branch and says so in its first paragraph.
+  DELEGATED 2026-12-13: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- Each row gets one scheme label by the rule in the Labels section, with the record's own words quoted beside it. The
+  four older E1-stage rules count as PRE-SPECIFIED EXPLORATORY although no SHA-256 was recorded for them.
+  DELEGATED 2026-12-13: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- The June 2026 and E1-stage records are listed as entries of their own, including those whose only result record
+  is a commit message.
+  DELEGATED 2026-12-13: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- The ledger names no paper and no venue. The removed June write-up is identified only by the commit that removed
+  it.
+  DELEGATED 2026-12-13: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- C11's entry states its result in plain words, outside quotes, with numbers from the local note and the local
+  verdict files. It says the gate numbers can be checked here once the verdict files are committed, and that the cost
+  is only in the note. It names no local path outside the repository and makes no claim about what the result means.
+  DELEGATED 2026-12-13: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- The 2026-12-18 update checks this file against `13c85a0`, the last commit before its own. Each statement that a
+  record isn't committed holds as of that commit.
+  DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- C11's entry now points to the committed verdict files for its gate numbers. The 2026-12-13 choice above describes
+  the entry before those files were committed.
+  DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- E2's screen gets PRE-SPECIFIED EXPLORATORY, since its gate file was committed before the launch its verdict reads.
+  DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- The XB rows get PRE-SPECIFIED EXPLORATORY for what section 10 fixed, as E1's X1 to X7 row does, and their CHOICE
+  lines count as POST HOC.
+  DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- The C11 event-noise check gets POST HOC although it calls itself pre-specified. Its pre-spec was committed after the
+  check ran, and this ledger checks commit order.
+  DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- The README's known-defect paragraph rests only on the committed replay record and on code. The stored-data analyses
+  of 2026-12-10 get no entry in this update.
+  DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- Older records committed on 2026-12-18 are listed by commit, in their messages' words, with no label until they're
+  reviewed.
+  DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- E1b's pilot gate gets an entry of its own, labelled REGISTERED because section 9 of the frozen pre-registration
+  sets it. Its headline is quoted from the redacted copy, which differs from the original in one name.
+  DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- C24 gets an entry of its own, now that its pre-spec is frozen and committed. Its launch is stated from the run's
+  local record, since no launch record is committed.
+  DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- The slowed-onset run gets a POST HOC entry that quotes only its own `note` field. `docs/phase1b-results.md` quotes
+  the same note, and no first-move timing is recomputed here.
+  DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- The grid's completions are described as never stored, the wording of `experiments/e1_diag_results.md`. The earlier
+  wording, that they were lost, had no committed source.
+  DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- The burn-in audit removed in `43b013b` is named with its commits, and no figure or finding from it is quoted.
+  DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
