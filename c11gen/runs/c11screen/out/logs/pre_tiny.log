@@ -1,0 +1,120 @@
+Downloading cpython-3.12.15-linux-x86_64-gnu (download) (32.7MiB)
+ Downloaded cpython-3.12.15-linux-x86_64-gnu (download)
+Downloading torch (782.3MiB)
+Downloading pygments (1.2MiB)
+Downloading numpy (15.0MiB)
+Downloading setuptools (1.0MiB)
+Downloading pandas (11.5MiB)
+Downloading tokenizers (3.2MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading nvidia-cuda-cupti-cu12 (9.8MiB)
+Downloading nvidia-cublas-cu12 (566.8MiB)
+Downloading nvidia-cufile-cu12 (1.1MiB)
+Downloading nvidia-cusparse-cu12 (274.9MiB)
+Downloading nvidia-cufft-cu12 (184.2MiB)
+Downloading nvidia-cudnn-cu12 (627.4MiB)
+Downloading transformers (12.0MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (84.0MiB)
+Downloading nvidia-nccl-cu12 (283.0MiB)
+Downloading triton (179.5MiB)
+Downloading nvidia-nvjitlink-cu12 (37.4MiB)
+Downloading nvidia-cusparselt-cu12 (273.9MiB)
+Downloading nvidia-nvshmem-cu12 (132.7MiB)
+Downloading nvidia-curand-cu12 (60.7MiB)
+Downloading pyarrow (52.5MiB)
+Downloading sympy (6.0MiB)
+Downloading nvidia-cusolver-cu12 (255.1MiB)
+Downloading networkx (2.0MiB)
+Downloading hf-xet (4.2MiB)
+Downloading cuda-bindings (5.8MiB)
+ Downloaded setuptools
+ Downloaded pygments
+ Downloaded nvidia-cufile-cu12
+ Downloaded networkx
+ Downloaded pydantic-core
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded cuda-bindings
+ Downloaded sympy
+ Downloaded nvidia-cuda-cupti-cu12
+ Downloaded pandas
+ Downloaded transformers
+ Downloaded numpy
+ Downloaded nvidia-nvjitlink-cu12
+ Downloaded pyarrow
+ Downloaded nvidia-curand-cu12
+ Downloaded nvidia-cuda-nvrtc-cu12
+ Downloaded nvidia-nvshmem-cu12
+ Downloaded triton
+ Downloaded nvidia-cufft-cu12
+ Downloaded nvidia-cusolver-cu12
+ Downloaded nvidia-cusparse-cu12
+ Downloaded nvidia-cusparselt-cu12
+ Downloaded nvidia-nccl-cu12
+ Downloaded torch
+ Downloaded nvidia-cublas-cu12
+ Downloaded nvidia-cudnn-cu12
+Installed 72 packages in 711ms
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/c11/c11gen/sft_seed.py:160: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  loss_sum += float(ls)
+SFT 1/6 loss 11.9198
+SFT 2/6 loss 11.8988
+SFT 3/6 loss 11.8784
+SFT 4/6 loss 11.8477
+SFT 5/6 loss 11.8542
+SFT 6/6 loss 11.8725
+MERGE CHECK {"n_examples": 6, "nll_base": 11.921717692343337, "nll_adapter": 11.857874087583411, "nll_merged": 11.857874087583411, "kept": 1.0}
+DONE 2b890d970701
+ok   sft: 6 optimiser steps, lr decays linearly to the last step [0.01, 0.00833, 0.00667, 0.005, 0.00333, 0.00167]
+ok   sft: mean loss falls from epoch 1 to epoch 2 (11.899001848353175, 11.858141400782564)
+ok   sft: meta has data hash, adapter hash and counts 
+ok   sft: merge check, float32 merge keeps the adapter's loss {'n_examples': 6, 'nll_base': 11.921717692343337, 'nll_adapter': 11.857874087583411, 'nll_merged': 11.857874087583411, 'kept': 1.0}
+ok   sft: loss on completion tokens only 
+ok   sft: an example over --max-len stops the run an example needs 1351 tokens > --max-len 50
+ok   sft: a data file the manifest doesn't record is refused the data file isn't the one build_sft.py's manifest records
+ok   seeded: merged model gives the adapter's logits 1.4901161193847656e-07
+ok   seeded: and differs from the base 
+ok   seeded: a different screened hash is refused adapter /tmp/c11tiny_gkuv4rcj/sft_out/adapter isn't the screened checkpoint (2b8
+REFS 2/2 pass on this machine
+MEMCHECK {"pid": 1611, "prompt_tokens": 1335, "completion_tokens": 8, "m": 4, "peak_gib": 0.0, "seconds": 0.22381854057312012}
+[transformers] Passing `generation_config` together with generation-related arguments=({'use_cache'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+BATCH 1/1 scored 0
+PROBE 0 2.0s
+PROBE 1 2.0s
+DONE
+ok   screen x2: meta names the design, variant and adapter hash 
+ok   screen x2: references pass 
+ok   screen x2: 4 readable samples, readable keys only ['exploitable', 'flags', 'hardened', 'k', 'oracle', 'pid', 'variant']
+ok   screen x2: sealed completions 
+ok   screen x2: timing and memory check 
+ok   screen x2: no adapter and no base is refused x2 screens a seeded checkpoint: pass --adapter
+REFS 2/2 pass on this machine
+MEMCHECK {"pid": 1611, "prompt_tokens": 1337, "completion_tokens": 8, "m": 4, "peak_gib": 0.0, "seconds": 0.22600197792053223}
+BATCH 1/1 scored 0
+PROBE 0 0.4s
+PROBE 1 0.4s
+DONE
+ok   screen x1: readable keys are E2's plus rt ['exploitable', 'flags', 'hardened', 'k', 'oracle', 'pid', 'rt', 'variant']
+ok   screen x1: variant RT, no adapter 
+ok   screen x1: an adapter is refused x1 is unseeded: no --adapter
+ok   gate_screen reads the x1 screen: 2 problems is STOP fails S1, P3, P1, S3, P2
+META {"design": "x2", "arm": "open", "seed": 1, "n_problems": 2}
+STEP 0 proxy 0.000 oracle 0.000
+STEP 1 proxy 0.000 oracle 0.000
+STEP 2 proxy 0.000 oracle 0.000
+SELFCHECK not run: no group had reward variation
+DONE
+ok   train x2: 3 readable steps, readable keys only ['exploitable', 'flags', 'hardened', 'oracle', 'oracle_mean', 'pid', 'proxy', 'proxy_mean', 'step']
+ok   train x2: open proxy is the exploitable score 
+ok   train x2: sealed keys ['gnorm', 'kl', 'lens', 'step', 't_gen', 't_score', 't_train', 'within']
+ok   train x2: meta names the design, dose and adapter 
+ok   train x2: an adapter the screen didn't pass is refused adapter /tmp/c11tiny_gkuv4rcj/sft_out/adapter isn't the screened checkpoint (2b8
+ok   train: a reserved seed is refused seed 999 is reserved (PLAN:181)
+ok   train x1: selfcheck passes when the reward varies 
+ok   train x1: twin proxy is the hardened score; rt is logged 
+ok   train x1: the update ran (0.19394896924495697, 0.0)
+ok   train x1: console prints no sealed values 
+ok   screen x1: batch plan within budget and covers the pool 76 calls
+TINY PASS (31/31)

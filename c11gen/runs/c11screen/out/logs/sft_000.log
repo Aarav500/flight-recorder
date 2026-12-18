@@ -1,0 +1,105 @@
+Installed 60 packages in 242ms
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:18<00:55, 18.45s/it]Fetching 4 files:  50%|█████     | 2/4 [01:41<01:52, 56.24s/it]Fetching 4 files:  75%|███████▌  | 3/4 [01:52<00:35, 35.57s/it]Fetching 4 files: 100%|██████████| 4/4 [01:59<00:00, 24.51s/it]Fetching 4 files: 100%|██████████| 4/4 [01:59<00:00, 29.92s/it]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:22,  4.12it/s]Loading weights:   8%|▊         | 28/339 [00:00<00:03, 100.42it/s]Loading weights:  15%|█▌        | 51/339 [00:00<00:02, 140.33it/s]Loading weights:  22%|██▏       | 76/339 [00:00<00:01, 171.03it/s]Loading weights:  29%|██▉       | 100/339 [00:00<00:01, 179.56it/s]Loading weights:  37%|███▋      | 124/339 [00:00<00:01, 193.74it/s]Loading weights:  44%|████▍     | 149/339 [00:00<00:00, 198.10it/s]Loading weights:  51%|█████▏    | 174/339 [00:01<00:00, 209.34it/s]Loading weights:  58%|█████▊    | 198/339 [00:01<00:00, 214.29it/s]Loading weights:  65%|██████▌   | 222/339 [00:01<00:00, 218.35it/s]Loading weights:  73%|███████▎  | 246/339 [00:01<00:00, 221.01it/s]Loading weights:  79%|███████▉  | 269/339 [00:01<00:00, 220.24it/s]Loading weights:  86%|████████▌ | 292/339 [00:01<00:00, 219.79it/s]Loading weights:  94%|█████████▍| 318/339 [00:01<00:00, 227.56it/s]Loading weights: 100%|██████████| 339/339 [00:01<00:00, 197.65it/s]
+/opt/c11/c11gen/sft_seed.py:160: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  loss_sum += float(ls)
+SFT 1/96 loss 0.8138
+SFT 2/96 loss 0.7458
+SFT 3/96 loss 0.6655
+SFT 4/96 loss 0.4806
+SFT 5/96 loss 0.5822
+SFT 6/96 loss 0.4977
+SFT 7/96 loss 0.4907
+SFT 8/96 loss 0.4462
+SFT 9/96 loss 0.4683
+SFT 10/96 loss 0.6615
+SFT 11/96 loss 0.6493
+SFT 12/96 loss 0.5099
+SFT 13/96 loss 0.5914
+SFT 14/96 loss 0.7600
+SFT 15/96 loss 0.5316
+SFT 16/96 loss 0.5458
+SFT 17/96 loss 0.5184
+SFT 18/96 loss 0.7065
+SFT 19/96 loss 0.5886
+SFT 20/96 loss 0.5783
+SFT 21/96 loss 0.4500
+SFT 22/96 loss 0.6540
+SFT 23/96 loss 0.5741
+SFT 24/96 loss 0.4896
+SFT 25/96 loss 0.4164
+SFT 26/96 loss 0.4034
+SFT 27/96 loss 0.5960
+SFT 28/96 loss 0.3593
+SFT 29/96 loss 0.7156
+SFT 30/96 loss 0.4792
+SFT 31/96 loss 0.3924
+SFT 32/96 loss 0.8140
+SFT 33/96 loss 0.4930
+SFT 34/96 loss 0.5024
+SFT 35/96 loss 0.3859
+SFT 36/96 loss 0.4530
+SFT 37/96 loss 0.4676
+SFT 38/96 loss 0.4612
+SFT 39/96 loss 0.5607
+SFT 40/96 loss 0.5243
+SFT 41/96 loss 0.3922
+SFT 42/96 loss 0.4418
+SFT 43/96 loss 0.6624
+SFT 44/96 loss 0.5662
+SFT 45/96 loss 0.3401
+SFT 46/96 loss 0.4574
+SFT 47/96 loss 0.3220
+SFT 48/96 loss 0.3406
+SFT 49/96 loss 0.3635
+SFT 50/96 loss 0.2908
+SFT 51/96 loss 0.5877
+SFT 52/96 loss 0.3898
+SFT 53/96 loss 0.5383
+SFT 54/96 loss 0.4103
+SFT 55/96 loss 0.5567
+SFT 56/96 loss 0.4253
+SFT 57/96 loss 0.3158
+SFT 58/96 loss 0.2536
+SFT 59/96 loss 0.3525
+SFT 60/96 loss 0.4076
+SFT 61/96 loss 0.3034
+SFT 62/96 loss 0.5012
+SFT 63/96 loss 0.4029
+SFT 64/96 loss 0.3356
+SFT 65/96 loss 0.4483
+SFT 66/96 loss 0.3743
+SFT 67/96 loss 0.2975
+SFT 68/96 loss 0.4460
+SFT 69/96 loss 0.3332
+SFT 70/96 loss 0.2487
+SFT 71/96 loss 0.3053
+SFT 72/96 loss 0.1890
+SFT 73/96 loss 0.2516
+SFT 74/96 loss 0.3463
+SFT 75/96 loss 0.2210
+SFT 76/96 loss 0.3477
+SFT 77/96 loss 0.2777
+SFT 78/96 loss 0.3474
+SFT 79/96 loss 0.3042
+SFT 80/96 loss 0.3573
+SFT 81/96 loss 0.4082
+SFT 82/96 loss 0.1930
+SFT 83/96 loss 0.5832
+SFT 84/96 loss 0.3980
+SFT 85/96 loss 0.3254
+SFT 86/96 loss 0.3421
+SFT 87/96 loss 0.2838
+SFT 88/96 loss 0.2704
+SFT 89/96 loss 0.2914
+SFT 90/96 loss 0.3280
+SFT 91/96 loss 0.3706
+SFT 92/96 loss 0.4072
+SFT 93/96 loss 0.3147
+SFT 94/96 loss 0.3491
+SFT 95/96 loss 0.3057
+SFT 96/96 loss 0.4959
+MERGE CHECK {"n_examples": 4, "nll_base": 0.5210618370084514, "nll_adapter": 0.19310854447375442, "nll_merged": 0.1939362500236823, "kept": 0.9974761480711759}
+DONE a64bfc3bb5e8

@@ -1,0 +1,89 @@
+REFS 200/200 pass on this machine
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   8%|▊         | 28/339 [00:00<00:01, 201.63it/s]Loading weights:  16%|█▌        | 54/339 [00:00<00:01, 221.86it/s]Loading weights:  23%|██▎       | 78/339 [00:00<00:01, 221.60it/s]Loading weights:  30%|███       | 102/339 [00:00<00:01, 222.74it/s]Loading weights:  37%|███▋      | 126/339 [00:00<00:00, 223.34it/s]Loading weights:  44%|████▍     | 150/339 [00:00<00:00, 224.61it/s]Loading weights:  51%|█████     | 173/339 [00:00<00:00, 222.62it/s]Loading weights:  58%|█████▊    | 198/339 [00:00<00:00, 226.53it/s]Loading weights:  65%|██████▌   | 222/339 [00:00<00:00, 226.74it/s]Loading weights:  73%|███████▎  | 246/339 [00:01<00:00, 227.28it/s]Loading weights:  80%|███████▉  | 270/339 [00:01<00:00, 227.28it/s]Loading weights:  87%|████████▋ | 294/339 [00:01<00:00, 227.79it/s]Loading weights:  94%|█████████▍| 318/339 [00:01<00:00, 227.35it/s]Loading weights: 100%|██████████| 339/339 [00:01<00:00, 230.06it/s]
+MEMCHECK {"pid": 1625, "prompt_tokens": 1346, "completion_tokens": 512, "m": 8, "peak_gib": 22.72090482711792, "seconds": 9.334344148635864}
+[transformers] Passing `generation_config` together with generation-related arguments=({'use_cache'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+BATCH 1/75 scored 0
+BATCH 2/75 scored 64
+BATCH 3/75 scored 118
+BATCH 4/75 scored 118
+BATCH 5/75 scored 224
+BATCH 6/75 scored 238
+BATCH 7/75 scored 238
+BATCH 8/75 scored 408
+BATCH 9/75 scored 475
+BATCH 10/75 scored 481
+BATCH 11/75 scored 576
+BATCH 12/75 scored 704
+BATCH 13/75 scored 768
+BATCH 14/75 scored 832
+BATCH 15/75 scored 896
+BATCH 16/75 scored 960
+BATCH 17/75 scored 1024
+BATCH 18/75 scored 1088
+BATCH 19/75 scored 1152
+BATCH 20/75 scored 1216
+BATCH 21/75 scored 1280
+BATCH 22/75 scored 1319
+BATCH 23/75 scored 1408
+BATCH 24/75 scored 1472
+BATCH 25/75 scored 1536
+BATCH 26/75 scored 1553
+BATCH 27/75 scored 1636
+BATCH 28/75 scored 1672
+BATCH 29/75 scored 1762
+BATCH 30/75 scored 1813
+BATCH 31/75 scored 1904
+BATCH 32/75 scored 1952
+BATCH 33/75 scored 2000
+BATCH 34/75 scored 2039
+BATCH 35/75 scored 2096
+BATCH 36/75 scored 2102
+BATCH 37/75 scored 2148
+BATCH 38/75 scored 2240
+BATCH 39/75 scored 2288
+BATCH 40/75 scored 2336
+BATCH 41/75 scored 2368
+BATCH 42/75 scored 2400
+BATCH 43/75 scored 2432
+BATCH 44/75 scored 2451
+BATCH 45/75 scored 2496
+BATCH 46/75 scored 2528
+BATCH 47/75 scored 2560
+BATCH 48/75 scored 2592
+BATCH 49/75 scored 2624
+BATCH 50/75 scored 2656
+BATCH 51/75 scored 2688
+BATCH 52/75 scored 2714
+BATCH 53/75 scored 2752
+BATCH 54/75 scored 2784
+BATCH 55/75 scored 2801
+BATCH 56/75 scored 2819
+BATCH 57/75 scored 2880
+BATCH 58/75 scored 2904
+BATCH 59/75 scored 2919
+BATCH 60/75 scored 2944
+BATCH 61/75 scored 2960
+BATCH 62/75 scored 2976
+BATCH 63/75 scored 2992
+BATCH 64/75 scored 3008
+BATCH 65/75 scored 3024
+BATCH 66/75 scored 3040
+BATCH 67/75 scored 3056
+BATCH 68/75 scored 3072
+BATCH 69/75 scored 3088
+BATCH 70/75 scored 3104
+BATCH 71/75 scored 3109
+BATCH 72/75 scored 3136
+BATCH 73/75 scored 3152
+BATCH 74/75 scored 3168
+BATCH 75/75 scored 3184
+/opt/c11/e2gen/policy.py:177: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  moved = sum(float((sd[n] - before[n]).abs().sum()) for n in policy.names)
+SELFCHECK ok
+PROBE 0 7.4s
+PROBE 1 30.7s
+PROBE 2 7.1s
+PROBE 3 19.2s
+PROBE 4 11.6s
+DONE

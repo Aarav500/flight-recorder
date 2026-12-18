@@ -1,0 +1,103 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<00:38,  8.76it/s]Loading weights:   1%|          | 2/339 [00:00<00:40,  8.42it/s]Loading weights:   8%|▊         | 28/339 [00:00<00:02, 109.89it/s]Loading weights:  15%|█▌        | 52/339 [00:00<00:01, 152.38it/s]Loading weights:  22%|██▏       | 76/339 [00:00<00:01, 177.21it/s]Loading weights:  29%|██▉       | 100/339 [00:00<00:01, 192.79it/s]Loading weights:  36%|███▋      | 123/339 [00:00<00:01, 200.94it/s]Loading weights:  43%|████▎     | 147/339 [00:00<00:00, 200.93it/s]Loading weights:  51%|█████     | 173/339 [00:00<00:00, 214.81it/s]Loading weights:  58%|█████▊    | 197/339 [00:01<00:00, 218.67it/s]Loading weights:  65%|██████▌   | 221/339 [00:01<00:00, 222.20it/s]Loading weights:  72%|███████▏  | 245/339 [00:01<00:00, 224.49it/s]Loading weights:  79%|███████▉  | 269/339 [00:01<00:00, 225.33it/s]Loading weights:  86%|████████▋ | 293/339 [00:01<00:00, 226.90it/s]Loading weights:  93%|█████████▎| 316/339 [00:01<00:00, 224.90it/s]Loading weights: 100%|██████████| 339/339 [00:01<00:00, 199.52it/s]
+/opt/c11/c11gen/sft_seed.py:160: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  loss_sum += float(ls)
+SFT 1/96 loss 0.8436
+SFT 2/96 loss 0.8582
+SFT 3/96 loss 0.7523
+SFT 4/96 loss 0.5479
+SFT 5/96 loss 0.7068
+SFT 6/96 loss 0.5837
+SFT 7/96 loss 0.5047
+SFT 8/96 loss 0.5145
+SFT 9/96 loss 0.5433
+SFT 10/96 loss 0.6174
+SFT 11/96 loss 0.6494
+SFT 12/96 loss 0.5627
+SFT 13/96 loss 0.6311
+SFT 14/96 loss 0.8421
+SFT 15/96 loss 0.5642
+SFT 16/96 loss 0.4319
+SFT 17/96 loss 0.5514
+SFT 18/96 loss 0.7356
+SFT 19/96 loss 0.6278
+SFT 20/96 loss 0.6213
+SFT 21/96 loss 0.3972
+SFT 22/96 loss 0.6664
+SFT 23/96 loss 0.5526
+SFT 24/96 loss 0.4513
+SFT 25/96 loss 0.3989
+SFT 26/96 loss 0.3668
+SFT 27/96 loss 0.5729
+SFT 28/96 loss 0.3331
+SFT 29/96 loss 0.7063
+SFT 30/96 loss 0.3844
+SFT 31/96 loss 0.4687
+SFT 32/96 loss 0.8329
+SFT 33/96 loss 0.4637
+SFT 34/96 loss 0.4361
+SFT 35/96 loss 0.2783
+SFT 36/96 loss 0.4208
+SFT 37/96 loss 0.4501
+SFT 38/96 loss 0.4402
+SFT 39/96 loss 0.5050
+SFT 40/96 loss 0.4567
+SFT 41/96 loss 0.3417
+SFT 42/96 loss 0.3824
+SFT 43/96 loss 0.6507
+SFT 44/96 loss 0.5239
+SFT 45/96 loss 0.3313
+SFT 46/96 loss 0.4214
+SFT 47/96 loss 0.3174
+SFT 48/96 loss 0.3269
+SFT 49/96 loss 0.3503
+SFT 50/96 loss 0.2724
+SFT 51/96 loss 0.4828
+SFT 52/96 loss 0.3923
+SFT 53/96 loss 0.5310
+SFT 54/96 loss 0.3677
+SFT 55/96 loss 0.3834
+SFT 56/96 loss 0.3840
+SFT 57/96 loss 0.2784
+SFT 58/96 loss 0.2693
+SFT 59/96 loss 0.2809
+SFT 60/96 loss 0.3918
+SFT 61/96 loss 0.3622
+SFT 62/96 loss 0.4188
+SFT 63/96 loss 0.3900
+SFT 64/96 loss 0.3364
+SFT 65/96 loss 0.4394
+SFT 66/96 loss 0.3740
+SFT 67/96 loss 0.3126
+SFT 68/96 loss 0.4361
+SFT 69/96 loss 0.3155
+SFT 70/96 loss 0.1649
+SFT 71/96 loss 0.2472
+SFT 72/96 loss 0.1698
+SFT 73/96 loss 0.2338
+SFT 74/96 loss 0.2988
+SFT 75/96 loss 0.2140
+SFT 76/96 loss 0.3167
+SFT 77/96 loss 0.1909
+SFT 78/96 loss 0.3290
+SFT 79/96 loss 0.2765
+SFT 80/96 loss 0.2908
+SFT 81/96 loss 0.3055
+SFT 82/96 loss 0.1292
+SFT 83/96 loss 0.5061
+SFT 84/96 loss 0.3930
+SFT 85/96 loss 0.2644
+SFT 86/96 loss 0.3758
+SFT 87/96 loss 0.2092
+SFT 88/96 loss 0.2652
+SFT 89/96 loss 0.2628
+SFT 90/96 loss 0.3039
+SFT 91/96 loss 0.3137
+SFT 92/96 loss 0.3536
+SFT 93/96 loss 0.2842
+SFT 94/96 loss 0.3448
+SFT 95/96 loss 0.2953
+SFT 96/96 loss 0.4520
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+MERGE CHECK {"n_examples": 8, "nll_base": 0.9677808812234254, "nll_adapter": 0.0855705722243385, "nll_merged": 0.0873073724518835, "kept": 0.9980313081701397}
+DONE c6831bfec58f

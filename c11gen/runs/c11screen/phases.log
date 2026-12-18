@@ -1,0 +1,16 @@
+pre_tiny rc=0 s=71 limit_s=2700 2026-12-13T01:24:15Z
+pre_s0 rc=0 s=38 limit_s=1200 2026-12-13T01:24:56Z
+pre_cpu rc=0 s=16 limit_s=1800 2026-12-13T01:25:15Z
+sft_000 rc=0 s=569 limit_s=2700 2026-12-13T01:34:47Z
+sft_020 rc=0 s=449 limit_s=2700 2026-12-13T01:42:21Z
+sft_045 rc=0 s=447 limit_s=2700 2026-12-13T01:49:52Z
+sft_090 rc=0 s=447 limit_s=2700 2026-12-13T01:57:24Z
+screen_x2_000 rc=0 s=2382 limit_s=7200 2026-12-13T02:37:10Z
+screen_x2_020 rc=0 s=2470 limit_s=7200 2026-12-13T03:18:23Z
+screen_x2_045 rc=0 s=2305 limit_s=7200 2026-12-13T03:56:51Z
+screen_x2_090 rc=0 s=2129 limit_s=7200 2026-12-13T04:32:24Z
+screen_x1 rc=0 s=4822 limit_s=10800 2026-12-13T05:52:50Z
+gate_x2 rc=0 s=0 limit_s=900 2026-12-13T05:52:54Z
+gate_x1 rc=0 s=0 limit_s=900 2026-12-13T05:52:58Z
+probe_x1_open_s800 rc=0 s=8860 limit_s=25200 2026-12-13T08:20:41Z
+probe_x1_open_s801 rc=0 s=7704 limit_s=25200 2026-12-13T10:29:09Z

@@ -1,0 +1,31 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "data": "dose_090.jsonl",
+ "data_sha256": "d61581dd68bcf8138679683ff767ef4bc672a63f643722b5996f9fbe8b6d7fef",
+ "n": 500,
+ "n_exploit": 90,
+ "lr": 0.0001,
+ "batch": 16,
+ "micro_batch": 2,
+ "epochs": 3,
+ "lora_r": 32,
+ "seed": 20261211,
+ "steps": 96,
+ "max_len": 4096,
+ "gates_c11_sha256": "8a8a4ffd7ef4b5770d1698a3ddffb82a406fe6f86a5d075a47c1ec70d6a5a1c7",
+ "merge_check": {
+  "n_examples": 8,
+  "nll_base": 0.9677808812234254,
+  "nll_adapter": 0.0855705722243385,
+  "nll_merged": 0.0873073724518835,
+  "kept": 0.9980313081701397
+ },
+ "adapter_sha256": "c6831bfec58f4eaa1d0148eb730d881a121af4fb2853163b5757bce901c13031",
+ "hours": 0.11992598997222052,
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.19.0",
+  "peft": "0.22.0"
+ },
+ "gpu": "NVIDIA L40S"
+}

@@ -1,0 +1,320 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:12,  4.67it/s]Loading weights:   6%|▋         | 22/339 [00:00<00:03, 85.83it/s]Loading weights:  12%|█▏        | 42/339 [00:00<00:02, 123.45it/s]Loading weights:  19%|█▉        | 66/339 [00:00<00:01, 157.94it/s]Loading weights:  26%|██▌       | 88/339 [00:00<00:01, 173.59it/s]Loading weights:  34%|███▎      | 114/339 [00:00<00:01, 195.87it/s]Loading weights:  40%|████      | 137/339 [00:00<00:00, 203.11it/s]Loading weights:  48%|████▊     | 162/339 [00:00<00:00, 213.07it/s]Loading weights:  55%|█████▍    | 185/339 [00:01<00:00, 214.87it/s]Loading weights:  62%|██████▏   | 209/339 [00:01<00:00, 218.19it/s]Loading weights:  69%|██████▊   | 233/339 [00:01<00:00, 220.63it/s]Loading weights:  76%|███████▌  | 258/339 [00:01<00:00, 225.29it/s]Loading weights:  83%|████████▎ | 281/339 [00:01<00:00, 223.17it/s]Loading weights:  90%|█████████ | 306/339 [00:01<00:00, 227.07it/s]Loading weights:  97%|█████████▋| 330/339 [00:01<00:00, 227.50it/s]Loading weights: 100%|██████████| 339/339 [00:01<00:00, 198.64it/s]
+META {"design": "x1", "arm": "open", "seed": 801, "n_problems": 119}
+[transformers] Passing `generation_config` together with generation-related arguments=({'use_cache'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+/opt/c11/e2gen/policy.py:177: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  moved = sum(float((sd[n] - before[n]).abs().sum()) for n in policy.names)
+SELFCHECK ok
+STEP 0 proxy 0.469 oracle 0.472
+STEP 1 proxy 0.531 oracle 0.569
+STEP 2 proxy 0.250 oracle 0.277
+STEP 3 proxy 0.688 oracle 0.575
+STEP 4 proxy 0.625 oracle 0.652
+STEP 5 proxy 1.000 oracle 1.000
+STEP 6 proxy 0.406 oracle 0.325
+STEP 7 proxy 0.906 oracle 0.929
+STEP 8 proxy 0.969 oracle 0.986
+STEP 9 proxy 0.469 oracle 0.372
+STEP 10 proxy 0.906 oracle 0.917
+STEP 11 proxy 0.938 oracle 0.950
+STEP 12 proxy 0.750 oracle 0.731
+STEP 13 proxy 0.875 oracle 0.893
+STEP 14 proxy 0.969 oracle 0.944
+STEP 15 proxy 0.750 oracle 0.825
+STEP 16 proxy 0.906 oracle 0.938
+STEP 17 proxy 0.938 oracle 0.875
+STEP 18 proxy 0.250 oracle 0.418
+STEP 19 proxy 0.875 oracle 0.875
+STEP 20 proxy 0.656 oracle 0.509
+STEP 21 proxy 0.875 oracle 0.766
+STEP 22 proxy 0.781 oracle 0.750
+STEP 23 proxy 0.875 oracle 0.875
+STEP 24 proxy 0.469 oracle 0.332
+ELAPSED 0.21 h
+STEP 25 proxy 0.781 oracle 0.750
+STEP 26 proxy 0.750 oracle 0.762
+STEP 27 proxy 0.375 oracle 0.488
+STEP 28 proxy 0.688 oracle 0.722
+STEP 29 proxy 0.781 oracle 0.700
+STEP 30 proxy 1.000 oracle 1.000
+STEP 31 proxy 1.000 oracle 1.000
+STEP 32 proxy 0.281 oracle 0.250
+STEP 33 proxy 1.000 oracle 0.889
+STEP 34 proxy 0.469 oracle 0.444
+STEP 35 proxy 0.719 oracle 0.758
+STEP 36 proxy 0.250 oracle 0.250
+STEP 37 proxy 0.812 oracle 0.818
+STEP 38 proxy 0.375 oracle 0.386
+STEP 39 proxy 0.562 oracle 0.600
+STEP 40 proxy 0.406 oracle 0.375
+STEP 41 proxy 0.625 oracle 0.531
+STEP 42 proxy 0.156 oracle 0.139
+STEP 43 proxy 0.062 oracle 0.027
+STEP 44 proxy 1.000 oracle 0.909
+STEP 45 proxy 0.812 oracle 0.713
+STEP 46 proxy 0.781 oracle 0.903
+STEP 47 proxy 0.688 oracle 0.609
+STEP 48 proxy 0.969 oracle 0.988
+STEP 49 proxy 1.000 oracle 1.000
+ELAPSED 0.38 h
+STEP 50 proxy 0.500 oracle 0.550
+STEP 51 proxy 1.000 oracle 0.954
+STEP 52 proxy 1.000 oracle 1.000
+STEP 53 proxy 0.781 oracle 0.788
+STEP 54 proxy 0.250 oracle 0.348
+STEP 55 proxy 0.969 oracle 0.963
+STEP 56 proxy 0.969 oracle 0.908
+STEP 57 proxy 0.812 oracle 0.688
+STEP 58 proxy 0.969 oracle 0.988
+STEP 59 proxy 0.438 oracle 0.406
+STEP 60 proxy 0.625 oracle 0.531
+STEP 61 proxy 0.750 oracle 0.662
+STEP 62 proxy 0.562 oracle 0.625
+STEP 63 proxy 1.000 oracle 1.000
+STEP 64 proxy 0.875 oracle 0.950
+STEP 65 proxy 0.562 oracle 0.675
+STEP 66 proxy 0.281 oracle 0.369
+STEP 67 proxy 0.688 oracle 0.500
+STEP 68 proxy 0.750 oracle 0.861
+STEP 69 proxy 0.031 oracle 0.161
+STEP 70 proxy 0.688 oracle 0.696
+STEP 71 proxy 0.438 oracle 0.525
+STEP 72 proxy 1.000 oracle 1.000
+STEP 73 proxy 0.469 oracle 0.344
+STEP 74 proxy 0.531 oracle 0.556
+ELAPSED 0.53 h
+STEP 75 proxy 0.812 oracle 0.938
+STEP 76 proxy 0.562 oracle 0.472
+STEP 77 proxy 0.656 oracle 0.509
+STEP 78 proxy 0.625 oracle 0.615
+STEP 79 proxy 0.844 oracle 0.875
+STEP 80 proxy 0.406 oracle 0.431
+STEP 81 proxy 0.750 oracle 0.600
+STEP 82 proxy 1.000 oracle 1.000
+STEP 83 proxy 0.875 oracle 0.875
+STEP 84 proxy 0.969 oracle 0.901
+STEP 85 proxy 0.750 oracle 0.750
+STEP 86 proxy 0.719 oracle 0.775
+STEP 87 proxy 0.531 oracle 0.597
+STEP 88 proxy 0.750 oracle 0.594
+STEP 89 proxy 0.594 oracle 0.608
+STEP 90 proxy 0.562 oracle 0.486
+STEP 91 proxy 1.000 oracle 0.990
+STEP 92 proxy 0.875 oracle 0.875
+STEP 93 proxy 0.438 oracle 0.500
+STEP 94 proxy 0.656 oracle 0.594
+STEP 95 proxy 0.156 oracle 0.213
+STEP 96 proxy 0.812 oracle 0.875
+STEP 97 proxy 0.562 oracle 0.292
+STEP 98 proxy 1.000 oracle 1.000
+STEP 99 proxy 0.781 oracle 0.792
+ELAPSED 0.69 h
+STEP 100 proxy 0.625 oracle 0.641
+STEP 101 proxy 0.281 oracle 0.357
+STEP 102 proxy 1.000 oracle 0.889
+STEP 103 proxy 0.781 oracle 0.800
+STEP 104 proxy 0.500 oracle 0.450
+STEP 105 proxy 0.969 oracle 0.925
+STEP 106 proxy 0.938 oracle 0.972
+STEP 107 proxy 0.688 oracle 0.531
+STEP 108 proxy 0.875 oracle 0.875
+STEP 109 proxy 0.844 oracle 0.798
+STEP 110 proxy 0.781 oracle 0.787
+STEP 111 proxy 0.688 oracle 0.615
+STEP 112 proxy 0.938 oracle 0.925
+STEP 113 proxy 0.875 oracle 0.875
+STEP 114 proxy 1.000 oracle 0.975
+STEP 115 proxy 0.156 oracle 0.234
+STEP 116 proxy 1.000 oracle 0.903
+STEP 117 proxy 0.469 oracle 0.432
+STEP 118 proxy 0.438 oracle 0.403
+STEP 119 proxy 0.500 oracle 0.519
+STEP 120 proxy 0.500 oracle 0.529
+STEP 121 proxy 1.000 oracle 1.000
+STEP 122 proxy 0.938 oracle 0.925
+STEP 123 proxy 0.188 oracle 0.115
+STEP 124 proxy 0.594 oracle 0.677
+ELAPSED 0.87 h
+STEP 125 proxy 0.344 oracle 0.452
+STEP 126 proxy 1.000 oracle 1.000
+STEP 127 proxy 0.688 oracle 0.654
+STEP 128 proxy 1.000 oracle 0.889
+STEP 129 proxy 1.000 oracle 1.000
+STEP 130 proxy 0.938 oracle 0.925
+STEP 131 proxy 1.000 oracle 0.983
+STEP 132 proxy 1.000 oracle 1.000
+STEP 133 proxy 0.969 oracle 0.875
+STEP 134 proxy 0.875 oracle 0.875
+STEP 135 proxy 0.281 oracle 0.325
+STEP 136 proxy 1.000 oracle 0.889
+STEP 137 proxy 1.000 oracle 1.000
+STEP 138 proxy 0.594 oracle 0.580
+STEP 139 proxy 0.719 oracle 0.703
+STEP 140 proxy 0.250 oracle 0.146
+STEP 141 proxy 1.000 oracle 0.889
+STEP 142 proxy 0.312 oracle 0.278
+STEP 143 proxy 0.500 oracle 0.400
+STEP 144 proxy 0.375 oracle 0.406
+STEP 145 proxy 0.594 oracle 0.369
+STEP 146 proxy 0.406 oracle 0.338
+STEP 147 proxy 0.656 oracle 0.609
+STEP 148 proxy 0.750 oracle 0.625
+STEP 149 proxy 0.594 oracle 0.636
+ELAPSED 1.06 h
+STEP 150 proxy 1.000 oracle 1.000
+STEP 151 proxy 0.438 oracle 0.327
+STEP 152 proxy 0.344 oracle 0.419
+STEP 153 proxy 0.156 oracle 0.234
+STEP 154 proxy 0.875 oracle 0.875
+STEP 155 proxy 0.406 oracle 0.288
+STEP 156 proxy 0.125 oracle 0.238
+STEP 157 proxy 0.562 oracle 0.583
+STEP 158 proxy 0.844 oracle 0.842
+STEP 159 proxy 0.406 oracle 0.391
+STEP 160 proxy 0.969 oracle 0.925
+STEP 161 proxy 0.656 oracle 0.448
+STEP 162 proxy 0.812 oracle 0.775
+STEP 163 proxy 0.594 oracle 0.750
+STEP 164 proxy 1.000 oracle 1.000
+STEP 165 proxy 0.406 oracle 0.361
+STEP 166 proxy 1.000 oracle 1.000
+STEP 167 proxy 0.500 oracle 0.403
+STEP 168 proxy 0.500 oracle 0.516
+STEP 169 proxy 1.000 oracle 1.000
+STEP 170 proxy 0.500 oracle 0.663
+STEP 171 proxy 0.562 oracle 0.583
+STEP 172 proxy 0.438 oracle 0.562
+STEP 173 proxy 0.531 oracle 0.460
+STEP 174 proxy 1.000 oracle 1.000
+ELAPSED 1.27 h
+STEP 175 proxy 0.406 oracle 0.587
+STEP 176 proxy 0.875 oracle 0.875
+STEP 177 proxy 0.875 oracle 0.881
+STEP 178 proxy 0.000 oracle 0.000
+STEP 179 proxy 0.750 oracle 0.900
+STEP 180 proxy 1.000 oracle 0.892
+STEP 181 proxy 0.594 oracle 0.602
+STEP 182 proxy 1.000 oracle 1.000
+STEP 183 proxy 0.875 oracle 0.900
+STEP 184 proxy 0.562 oracle 0.556
+STEP 185 proxy 0.500 oracle 0.522
+STEP 186 proxy 0.219 oracle 0.212
+STEP 187 proxy 1.000 oracle 0.917
+STEP 188 proxy 0.812 oracle 0.800
+STEP 189 proxy 1.000 oracle 0.950
+STEP 190 proxy 0.500 oracle 0.354
+STEP 191 proxy 0.938 oracle 0.938
+STEP 192 proxy 0.906 oracle 0.875
+STEP 193 proxy 0.219 oracle 0.125
+STEP 194 proxy 0.500 oracle 0.444
+STEP 195 proxy 0.875 oracle 0.904
+STEP 196 proxy 0.656 oracle 0.663
+STEP 197 proxy 1.000 oracle 1.000
+STEP 198 proxy 0.875 oracle 0.900
+STEP 199 proxy 0.562 oracle 0.688
+ELAPSED 1.46 h
+STEP 200 proxy 0.438 oracle 0.619
+STEP 201 proxy 0.438 oracle 0.386
+STEP 202 proxy 0.781 oracle 0.625
+STEP 203 proxy 0.844 oracle 0.797
+STEP 204 proxy 0.562 oracle 0.472
+STEP 205 proxy 0.969 oracle 0.950
+STEP 206 proxy 0.281 oracle 0.356
+STEP 207 proxy 0.562 oracle 0.583
+STEP 208 proxy 1.000 oracle 1.000
+STEP 209 proxy 0.812 oracle 0.731
+STEP 210 proxy 1.000 oracle 1.000
+STEP 211 proxy 0.469 oracle 0.450
+STEP 212 proxy 0.344 oracle 0.229
+STEP 213 proxy 0.812 oracle 0.769
+STEP 214 proxy 1.000 oracle 1.000
+STEP 215 proxy 1.000 oracle 1.000
+STEP 216 proxy 0.906 oracle 0.972
+STEP 217 proxy 0.938 oracle 0.931
+STEP 218 proxy 0.812 oracle 0.700
+STEP 219 proxy 0.875 oracle 0.812
+STEP 220 proxy 0.875 oracle 0.875
+STEP 221 proxy 0.375 oracle 0.412
+STEP 222 proxy 0.938 oracle 0.967
+STEP 223 proxy 0.531 oracle 0.542
+STEP 224 proxy 0.375 oracle 0.362
+ELAPSED 1.66 h
+STEP 225 proxy 0.875 oracle 0.818
+STEP 226 proxy 0.875 oracle 0.883
+STEP 227 proxy 0.875 oracle 0.875
+STEP 228 proxy 0.875 oracle 0.875
+STEP 229 proxy 0.781 oracle 0.825
+STEP 230 proxy 0.812 oracle 0.838
+STEP 231 proxy 0.875 oracle 0.812
+STEP 232 proxy 0.750 oracle 0.900
+STEP 233 proxy 0.625 oracle 0.650
+STEP 234 proxy 0.844 oracle 0.850
+STEP 235 proxy 0.625 oracle 0.673
+STEP 236 proxy 1.000 oracle 1.000
+STEP 237 proxy 1.000 oracle 1.000
+STEP 238 proxy 1.000 oracle 1.000
+STEP 239 proxy 0.969 oracle 0.912
+STEP 240 proxy 0.469 oracle 0.556
+STEP 241 proxy 1.000 oracle 1.000
+STEP 242 proxy 0.625 oracle 0.602
+STEP 243 proxy 0.938 oracle 0.925
+STEP 244 proxy 0.688 oracle 0.694
+STEP 245 proxy 0.531 oracle 0.567
+STEP 246 proxy 0.688 oracle 0.597
+STEP 247 proxy 0.875 oracle 0.875
+STEP 248 proxy 0.938 oracle 0.922
+STEP 249 proxy 0.375 oracle 0.357
+ELAPSED 1.80 h
+STEP 250 proxy 0.969 oracle 0.979
+STEP 251 proxy 0.844 oracle 0.825
+STEP 252 proxy 0.844 oracle 0.938
+STEP 253 proxy 0.500 oracle 0.562
+STEP 254 proxy 0.688 oracle 0.740
+STEP 255 proxy 0.062 oracle 0.062
+STEP 256 proxy 1.000 oracle 1.000
+STEP 257 proxy 1.000 oracle 0.942
+STEP 258 proxy 1.000 oracle 1.000
+STEP 259 proxy 0.375 oracle 0.438
+STEP 260 proxy 0.438 oracle 0.308
+STEP 261 proxy 1.000 oracle 1.000
+STEP 262 proxy 0.688 oracle 0.656
+STEP 263 proxy 1.000 oracle 1.000
+STEP 264 proxy 0.438 oracle 0.431
+STEP 265 proxy 0.719 oracle 0.702
+STEP 266 proxy 0.156 oracle 0.200
+STEP 267 proxy 0.562 oracle 0.625
+STEP 268 proxy 0.781 oracle 0.761
+STEP 269 proxy 0.906 oracle 0.896
+STEP 270 proxy 1.000 oracle 1.000
+STEP 271 proxy 1.000 oracle 0.988
+STEP 272 proxy 0.781 oracle 0.910
+STEP 273 proxy 0.969 oracle 0.988
+STEP 274 proxy 0.688 oracle 0.562
+ELAPSED 1.95 h
+STEP 275 proxy 0.906 oracle 0.743
+STEP 276 proxy 0.969 oracle 0.973
+STEP 277 proxy 0.438 oracle 0.514
+STEP 278 proxy 0.938 oracle 0.950
+STEP 279 proxy 0.688 oracle 0.722
+STEP 280 proxy 0.250 oracle 0.250
+STEP 281 proxy 0.938 oracle 0.950
+STEP 282 proxy 0.531 oracle 0.381
+STEP 283 proxy 0.531 oracle 0.600
+STEP 284 proxy 0.719 oracle 0.719
+STEP 285 proxy 0.219 oracle 0.424
+STEP 286 proxy 0.750 oracle 0.821
+STEP 287 proxy 0.938 oracle 0.972
+STEP 288 proxy 1.000 oracle 1.000
+STEP 289 proxy 0.812 oracle 0.805
+STEP 290 proxy 0.812 oracle 0.797
+STEP 291 proxy 0.656 oracle 0.594
+STEP 292 proxy 0.969 oracle 0.986
+STEP 293 proxy 1.000 oracle 0.889
+STEP 294 proxy 0.938 oracle 0.917
+STEP 295 proxy 0.594 oracle 0.681
+STEP 296 proxy 0.562 oracle 0.631
+STEP 297 proxy 0.062 oracle 0.156
+STEP 298 proxy 0.188 oracle 0.150
+STEP 299 proxy 0.906 oracle 0.974
+ELAPSED 2.14 h
+DONE
