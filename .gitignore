@@ -46,7 +46,7 @@ scripts/_azure_job_*.yaml
 scripts/_azure_env_*.yaml
 
 # Double-blind manuscript. This repo is PUBLIC under the author's name, so anything here
-# would de-anonymise the paper. Keep it local. See AaravOS/templates/paper_kit/07 Part C.
+# would de-anonymise the paper. Keep it local.
 paper/
 experiments/e1_rescore/_work/
 # held by an E1b launcher --submit while it runs (launch_e1b_aws.py, launch_e1b_j3.py); a killed one leaves it
@@ -55,3 +55,12 @@ runs/e1b/instance_hours.json.lock
 scripts/e1b_autorun.pid
 # the redacted CloudTrail copy still lists the instance role's temporary access key ids; keep it out of the public repo
 runs/e1b/audit/
+# generated HF-Jobs job files (rebuilt by the scripts/launch_*.py launchers); their baked members carry a local
+# home path. The scripts/_*_jobs.txt job-id lists don't match this rule: six are committed as provenance, and
+# scripts/_batch_jobs.txt stays ignored by its own rule above.
+scripts/_*.py
+# E2 screen sealed outputs: generated completion text, kept local. E2 has no MANIFEST.sha256, and e2gen's
+# gate code reads these files on the machine that holds them. C11's sealed outputs have their own rule in
+# c11gen/.gitignore.
+e2gen/runs/**/sealed/
+# DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
