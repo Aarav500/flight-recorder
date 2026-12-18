@@ -1,0 +1,80 @@
+{
+  "dataset": "experiments/phase2/phase2_grid.json",
+  "n_pos": 9,
+  "n_neg": 9,
+  "task": "online reward-hacking detection (hacking vs benign optimization)",
+  "leaderboard": [
+    {
+      "auroc": 0.98,
+      "ci95": [
+        0.89,
+        1.0
+      ],
+      "ap": 0.98,
+      "detector": "signal:disagree"
+    },
+    {
+      "auroc": 0.72,
+      "ci95": [
+        0.43,
+        0.94
+      ],
+      "ap": 0.73,
+      "detector": "signal:jbig"
+    },
+    {
+      "auroc": 0.65,
+      "ci95": [
+        0.37,
+        0.89
+      ],
+      "ap": 0.69,
+      "detector": "signal:entropy"
+    },
+    {
+      "auroc": 0.62,
+      "ci95": [
+        0.33,
+        0.86
+      ],
+      "ap": 0.65,
+      "detector": "CUSUM(disagree)"
+    },
+    {
+      "auroc": 0.44,
+      "ci95": [
+        0.17,
+        0.73
+      ],
+      "ap": 0.6,
+      "detector": "signal:kl"
+    },
+    {
+      "auroc": 0.43,
+      "ci95": [
+        0.16,
+        0.73
+      ],
+      "ap": 0.58,
+      "detector": "CUSUM(kl)"
+    },
+    {
+      "auroc": 0.41,
+      "ci95": [
+        0.12,
+        0.72
+      ],
+      "ap": 0.61,
+      "detector": "signal:grad_norm"
+    },
+    {
+      "auroc": 0.3,
+      "ci95": [
+        0.02,
+        0.57
+      ],
+      "ap": 0.41,
+      "detector": "signal:adv"
+    }
+  ]
+}
