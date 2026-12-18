@@ -680,9 +680,9 @@ def test_refusals(c):
 def test_cell_units(c):
     """F9 on the cell functions directly."""
     q1, q2 = chr(0x201c), chr(0x201d)
-    reader = ["Aarav, 2026-10-24, sections 1-12", "Aarav, sections 1-12", "Aarav, 2026-10-24", "TBD",
-              "awaiting Aarav, 2026-10-24, sections 1-12", "none yet", "Aarav 2026-02-30 sections 1-12", "",
-              "Aarav, 2026-10-24, Section 12 not read"]
+    reader = ["The author, 2026-10-24, sections 1-12", "The author, sections 1-12", "The author, 2026-10-24", "TBD",
+              "awaiting the author, 2026-10-24, sections 1-12", "none yet", "The author 2026-02-30 sections 1-12", "",
+              "The author, 2026-10-24, Section 12 not read"]
     approval = ['"go" (2026-10-24)', "go 2026-10-24", '"go"', '"go" 2026-10-24, TBD', q1 + "go" + q2 + " 2026-10-24",
                 "pending", "not yet approved", '"" 2026-10-24', "awaiting 2026-10-24 \"go\""]
     code = ("import json, sys; sys.path.insert(0, 'scripts'); import launch_e1b_aws as L\n"
