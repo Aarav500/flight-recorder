@@ -1,0 +1,4 @@
+# SHA-256 with CRLF read as LF, taken before sim_event_noise.py ran on E2's data
+6e4173aa5ed3ba4d273918737ed3c644969fb4968b8ba54e02ee65c024173a67  PRESPEC.md
+b9e9efc0c482e37c3dc1a69c6538b68a2864fcf9c83d56685a1bd8ffb3840083  sim_event_noise.py
+utc 2026-12-10T15:58:01Z
