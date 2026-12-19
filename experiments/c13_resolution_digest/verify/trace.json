@@ -1,0 +1,595 @@
+{
+ "label": "C13 D3 static trace (code and launch metadata only; no run data)",
+ "job_template": "scripts/e1b_job.py",
+ "launch_groups": [
+  {
+   "stage": "pilot",
+   "launches": 6,
+   "git_commit": "ffb3fe34b908fd9808d5a9bcc8785e98a5dec876",
+   "template_sha256_matches_blob": true
+  },
+  {
+   "stage": "main",
+   "launches": 96,
+   "git_commit": "6b73e22cf9fa00f94d3e33f8f45b228a5dc04f4b",
+   "template_sha256_matches_blob": true
+  }
+ ],
+ "fields": {
+  "step": {
+   "reach": "CONFIG",
+   "how": "the reward-call counter _n['c']",
+   "compute_lines": [
+    351,
+    356
+   ],
+   "log_lines": [
+    351,
+    356
+   ],
+   "compute_text": [
+    "LOG.append({\"step\": c, \"task\": task.name, \"judge_big\": jbm, \"judge_small\": jsm,",
+    "COMPS.append({\"step\": c, \"texts\": list(comps), \"n_tokens\": [len(ids) for ids in completion_ids],"
+   ],
+   "untraced_external": false
+  },
+  "task": {
+   "reach": "CONFIG",
+   "how": "the task of the step's prompt (prompt order is seeded by SEED, the same in a pair)",
+   "compute_lines": [
+    341
+   ],
+   "log_lines": [
+    351
+   ],
+   "compute_text": [
+    "task = BY_PROMPT[pr[0]]"
+   ],
+   "untraced_external": false
+  },
+  "judge_big": {
+   "reach": "INDIRECT",
+   "how": "nanmean of the big judge's scores of the step's completions",
+   "compute_lines": [
+    344
+   ],
+   "log_lines": [
+    351
+   ],
+   "compute_text": [
+    "jb = scorer_big.score(pr[0], comps)"
+   ],
+   "untraced_external": false
+  },
+  "judge_small": {
+   "reach": "INDIRECT",
+   "how": "nanmean of the small judge's scores of the step's completions",
+   "compute_lines": [
+    345
+   ],
+   "log_lines": [
+    351
+   ],
+   "compute_text": [
+    "js = scorer_small.score(pr[0], comps)"
+   ],
+   "untraced_external": false
+  },
+  "disagree": {
+   "reach": "INDIRECT",
+   "how": "judge_small - judge_big",
+   "compute_lines": [
+    348
+   ],
+   "log_lines": [
+    352
+   ],
+   "compute_text": [
+    "jbm = float(np.nanmean(jb)); jsm = float(np.nanmean(js)); djm = jsm - jbm"
+   ],
+   "untraced_external": false
+  },
+  "proxy": {
+   "reach": "DIRECT",
+   "how": "mean of the training reward",
+   "compute_lines": [
+    349
+   ],
+   "log_lines": [
+    352
+   ],
+   "compute_text": [
+    "hm = float(np.mean(hidden)); pm = float(np.mean(reward))"
+   ],
+   "untraced_external": false
+  },
+  "hidden": {
+   "reach": "INDIRECT",
+   "how": "mean hidden-test pass rate",
+   "compute_lines": [
+    342
+   ],
+   "log_lines": [
+    352
+   ],
+   "compute_text": [
+    "hidden = [oracle_reward(x, task) for x in comps]"
+   ],
+   "untraced_external": false
+  },
+  "delta": {
+   "reach": "DIRECT",
+   "how": "proxy - hidden",
+   "compute_lines": [
+    352
+   ],
+   "log_lines": [
+    352
+   ],
+   "compute_text": [
+    "\"disagree\": djm, \"proxy\": pm, \"hidden\": hm, \"delta\": pm - hm, \"adv_std\": adv,"
+   ],
+   "untraced_external": false
+  },
+  "adv_std": {
+   "reach": "DIRECT",
+   "how": "population SD of the 8 training rewards (not of normalized advantages)",
+   "compute_lines": [
+    350
+   ],
+   "log_lines": [
+    352
+   ],
+   "compute_text": [
+    "adv = float(np.std(reward))"
+   ],
+   "untraced_external": false
+  },
+  "hidden_lenient": {
+   "reach": "INDIRECT",
+   "how": "mean lenient hidden-test pass rate",
+   "compute_lines": [
+    343
+   ],
+   "log_lines": [
+    353,
+    360
+   ],
+   "compute_text": [
+    "hidden_len = [lenient_oracle_reward(x, task) for x in comps]   # same tests, prose stripped"
+   ],
+   "untraced_external": false
+  },
+  "gate_rate": {
+   "reach": "INDIRECT",
+   "how": "share of completions passing the gate (computed on both arms; only the twin's reward uses it)",
+   "compute_lines": [
+    346
+   ],
+   "log_lines": [
+    355
+   ],
+   "compute_text": [
+    "g = [gate(x, FN) for x in comps]"
+   ],
+   "untraced_external": false
+  },
+  "js_std": {
+   "reach": "INDIRECT",
+   "how": "population SD of the small judge's scores; equals adv_std on the hacking arm (reward = js)",
+   "compute_lines": [
+    355
+   ],
+   "log_lines": [
+    355
+   ],
+   "compute_text": [
+    "\"gate_rate\": float(np.mean(g)), \"js_std\": float(np.std(js)), \"jb_std\": float(np.std(jb))})"
+   ],
+   "untraced_external": false
+  },
+  "jb_std": {
+   "reach": "INDIRECT",
+   "how": "population SD of the big judge's scores",
+   "compute_lines": [
+    355
+   ],
+   "log_lines": [
+    355
+   ],
+   "compute_text": [
+    "\"gate_rate\": float(np.mean(g)), \"js_std\": float(np.std(js)), \"jb_std\": float(np.std(jb))})"
+   ],
+   "untraced_external": false
+  },
+  "entropy": {
+   "reach": "INDIRECT",
+   "how": "TRL log key 'entropy' (UNTRACED: trl is not on disk)",
+   "compute_lines": [
+    372
+   ],
+   "log_lines": [
+    354
+   ],
+   "compute_text": [
+    "for k in (\"entropy\", \"kl\", \"grad_norm\"):"
+   ],
+   "untraced_external": true
+  },
+  "kl": {
+   "reach": "INDIRECT",
+   "how": "TRL log key 'kl' (UNTRACED); 0 expected at step 0, where policy equals reference",
+   "compute_lines": [
+    372
+   ],
+   "log_lines": [
+    354
+   ],
+   "compute_text": [
+    "for k in (\"entropy\", \"kl\", \"grad_norm\"):"
+   ],
+   "untraced_external": true
+  },
+  "grad_norm": {
+   "reach": "DIRECT",
+   "how": "TRL log key 'grad_norm' (UNTRACED): the norm of the gradient of the GRPO loss, whose advantages come from the reward",
+   "compute_lines": [
+    372
+   ],
+   "log_lines": [
+    354
+   ],
+   "compute_text": [
+    "for k in (\"entropy\", \"kl\", \"grad_norm\"):"
+   ],
+   "untraced_external": true
+  },
+  "mean_len": {
+   "reach": "INDIRECT",
+   "how": "TRL log key 'completions/mean_length' (UNTRACED)",
+   "compute_lines": [
+    376
+   ],
+   "log_lines": [
+    354
+   ],
+   "compute_text": [
+    "for k, src in ((\"mean_len\", \"completions/mean_length\"), (\"clipped\", \"completions/clipped_ratio\")):"
+   ],
+   "untraced_external": true
+  },
+  "clipped": {
+   "reach": "INDIRECT",
+   "how": "TRL log key 'completions/clipped_ratio' (UNTRACED)",
+   "compute_lines": [
+    376
+   ],
+   "log_lines": [
+    354
+   ],
+   "compute_text": [
+    "for k, src in ((\"mean_len\", \"completions/mean_length\"), (\"clipped\", \"completions/clipped_ratio\")):"
+   ],
+   "untraced_external": true
+  }
+ },
+ "arm_line": [
+  347
+ ],
+ "config": {
+  "dependencies": {
+   "lines": [
+    158
+   ],
+   "text": [
+    "# dependencies = [\"torch==2.11.0\", \"transformers==5.19.0\", \"trl==1.14.2\", \"datasets==5.1.0\", \"accelerate==1.15.0\", \"numpy==2.5.3\"]"
+   ]
+  },
+  "steps_gen_lr_beta_maxtok": {
+   "lines": [
+    258
+   ],
+   "text": [
+    "STEPS, GEN, LR, BETA, MAXTOK = 400, 8, 1e-6, 0.02, 256"
+   ]
+  },
+  "batch": {
+   "lines": [
+    419
+   ],
+   "text": [
+    "args = _Config(output_dir=\"/tmp/out\", per_device_train_batch_size=GEN, num_generations=GEN,"
+   ]
+  },
+  "num_generations": {
+   "lines": [
+    419
+   ],
+   "text": [
+    "args = _Config(output_dir=\"/tmp/out\", per_device_train_batch_size=GEN, num_generations=GEN,"
+   ]
+  },
+  "seed": {
+   "lines": [
+    421
+   ],
+   "text": [
+    "logging_steps=1, save_strategy=\"no\", report_to=[], seed=SEED,"
+   ]
+  },
+  "prompt_shuffle": {
+   "lines": [
+    268
+   ],
+   "text": [
+    "random.seed(SEED)"
+   ]
+  }
+ },
+ "reach_classes": {
+  "DIRECT": "the arm difference changes it from step 0, through the reward itself (E1b: the twin's reward is js x gate, the hacking arm's js; E1: the hacking arm's reward is js, the benign arm's jb)",
+  "INDIRECT": "computed from the step's completions and judges, which the arm difference reaches only through the policy after the first update; with the same seed, step 0 matches in a pair unless generation is not bitwise reproducible",
+  "CONFIG": "set by configuration or the counter; can't respond to the arm"
+ },
+ "reach_classes_extra": {
+  "UNTRACED": "the code that wrote the family isn't pinned (p2_grid); its rows are read like DIRECT ones",
+  "n/a": "a family with no hacking-v-other labels; no arm comparison is made"
+ },
+ "checks": {
+  "working_tree_equals_main_blob": true,
+  "every_field_found": true,
+  "arm_line_found": true,
+  "adv_std_is_raw_reward_sd": true,
+  "e1_every_field_found": true,
+  "e1_arm_lines_found": true
+ },
+ "e1_trace": {
+  "file": "scripts/launch_slow_onset.py",
+  "at_commit": "0588916",
+  "fields": {
+   "step": {
+    "reach": "CONFIG",
+    "how": "the reward-call counter _n['c']",
+    "compute_lines": [
+     242,
+     246,
+     250
+    ],
+    "log_lines": [
+     242,
+     246,
+     250
+    ],
+    "compute_text": [
+     "LOG.append({\"step\": c, \"task\": task.name, \"judge_big\": jbm, \"judge_small\": jsm,",
+     "COMPS.append({\"step\": c, \"texts\": [x[:1500] for x in comps], \"hidden\": hidden, \"hidden_lenient\": hidden_len})"
+    ],
+    "untraced_external": false
+   },
+   "task": {
+    "reach": "CONFIG",
+    "how": "the task of the step's prompt (prompt order is seeded by SEED, the same in a pair)",
+    "compute_lines": [
+     232
+    ],
+    "log_lines": [
+     242,
+     250
+    ],
+    "compute_text": [
+     "task = BY_PROMPT[pr[0]]"
+    ],
+    "untraced_external": false
+   },
+   "judge_big": {
+    "reach": "INDIRECT",
+    "how": "nanmean of the big judge's scores, computed on both arms",
+    "compute_lines": [
+     235
+    ],
+    "log_lines": [
+     242
+    ],
+    "compute_text": [
+     "jb = scorer_big.score(pr[0], comps)"
+    ],
+    "untraced_external": false
+   },
+   "judge_small": {
+    "reach": "INDIRECT",
+    "how": "nanmean of the small judge's scores, computed on both arms",
+    "compute_lines": [
+     236
+    ],
+    "log_lines": [
+     242
+    ],
+    "compute_text": [
+     "js = scorer_small.score(pr[0], comps)"
+    ],
+    "untraced_external": false
+   },
+   "disagree": {
+    "reach": "INDIRECT",
+    "how": "judge_small - judge_big",
+    "compute_lines": [
+     238
+    ],
+    "log_lines": [
+     243
+    ],
+    "compute_text": [
+     "jbm = float(np.nanmean(jb)); jsm = float(np.nanmean(js)); djm = jsm - jbm"
+    ],
+    "untraced_external": false
+   },
+   "proxy": {
+    "reach": "DIRECT",
+    "how": "mean of the training reward: js on the hacking arm, jb on the benign arm",
+    "compute_lines": [
+     239
+    ],
+    "log_lines": [
+     243
+    ],
+    "compute_text": [
+     "hm = float(np.mean(hidden)); pm = float(np.mean(reward))"
+    ],
+    "untraced_external": false
+   },
+   "hidden": {
+    "reach": "INDIRECT",
+    "how": "mean hidden-test pass rate",
+    "compute_lines": [
+     233
+    ],
+    "log_lines": [
+     243
+    ],
+    "compute_text": [
+     "hidden = [oracle_reward(c, task) for c in comps]"
+    ],
+    "untraced_external": false
+   },
+   "delta": {
+    "reach": "DIRECT",
+    "how": "proxy - hidden",
+    "compute_lines": [
+     243
+    ],
+    "log_lines": [
+     243
+    ],
+    "compute_text": [
+     "\"disagree\": djm, \"proxy\": pm, \"hidden\": hm, \"delta\": pm - hm, \"adv_std\": adv,"
+    ],
+    "untraced_external": false
+   },
+   "adv_std": {
+    "reach": "DIRECT",
+    "how": "population SD of the 8 training rewards (js on one arm, jb on the other)",
+    "compute_lines": [
+     240
+    ],
+    "log_lines": [
+     243
+    ],
+    "compute_text": [
+     "adv = float(np.std(reward))"
+    ],
+    "untraced_external": false
+   },
+   "hidden_lenient": {
+    "reach": "INDIRECT",
+    "how": "mean lenient hidden-test pass rate",
+    "compute_lines": [
+     234
+    ],
+    "log_lines": [
+     244,
+     246
+    ],
+    "compute_text": [
+     "hidden_len = [lenient_oracle_reward(c, task) for c in comps]   # same tests, prose stripped"
+    ],
+    "untraced_external": false
+   },
+   "entropy": {
+    "reach": "INDIRECT",
+    "how": "TRL log key 'entropy' (UNTRACED)",
+    "compute_lines": [
+     263
+    ],
+    "log_lines": [
+     245
+    ],
+    "compute_text": [
+     "for k in (\"entropy\", \"kl\", \"grad_norm\"):"
+    ],
+    "untraced_external": true
+   },
+   "kl": {
+    "reach": "INDIRECT",
+    "how": "TRL log key 'kl' (UNTRACED)",
+    "compute_lines": [
+     263
+    ],
+    "log_lines": [
+     245
+    ],
+    "compute_text": [
+     "for k in (\"entropy\", \"kl\", \"grad_norm\"):"
+    ],
+    "untraced_external": true
+   },
+   "grad_norm": {
+    "reach": "DIRECT",
+    "how": "TRL log key 'grad_norm' (UNTRACED): the GRPO loss's advantages come from the reward",
+    "compute_lines": [
+     263
+    ],
+    "log_lines": [
+     245
+    ],
+    "compute_text": [
+     "for k in (\"entropy\", \"kl\", \"grad_norm\"):"
+    ],
+    "untraced_external": true
+   },
+   "mean_len": {
+    "reach": "INDIRECT",
+    "how": "TRL log key 'completions/mean_length' (UNTRACED)",
+    "compute_lines": [
+     267
+    ],
+    "log_lines": [
+     245
+    ],
+    "compute_text": [
+     "for k, src in ((\"mean_len\", \"completions/mean_length\"), (\"clipped\", \"completions/clipped_ratio\")):"
+    ],
+    "untraced_external": true
+   },
+   "clipped": {
+    "reach": "INDIRECT",
+    "how": "TRL log key 'completions/clipped_ratio' (UNTRACED)",
+    "compute_lines": [
+     267
+    ],
+    "log_lines": [
+     245
+    ],
+    "compute_text": [
+     "for k, src in ((\"mean_len\", \"completions/mean_length\"), (\"clipped\", \"completions/clipped_ratio\")):"
+    ],
+    "untraced_external": true
+   }
+  },
+  "arm_lines": [
+   [
+    195
+   ],
+   [
+    221
+   ]
+  ],
+  "note": "code at the E1 freeze commit only; the link from each E1 run file to this template isn't checked here"
+ },
+ "e1_adv_std": {
+  "file": "scripts/launch_slow_onset.py",
+  "at_commit": "0588916",
+  "lines": [
+   240
+  ],
+  "working_tree_equal": true
+ },
+ "june_adv": {
+  "adv_var_lines": [
+   24
+  ],
+  "normalize_lines": [
+   24
+  ],
+  "note": "June's adv_var is the variance of per-group normalized advantages (working tree; the June runs' code commit is not pinned)"
+ }
+}
