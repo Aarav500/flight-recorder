@@ -11,9 +11,9 @@ name: deploy
 # bucket only. Region / instance / bucket below are config, not secret.
 
 on:
+  # Manual only since 2026-12-19: main now tracks the working branch, and a push to main must not
+  # redeploy the live site. Run this workflow by hand to deploy.
   workflow_dispatch: {}
-  push:
-    branches: [main]
 
 permissions:
   contents: read
