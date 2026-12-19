@@ -49,8 +49,9 @@ Labels:
 
 ## Following the evidence
 
-The evidence ledger is `experiments/EVIDENCE_LEDGER.md` on the branch `deploy/aws-ui-shakeout`. It lists the
-committed records behind these results, from the June 2026 harness to the latest screens. Each entry gives the
+The evidence ledger is `experiments/EVIDENCE_LEDGER.md`. Work lands on `deploy/aws-ui-shakeout` first, and `main`
+is kept at the same commit. The ledger lists the committed records behind these results, from the June 2026
+harness to the latest screens. Each entry gives the
 pre-spec with its SHA-256 and commit. It also gives the result file with its commit, and it quotes the headline as
 that file prints it. Near its end it gives the commands that check each step.
 
