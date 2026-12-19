@@ -1,0 +1,25 @@
+{
+ "label": "SYNTHETIC CALIBRATION (no run data)",
+ "cell": {
+  "kind": "single",
+  "p": 10,
+  "a": 1.5,
+  "b": 2.0,
+  "d": 0.0,
+  "bvar": true,
+  "pair_center": false
+ },
+ "pairs_per_task": 12,
+ "sims": 200,
+ "boot": 100,
+ "perm": 200,
+ "C": 1.0,
+ "seed": 20261213,
+ "result": {
+  "perm95": 0.095,
+  "perm975": 0.06,
+  "boot_l025": 0.03,
+  "mean_delta": 0.011203703703703707
+ },
+ "seconds": 982
+}

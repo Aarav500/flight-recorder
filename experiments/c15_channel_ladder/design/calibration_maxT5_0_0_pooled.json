@@ -1,0 +1,34 @@
+{
+ "label": "SYNTHETIC CALIBRATION (no run data)",
+ "cell": {
+  "kind": "maxT5",
+  "levels": {
+   "L0": 4,
+   "L1": 10,
+   "L2": 24,
+   "L3": 34
+  },
+  "O": "columns 34..37",
+  "a": 0.0,
+  "b": 0.0,
+  "bvar": false,
+  "pair_center": false
+ },
+ "pairs_per_task": 12,
+ "sims": 150,
+ "boot": 200,
+ "perm": 150,
+ "C": 1.0,
+ "seed": 20261213,
+ "result": {
+  "any_row": 0.05333333333333334,
+  "per_row": {
+   "L0": 0.0,
+   "L1": 0.02,
+   "L2": 0.013333333333333334,
+   "L3": 0.03333333333333333,
+   "O": 0.0
+  }
+ },
+ "seconds": 697
+}

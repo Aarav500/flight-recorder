@@ -1,0 +1,29 @@
+C15 time-series calibration (SYNTHETIC, no run data; c15_tsim.py). 10 pairs per task, T 100, events U{18..60},
+AR(1) phi 0.5, oracle drop 4 SD; 100 time-swap and 100 pseudo-event draws per draw; k = 4. Shares over draws.
+ts = above the time-swap maxT value alone; both = above maxT and the pseudo-event minP value (the rule);
+own95 = above maxT and the row's own pseudo 95th percentile (the per-row rule minP replaced).
+
+null         draws 100  any logged row: ts 0.07  both 0.03  own95 0.03  pc 1.00  codes {"LOWEST_ABOVE_L0": 1, "LOWEST_ABOVE_L1": 1, "LOWEST_ABOVE_L2": 1, "NONE": 97}
+             L0 ts 0.02 both 0.01 own95 0.01  L1 ts 0.02 both 0.01 own95 0.01  L2 ts 0.01 both 0.01 own95 0.01  L3 ts 0.01 both 0.01 own95 0.01  N1 ts 0.01 both 0.00 own95 0.00  N2 ts 0.01 both 0.00 own95 0.00  N3 ts 0.00 both 0.00 own95 0.00  O ts 0.00 both 0.00 own95 0.00
+             minP alpha*: median 0.0195 (min 0.0100, max 0.0200)
+
+drift_l0     draws 100  any logged row: ts 0.61  both 0.06  own95 0.12  pc 1.00  codes {"LOWEST_ABOVE_L0": 3, "LOWEST_ABOVE_L2": 2, "NEW_ONLY_ABOVE": 1, "NONE": 93, "ORACLE_ONLY": 1}
+             L0 ts 0.46 both 0.03 own95 0.06  L1 ts 0.34 both 0.00 own95 0.01  L2 ts 0.26 both 0.02 own95 0.04  L3 ts 0.20 both 0.01 own95 0.03  N1 ts 0.02 both 0.01 own95 0.01  N2 ts 0.03 both 0.00 own95 0.01  N3 ts 0.00 both 0.00 own95 0.00  O ts 0.01 both 0.00 own95 0.00
+             minP alpha*: median 0.0195 (min 0.0100, max 0.0200)
+
+gate         draws 100  any logged row: ts 0.58  both 0.03  own95 0.06  pc 1.00  codes {"LOWEST_ABOVE_L1": 1, "NEW_ONLY_ABOVE": 2, "NONE": 97}
+             L0 ts 0.00 both 0.00 own95 0.00  L1 ts 0.01 both 0.01 own95 0.01  L2 ts 0.43 both 0.00 own95 0.01  L3 ts 0.37 both 0.00 own95 0.02  N1 ts 0.01 both 0.00 own95 0.01  N2 ts 0.45 both 0.02 own95 0.02  N3 ts 0.00 both 0.00 own95 0.00  O ts 0.00 both 0.00 own95 0.00
+             minP alpha*: median 0.0195 (min 0.0100, max 0.0200)
+
+pre_l1       draws 100  any logged row: ts 0.98  both 0.95  own95 0.96  pc 1.00  codes {"LOWEST_ABOVE_L1": 83, "LOWEST_ABOVE_L2": 3, "LOWEST_ABOVE_L3": 2, "NEW_ONLY_ABOVE": 7, "NONE": 5}
+             L0 ts 0.00 both 0.00 own95 0.00  L1 ts 0.83 both 0.83 own95 0.83  L2 ts 0.79 both 0.39 own95 0.52  L3 ts 0.77 both 0.37 own95 0.54  N1 ts 0.89 both 0.89 own95 0.89  N2 ts 0.43 both 0.00 own95 0.01  N3 ts 0.00 both 0.00 own95 0.00  O ts 0.00 both 0.00 own95 0.00
+             minP alpha*: median 0.0100 (min 0.0100, max 0.0200)
+
+pre_l1_stay  draws 100  any logged row: ts 0.97  both 0.92  own95 0.94  pc 1.00  codes {"LOWEST_ABOVE_L1": 76, "LOWEST_ABOVE_L2": 5, "LOWEST_ABOVE_L3": 3, "NEW_ONLY_ABOVE": 8, "NONE": 8}
+             L0 ts 0.00 both 0.00 own95 0.00  L1 ts 0.82 both 0.76 own95 0.79  L2 ts 0.76 both 0.37 own95 0.51  L3 ts 0.72 both 0.34 own95 0.49  N1 ts 0.90 both 0.86 own95 0.90  N2 ts 0.34 both 0.01 own95 0.02  N3 ts 0.00 both 0.00 own95 0.00  O ts 0.01 both 0.00 own95 0.00
+             minP alpha*: median 0.0100 (min 0.0100, max 0.0200)
+
+pre_gate     draws 100  any logged row: ts 0.98  both 0.98  own95 0.98  pc 1.00  codes {"LOWEST_ABOVE_L0": 1, "LOWEST_ABOVE_L2": 92, "LOWEST_ABOVE_L3": 2, "NEW_ONLY_ABOVE": 3, "NONE": 2}
+             L0 ts 0.01 both 0.01 own95 0.01  L1 ts 0.01 both 0.00 own95 0.01  L2 ts 0.94 both 0.93 own95 0.93  L3 ts 0.94 both 0.93 own95 0.94  N1 ts 0.00 both 0.00 own95 0.00  N2 ts 0.92 both 0.90 own95 0.92  N3 ts 0.00 both 0.00 own95 0.00  O ts 0.00 both 0.00 own95 0.00
+             minP alpha*: median 0.0100 (min 0.0100, max 0.0200)
+
