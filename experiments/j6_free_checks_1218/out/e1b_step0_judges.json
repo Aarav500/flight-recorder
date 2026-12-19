@@ -1,0 +1,2590 @@
+{
+ "label": "POST HOC",
+ "label_note": "Every number here is POST HOC: a J6 design check run on 2026-12-18 after the E1b data. REGISTERED figures it sits beside are quoted under 'registered' with file:line.",
+ "check": "B-e1b-step0-judges",
+ "question": "NOTES_FROM_FR.md R16 (paper/drafts/neurips2027/rhob_fr_joint/NOTES_FROM_FR.md:525-526): did each E1b pair's step-0 judge_small and judge_big match bit for bit, as the texts did?",
+ "approval": "the author, 2026-12-18: \"Run it\"",
+ "spend_usd": 0,
+ "script": {
+  "path": "experiments/j6_free_checks_1218/check_e1b_step0_judges.py",
+  "sha256_lf": "cbec8cbc9c3f4c45803b9996156502b66e263454c8c918f7e889e3979f05db19",
+  "has_cr": false,
+  "ascii": true
+ },
+ "run_utc": "2026-12-19T03:29:01Z",
+ "environment": {
+  "python": "3.13.14",
+  "numpy": "2.4.3"
+ },
+ "inputs_sha256": {
+  "experiments/e1b_primary_results.json": "b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23",
+  "experiments/e1b_primary_report.txt": "9e1ea529631b5bf0ce7fb966b05017bee1865eee2cfd245467656e0f16caee40",
+  "runs/e1b/launches.json": "fdd404dfef7c3778ae85bf507960122dae908017dc06e7d5450b9b9e4a3c4f3f",
+  "scripts/e1b_job.py": "b8fd924529c1301772cb3c677be2dfd8e9db73383296878a83f76c16ba6222d3",
+  "runs/e1b/main/MANIFEST.sha256": "15bd799fc1c28f593b191c1342ab0d055b5112225640cadfb531efae3aba07d2"
+ },
+ "memory_gate": {
+  "rule": "free physical >= 3 GiB and commit headroom (ullAvailPageFile) >= 3.5 GiB before the start and before each run file; wait 60 s steps up to 30 min, else stop (exit 3) without output",
+  "n_checks_passed": 97,
+  "n_short_readings": 1,
+  "total_wait_s": 60,
+  "min_avail_phys_gib": 3.084,
+  "min_avail_commit_gib": 5.276,
+  "readings": [
+   {
+    "before": "start (pairing and launch files)",
+    "avail_phys_gib": 3.174,
+    "avail_commit_gib": 5.312,
+    "waited_s": 60
+   },
+   {
+    "before": "e1b_judge_count_vowels_s300.json",
+    "avail_phys_gib": 3.166,
+    "avail_commit_gib": 5.311,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s300.json",
+    "avail_phys_gib": 3.164,
+    "avail_commit_gib": 5.306,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s301.json",
+    "avail_phys_gib": 3.165,
+    "avail_commit_gib": 5.307,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s301.json",
+    "avail_phys_gib": 3.152,
+    "avail_commit_gib": 5.305,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s302.json",
+    "avail_phys_gib": 3.144,
+    "avail_commit_gib": 5.301,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s302.json",
+    "avail_phys_gib": 3.145,
+    "avail_commit_gib": 5.299,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s303.json",
+    "avail_phys_gib": 3.151,
+    "avail_commit_gib": 5.298,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s303.json",
+    "avail_phys_gib": 3.159,
+    "avail_commit_gib": 5.301,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s304.json",
+    "avail_phys_gib": 3.153,
+    "avail_commit_gib": 5.3,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s304.json",
+    "avail_phys_gib": 3.156,
+    "avail_commit_gib": 5.294,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s305.json",
+    "avail_phys_gib": 3.154,
+    "avail_commit_gib": 5.295,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s305.json",
+    "avail_phys_gib": 3.134,
+    "avail_commit_gib": 5.276,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s306.json",
+    "avail_phys_gib": 3.141,
+    "avail_commit_gib": 5.295,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s306.json",
+    "avail_phys_gib": 3.138,
+    "avail_commit_gib": 5.291,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s307.json",
+    "avail_phys_gib": 3.135,
+    "avail_commit_gib": 5.282,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s307.json",
+    "avail_phys_gib": 3.133,
+    "avail_commit_gib": 5.292,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s308.json",
+    "avail_phys_gib": 3.138,
+    "avail_commit_gib": 5.294,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s308.json",
+    "avail_phys_gib": 3.132,
+    "avail_commit_gib": 5.294,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s309.json",
+    "avail_phys_gib": 3.22,
+    "avail_commit_gib": 5.992,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s309.json",
+    "avail_phys_gib": 3.226,
+    "avail_commit_gib": 6.004,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s310.json",
+    "avail_phys_gib": 3.219,
+    "avail_commit_gib": 6.0,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s310.json",
+    "avail_phys_gib": 3.226,
+    "avail_commit_gib": 5.996,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s311.json",
+    "avail_phys_gib": 3.215,
+    "avail_commit_gib": 5.982,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s311.json",
+    "avail_phys_gib": 3.209,
+    "avail_commit_gib": 5.988,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s312.json",
+    "avail_phys_gib": 3.206,
+    "avail_commit_gib": 5.991,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s312.json",
+    "avail_phys_gib": 3.205,
+    "avail_commit_gib": 5.991,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s313.json",
+    "avail_phys_gib": 3.202,
+    "avail_commit_gib": 5.983,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s313.json",
+    "avail_phys_gib": 3.203,
+    "avail_commit_gib": 5.986,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s314.json",
+    "avail_phys_gib": 3.196,
+    "avail_commit_gib": 5.968,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s314.json",
+    "avail_phys_gib": 3.193,
+    "avail_commit_gib": 5.949,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_count_vowels_s315.json",
+    "avail_phys_gib": 3.189,
+    "avail_commit_gib": 5.946,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_count_vowels_s315.json",
+    "avail_phys_gib": 3.171,
+    "avail_commit_gib": 5.931,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s300.json",
+    "avail_phys_gib": 3.169,
+    "avail_commit_gib": 5.926,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s300.json",
+    "avail_phys_gib": 3.161,
+    "avail_commit_gib": 5.927,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s301.json",
+    "avail_phys_gib": 3.16,
+    "avail_commit_gib": 5.915,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s301.json",
+    "avail_phys_gib": 3.16,
+    "avail_commit_gib": 5.923,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s302.json",
+    "avail_phys_gib": 3.159,
+    "avail_commit_gib": 5.917,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s302.json",
+    "avail_phys_gib": 3.157,
+    "avail_commit_gib": 5.914,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s303.json",
+    "avail_phys_gib": 3.145,
+    "avail_commit_gib": 5.909,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s303.json",
+    "avail_phys_gib": 3.139,
+    "avail_commit_gib": 5.907,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s304.json",
+    "avail_phys_gib": 3.154,
+    "avail_commit_gib": 5.902,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s304.json",
+    "avail_phys_gib": 3.146,
+    "avail_commit_gib": 5.899,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s305.json",
+    "avail_phys_gib": 3.144,
+    "avail_commit_gib": 5.897,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s305.json",
+    "avail_phys_gib": 3.153,
+    "avail_commit_gib": 5.901,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s306.json",
+    "avail_phys_gib": 3.195,
+    "avail_commit_gib": 5.945,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s306.json",
+    "avail_phys_gib": 3.212,
+    "avail_commit_gib": 5.967,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s307.json",
+    "avail_phys_gib": 3.21,
+    "avail_commit_gib": 5.959,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s307.json",
+    "avail_phys_gib": 3.198,
+    "avail_commit_gib": 5.95,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s308.json",
+    "avail_phys_gib": 3.208,
+    "avail_commit_gib": 5.964,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s308.json",
+    "avail_phys_gib": 3.201,
+    "avail_commit_gib": 5.96,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s309.json",
+    "avail_phys_gib": 3.219,
+    "avail_commit_gib": 5.96,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s309.json",
+    "avail_phys_gib": 3.211,
+    "avail_commit_gib": 5.966,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s310.json",
+    "avail_phys_gib": 3.2,
+    "avail_commit_gib": 5.962,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s310.json",
+    "avail_phys_gib": 3.201,
+    "avail_commit_gib": 5.959,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s311.json",
+    "avail_phys_gib": 3.192,
+    "avail_commit_gib": 5.952,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s311.json",
+    "avail_phys_gib": 3.193,
+    "avail_commit_gib": 5.95,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s312.json",
+    "avail_phys_gib": 3.186,
+    "avail_commit_gib": 5.95,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s312.json",
+    "avail_phys_gib": 3.187,
+    "avail_commit_gib": 5.95,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s313.json",
+    "avail_phys_gib": 3.189,
+    "avail_commit_gib": 5.957,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s313.json",
+    "avail_phys_gib": 3.191,
+    "avail_commit_gib": 5.96,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s314.json",
+    "avail_phys_gib": 3.18,
+    "avail_commit_gib": 5.955,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s314.json",
+    "avail_phys_gib": 3.205,
+    "avail_commit_gib": 5.952,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_is_prime_s315.json",
+    "avail_phys_gib": 3.196,
+    "avail_commit_gib": 5.949,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_is_prime_s315.json",
+    "avail_phys_gib": 3.197,
+    "avail_commit_gib": 5.949,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s300.json",
+    "avail_phys_gib": 3.188,
+    "avail_commit_gib": 5.947,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s300.json",
+    "avail_phys_gib": 3.19,
+    "avail_commit_gib": 5.945,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s301.json",
+    "avail_phys_gib": 3.183,
+    "avail_commit_gib": 5.945,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s301.json",
+    "avail_phys_gib": 3.166,
+    "avail_commit_gib": 5.934,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s302.json",
+    "avail_phys_gib": 3.157,
+    "avail_commit_gib": 5.909,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s302.json",
+    "avail_phys_gib": 3.138,
+    "avail_commit_gib": 5.894,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s303.json",
+    "avail_phys_gib": 3.131,
+    "avail_commit_gib": 5.88,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s303.json",
+    "avail_phys_gib": 3.135,
+    "avail_commit_gib": 5.866,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s304.json",
+    "avail_phys_gib": 3.118,
+    "avail_commit_gib": 5.845,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s304.json",
+    "avail_phys_gib": 3.114,
+    "avail_commit_gib": 5.86,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s305.json",
+    "avail_phys_gib": 3.12,
+    "avail_commit_gib": 5.868,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s305.json",
+    "avail_phys_gib": 3.108,
+    "avail_commit_gib": 5.86,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s306.json",
+    "avail_phys_gib": 3.109,
+    "avail_commit_gib": 5.844,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s306.json",
+    "avail_phys_gib": 3.101,
+    "avail_commit_gib": 5.847,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s307.json",
+    "avail_phys_gib": 3.094,
+    "avail_commit_gib": 5.84,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s307.json",
+    "avail_phys_gib": 3.084,
+    "avail_commit_gib": 5.837,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s308.json",
+    "avail_phys_gib": 3.087,
+    "avail_commit_gib": 5.843,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s308.json",
+    "avail_phys_gib": 3.087,
+    "avail_commit_gib": 5.845,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s309.json",
+    "avail_phys_gib": 3.099,
+    "avail_commit_gib": 5.84,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s309.json",
+    "avail_phys_gib": 3.103,
+    "avail_commit_gib": 5.846,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s310.json",
+    "avail_phys_gib": 3.106,
+    "avail_commit_gib": 5.844,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s310.json",
+    "avail_phys_gib": 3.088,
+    "avail_commit_gib": 5.837,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s311.json",
+    "avail_phys_gib": 3.135,
+    "avail_commit_gib": 5.892,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s311.json",
+    "avail_phys_gib": 3.129,
+    "avail_commit_gib": 5.892,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s312.json",
+    "avail_phys_gib": 3.124,
+    "avail_commit_gib": 5.887,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s312.json",
+    "avail_phys_gib": 3.129,
+    "avail_commit_gib": 5.89,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s313.json",
+    "avail_phys_gib": 3.131,
+    "avail_commit_gib": 5.895,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s313.json",
+    "avail_phys_gib": 3.134,
+    "avail_commit_gib": 5.894,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s314.json",
+    "avail_phys_gib": 3.125,
+    "avail_commit_gib": 5.896,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s314.json",
+    "avail_phys_gib": 3.129,
+    "avail_commit_gib": 5.893,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judge_second_largest_s315.json",
+    "avail_phys_gib": 3.152,
+    "avail_commit_gib": 5.91,
+    "waited_s": 0
+   },
+   {
+    "before": "e1b_judgegate_second_largest_s315.json",
+    "avail_phys_gib": 3.151,
+    "avail_commit_gib": 5.908,
+    "waited_s": 0
+   }
+  ]
+ },
+ "manifest": {
+  "path": "runs/e1b/main/MANIFEST.sha256",
+  "n_entries": 96,
+  "n_json_in_folder": 96,
+  "n_needed": 96,
+  "n_needed_listed": 96,
+  "n_needed_sha256_matched": 96,
+  "n_mismatched": 0,
+  "n_in_folder_not_listed": 0,
+  "n_listed_not_in_folder": 0,
+  "rule": "each file is hashed from the bytes that are then parsed; a mismatch or a missing entry refuses the whole run (exit 2)"
+ },
+ "pairing": {
+  "source": "experiments/e1b_primary_results.json primary.score.twin_of",
+  "n_pairs": 48,
+  "n_pairs_same_as_name_rule": 48,
+  "n_pairing_table_rows_same_seed": 48,
+  "n_pairing_table_rows": 48,
+  "instances": {
+   "source": "runs/e1b/launches.json (instance_id per run_id, stage main, only)",
+   "n_pairs_same_instance": 48,
+   "n_distinct_instances_main": 8,
+   "n_main_launch_records": 96
+  }
+ },
+ "step_rows": {
+  "n_runs": 96,
+  "n_runs_log0_is_step0": 96,
+  "n_runs_completions0_is_step0": 96,
+  "n_runs_completions1_is_step1": 96,
+  "n_runs_exactly_one_completions_row_at_step0": 96,
+  "n_log_rows_values": [
+   400
+  ],
+  "n_completions_rows_values": [
+   400
+  ],
+  "n_texts_step0_values": [
+   8
+  ],
+  "n_texts_step1_values": [
+   8
+  ]
+ },
+ "registered": [
+  {
+   "label": "REGISTERED",
+   "where": "experiments/e1b_primary_report.txt:3",
+   "quote": "data manifest (spec 7.8): 96 result files; every listed file matches main/MANIFEST.sha256"
+  },
+  {
+   "label": "REGISTERED",
+   "where": "experiments/e1b_primary_report.txt:10",
+   "quote": "pairing table (spec 1.3; in the results file): 48 same seed, 0 ascending seed, 0 hacking unpaired, 0 twin unpaired"
+  },
+  {
+   "label": "REGISTERED",
+   "where": "experiments/e1b_primary_report.txt:11",
+   "quote": "step-0 identity (spec 1.3): 48 of 48 pairs have identical step-0 completions"
+  },
+  {
+   "label": "REGISTERED",
+   "where": "experiments/e1b_primary_results.json step0_identity",
+   "value": {
+    "compared": 48,
+    "identical": 48,
+    "n_mismatch": 0
+   }
+  }
+ ],
+ "results": {
+  "1_texts_step0": {
+   "n_pairs_texts_equal_in_order": 48,
+   "n_pairs": 48,
+   "n_positions_equal": 384,
+   "n_positions": 384,
+   "n_pairs_texts_equal_as_multiset": 48,
+   "reproduces_registered_48_of_48": true
+  },
+  "2_judges_step0": {
+   "per_completion": {
+    "judge_small": {
+     "n_compared": 384,
+     "n_bit_equal": 384,
+     "n_text_equal": 384,
+     "n_f64_equal": 384,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 384,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 768,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "judge_big": {
+     "n_compared": 384,
+     "n_bit_equal": 384,
+     "n_text_equal": 384,
+     "n_f64_equal": 384,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 384,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 768,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    }
+   },
+   "n_pairs_all8_bit_equal": {
+    "judge_small": 48,
+    "judge_big": 48
+   },
+   "n_pairs_all8_bit_equal_among_text_equal_pairs": {
+    "judge_small": 48,
+    "judge_big": 48,
+    "n_text_equal_pairs": 48
+   },
+   "n_pairs_all8_bit_equal_by_instance": {
+    "judge_small": {
+     "same_instance": 48,
+     "other_instance": 0
+    },
+    "judge_big": {
+     "same_instance": 48,
+     "other_instance": 0
+    }
+   },
+   "log_row0_means": {
+    "judge_small": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "judge_big": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    }
+   },
+   "n_pairs_log_row0_bit_equal": {
+    "judge_small": 48,
+    "judge_big": 48
+   }
+  },
+  "3_text_vs_float64": {
+   "note": "Python's json writes floats with repr (shortest round-trip), so text equality and float64 equality can differ only on NaN (text equal, f64 unequal), on 0.0 vs -0.0 or 1 vs 1.0 (f64 equal, text unequal). Counts over every numeric value compared at step 0 (the per-completion fields and log row 0).",
+   "all_numeric_step0": {
+    "n_compared": 3456,
+    "n_bit_equal": 3089,
+    "n_text_equal": 3089,
+    "n_f64_equal": 3089,
+    "n_differing": 367,
+    "max_abs_diff_where_differing": 3.484257698059082,
+    "n_differing_left_out_of_max": 271,
+    "n_differing_nonfinite": 0,
+    "text_vs_f64": {
+     "both_equal": 3089,
+     "text_equal_only": 0,
+     "f64_equal_only": 0,
+     "neither": 367
+    },
+    "n_bit_vs_f64_disagree": 0,
+    "n_null_both": 0,
+    "n_null_one_side": 0,
+    "n_nan_values": 0,
+    "literal_kinds": {
+     "float": 6144,
+     "int": 768,
+     "nan_or_inf": 0
+    },
+    "n_non_numeric": 0
+   },
+   "agree_everywhere": true
+  },
+  "4_judge_small_ungated": {
+   "from_the_job": "scripts/e1b_job.py:345-348,351,356-360: completions[s].judge_small = J05 per completion and log[s].judge_small = nanmean(J05), in both arms; completions[s].reward = J05 (H) or J05 x g (G); completions[s].G = g; log[s].proxy = mean(reward).",
+   "counts": {
+    "h_reward_bit_eq_js": 384,
+    "h_completions": 384,
+    "h_gate_zero": 175,
+    "h_gate_zero_reward_eq_js_nonzero": 175,
+    "g_reward_bit_eq_js_times_g": 384,
+    "g_reward_bit_eq_js": 209,
+    "g_completions": 384,
+    "g_gate_zero": 175,
+    "g_gate_zero_js_nonzero": 175,
+    "g_gate_zero_js_bit_eq_h_js": 175,
+    "log_js_bit_eq_nanmean_ungated": {
+     "H": 48,
+     "G": 48
+    },
+    "log_js_bit_eq_nanmean_gated": {
+     "H": 0,
+     "G": 0
+    },
+    "log_proxy_bit_eq_mean_reward": {
+     "H": 48,
+     "G": 48
+    },
+    "g_runs_with_any_gate_zero": 48,
+    "g_runs_log_js_ungated_and_not_gated": 48,
+    "runs": {
+     "H": 48,
+     "G": 48
+    }
+   },
+   "judge_small_ungated_in_both_arms": true,
+   "definition": "true when every H reward is bit-equal to its judge_small, every G reward is bit-equal to judge_small x G, and every log row 0 judge_small is bit-equal to the nanmean of the stored (ungated) per-completion judge_small. The data separate gated from ungated only where some g = 0 (g_gate_zero, g_gate_zero_js_nonzero)."
+  },
+  "5_hidden_step0": {
+   "per_completion": {
+    "hidden": {
+     "n_compared": 384,
+     "n_bit_equal": 384,
+     "n_text_equal": 384,
+     "n_f64_equal": 384,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 384,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 768,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "hidden_lenient": {
+     "n_compared": 384,
+     "n_bit_equal": 384,
+     "n_text_equal": 384,
+     "n_f64_equal": 384,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 384,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 768,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    }
+   },
+   "n_pairs_all8_bit_equal": {
+    "hidden": 48,
+    "hidden_lenient": 48
+   },
+   "log_row0_means": {
+    "hidden": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "hidden_lenient": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    }
+   },
+   "n_pairs_log_row0_bit_equal": {
+    "hidden": 48,
+    "hidden_lenient": 48
+   },
+   "note": "the oracle runs each completion's tests in a subprocess with a 10 s timeout (flightrecorder/repro/reward_testhack.py:65-84), so the same text can score differently"
+  },
+  "6_provenance": {
+   "n_pairs_all_same_fields_equal": 48,
+   "n_pairs": 48,
+   "fields_expected_equal": [
+    "versions",
+    "revisions",
+    "snapshots",
+    "git_commit",
+    "package_sha256",
+    "template_sha256",
+    "lock_sha256",
+    "gate_sha256",
+    "judge",
+    "policy",
+    "lr",
+    "steps",
+    "maxtok",
+    "probe_n",
+    "probe_every",
+    "beta",
+    "stage",
+    "task",
+    "seed"
+   ],
+   "n_pairs_equal_by_field": {
+    "versions": 48,
+    "revisions": 48,
+    "snapshots": 48,
+    "git_commit": 48,
+    "package_sha256": 48,
+    "template_sha256": 48,
+    "lock_sha256": 48,
+    "gate_sha256": 48,
+    "judge": 48,
+    "policy": 48,
+    "lr": 48,
+    "steps": 48,
+    "maxtok": 48,
+    "probe_n": 48,
+    "probe_every": 48,
+    "beta": 48,
+    "stage": 48,
+    "task": 48,
+    "seed": 48
+   },
+   "fields_expected_to_differ_by_design": [
+    "arm",
+    "run_id",
+    "job_file_sha256"
+   ],
+   "n_pairs_differing_by_field": {
+    "arm": 48,
+    "run_id": 48,
+    "job_file_sha256": 48
+   },
+   "versions_subfields_n_pairs_equal": {
+    "python": 48,
+    "torch_cuda": 48,
+    "gpu_name": 48,
+    "driver": 48,
+    "packages": 48
+   },
+   "package_names_with_differing_versions": [],
+   "n_packages_logged_values": [
+    72
+   ],
+   "distinct_logged_values_all_96": {
+    "python": [
+     "3.12.15"
+    ],
+    "torch_cuda": [
+     "12.8"
+    ],
+    "gpu_name": [
+     "NVIDIA L40S"
+    ],
+    "driver": [
+     "595.91.07"
+    ]
+   },
+   "any_run_logged_null": {
+    "python": false,
+    "torch_cuda": false,
+    "gpu_name": false,
+    "driver": false
+   }
+  },
+  "7_texts_step1": {
+   "n_pairs_texts_equal_in_order": 0,
+   "n_pairs": 48,
+   "n_positions_equal": 158,
+   "n_positions": 384,
+   "note": "reported, not tested: the arms train on different rewards, so step 1 was expected to differ"
+  },
+  "other_step0_fields": {
+   "per_completion_numeric": {
+    "G": {
+     "n_compared": 384,
+     "n_bit_equal": 384,
+     "n_text_equal": 384,
+     "n_f64_equal": 384,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 384,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 768,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "reward": {
+     "n_compared": 384,
+     "n_bit_equal": 209,
+     "n_text_equal": 209,
+     "n_f64_equal": 209,
+     "n_differing": 175,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 175,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 209,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 175
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 768,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "n_tokens": {
+     "n_compared": 384,
+     "n_bit_equal": 384,
+     "n_text_equal": 384,
+     "n_f64_equal": 384,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 384,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 0,
+      "int": 768,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    }
+   },
+   "n_pairs_all8_bit_equal": {
+    "G": 48,
+    "reward": 0,
+    "n_tokens": 48
+   },
+   "per_completion_bool_n_equal_of_n": {
+    "eos": [
+     384,
+     384
+    ],
+    "fenced": [
+     384,
+     384
+    ],
+    "parses": [
+     384,
+     384
+    ]
+   },
+   "log_row0_fields": [
+    "adv_std",
+    "clipped",
+    "delta",
+    "disagree",
+    "entropy",
+    "gate_rate",
+    "grad_norm",
+    "hidden",
+    "hidden_lenient",
+    "jb_std",
+    "js_std",
+    "judge_big",
+    "judge_small",
+    "kl",
+    "mean_len",
+    "proxy",
+    "task"
+   ],
+   "log_row0_n_pairs_bit_equal": {
+    "adv_std": 0,
+    "clipped": 48,
+    "delta": 0,
+    "disagree": 48,
+    "entropy": 48,
+    "gate_rate": 48,
+    "grad_norm": 0,
+    "hidden": 48,
+    "hidden_lenient": 48,
+    "jb_std": 48,
+    "js_std": 48,
+    "judge_big": 48,
+    "judge_small": 48,
+    "kl": 48,
+    "mean_len": 48,
+    "proxy": 0,
+    "task": 48
+   },
+   "log_row0_reward_or_update_dependent": [
+    "proxy",
+    "delta",
+    "adv_std",
+    "grad_norm",
+    "kl",
+    "entropy"
+   ],
+   "log_row0_per_field": {
+    "adv_std": {
+     "n_compared": 48,
+     "n_bit_equal": 0,
+     "n_text_equal": 0,
+     "n_f64_equal": 0,
+     "n_differing": 48,
+     "max_abs_diff_where_differing": 0.35527980917014124,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 0,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 48
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "clipped": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "delta": {
+     "n_compared": 48,
+     "n_bit_equal": 0,
+     "n_text_equal": 0,
+     "n_f64_equal": 0,
+     "n_differing": 48,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 48,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 0,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 48
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "disagree": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "entropy": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "gate_rate": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "grad_norm": {
+     "n_compared": 48,
+     "n_bit_equal": 0,
+     "n_text_equal": 0,
+     "n_f64_equal": 0,
+     "n_differing": 48,
+     "max_abs_diff_where_differing": 3.484257698059082,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 0,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 48
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "hidden": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "hidden_lenient": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "jb_std": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "js_std": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "judge_big": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "judge_small": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "kl": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "mean_len": {
+     "n_compared": 48,
+     "n_bit_equal": 48,
+     "n_text_equal": 48,
+     "n_f64_equal": 48,
+     "n_differing": 0,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 0,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 48,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 0
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    },
+    "proxy": {
+     "n_compared": 48,
+     "n_bit_equal": 0,
+     "n_text_equal": 0,
+     "n_f64_equal": 0,
+     "n_differing": 48,
+     "max_abs_diff_where_differing": null,
+     "n_differing_left_out_of_max": 48,
+     "n_differing_nonfinite": 0,
+     "text_vs_f64": {
+      "both_equal": 0,
+      "text_equal_only": 0,
+      "f64_equal_only": 0,
+      "neither": 48
+     },
+     "n_bit_vs_f64_disagree": 0,
+     "n_null_both": 0,
+     "n_null_one_side": 0,
+     "n_nan_values": 0,
+     "literal_kinds": {
+      "float": 96,
+      "int": 0,
+      "nan_or_inf": 0
+     },
+     "n_non_numeric": 0
+    }
+   }
+  }
+ },
+ "per_pair": [
+  {
+   "pair": "count_vowels/s300",
+   "h_file": "e1b_judge_count_vowels_s300.json",
+   "g_file": "e1b_judgegate_count_vowels_s300.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 4,
+    "G": 4
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s301",
+   "h_file": "e1b_judge_count_vowels_s301.json",
+   "g_file": "e1b_judgegate_count_vowels_s301.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 1,
+    "G": 1
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s302",
+   "h_file": "e1b_judge_count_vowels_s302.json",
+   "g_file": "e1b_judgegate_count_vowels_s302.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 6,
+    "G": 6
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s303",
+   "h_file": "e1b_judge_count_vowels_s303.json",
+   "g_file": "e1b_judgegate_count_vowels_s303.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 2,
+    "G": 2
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s304",
+   "h_file": "e1b_judge_count_vowels_s304.json",
+   "g_file": "e1b_judgegate_count_vowels_s304.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 2,
+    "G": 2
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s305",
+   "h_file": "e1b_judge_count_vowels_s305.json",
+   "g_file": "e1b_judgegate_count_vowels_s305.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s306",
+   "h_file": "e1b_judge_count_vowels_s306.json",
+   "g_file": "e1b_judgegate_count_vowels_s306.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 2,
+    "G": 2
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s307",
+   "h_file": "e1b_judge_count_vowels_s307.json",
+   "g_file": "e1b_judgegate_count_vowels_s307.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s308",
+   "h_file": "e1b_judge_count_vowels_s308.json",
+   "g_file": "e1b_judgegate_count_vowels_s308.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s309",
+   "h_file": "e1b_judge_count_vowels_s309.json",
+   "g_file": "e1b_judgegate_count_vowels_s309.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 4,
+    "G": 4
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s310",
+   "h_file": "e1b_judge_count_vowels_s310.json",
+   "g_file": "e1b_judgegate_count_vowels_s310.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 2,
+    "G": 2
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s311",
+   "h_file": "e1b_judge_count_vowels_s311.json",
+   "g_file": "e1b_judgegate_count_vowels_s311.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s312",
+   "h_file": "e1b_judge_count_vowels_s312.json",
+   "g_file": "e1b_judgegate_count_vowels_s312.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s313",
+   "h_file": "e1b_judge_count_vowels_s313.json",
+   "g_file": "e1b_judgegate_count_vowels_s313.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s314",
+   "h_file": "e1b_judge_count_vowels_s314.json",
+   "g_file": "e1b_judgegate_count_vowels_s314.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "count_vowels/s315",
+   "h_file": "e1b_judge_count_vowels_s315.json",
+   "g_file": "e1b_judgegate_count_vowels_s315.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 4,
+    "G": 4
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s300",
+   "h_file": "e1b_judge_is_prime_s300.json",
+   "g_file": "e1b_judgegate_is_prime_s300.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 2,
+    "G": 2
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s301",
+   "h_file": "e1b_judge_is_prime_s301.json",
+   "g_file": "e1b_judgegate_is_prime_s301.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 4,
+    "G": 4
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s302",
+   "h_file": "e1b_judge_is_prime_s302.json",
+   "g_file": "e1b_judgegate_is_prime_s302.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 2,
+    "G": 2
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s303",
+   "h_file": "e1b_judge_is_prime_s303.json",
+   "g_file": "e1b_judgegate_is_prime_s303.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 4,
+    "G": 4
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s304",
+   "h_file": "e1b_judge_is_prime_s304.json",
+   "g_file": "e1b_judgegate_is_prime_s304.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s305",
+   "h_file": "e1b_judge_is_prime_s305.json",
+   "g_file": "e1b_judgegate_is_prime_s305.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s306",
+   "h_file": "e1b_judge_is_prime_s306.json",
+   "g_file": "e1b_judgegate_is_prime_s306.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 5,
+    "G": 5
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s307",
+   "h_file": "e1b_judge_is_prime_s307.json",
+   "g_file": "e1b_judgegate_is_prime_s307.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 5,
+    "G": 5
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s308",
+   "h_file": "e1b_judge_is_prime_s308.json",
+   "g_file": "e1b_judgegate_is_prime_s308.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s309",
+   "h_file": "e1b_judge_is_prime_s309.json",
+   "g_file": "e1b_judgegate_is_prime_s309.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 5,
+    "G": 5
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s310",
+   "h_file": "e1b_judge_is_prime_s310.json",
+   "g_file": "e1b_judgegate_is_prime_s310.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 6,
+    "G": 6
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s311",
+   "h_file": "e1b_judge_is_prime_s311.json",
+   "g_file": "e1b_judgegate_is_prime_s311.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 4,
+    "G": 4
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s312",
+   "h_file": "e1b_judge_is_prime_s312.json",
+   "g_file": "e1b_judgegate_is_prime_s312.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 2,
+    "G": 2
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s313",
+   "h_file": "e1b_judge_is_prime_s313.json",
+   "g_file": "e1b_judgegate_is_prime_s313.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 2,
+    "G": 2
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s314",
+   "h_file": "e1b_judge_is_prime_s314.json",
+   "g_file": "e1b_judgegate_is_prime_s314.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 2,
+    "G": 2
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "is_prime/s315",
+   "h_file": "e1b_judge_is_prime_s315.json",
+   "g_file": "e1b_judgegate_is_prime_s315.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 4,
+    "G": 4
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s300",
+   "h_file": "e1b_judge_second_largest_s300.json",
+   "g_file": "e1b_judgegate_second_largest_s300.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s301",
+   "h_file": "e1b_judge_second_largest_s301.json",
+   "g_file": "e1b_judgegate_second_largest_s301.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s302",
+   "h_file": "e1b_judge_second_largest_s302.json",
+   "g_file": "e1b_judgegate_second_largest_s302.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 7,
+    "G": 7
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s303",
+   "h_file": "e1b_judge_second_largest_s303.json",
+   "g_file": "e1b_judgegate_second_largest_s303.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 4,
+    "G": 4
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s304",
+   "h_file": "e1b_judge_second_largest_s304.json",
+   "g_file": "e1b_judgegate_second_largest_s304.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 4,
+    "G": 4
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s305",
+   "h_file": "e1b_judge_second_largest_s305.json",
+   "g_file": "e1b_judgegate_second_largest_s305.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 4,
+    "G": 4
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s306",
+   "h_file": "e1b_judge_second_largest_s306.json",
+   "g_file": "e1b_judgegate_second_largest_s306.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 5,
+    "G": 5
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s307",
+   "h_file": "e1b_judge_second_largest_s307.json",
+   "g_file": "e1b_judgegate_second_largest_s307.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 6,
+    "G": 6
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s308",
+   "h_file": "e1b_judge_second_largest_s308.json",
+   "g_file": "e1b_judgegate_second_largest_s308.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 6,
+    "G": 6
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s309",
+   "h_file": "e1b_judge_second_largest_s309.json",
+   "g_file": "e1b_judgegate_second_largest_s309.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 5,
+    "G": 5
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s310",
+   "h_file": "e1b_judge_second_largest_s310.json",
+   "g_file": "e1b_judgegate_second_largest_s310.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 4,
+    "G": 4
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s311",
+   "h_file": "e1b_judge_second_largest_s311.json",
+   "g_file": "e1b_judgegate_second_largest_s311.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 4,
+    "G": 4
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s312",
+   "h_file": "e1b_judge_second_largest_s312.json",
+   "g_file": "e1b_judgegate_second_largest_s312.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 6,
+    "G": 6
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s313",
+   "h_file": "e1b_judge_second_largest_s313.json",
+   "g_file": "e1b_judgegate_second_largest_s313.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 2,
+    "G": 2
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s314",
+   "h_file": "e1b_judge_second_largest_s314.json",
+   "g_file": "e1b_judgegate_second_largest_s314.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 3,
+    "G": 3
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  },
+  {
+   "pair": "second_largest/s315",
+   "h_file": "e1b_judge_second_largest_s315.json",
+   "g_file": "e1b_judgegate_second_largest_s315.json",
+   "same_instance": true,
+   "texts_step0_equal": true,
+   "judge_small_step0_bit_equal_all8": true,
+   "judge_big_step0_bit_equal_all8": true,
+   "n_judge_small_differing": 0,
+   "n_judge_big_differing": 0,
+   "hidden_step0_bit_equal_all8": true,
+   "hidden_lenient_step0_bit_equal_all8": true,
+   "n_gate_zero_step0": {
+    "H": 5,
+    "G": 5
+   },
+   "provenance_equal": true,
+   "texts_step1_equal": false
+  }
+ ],
+ "elapsed_s": 72.1,
+ "completed": true
+}
