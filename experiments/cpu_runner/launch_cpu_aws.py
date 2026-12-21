@@ -1,6 +1,8 @@
 import sys; sys.dont_write_bytecode = True  # noqa: E401,E702  first statement: leave no __pycache__
-__doc__ = """CPU runner on AWS EC2: one on-demand c7i.2xlarge per launch runs CPU-only tasks in order, then powers off.
-ASCII only. Built to paper/drafts/neurips2027/cpu_runner_contract_2026-12-12.md (local only), which binds the shapes.
+__doc__ = """CPU runner on AWS EC2: one on-demand c7i.2xlarge per launch runs CPU-only tasks in order, then powers
+off. ASCII only. Built to the CPU runner contract of 2026-12-12 (cpu_runner_contract_2026-12-12.md, local only and
+gitignored), which binds the shapes; its section 7 rows are cited below by number, and row (7) is the one dated
+2026-12-19 (cpu4, cpu5 and the USD 3.00 total).
 
 WHAT
   A task list (contract section 4) names, per task, a `python -B <script>` command, its Python (3.12.15 or 3.13.14,
@@ -17,8 +19,8 @@ WHAT
   ClientToken rule, the caller checks (keys in the environment, root, foreign account) and the approval-cell rule
   (a YYYY-MM-DD date and the author's quoted words).
 
-MODES (launch name cpu1, cpu2 or cpu3; contract order, section 7 rows (3) and (4): cpu1 = c7, c8; cpu2 = c12_fit;
-cpu3 = c12)
+MODES (launch name cpu1, cpu2, cpu3, cpu4 or cpu5; contract order, section 7 rows (3), (4) and (7): cpu1 = c7, c8;
+cpu2 = c12_fit; cpu3 = c12; cpu4 = j6reads, j6reads_b; cpu5 = kjudge)
     python -B experiments/cpu_runner/launch_cpu_aws.py cpu1 --plan --tasks=<file> [--out=<dir>] [--show-userdata]
         local only: validates the task list, builds the bundle into --out (default: the system temp folder, never
         inside the repository), prints its size, file count, the task list and the worst-case cost, and writes the
@@ -27,7 +29,7 @@ cpu3 = c12)
         the plan, then read-only AWS calls only (sts get-caller-identity, pricing get-products, ec2 describe-*,
         iam get-instance-profile and get-role, s3 ls) and a RunInstances --dry-run of the real request. Builds the
         bundle in a temp folder; writes nothing in the repository and uploads nothing.
-    python -B experiments/cpu_runner/launch_cpu_aws.py cpu1 --submit --tasks=<file> --allow-root   # SPEND (main session)
+    python -B experiments/cpu_runner/launch_cpu_aws.py cpu1 --submit --tasks=<file> --allow-root   # SPEND (main)
         every --dry-run check, then uploads bundle.tar.gz and tasks.json, launches one instance and writes
         runs/cpu/<launch_id>/launch.json (plus tasks.json and MANIFEST.sha256 beside it).
     python -B experiments/cpu_runner/launch_cpu_aws.py cpu1 --status [--launch-id=<id>] [--allow-root]
@@ -47,19 +49,26 @@ REFUSALS (--submit refuses; --plan and --dry-run print "--submit would REFUSE")
     runs/e1b/audit/; .pem and other key or credential files) or outside the repository, an external file whose
     SHA-256 does not start with the contract's prefix;
   * task ids not in the contract's order for the launch name;
-  * a worst case above the launch's budget line (cpu1 USD 1.00, cpu2 USD 0.50, cpu3 USD 0.70), or recorded launches
-    plus this one above USD 2.00 in total, or a second launch of the same name, unless every earlier launch of that
-    name failed at setup (SETUP-ONLY RELAUNCH below);
+  * a worst case above the launch's budget line (cpu1 USD 1.00, cpu2 USD 0.50, cpu3 USD 0.70, cpu4 USD 0.60, cpu5
+    USD 0.60), or recorded launches plus this one above USD 3.00 in total (USD 2.00 until row (7), 2026-12-19), or a
+    second launch of the same name, unless every earlier launch of that name failed at setup (SETUP-ONLY RELAUNCH
+    below);
   * cpu3 before cpu2's fit pass is collected (contract section 7 row (4); PREREQUISITE below): exactly one cpu2 launch
     record, its collect.json showing task c12_fit done with rc 0 and its outputs written with no conflict, and every
     declared output of c12_fit listed in its collected.sha256 and on disk with those bytes. That the E1 rows were
     read before cpu3 is a person's step the launcher cannot check (DEVIATIONS.md section 4 of C12);
-  * experiments/cpu_runner/approvals.json at HEAD (working tree equal to it) without
-      {"launches": {"<name>": {"usd": <the budget line>, "words": "<...> 2026-12-12 \\"Use the AWS instance, go ahead\\""}},
+  * experiments/cpu_runner/approvals.json at HEAD (working tree equal to it) without, for cpu1, cpu2 and cpu3,
+      {"launches": {"<name>": {"usd": <the budget line>,
+                               "words": "<...> 2026-12-12 \\"Use the AWS instance, go ahead\\""}},
        "caller_root": {"words": "<...> 2026-12-12 \\"Use the AWS instance, go ahead\\""}}
-    (caller_root whenever --allow-root is given); launch_cpu_aws.py, run_tasks.py, or a module the launcher takes
-    its rules from (IMPORTED_PATHS: launch_fr1_aws.py, fr1_job.py, e1b_registry.py) not equal to HEAD;
-  * a root caller without --allow-root (every mode that calls AWS); --allow-root without the caller_root words at
+    and, for cpu4 and cpu5 (contract section 7 row (7), 2026-12-19; LAUNCH_WORDS, ROOT_KEY, YES_SINCE below),
+      {"launches": {"<name>": {"usd": 0.60,
+                               "words": "<...> 2026-12-19 \\"Do everything in aws\\" <...> YYYY-MM-DD \\"<yes>\\""}},
+       "caller_root_1219": {"words": "<...> 2026-12-19 \\"Do everything in aws\\" <...> YYYY-MM-DD \\"<yes>\\""}}
+    where <yes> is the author's own yes to the launch, dated 2026-12-19 or later (the root line of the launch name
+    whenever --allow-root is given); launch_cpu_aws.py, run_tasks.py, or a module the launcher takes its rules from
+    (IMPORTED_PATHS: launch_fr1_aws.py, fr1_job.py, e1b_registry.py) not equal to HEAD;
+  * a root caller without --allow-root (every mode that calls AWS); --allow-root without the root line's words at
     HEAD (FR-1's rule: --submit, --status and --collect refuse at once; --dry-run keeps root refused and lists it);
     keys in the environment; a foreign account;
   * a live list price (pricing get-products) that differs from the pinned one below; no Amazon Linux 2023 x86_64
@@ -118,34 +127,46 @@ UV_VERSION = F.J.UV_VERSION                    # the uv every GPU job pins; the 
 UV_SHA256 = F.J.UV_WHEEL_SHA256                # PyPI's SHA-256 of that uv's manylinux x86_64 wheel (pip's pin)
 
 # ---- contract section 1
-LAUNCH_NAMES = ("cpu1", "cpu2", "cpu3")
+LAUNCH_NAMES = ("cpu1", "cpu2", "cpu3", "cpu4", "cpu5")
 # Each "DELEGATED" mark in this file means: DELEGATED 2026-12-12: chosen by the assistant on the author's
-# instruction; he has not read the final text and can veto it.
-# Contract section 7 row (3), 2026-12-12: N1's prep and the C11 SFT rebuild ran locally, so they are not runner tasks;
-# launch 1 runs c7 then c8. Row (4), 2026-12-12, replaces row (3)'s cpu2 line: C12 runs in two passes, so P4's fix path
-# stays open; cpu2 runs c12_fit (c12_run.py --fit-only, no E1b row) and cpu3 runs c12 (the full build). Budget lines:
-# cpu1 section 1's USD 1.00 (launch1_tasks.json's worst case is USD 0.7960), cpu2 USD 0.50, cpu3 USD 0.70. The lines
-# themselves are not summed: cost_problems checks recorded launches (counted_usd: the worst case each wrote in
-# runs/cpu/<launch_id>/launch.json, or the bound of a setup-only failure) plus this launch's worst case against the
-# USD 2 total. With the setup-failed cpu1_20261212T1850Z at USD 0.1047, cpu1 again 0.7960, cpu2 0.4042 and cpu3 0.4042
-# come to USD 1.7091 (row (5)).
-CONTRACT_ORDER = {"cpu1": ("c7", "c8"), "cpu2": ("c12_fit",), "cpu3": ("c12",)}
-BUDGET_USD = {"cpu1": 1.00, "cpu2": 0.50, "cpu3": 0.70}      # worst case per launch, at most
-# Row (4)'s order, checked by local_problems (DELEGATED, added 2026-12-12 after review): cpu3 needs cpu2's task c12_fit
-# collected, done (rc 0) and installed, so the full build cannot be submitted before the fit pass's rows exist here.
+# instruction; he has not read the final text and can veto it. Each "DELEGATED 2026-12-19" mark means the same for
+# his instruction of 2026-12-19, "Do everything in aws".
+# Contract section 7 row (3), 2026-12-12: N1's prep and the C11 SFT rebuild ran locally, so they are not runner
+# tasks; launch 1 runs c7 then c8. Row (4), 2026-12-12, replaces row (3)'s cpu2 line: C12 runs in two passes, so P4's
+# fix path stays open; cpu2 runs c12_fit (c12_run.py --fit-only, no E1b row) and cpu3 runs c12 (the full build).
+# Budget lines: cpu1 section 1's USD 1.00 (launch1_tasks.json's worst case is USD 0.7960), cpu2 USD 0.50, cpu3 USD
+# 0.70. The lines themselves are not summed: cost_problems checks recorded launches (counted_usd: the worst case each
+# wrote in runs/cpu/<launch_id>/launch.json, or the bound of a setup-only failure) plus this launch's worst case
+# against the total. With the setup-failed cpu1_20261212T1850Z at USD 0.1047, cpu1 again 0.7960, cpu2 0.4042 and
+# cpu3 0.4042 come to USD 1.7091 (row (5)), within the USD 2 total of the 2026-12-12 rows.
+# Row (7), 2026-12-19 (DELEGATED 2026-12-19): the author's "Do everything in aws" (2026-12-19), given when two jobs
+# were stuck on this machine's memory (about 1.1 GB free physical against the 3 GB the memory rule needs), moves
+# them here: cpu4 runs j6reads then j6reads_b (J6 item 9's free reads: the primary script, then the blind second
+# script), cpu5 runs kjudge (C24's K-judge analysis). Budget lines USD 0.60 each, and TOTAL_USD goes from 2.00 to
+# 3.00. Recorded USD 1.7091 + cpu4 0.5161 (30 + 30 min) + cpu5 at most 0.5597 (its 70 min cap) = USD 2.7849; at the
+# two lines, 1.7091 + 0.60 + 0.60 = USD 2.9091; with launch5_tasks.json's 45 min (cpu5 USD 0.4042), USD 2.6294.
+# cpu1, cpu2, cpu3 and their rules are unchanged; neither new name has a prerequisite, and the setup-only relaunch
+# rule below applies to every name, the new ones included.
+CONTRACT_ORDER = {"cpu1": ("c7", "c8"), "cpu2": ("c12_fit",), "cpu3": ("c12",),
+                  "cpu4": ("j6reads", "j6reads_b"), "cpu5": ("kjudge",)}
+BUDGET_USD = {"cpu1": 1.00, "cpu2": 0.50, "cpu3": 0.70,      # worst case per launch, at most
+              "cpu4": 0.60, "cpu5": 0.60}
+# Row (4)'s order, checked by local_problems (DELEGATED, added 2026-12-12 after review): cpu3 needs cpu2's task
+# c12_fit collected, done (rc 0) and installed, so the full build cannot be submitted before the fit pass's rows
+# exist here. cpu4 and cpu5 read none of each other's outputs and have no entry.
 PREREQUISITE = {"cpu3": ("cpu2", "c12_fit")}
-TOTAL_USD = 2.00                               # every CPU launch together, worst case
-# SETUP-ONLY RELAUNCH (contract section 7 row (5), DELEGATED, added 2026-12-12 after cpu1_20261212T1850Z): launch cpu1's
-# setup stopped when the uv installer fetch got HTTP 403 twice, so the runner set c7 and c8 to rc 90 (RC_SETUP) and
-# powered off before any task started; no C7 or C8 number exists. A name may launch again only when --collect found
-# every earlier launch of it ended with every task failed at rc RC_SETUP (setup_failed). Such a launch counts toward
-# TOTAL_USD at a bound on what it cost, not its worst case (counted_usd): the hours from submitted_utc (written after
-# RunInstances returned) to first_ended_utc (the first --collect that saw it terminated or gone; kept on later
-# collects, older records fall back to collected_utc) plus BOOT_SLACK_MIN, at its recorded prices. "stopped" never
-# qualifies: a stopped instance keeps its volume and bills on.
+TOTAL_USD = 3.00                               # every CPU launch together, worst case (USD 2.00 until row (7))
+# SETUP-ONLY RELAUNCH (contract section 7 row (5), DELEGATED, added 2026-12-12 after cpu1_20261212T1850Z): launch
+# cpu1's setup stopped when the uv installer fetch got HTTP 403 twice, so the runner set c7 and c8 to rc 90
+# (RC_SETUP) and powered off before any task started; no C7 or C8 number exists. A name may launch again only when
+# --collect found every earlier launch of it ended with every task failed at rc RC_SETUP (setup_failed). Such a
+# launch counts toward TOTAL_USD at a bound on what it cost, not its worst case (counted_usd): the hours from
+# submitted_utc (written after RunInstances returned) to first_ended_utc (the first --collect that saw it terminated
+# or gone; kept on later collects, older records fall back to collected_utc) plus BOOT_SLACK_MIN, at its recorded
+# prices. "stopped" never qualifies: a stopped instance keeps its volume and bills on.
 BOUND_ENDED = ("terminated", "gone")
 INSTANCE_TYPE = "c7i.2xlarge"
-PRICE_USD_H = 0.357          # pricing get-products 2026-12-12: on-demand Linux, shared, us-east-1, effective 2026-12-01
+PRICE_USD_H = 0.357          # pricing get-products 2026-12-12: on-demand Linux, shared, us-east-1, eff. 2026-12-01
 GP3_USD_GB_MONTH = 0.08      # pricing get-products 2026-12-12: EBS:VolumeUsage.gp3, us-east-1
 GP3_MONTH_H = 720            # DELEGATED: a 30-day month (AWS's per-second prorating example); 730 would cost less
 IPV4_USD_H = 0.005           # pricing get-products 2026-12-12: USE1-PublicIPv4:InUseAddress
@@ -171,7 +192,21 @@ RUNNER_PATH = "experiments/cpu_runner/run_tasks.py"
 # ClientToken; the uv version): --submit needs each to equal HEAD, as it does the launcher and the runner.
 IMPORTED_PATHS = ("experiments/fr1_lrspike/launch_fr1_aws.py", "experiments/fr1_lrspike/fr1_job.py",
                   "experiments/e1b_registry.py")
-AUTHOR_WORDS = '2026-12-12 "Use the AWS instance, go ahead"'
+AUTHOR_WORDS = '2026-12-12 "Use the AWS instance, go ahead"'    # 12-12 rows: cpu1, cpu2, cpu3, caller_root
+AWS_WORDS = '2026-12-19 "Do everything in aws"'                  # row (7): cpu4, cpu5, caller_root_1219
+# Per launch name, the author's words its approval cell must hold (LAUNCH_WORDS) and the approvals.json line whose
+# words --allow-root needs (ROOT_KEY). DELEGATED 2026-12-19: cpu4 and cpu5 get a root line of their own,
+# caller_root_1219, so the 12-12 caller_root line, given for at most USD 2 in total, stays as it was written and keeps
+# serving cpu1, cpu2 and cpu3.
+LAUNCH_WORDS = {"cpu1": AUTHOR_WORDS, "cpu2": AUTHOR_WORDS, "cpu3": AUTHOR_WORDS, "cpu4": AWS_WORDS,
+                "cpu5": AWS_WORDS}
+ROOT_KEY = {"cpu1": "caller_root", "cpu2": "caller_root", "cpu3": "caller_root", "cpu4": "caller_root_1219",
+            "cpu5": "caller_root_1219"}
+# DELEGATED 2026-12-19: "Do everything in aws" is the instruction, not a yes to a launch and its worst case, which
+# the main session still needs before it runs --dry-run, --submit, --status or --collect. So a cpu4 or cpu5 cell,
+# and its root line, must also quote that yes: one more `YYYY-MM-DD "<words>"`, dated YES_SINCE[name] or later,
+# besides AWS_WORDS itself (dated_quotes, words_problem).
+YES_SINCE = {"cpu4": "2026-12-19", "cpu5": "2026-12-19"}
 # Data from outside the repository (contract section 3): bundle path -> (parts under the home folder, SHA-256 prefix)
 EXT_SOURCES = {
     "_ext/apps/train.jsonl": (("data", "apps", "train.jsonl"), "45e82ef2"),
@@ -238,9 +273,13 @@ def new_launch_id(name, now=None):
     return "%s_%s" % (name, now.strftime("%Y%m%dT%H%MZ"))
 
 
+LAUNCH_ID_RE = re.compile(r"(?:%s)_\d{8}T\d{4}Z" % "|".join(LAUNCH_NAMES))
+
+
 def launch_key(launch_id):
-    if not re.fullmatch(r"cpu[123]_\d{8}T\d{4}Z", launch_id or ""):
-        raise ValueError("launch id %r is not cpu1_/cpu2_/cpu3_<yyyymmddThhmmZ>" % (launch_id,))
+    if not LAUNCH_ID_RE.fullmatch(launch_id or ""):
+        raise ValueError("launch id %r is not <name>_<yyyymmddThhmmZ> for a name in %s"
+                         % (launch_id, "/".join(LAUNCH_NAMES)))
     return "%s/%s" % (S3_ROOT, launch_id)
 
 
@@ -342,7 +381,7 @@ def need_problem(rel, root=None):
         real = p.resolve().relative_to(root.resolve()).as_posix()
     except ValueError:
         return "resolves outside the repository"
-    if real != rel:     # this disk ignores case, the instance's does not: the task would read a path that is not there
+    if real != rel:     # this disk ignores case, the instance's does not: the task would read a path not there
         return "differs from the path on disk (%s) in case or form" % real
     if rel in PAPER_ALLOWED and not p.is_file():
         return "is one of the four paper/analysis files of contract section 7 row (1) but not a regular file"
@@ -497,13 +536,15 @@ def run_spec(launch_id, ami, subnet, token):
             "BlockDeviceMappings": [{"DeviceName": ami["root_device"], "Ebs": {
                 "VolumeSize": VOLUME_GB, "VolumeType": "gp3", "DeleteOnTermination": True}}],
             "MetadataOptions": {"HttpTokens": "required", "HttpEndpoint": "enabled"},
-            "TagSpecifications": [{"ResourceType": "instance", "Tags": tags}, {"ResourceType": "volume", "Tags": tags}],
+            "TagSpecifications": [{"ResourceType": "instance", "Tags": tags},
+                                  {"ResourceType": "volume", "Tags": tags}],
             "SubnetId": subnet, "ClientToken": token}
 
 
 # ------------------------------------------------------------------------------------------
 # AWS: one gate for every call
-_STATE = {"mode": None, "allow_root": False, "caller": None, "root_refusal": None}   # allow_root: set by main() only
+_STATE = {"mode": None, "allow_root": False, "caller": None, "root_refusal": None,    # allow_root: set by main() only
+          "name": None}                                                             # the launch name, for messages
 ALLOWED = {"--plan": set(), "--dry-run": {"read", "dry"}, "--status": {"read", "download"},
            "--collect": {"read", "download"}, "--submit": {"read", "dry", "upload", "launch"}}
 READ_ONLY = {("sts", "get-caller-identity"), ("pricing", "get-products"), ("iam", "get-role"),
@@ -567,8 +608,10 @@ def caller_problem(ident, allow_root):
     """FR-1's rule (launch_fr1_aws.caller_problem): an ARN of the bucket's account, root only with allow_root."""
     why = F.caller_problem(ident, allow_root)
     if why and "root user" in why:
-        return ("the caller is the account root user; pass --allow-root with the author's words under "
-                "\"caller_root\" in %s at HEAD" % APPROVALS_PATH)
+        key = ROOT_KEY.get(_STATE.get("name"))
+        line = ("\"%s\"" % key) if key else "\"caller_root\" (cpu1 to cpu3) or \"caller_root_1219\" (cpu4, cpu5)"
+        return ("the caller is the account root user; pass --allow-root with the author's words under %s in %s at "
+                "HEAD" % (line, APPROVALS_PATH))
     return why
 
 
@@ -745,24 +788,42 @@ def approvals_at_head():
     return appr, None
 
 
-def words_problem(cell):
+_DATED_QUOTE = re.compile(r'(\d{4}-\d{2}-\d{2}) "([^"]+)"')
+
+
+def dated_quotes(cell):
+    """Every `YYYY-MM-DD "<words>"` in an approval cell, as `YYYY-MM-DD "<words>"` strings with their dates."""
+    return [(d, '%s "%s"' % (d, q)) for d, q in _DATED_QUOTE.findall(cell if isinstance(cell, str) else "")]
+
+
+def words_problem(cell, name="cpu1"):
+    """None when an approval cell of launch name (its launches line or its root line) holds a YYYY-MM-DD date and the
+    author's quoted words (FR-1's rule), the author's words LAUNCH_WORDS[name] and, for a name in YES_SINCE, his yes:
+    another `YYYY-MM-DD "<words>"` dated YES_SINCE[name] or later. Else why not."""
     why = F.approval_problem(cell)
     if why:
         return why
-    if AUTHOR_WORDS not in cell:
-        return "does not hold the author's words %s" % AUTHOR_WORDS
+    need = LAUNCH_WORDS[name]
+    if need not in cell:
+        return "does not hold the author's words %s" % need
+    since = YES_SINCE.get(name)
+    if since and not any(d >= since and dq != need for d, dq in dated_quotes(cell)):
+        return ("holds %s, his instruction, but not his yes to the launch: another `YYYY-MM-DD \"<his words>\"`, "
+                "dated %s or later (contract section 7 row (7), 2026-12-19)" % (need, since))
     return None
 
 
-def root_consent_problem():
-    """None when approvals.json at HEAD holds "caller_root": {"words": ...} with the author's dated, quoted words
-    (FR-1's root_consent_problem, plus the author's 2026-12-12 words), else why --allow-root is refused."""
+def root_consent_problem(name="cpu1"):
+    """None when approvals.json at HEAD holds the launch name's root line, ROOT_KEY[name]: {"words": ...}, with the
+    author's dated, quoted words (FR-1's root_consent_problem, plus the words words_problem wants for name), else
+    why --allow-root is refused."""
     appr, why = approvals_at_head()
     if why:
         return why
-    cr = appr.get("caller_root")
-    why = words_problem(cr.get("words")) if isinstance(cr, dict) else "is missing"
-    return None if why is None else "%s caller_root %s" % (APPROVALS_PATH, why)
+    key = ROOT_KEY[name]
+    cr = appr.get(key)
+    why = words_problem(cr.get("words"), name) if isinstance(cr, dict) else "is missing"
+    return None if why is None else "%s %s %s" % (APPROVALS_PATH, key, why)
 
 
 def approvals_problems(appr, name, root):
@@ -780,14 +841,15 @@ def approvals_problems(appr, name, root):
         if isinstance(usd, bool) or not isinstance(usd, (int, float)) or abs(float(usd) - BUDGET_USD[name]) > 1e-9:
             fail.append("%s launches.%s.usd is %r, not the budget line %.2f" % (APPROVALS_PATH, name, usd,
                                                                                BUDGET_USD[name]))
-        why = words_problem(cell.get("words"))
+        why = words_problem(cell.get("words"), name)
         if why:
             fail.append("%s launches.%s.words %s" % (APPROVALS_PATH, name, why))
     if root:
-        cr = appr.get("caller_root")
-        why = words_problem(cr.get("words")) if isinstance(cr, dict) else "is missing"
+        key = ROOT_KEY[name]
+        cr = appr.get(key)
+        why = words_problem(cr.get("words"), name) if isinstance(cr, dict) else "is missing"
         if why:
-            fail.append("%s caller_root %s" % (APPROVALS_PATH, why))
+            fail.append("%s %s %s" % (APPROVALS_PATH, key, why))
     return fail
 
 
@@ -829,9 +891,9 @@ def setup_failed(d, rec=None):
 
 
 def counted_usd(d, rec):
-    """USD launch d counts toward TOTAL_USD: its recorded worst case; for a setup-only failure, the smaller of that and
-    the bound (first_ended_utc - submitted_utc + BOOT_SLACK_MIN) x its recorded hourly price. A record with no usable
-    worst case counts its name's budget line (TOTAL_USD for an unknown name)."""
+    """USD launch d counts toward TOTAL_USD: its recorded worst case; for a setup-only failure, the smaller of that
+    and the bound (first_ended_utc - submitted_utc + BOOT_SLACK_MIN) x its recorded hourly price. A record with no
+    usable worst case counts its name's budget line (TOTAL_USD for an unknown name)."""
     wc = rec.get("worst_case_usd")
     if isinstance(wc, bool) or not isinstance(wc, (int, float)) or not math.isfinite(wc) or wc <= 0:
         wc = BUDGET_USD.get(rec.get("name") or d.name.split("_")[0], TOTAL_USD)
@@ -839,7 +901,8 @@ def counted_usd(d, rec):
     if not setup_failed(d, rec):
         return wc
     col = collect_record(d)
-    t0, t1 = F._parse_utc(rec.get("submitted_utc")), F._parse_utc(col.get("first_ended_utc") or col.get("collected_utc"))
+    t0 = F._parse_utc(rec.get("submitted_utc"))
+    t1 = F._parse_utc(col.get("first_ended_utc") or col.get("collected_utc"))
     p = rec.get("price_usd")
     if t0 is None or t1 is None or t1 < t0 or not isinstance(p, dict):
         return wc
@@ -1029,9 +1092,10 @@ def local_problems(name, tasks, root_possible):
     if ids != CONTRACT_ORDER[name]:
         fail.append("task ids %s are not the contract's order for %s: %s" % (list(ids), name,
                                                                              list(CONTRACT_ORDER[name])))
-    if live_launch_dirs(name):
+    live = live_launch_dirs(name)
+    if live:
         fail.append("%s was launched before (%s); each launch name launches once (again only after a launch whose "
-                    "setup failed before any task started)" % (name, ", ".join(d.name for d in live_launch_dirs(name))))
+                    "setup failed before any task started)" % (name, ", ".join(d.name for d in live)))
     fail += prerequisite_problems(name)
     fail += cost_problems(name, tasks, recorded_usd())
     appr, why = approvals_at_head()
@@ -1088,10 +1152,12 @@ def launch_steps(name, tasks, opts, mode, fail, out):
     if "--show-userdata" in opts:
         say("----- user data (embedded runner elided) -----")
         say(re.sub(r'"[A-Za-z0-9+/=]{200,}"', '"<run_tasks.py, gzip+base64>"', ud) + "-----")
-    say("approvals.json at HEAD must hold: {\"launches\": {\"%s\": {\"usd\": %.2f, \"words\": \"... %s\"}}%s}"
-        % (name, BUDGET_USD[name], AUTHOR_WORDS.replace('"', '\\"'),
-           ", \"caller_root\": {\"words\": \"... %s\"}" % AUTHOR_WORDS.replace('"', '\\"')
-           if "--allow-root" in opts else ""))
+    words = "... %s%s" % (LAUNCH_WORDS[name], " ... YYYY-MM-DD \"<his yes>\" (%s or later)" % YES_SINCE[name]
+                                                  if name in YES_SINCE else "")
+    words = words.replace('"', '\\"')
+    say("approvals.json at HEAD must hold: {\"launches\": {\"%s\": {\"usd\": %.2f, \"words\": \"%s\"}}%s}"
+        % (name, BUDGET_USD[name], words,
+           ", \"%s\": {\"words\": \"%s\"}" % (ROOT_KEY[name], words) if "--allow-root" in opts else ""))
     if mode == "--plan":
         for f in fail:
             say("  --submit would REFUSE: %s" % f)
@@ -1131,8 +1197,8 @@ def aws_part(name, tasks, opts, mode, fail, b, wc, launch_id, ud_path, out):
     if ami is not None and subnets:
         spec_path = out / "spec_dry.json"
         z0, s0 = subnets[0]
-        spec_path.write_text(json.dumps(run_spec(launch_id, ami, s0, client_token(launch_id + "-dry", b["sha256"], s0))),
-                             encoding="ascii")
+        dry_token = client_token(launch_id + "-dry", b["sha256"], s0)
+        spec_path.write_text(json.dumps(run_spec(launch_id, ami, s0, dry_token)), encoding="ascii")
         why = dry_run_problem(spec_path, ud_path)
         say("RunInstances --dry-run in %s: %s" % (z0, why or "DryRunOperation (allowed)"))
         if why:
@@ -1308,8 +1374,8 @@ def cmd_status(name, opts):
     say("%s: instance %s %s" % (rec["launch_id"], rec["instance_id"], info["state"]))
     past = past_backstop(rec, tasks, info)
     if past:
-        say("PAST BACKSTOP: the instance is %s %.3f h after launch, beyond its backstop + boot slack of %.3f h, so the "
-            "on-instance backstop did not power it off. Terminate %s from the main session (this launcher never "
+        say("PAST BACKSTOP: the instance is %s %.3f h after launch, beyond its backstop + boot slack of %.3f h, so "
+            "the on-instance backstop did not power it off. Terminate %s from the main session (this launcher never "
             "terminates); it bills about USD %.4f per hour while up."
             % (info["state"], past[0], past[1], rec["instance_id"], hourly()))
     say("%-10s %-12s %-6s %s" % ("task", "state", "rc", "ts"))
@@ -1514,8 +1580,8 @@ def cmd_collect(name, opts):
     if raw is not None:
         write_json(d / "status.json", json.loads(raw))
     prev, now = collect_record(d) or {}, utc()
-    first_ended = prev.get("first_ended_utc") or (prev.get("collected_utc") if prev.get("instance_state") in BOUND_ENDED
-                                                  else None)
+    first_ended = prev.get("first_ended_utc") or (prev.get("collected_utc")
+                                                  if prev.get("instance_state") in BOUND_ENDED else None)
     if first_ended is None and info["state"] in BOUND_ENDED:
         first_ended = now
     col = {"collected_utc": now, "instance_state": info["state"], "tasks": summary}
@@ -1542,9 +1608,10 @@ def parse_args(argv):
     opts = {a.split("=", 1)[0]: (a.split("=", 1)[1] if "=" in a else True) for a in argv if a.startswith("--")}
     pos = [a for a in argv if not a.startswith("--")]
     modes = [m for m in MODES if m in opts]
-    usage = ("usage: launch_cpu_aws.py {cpu1|cpu2|cpu3} --plan|--dry-run|--submit --tasks=<file> [--out=<dir>] "
-             "[--allow-root] [--ami=<id>] [--show-userdata]\n       launch_cpu_aws.py {cpu1|cpu2|cpu3} "
-             "--status|--collect [--launch-id=<id>] [--allow-root]")
+    names = "{%s}" % "|".join(LAUNCH_NAMES)
+    usage = ("usage: launch_cpu_aws.py %s --plan|--dry-run|--submit --tasks=<file> [--out=<dir>] "
+             "[--allow-root] [--ami=<id>] [--show-userdata]\n       launch_cpu_aws.py %s "
+             "--status|--collect [--launch-id=<id>] [--allow-root]" % (names, names))
     if len(pos) != 1 or pos[0] not in LAUNCH_NAMES or set(opts) - KNOWN or len(modes) != 1:
         raise SystemExit(usage)
     bad = [o for o in opts if (o in VALUED) != isinstance(opts[o], str)]
@@ -1558,9 +1625,9 @@ def parse_args(argv):
 
 def main(argv):
     name, mode, opts = parse_args(argv)
-    _STATE.update(mode=mode, allow_root=False, caller=None, root_refusal=None)
-    if "--allow-root" in opts and mode != "--plan":     # FR-1's rule: --allow-root counts only with caller_root at HEAD
-        why = root_consent_problem()
+    _STATE.update(mode=mode, allow_root=False, caller=None, root_refusal=None, name=name)
+    if "--allow-root" in opts and mode != "--plan":     # FR-1's rule: --allow-root counts only with a root line
+        why = root_consent_problem(name)                # at HEAD, the launch name's own (ROOT_KEY[name])
         if why and mode in ("--submit", "--status", "--collect"):
             raise SystemExit("REFUSE: --allow-root: " + why)
         _STATE.update(allow_root=why is None, root_refusal=why)     # --dry-run: a root caller stays refused
