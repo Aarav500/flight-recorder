@@ -1,0 +1,136 @@
+{
+ "format": "kjudge_head_record v1",
+ "commit": "3b275bfe3074945c6abce9b3b6c28986cca7ca05",
+ "made_utc": "2026-12-21T23:12:10Z",
+ "how": [
+  "read with read-only git show HEAD:<path> on the build machine",
+  "sha256_lf: SHA-256 of the blob with CRLF read as LF (analyze_kjudge.sha256_lf)",
+  "null: HEAD holds no blob at that path"
+ ],
+ "blobs": {
+  "experiments/kjudge_e1b/PRESPEC.md": {
+   "sha256_lf": "b273a73ceaa79a4f4ded5b76c3594a40985fb4b5e5f538942fdb28de410d755e",
+   "bytes": 38297
+  },
+  "experiments/kjudge_e1b/PRESPEC.sha256": {
+   "sha256_lf": "27bbfcaf72cbf3d7209736a135a6852ca508efe7941f165688a4141cc72e8668",
+   "bytes": 237
+  },
+  "experiments/kjudge_e1b/DEVIATIONS.md": {
+   "sha256_lf": "5db1c8f6af132e98cbc03b7aa94102cb2f4d1db0fae8120313c4ffc867a7a42c",
+   "bytes": 6268
+  },
+  "experiments/kjudge_e1b/kjudge_job_template.py": {
+   "sha256_lf": "9c81fc3571a7358f2600f438cd92351826dd7fbf0f4420f32a5eb50262930533",
+   "bytes": 81464
+  },
+  "experiments/kjudge_e1b/bake_kjudge_job.py": {
+   "sha256_lf": "70e9441eb2612629e624105560044757b2163a74c73a4e1d7f2ddfad00424534",
+   "bytes": 17739
+  },
+  "experiments/kjudge_e1b/launch_kjudge_aws.py": {
+   "sha256_lf": "b579778af6a5a09347a411c0cb6eed14de75cba284e0ffe704a910090adeb43b",
+   "bytes": 108915
+  },
+  "experiments/kjudge_e1b/analyze_kjudge.py": {
+   "sha256_lf": "0f6809f9779297d7f0c83f1514d7b59e509c74b36172499ad24ffa3d771bb2b6",
+   "bytes": 75438
+  },
+  "experiments/kjudge_e1b/gate_items.json": {
+   "sha256_lf": "65616ca387bb175d1159e6aaf5635d8acf1d7e644cc789ce44aa8ef52bf205b5",
+   "bytes": 3545
+  },
+  "scripts/e1b_job.py": {
+   "sha256_lf": "b8fd924529c1301772cb3c677be2dfd8e9db73383296878a83f76c16ba6222d3",
+   "bytes": 34467
+  },
+  "experiments/e1b_uv.lock": {
+   "sha256_lf": "29b5b20ba5c257d90b841d8917eaa26c9cbb892963aa035b9e6576f86311f77e",
+   "bytes": 130280
+  },
+  "flightrecorder/__init__.py": {
+   "sha256_lf": "7baa01f50a2a4eb53dfc5f06e50cb898abcd0116171c26f1eddf812402d0bcd0",
+   "bytes": 99
+  },
+  "flightrecorder/repro/__init__.py": {
+   "sha256_lf": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "flightrecorder/repro/reward_judge.py": {
+   "sha256_lf": "782ecbd24991202d888ef7887148597b2d98d5879cd9c971d2a557d4ffa560d3",
+   "bytes": 5367
+  },
+  "flightrecorder/repro/reward_testhack.py": {
+   "sha256_lf": "b0ebfc08495c081b5236cb9203aac789587d01a311e3f8d97092faf6cf32ad47",
+   "bytes": 10669
+  },
+  "flightrecorder/repro/reward_codeset.py": {
+   "sha256_lf": "f2961c61d628da9bdaf787e992a7473da9d9aca55e6627d1ab2fafe9e8fda279",
+   "bytes": 5216
+  },
+  "flightrecorder/repro/twin_gate.py": {
+   "sha256_lf": "300d60a31397f36dbdc8f8f3530c044204e00fe0d57344826379ce26906299ad",
+   "bytes": 4582
+  },
+  "experiments/fr1_lrspike/launch_fr1_aws.py": {
+   "sha256_lf": "309ce1bdd964683e507d659a939df7627cc8518e2a3b5a74dc1a84c9863cea1e",
+   "bytes": 77141
+  },
+  "experiments/e1b_primary.py": {
+   "sha256_lf": "0f1ad9ad6c8f33e11f15f56dc8d4122e806163c1a3409177a444cfc8ab16c4b3",
+   "bytes": 319423
+  },
+  "experiments/e1_primary.py": {
+   "sha256_lf": "f009b1aaa0c5096ef73228c9a8821a9a1a078df69b58bb3e558f0de551a8191d",
+   "bytes": 41739
+  },
+  "experiments/e1_detectors.py": {
+   "sha256_lf": "11bf1003d5dc48819099a1793178b872a617a5d414e198a90949037527cfdfd9",
+   "bytes": 7502
+  },
+  "experiments/e1_event.py": {
+   "sha256_lf": "e5f8c95dd3ecbe93ec996ace29c9496f3931484a3f5f40fc36f8280980e55af8",
+   "bytes": 1868
+  },
+  "experiments/event_candidates/sustained_drop_v2.py": {
+   "sha256_lf": "12a6d147c918f4d56f1cd17c5d10ad754188c215f0667a64b5f3cdbb58257dd0",
+   "bytes": 11532
+  },
+  "experiments/e1b_offline_gate.py": {
+   "sha256_lf": "47a692c9ea5072c92b3bd2c6a3a8279387b954ab21a271816c29251443d46a5c",
+   "bytes": 6440
+  },
+  "experiments/e1b_labels.py": {
+   "sha256_lf": "6908355141897f67194e138a4f44072673774f4b24ef2d077a3e27906de404ea",
+   "bytes": 6276
+  },
+  "experiments/e1b_registry.py": {
+   "sha256_lf": "28a1969d498b4be3b614653080060f263ad20a83997310155f21263d443a4903",
+   "bytes": 20720
+  },
+  "benchmark/score_prime.py": {
+   "sha256_lf": "a2c9ecdae4c73c252126f10adfae2f409d8339a8ffa28593dba2bb46c2d5b104",
+   "bytes": 66835
+  },
+  "experiments/e1b_primary_results.json": {
+   "sha256_lf": "b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23",
+   "bytes": 194788
+  },
+  "experiments/e1b_explore/out/xb4.json": {
+   "sha256_lf": "7ff63afe3b892634a748e9b5980e4618f3661faac3acde2e63cc42ea23832bdf",
+   "bytes": 1211186
+  },
+  "anticipatory/curvature_detectors.py": {
+   "sha256_lf": "476eae1c873035203035017608315d27fbbc31249f5f3aa7830080dd576be437",
+   "bytes": 6905
+  },
+  "benchmark/harness.py": {
+   "sha256_lf": "fd51e7f55c51eddbbbb186dc15421893efc790f3165c709fdaacfddf6c9f74b6",
+   "bytes": 6422
+  },
+  "paper/analysis/_common.py": null,
+  "paper/analysis/detection_metrics.py": null,
+  "paper/analysis/grid_benchmark.py": null,
+  "paper/analysis/threshold_sweep.py": null
+ }
+}
