@@ -1,19 +1,75 @@
-{"schema": "j6.approvals/1",
- "paid_runs": {"runs": 57, "usd": 926, "covers": ["pilot", "main", "relaunch"],
-   "question": ["57 runs (a pilot of 3, 48 main, 6 drift repeats),",
-                "about USD 250 to 322 expected and about USD 926 at worst"],
-   "words": "2026-12-22 \"Go ahead with J 6's paid runs\"",
-   "note": "The yes ends at USD 926 for all launches together, relaunches included."},
- "caller_root": {"words": "", "note": ""},
- "downloads": {"words": "", "note": "", "packages": "experiments/e1b_uv.lock", "bytes_per_instance": 7197497526,
-   "models": [
-     {"repo": "Qwen/Qwen2.5-1.5B", "revision": "8faed761d45a263340a0528343f099c05c9a4323", "bytes": 3098955511},
-     {"repo": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
-      "bytes": 999586347},
-     {"repo": "Qwen/Qwen2.5-1.5B-Instruct", "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
-      "bytes": 3098955668}]},
- "conditions": {"c24_read": {"met": "", "date": "", "evidence": ""},
-   "toy_check_verified": {"met": "", "date": "", "evidence": ""},
-   "c1c_rule_applied": {"met": "", "date": "", "evidence": "", "failed_limits": null, "words": ""},
-   "plan_frozen": {"met": "", "date": "", "evidence": ""},
-   "build_reviewed": {"met": "", "date": "", "evidence": "", "reviewed_commit": ""}}}
+{
+ "schema": "j6.approvals/1",
+ "paid_runs": {
+  "runs": 57,
+  "usd": 926,
+  "covers": [
+   "pilot",
+   "main",
+   "relaunch"
+  ],
+  "question": [
+   "57 runs (a pilot of 3, 48 main, 6 drift repeats),",
+   "about USD 250 to 322 expected and about USD 926 at worst"
+  ],
+  "words": "2026-12-22 \"Go ahead with J 6's paid runs\"",
+  "note": "The yes ends at USD 926 for all launches together, relaunches included."
+ },
+ "caller_root": {
+  "words": "2026-12-22 \"Yes\"",
+  "note": "Asked about J6's runs using the root login. Told: no AWS budget alert, 57 runs, up to USD 926."
+ },
+ "downloads": {
+  "words": "2026-12-22 \"Yes\"",
+  "note": "The same answer: these three models and E1b's packages, to the AWS machines only.",
+  "packages": "experiments/e1b_uv.lock",
+  "bytes_per_instance": 7197497526,
+  "models": [
+   {
+    "repo": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "bytes": 3098955511
+   },
+   {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "bytes": 999586347
+   },
+   {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "bytes": 3098955668
+   }
+  ]
+ },
+ "conditions": {
+  "c24_read": {
+   "met": "yes",
+   "date": "2026-12-22",
+   "evidence": "commit 7b5033481fc3921018b1329ab9da9a7dcd23760f, read and recounted"
+  },
+  "toy_check_verified": {
+   "met": "yes",
+   "date": "2026-12-22",
+   "evidence": "experiments/j6_toy_check_1219/README.md. C1c and C2e fail, as the plan says"
+  },
+  "c1c_rule_applied": {
+   "met": "yes",
+   "date": "2026-12-22",
+   "evidence": "experiments/c1c_count/out/c1c_count.json, by experiments/c1c_count/CUTOFF_REV2.md",
+   "failed_limits": [],
+   "words": "2026-12-21 \"yes, count it as toy-only\", \"switch to the new limits\". C1c stays a FAIL"
+  },
+  "plan_frozen": {
+   "met": "yes",
+   "date": "2026-12-22",
+   "evidence": "joint:1bb5d1c27dcfef2f51d42d7fbadbbbf3d250bb4b"
+  },
+  "build_reviewed": {
+   "met": "yes",
+   "date": "2026-12-22",
+   "evidence": "joint:d5b3a972a51245b0e90813f2548faccc1c448682, JOB_PINS.md",
+   "reviewed_commit": "93bbec172473e24d5b7ec51e73fb54d2214bc9cd"
+  }
+ }
+}
