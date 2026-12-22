@@ -975,7 +975,9 @@ def test_g4_the_yield_yes_alone_refuses_supply_and_extension_and_usd_must_be_the
         submit()
 
 
-def test_g4_the_committed_approvals_hold_the_yield_yes_only():
+def test_g4_the_committed_approvals_hold_the_yield_and_supply_yes_only():
+    # 2026-12-22: the supply stage got its own yes ("Yes, launch it", approvals.json in 3973acb), so this test now
+    # expects the yield and supply yeses and no extension yes. It was the yield yes alone until then.
     path, plan_path = FR1B / "approvals.json", FR1B / "plan.json"
     if not path.is_file() or not plan_path.is_file():
         pytest.skip("approvals.json or plan.json is not in the folder yet")
@@ -986,10 +988,11 @@ def test_g4_the_committed_approvals_hold_the_yield_yes_only():
     d = hashlib.sha256(GATES_BYTES).digest()
     receipts = {appr["stamp"]["receipt"]: _ots(d)}
     assert appr["stamp"] == {"kind": "ots", "receipt": RECEIPT}
-    assert L.approvals_problems(appr, "yield", ceil["yield"], d, receipts.get) == []
-    for s in ("supply", "extension"):
-        assert L.approvals_problems(appr, s, ceil[s], d, receipts.get) == [
-            "%s has no approval for stage %s" % (L.APPROVALS_PATH, s)]
+    for s in ("yield", "supply"):
+        assert L.approvals_problems(appr, s, ceil[s], d, receipts.get) == []
+    assert appr["stages"]["supply"]["words"] == '2026-12-22 "Yes, launch it"'
+    assert L.approvals_problems(appr, "extension", ceil["extension"], d, receipts.get) == [
+        "%s has no approval for stage extension" % L.APPROVALS_PATH]
     assert L.root_consent_problem(appr) is None
 
 
