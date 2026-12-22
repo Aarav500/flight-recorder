@@ -84,7 +84,7 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | Print rule for the negative result | none applies: a rule, no result | none printed | `33bb338` | none | Frozen before C18, C20 and C21 |
 | C18 anytime-valid baseline | PRE-SPECIFIED EXPLORATORY | no result printed yet | `69664b4`; code `4bb5606` | none yet | Frozen. No result yet |
 | C21 onset-date uncertainty | PRE-SPECIFIED EXPLORATORY | no result printed yet | `6e65e03`; code `fbc2b74` | none yet | Frozen. No result yet |
-| C19 protocol tests | PRE-SPECIFIED EXPLORATORY | no result printed yet | `c5e1778`; code `1a5cc35` | none yet | Frozen. No result yet |
+| C19 protocol tests | PRE-SPECIFIED EXPLORATORY | "SYNTHETIC", in its fault studies | `c5e1778`; code `1a5cc35` | `992a290`, made-up faults only | Third blinded study done. Nothing on real data yet |
 | C20 metric panel | PRE-SPECIFIED EXPLORATORY | no result printed yet | `4b13cce`; code `99cf88a` | none yet | Frozen. No result yet |
 | C22 stored-data parts of FR-4 and FR-6 | PRE-SPECIFIED EXPLORATORY | no result printed yet | `db26fa4`; code `d1b5567` | none yet | Frozen. No result yet |
 | FR-1b benign-degradation supply | see its pre-spec | "PRE-SPECIFIED EXPLORATORY", in its yield verdict | `c43cc4a`; code `d6e3fbc` | kept off the repo | Yield stage done, SUPPLY at I2. Supply not launched |
@@ -571,6 +571,21 @@ freeze, and the freeze changes only the lines its section 19 lists. The commit a
 C20 and C22 cite the TRL 1.14.2 source read, committed in `2b2a111` (`fr_logging_v2/TRL_FACTS_1218.md`) before either
 froze. C19's blinded study on made-up faults ran on 2026-12-13, before its freeze. Its sealed key, verdicts and code
 copies are in `d8a4457`. It's SYNTHETIC and says nothing about a real run.
+
+C19's third blinded study ran on 2026-12-22 UTC, after the freeze, on seeds 9 to 13, which no C19 run had used. It
+tests the check-3 statistic that was changed after the 2026-12-13 study, and its predictions are in section 6b of the
+frozen pre-spec. Also SYNTHETIC. It ran on AWS and not on the planned machine, which is deviation D1, committed in
+`c690a2a` before the run. The record is in `992a290`.
+
+| Study | Correct pipelines that pass every check | Fault types caught at every listed severity |
+|---|---|---|
+| Seeds 4 to 8, old statistic | 8 of 9 | 15 of 17 |
+| Seeds 9 to 13, new statistic | 9 of 9 | 15 of 17 |
+
+Every prediction held. The two fault types not caught are the ones the pre-spec said may be missed: an oracle copy with
+noise at 0.3 (caught on 0 of 5 seeds in both studies) and the missing-value fault at three gaps (0 of 5, then 3 of 5,
+which the changed statistic can't affect). The same assistant wrote the faults and the checks, so this doesn't show the
+checks catch anyone else's faults. Neither study replaces the other.
 
 | ID | Title |
 |---|---|
