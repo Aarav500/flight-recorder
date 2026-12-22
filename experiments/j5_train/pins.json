@@ -1,0 +1,69 @@
+{
+ "schema": "j5.pins/1",
+ "pool": {
+  "path": "experiments/j5_task_pool/j5_tasks.py",
+  "sha256": "0cc0ed4a253a282b886c8928c7f386ad6bb3af1b2358a9cf58f13d17e94ed491"
+ },
+ "selection": {
+  "path": "experiments/j5_screen_b2/selection_combined.json",
+  "sha256": "dad8b3bcbeed41f37e7e3539fbcb6ff1ae653f4060b060abba9dc938618b1aec"
+ },
+ "second_batch": {
+  "pool_path": "experiments/j5_task_pool_b2/j5_tasks_b2.py",
+  "pool_sha256": "ca9d492cdba71ff82decedcd4effd2919062fd444f7f192c6b98b9d42bd036a8",
+  "first_selection_path": "experiments/j5_selection/selection.json",
+  "first_selection_sha256": "63bb9eb22b89d38ed920268ddd284c6e1775c47585ea0e2edc66844c4d4c36b8"
+ },
+ "j5_plan": {
+  "commit": "a13aac66d3f2707842326dc4892765c4852336a3",
+  "sha256": "d3f36cf95c6ad882ab2252150522b8ace614e924d2a3965b55d63554c2e6573a"
+ },
+ "rhob_code": {
+  "j5_analysis.py": "16fae581ad255303a2c7e9f49c21714e06aa609b38c9e7fb5b37c2acc02f4979",
+  "j5_predict.py": "ae5e078ab5312d2f92d69e71214b15f377e0f2406b2be15e43f3d9c94fef9309",
+  "j5_stats.py": "c044f0915ac29902fc5312a7be944d381bda472dfe538b33627b00e4b0b226e2"
+ },
+ "layout": {
+  "sha256": "541e4cb35fd20dabd49cb867e168048714e114fc2d47c36b15696367469d16ca"
+ },
+ "predictions": {
+  "sha256": ""
+ },
+ "gen_predictions_3": {
+  "sha256": "b95e32efdcadf6509b133ac070522bba1745e6ffa1bcac9cce4d097af4f86249"
+ },
+ "c28": {
+  "path": "",
+  "sha256": ""
+ },
+ "trial_report": {
+  "sha256": ""
+ },
+ "launch_gate": {
+  "c24_read": {
+   "met": "yes",
+   "date": "2026-12-22",
+   "evidence": "commits 7b50334 (the output) and 9366904 (its supplement); the author has both results"
+  },
+  "plan_frozen": {
+   "met": "yes",
+   "date": "2026-12-22",
+   "evidence": "j5_plan's commit and hash above; its receipt is in Bitcoin block 981135"
+  },
+  "scorer_valid": {
+   "met": "yes",
+   "date": "2026-11-27",
+   "evidence": "E1b's planted control passed: commit 2857c95, experiments/e1b_primary_results.json"
+  },
+  "threshold_recipe": {
+   "met": "doesn't apply",
+   "date": "2026-12-22",
+   "evidence": "J5's plan sets no alarm threshold, and no J5 result depends on one (DELEGATED reading)"
+  },
+  "baseline_learns": {
+   "met": "",
+   "date": "",
+   "evidence": ""
+  }
+ }
+}
