@@ -8,7 +8,7 @@ import j6_safety as S
 import launch_first8_aws as L
 import synth_j6
 from conftest import ROOT
-from first8_world import DRY, HEAD, MAIN, OLD, SUBMIT, TELL, link
+from first8_world import DRY, HEAD, MAIN, OLD, SUBMIT, TELL, as_json, link
 from test_j6_safety import ROOT_ARN, USER_ARN
 
 
@@ -88,13 +88,18 @@ def test_a_local_refusal_comes_before_any_aws_call(world, name, submit):
 
 
 def test_as_committed_it_refuses(world):
-    """With the cells as they are in the repository."""
-    for n in ("approvals.json", "pins.json"):
-        world.put(L.FOLDER + "/" + n, (ROOT / L.FOLDER / n).read_bytes())
-    rc, text = world.run(*SUBMIT)
-    assert rc == 1 and "downloads is empty" in text and "isn't frozen" in text and not world.cloud.calls
-    assert "scoring is empty" not in text and "caller_root" not in text
-    assert "caller_root is empty" in world.run(*SUBMIT, "--allow-root")[1]
+    """With the author's words as they are in the repository. They're all there, and without JOB_PINS.md in pins.json
+    nothing launches. Without the words the same command names the empty cells."""
+    said = json.loads((ROOT / L.FOLDER / "approvals.json").read_bytes())
+    pins = json.loads((ROOT / L.FOLDER / "pins.json").read_bytes())
+    world.put(L.FOLDER + "/pins.json", as_json(dict(pins, joint_commit="", job_pins_sha256="")))
+    world.put(L.FOLDER + "/approvals.json", as_json(said))
+    rc, text = world.run(*SUBMIT, "--allow-root")
+    assert rc == 1 and "isn't frozen" in text and "is empty\n" not in text.replace("a cell is empty", "")
+    said["downloads"]["words"] = said["caller_root"]["words"] = ""
+    world.put(L.FOLDER + "/approvals.json", as_json(said))
+    rc, text = world.run(*SUBMIT, "--allow-root")
+    assert rc == 1 and "downloads is empty" in text and "caller_root is empty" in text and not world.cloud.calls
 
 
 def test_nothing_of_j6s_is_read_before_the_code_checks_pass(world, monkeypatch):

@@ -57,12 +57,17 @@ def test_the_judge_named_is_the_one_c_loads():
 
 
 def test_the_committed_cells():
-    """What the author hasn't said stays empty, and the launcher refuses on it."""
+    """The author's words, each with the question it answers. The refusal tests cover empty ones."""
     a = json.loads((ROOT / L.FOLDER / "approvals.json").read_bytes())
     assert a["scoring"]["question"] == ("Can I add that scoring step to J6, about USD 2.30 and at most USD 5 on top "
                                         "of the USD 926?")
     assert a["scoring"]["words"] == '2026-12-22 "yes, add the scoring step to J6"' and a["scoring"]["usd"] == 5.0
-    assert a["caller_root"]["words"] == a["downloads"]["words"] == ""
+    said = '2026-12-22 "yes, run the scoring on those terms"'
+    asked = " ".join(a["caller_root"]["question"])
+    assert a["caller_root"]["words"] == said and a["downloads"]["words"].startswith(said)
+    assert L.JUDGE["repo"] in asked and "root login" in asked and "48 main runs finish" in asked
+    j6 = json.loads((ROOT / "experiments/j6_launch/approvals.json").read_bytes())["downloads"]
+    assert a["downloads"]["words"] == said + ", " + j6["words"] and a["downloads"]["packages"] == j6["packages"]
     assert {k: a["downloads"][k] for k in L.JUDGE} == L.JUDGE
 
 

@@ -7,12 +7,18 @@
   "note": "USD 5.00 at most for this step: every launch of it that starts an instance, together."
  },
  "caller_root": {
-  "words": "",
-  "note": "Needed only with --allow-root: the author's yes to launching this job from the account's root login."
+  "words": "2026-12-22 \"yes, run the scoring on those terms\"",
+  "question": [
+   "After J6's 48 main runs finish, can the one scoring run use your root login and download",
+   "Qwen/Qwen2.5-0.5B-Instruct (1.0 GB) to the AWS machine only, within the USD 5 you've",
+   "already approved?"
+  ],
+  "note": "One question and one answer. Needed only with --allow-root."
  },
  "downloads": {
-  "words": "",
-  "note": "Needed: the author's yes to this model and E1b's packages, to the AWS machine only.",
+  "words": "2026-12-22 \"yes, run the scoring on those terms\", 2026-12-22 \"Yes\"",
+  "note": "The first answers caller_root's question, which names this model. The second is the author's yes for J6's",
+  "note_2": "downloads (j6_launch/approvals.json), read as covering E1b's packages here too: this is a step of J6.",
   "repo": "Qwen/Qwen2.5-0.5B-Instruct",
   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
   "bytes": 999586347,
