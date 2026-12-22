@@ -8,6 +8,9 @@
  "caller_root_1221": {
   "words": "The AWS CLI root login runs the CPU runner (--dry-run, --submit, --status, --collect) for launch cpu5t, within USD 3 in total worst case for every CPU launch: 2026-12-21 \"Run on AWS\" to \"Run the test-and-timing launch on AWS, worst case USD 0.25?\""
  },
+ "caller_root_1222": {
+  "words": "The AWS CLI root login runs the CPU runner (--dry-run, --submit, --status, --collect) for launch cpu5c, within USD 4 in total worst case for every CPU launch: 2026-12-22 \"yes, raise it to USD 4 and run the count\" to \"Can I raise the limit for small AWS analysis runs from USD 3 to USD 4, to run that count once for at most USD 0.60?\""
+ },
  "launches": {
   "cpu1": {
    "usd": 1.0,
@@ -32,6 +35,10 @@
   "cpu5t": {
    "usd": 0.25,
    "words": "Launch cpu5t (cpu5checks: cpu5's two scripts timed at full size on synthetic runs, and their tests on Linux; no run data and no judge result) on one on-demand c7i.2xlarge in us-east-1, worst case at most USD 0.25 within USD 3 for every CPU launch: 2026-12-21 \"Run on AWS\" to \"Run the test-and-timing launch on AWS, worst case USD 0.25?\""
+  },
+  "cpu5c": {
+   "usd": 0.6,
+   "words": "Launch cpu5c (c1c_count: how often E1b's logs hold a group of 8 equal rewards whose float32 mean isn't exact, under the limits in experiments/c1c_count/CUTOFF_REV2.md) once on one on-demand c7i.2xlarge in us-east-1, worst case at most USD 0.60 within USD 4 for every CPU launch: 2026-12-22 \"yes, raise it to USD 4 and run the count\" to \"Can I raise the limit for small AWS analysis runs from USD 3 to USD 4, to run that count once for at most USD 0.60?\""
   }
  }
 }

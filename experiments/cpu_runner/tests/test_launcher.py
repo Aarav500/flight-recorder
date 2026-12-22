@@ -70,10 +70,13 @@ def good_approvals():
     w = "2026-12-12 the author: %s" % L.AUTHOR_WORDS
     w19 = 'the author: %s; his yes to cpu4 and cpu5: 2026-12-19 "synthetic yes"' % L.AWS_WORDS     # row (7)
     w21 = "the author: %s" % L.CHECK_WORDS                                                     # cpu5t
+    w22 = "the author: %s" % L.C1C_WORDS                                                       # cpu5c
     return {"caller_root": {"words": w}, "caller_root_1219": {"words": w19}, "caller_root_1221": {"words": w21},
+            "caller_root_1222": {"words": w22},
             "launches": {"cpu1": {"usd": 1.00, "words": w}, "cpu2": {"usd": 0.50, "words": w},
                          "cpu3": {"usd": 0.70, "words": w}, "cpu4": {"usd": 0.60, "words": w19},
-                         "cpu5": {"usd": 0.60, "words": w19}, "cpu5t": {"usd": 0.25, "words": w21}}}
+                         "cpu5": {"usd": 0.60, "words": w19}, "cpu5t": {"usd": 0.25, "words": w21},
+                         "cpu5c": {"usd": 0.60, "words": w22}}}
 
 
 def task(tid, timeout=30, outputs=None, needs=None, cmd=None):
@@ -239,7 +242,8 @@ def test_readme_documents_row6_and_public_text_rules():
     text = (L.HERE / "README.md").read_text(encoding="utf-8")
     assert '"Do everything in aws"' in text and "2026-12-19" in text and "row (7)" in text
     assert "DELEGATED 2026-12-19" in text and "caller_root_1219" in text and "launch4_tasks.json" in text
-    for fig in ("USD 3.00", "0.4850", "0.5161", "0.5286", "0.5597", "1.7091", "2.7849", "2.9091", "73 min", "76 min"):
+    for fig in ("USD 4.00", "0.1866", "3.1642", "USD 3.00", "0.4850", "0.5161", "0.5286", "0.5597", "1.7091",
+                "2.7849", "2.9091", "73 min", "76 min"):
         assert fig in text, fig
     for path in (L.HERE / "README.md", L.HERE / "launch_cpu_aws.py", Path(__file__)):
         body = path.read_bytes()
@@ -475,16 +479,17 @@ def test_output_member_rule():
 def test_contract_constants():
     assert L.BUDGET_USD == {"cpu1": 1.00, "cpu2": 0.50, "cpu3": 0.70,                 # rows (3), (4)
                             "cpu4": 0.60, "cpu5": 0.60,                               # row (7), 2026-12-19
-                            "cpu5t": 0.25}                                            # 2026-12-21
-    assert L.TOTAL_USD == 3.00                                                        # row (7); USD 2.00 before it
-    assert L.LAUNCH_NAMES == ("cpu1", "cpu2", "cpu3", "cpu4", "cpu5", "cpu5t")
+                            "cpu5t": 0.25, "cpu5c": 0.60}                             # 2026-12-21, 2026-12-22
+    assert L.TOTAL_USD == 4.00                          # 2026-12-22; USD 3.00 from row (7), USD 2.00 before it
+    assert L.LAUNCH_NAMES == ("cpu1", "cpu2", "cpu3", "cpu4", "cpu5", "cpu5t", "cpu5c")
     assert set(L.BUDGET_USD) == set(L.CONTRACT_ORDER) == set(L.LAUNCH_NAMES) == set(L.LAUNCH_WORDS) == \
         set(L.ROOT_KEY)
     # row (4): cpu1's worst case USD 0.7960 + 0.50 + 0.70 = USD 1.996 <= 2.00 (cpu1's 1.00 line is not its worst case)
     assert 0.7960 + L.BUDGET_USD["cpu2"] + L.BUDGET_USD["cpu3"] <= 2.00
     assert L.CONTRACT_ORDER == {"cpu1": ("c7", "c8"), "cpu2": ("c12_fit",), "cpu3": ("c12",),    # rows (3), (4)
                                 "cpu4": ("j6reads", "j6reads_b"),                              # row (7)
-                                "cpu5": ("kjudge", "kjudge_supp"), "cpu5t": ("cpu5checks",)}
+                                "cpu5": ("kjudge", "kjudge_supp"), "cpu5t": ("cpu5checks",),
+                                "cpu5c": ("c1c_count",)}
     assert L.PREREQUISITE == {"cpu3": ("cpu2", "c12_fit")}                            # row (7) adds none
     assert (L.INSTANCE_TYPE, L.REGION, L.VOLUME_GB, L.INSTANCE_PROFILE) == ("c7i.2xlarge", "us-east-1", 100,
                                                                             "fr-e1-runner")
@@ -534,11 +539,12 @@ def test_budget_lines():
     fits2 = [task("a", 40), task("b", 17)]                               # 57 min
     assert L.cost_problems("cpu2", fits2, 0.0) == [] and L.worst_case(fits2)["usd"] <= 0.50
     assert L.cost_problems("cpu2", [task("a", 40), task("b", 18)], 0.0)
-    assert L.cost_problems("cpu2", fits2, 2.50) == []                    # 2.50 + at most 0.50 <= 3.00 (row (7))
-    assert any("total" in p for p in L.cost_problems("cpu2", fits2, 2.51))
+    assert L.cost_problems("cpu2", fits2, 3.50) == []                    # 3.50 + at most 0.50 <= 4.00
+    assert any("total" in p for p in L.cost_problems("cpu2", fits2, 3.51))
     assert L.cost_problems("cpu3", [task("c12", 92)], 0.7960 + 0.50) == []                # row (4): USD 1.996 in all
-    # the total is USD 3.00 since row (7) (USD 2.00 before it refused this from 1.31 up): 2.31 + 0.6965 > 3.00
-    assert any("total" in p for p in L.cost_problems("cpu3", [task("c12", 92)], 2.31))
+    # the total is USD 4.00 since 2026-12-22 (USD 3.00 refused this from 2.31 up): 3.31 + 0.6965 > 4.00
+    assert L.cost_problems("cpu3", [task("c12", 92)], 2.31) == []
+    assert any("total" in p for p in L.cost_problems("cpu3", [task("c12", 92)], 3.31))
 
 
 # The four recorded launches as the launcher counts them (row (5)): the setup-failed cpu1_20261212T1850Z at its bound,
@@ -548,7 +554,7 @@ RECORDED_1212 = 0.104678 + 0.79597 + 0.404204 + 0.404204
 
 def test_budget_lines_row6():
     """Contract section 7 row (7), 2026-12-19: cpu4 (j6reads, j6reads_b) and cpu5 (kjudge, and since 2026-12-21
-    kjudge_supp), USD 0.60 each, within USD 3.00 for every CPU launch together, at the 12-12 hourly figure USD
+    kjudge_supp), USD 0.60 each, within the total for every CPU launch together, at the 12-12 hourly figure USD
     0.373111."""
     h = L.hourly()
     assert abs(h - 0.373111) < 5e-7 and int(0.60 / h * 60) == 96             # 96 billed minutes fit a 0.60 line
@@ -584,11 +590,11 @@ def test_budget_lines_row6():
     assert L.cost_problems("cpu5", [task("kjudge", 76)], RECORDED_1212 + L.BUDGET_USD["cpu4"]) == []
     assert RECORDED_1212 + L.BUDGET_USD["cpu4"] + L.BUDGET_USD["cpu5"] <= L.TOTAL_USD             # USD 2.9091
     assert RECORDED_1212 + wc4["usd"] + wc5["usd"] > 2.00                     # the old total would have refused cpu5
-    # total refusals: just over USD 3.00 is refused, just under is not
-    assert any("above the USD 3.00 total" in p for p in L.cost_problems("cpu5", t5, 3.00 - wc5["usd"] + 1e-4))
-    assert L.cost_problems("cpu5", t5, 3.00 - wc5["usd"] - 1e-4) == []
-    assert any("above the USD 3.00 total" in p for p in L.cost_problems("cpu4", t4, 3.00 - wc4["usd"] + 1e-4))
-    assert L.cost_problems("cpu4", t4, 3.00 - wc4["usd"] - 1e-4) == []
+    # total refusals: just over USD 4.00 is refused, just under is not
+    assert any("above the USD 4.00 total" in p for p in L.cost_problems("cpu5", t5, 4.00 - wc5["usd"] + 1e-4))
+    assert L.cost_problems("cpu5", t5, 4.00 - wc5["usd"] - 1e-4) == []
+    assert any("above the USD 4.00 total" in p for p in L.cost_problems("cpu4", t4, 4.00 - wc4["usd"] + 1e-4))
+    assert L.cost_problems("cpu4", t4, 4.00 - wc4["usd"] - 1e-4) == []
 
 
 # ------------------------------------------------------------------------------------------
@@ -788,10 +794,10 @@ def test_local_refusals(repo):
     assert len(p3) == 1 and "runs only after cpu2's task c12_fit" in p3[0]   # no cpu2 fit pass collected yet
     assert any("not the contract's order" in p for p in L.local_problems("cpu3", contract_tasks("cpu2"), True))
     assert any("not the contract's order" in p for p in L.local_problems("cpu2", contract_tasks("cpu3"), True))
-    write(repo / "runs/cpu/cpu2_20261212T1600Z/launch.json", json.dumps({"worst_case_usd": 1.2}))
-    assert not any("total" in p for p in L.local_problems("cpu2", contract_tasks("cpu2"), True))  # 2.41 <= 3.00
-    write(repo / "runs/cpu/cpu2_20261212T1600Z/launch.json", json.dumps({"worst_case_usd": 1.8}))
-    assert any("total" in p for p in L.local_problems("cpu2", contract_tasks("cpu2"), True))      # 3.01 > 3.00
+    write(repo / "runs/cpu/cpu2_20261212T1600Z/launch.json", json.dumps({"worst_case_usd": 2.2}))
+    assert not any("total" in p for p in L.local_problems("cpu2", contract_tasks("cpu2"), True))  # 3.41 <= 4.00
+    write(repo / "runs/cpu/cpu2_20261212T1600Z/launch.json", json.dumps({"worst_case_usd": 2.8}))
+    assert any("total" in p for p in L.local_problems("cpu2", contract_tasks("cpu2"), True))      # 4.01 > 4.00
 
 
 PRICES = {"instance_h": 0.357, "gp3_gb_month": 0.08, "gp3_month_h": 720, "ipv4_h": 0.005, "volume_gb": 100}
@@ -885,7 +891,7 @@ def test_cpu3_prerequisite_skips_a_setup_failed_cpu2(repo):
 
 def test_row6_local_refusals_and_total(repo):
     """cpu4 and cpu5 against synthetic copies of the four 12-12 launch records, counted as the launcher counts them
-    (USD 1.7091): the contract's order, no prerequisite, one launch per name, and the USD 3.00 total."""
+    (USD 1.7091): the contract's order, no prerequisite, one launch per name, and the USD 4.00 total."""
     ids1 = ["c7", "c8"]
     recorded_launch(repo, "cpu1_20261212T1850Z", ids1, "2026-12-12T18:52:10Z", collect=setup_fail_collect(ids1))
     recorded_launch(repo, "cpu1_20261212T2006Z", ids1, "2026-12-12T20:07:49Z")
@@ -903,10 +909,10 @@ def test_row6_local_refusals_and_total(repo):
                     worst=round(L.worst_case(t4)["usd"], 6))
     assert any("cpu4 was launched before" in p and "launches once" in p for p in L.local_problems("cpu4", t4, True))
     assert L.local_problems("cpu5", t5, True) == []
-    # one more recorded launch of USD 0.30 puts cpu5 over the total: 2.2252 + 0.30 + 0.5597 = USD 3.0849
-    recorded_launch(repo, "cpu3_20261219T1300Z", ["c12"], "2026-12-19T13:01:00Z", worst=0.30)
+    # one more recorded launch of USD 1.30 puts cpu5 over the total: 2.2252 + 1.30 + 0.5597 = USD 4.0849
+    recorded_launch(repo, "cpu3_20261219T1300Z", ["c12"], "2026-12-19T13:01:00Z", worst=1.30)
     probs = L.local_problems("cpu5", t5, True)
-    assert len(probs) == 1 and "above the USD 3.00 total" in probs[0]
+    assert len(probs) == 1 and "above the USD 4.00 total" in probs[0]
     # a cpu5 whose setup failed may launch again, its bound counted (SETUP-ONLY RELAUNCH applies to every name)
     shutil.rmtree(str(repo / "runs/cpu/cpu3_20261219T1300Z"))
     ids5 = ["kjudge", "kjudge_supp"]
@@ -1017,12 +1023,13 @@ def test_cpu5s_head_checks_are_real_scripts_and_every_added_file_is_checked():
     # whatever the second task adds to the first one's inputs must equal HEAD, so nothing uncommitted can run
     assert set(tasks[1]["needs"]) - set(tasks[0]["needs"]) == set(L.ALSO_AT_HEAD["cpu5"])
     assert L.TASKS_FILE == {"cpu5": "experiments/cpu_runner/launch5_tasks.json",
-                            "cpu5t": "experiments/cpu_runner/launch5t_tasks.json"}
+                            "cpu5t": "experiments/cpu_runner/launch5t_tasks.json",
+                            "cpu5c": "experiments/cpu_runner/launch5c_tasks.json"}
 
 
 def test_cpu5t_is_the_checks_alone_and_fits_its_line():
     """2026-12-21: cpu5t runs cpu5_checks.py and nothing else. Its task list is that script's own entry, holds no run
-    data, can't write into an analysis output folder, and with every other launch stays inside USD 3.00."""
+    data, can't write into an analysis output folder, and with every other launch stays inside the total."""
     tasks = json.loads((L.HERE / "launch5t_tasks.json").read_text(encoding="utf-8"))
     assert tasks == _needs_entries("cpu_runner", "cpu5_checks", ("task_entry",))
     assert RT.validate_tasks(tasks) == [] and tuple(t["id"] for t in tasks) == L.CONTRACT_ORDER["cpu5t"]
@@ -1060,6 +1067,50 @@ def test_cpu5t_refuses_an_uncommitted_check_script(repo, monkeypatch):
     rel = "experiments/cpu_runner/cpu5_checks.py"
     monkeypatch.setattr(L, "head_problem", lambda r: "%s is not committed" % r if r == rel else None)
     assert any(rel in p for p in L.local_problems("cpu5t", t, True))
+
+
+def test_cpu5c_is_the_count_alone_and_fits_its_line():
+    """2026-12-22: cpu5c runs the C1c count and nothing else, reads E1b's main run files, writes one file, and with
+    every other launch stays inside USD 4.00."""
+    tasks = json.loads((L.HERE / "launch5c_tasks.json").read_text(encoding="utf-8"))
+    assert RT.validate_tasks(tasks) == [] and tuple(t["id"] for t in tasks) == L.CONTRACT_ORDER["cpu5c"]
+    assert tasks[0]["needs"] == ["experiments/c1c_count/c1c_count_rev2c.py", "runs/e1b/main"]
+    assert tasks[0]["outputs"] == ["experiments/c1c_count/out/c1c_count.json"] == [tasks[0]["cmd"][-1]]
+    assert tasks[0]["cmd"][2:4] == tasks[0]["needs"]
+    wc = L.worst_case(tasks)
+    assert wc["backstop_min"] == 25 and abs(wc["usd"] - 0.1866) < 5e-5
+    assert L.max_timeout_sum("cpu5c", 1) == 76
+    assert any("budget line USD 0.60" in p for p in L.cost_problems("cpu5c", [task("c1c_count", 77)], 0.0))
+    before = RECORDED_1212 + 0.5161 + 0.2487 + 0.5037                                           # cpu4, cpu5t, cpu5
+    assert L.cost_problems("cpu5c", tasks, before) == [] and abs(before + wc["usd"] - 3.1642) < 1e-4
+
+
+def test_cpu5c_needs_its_own_yes():
+    g = good_approvals()
+    assert L.C1C_WORDS == '2026-12-22 "yes, raise it to USD 4 and run the count"' == L.LAUNCH_WORDS["cpu5c"] and \
+        L.ROOT_KEY["cpu5c"] == "caller_root_1222"
+    assert L.approvals_problems(g, "cpu5c", True) == []
+    x = _copy(g)                                                          # the older words don't approve it
+    x["launches"]["cpu5c"]["words"] = g["launches"]["cpu5t"]["words"]
+    x["caller_root_1222"] = g["caller_root_1221"]
+    got = L.approvals_problems(x, "cpu5c", True)
+    assert any("launches.cpu5c.words" in p for p in got) and any("caller_root_1222" in p for p in got)
+    del x["launches"]["cpu5c"], x["caller_root_1222"]
+    got = L.approvals_problems(x, "cpu5c", True)
+    assert any("no approval for launch cpu5c" in p for p in got)
+    assert any("caller_root_1222 is missing" in p for p in got)
+    assert L.approvals_problems(x, "cpu5", True) == [] and L.approvals_problems(x, "cpu5t", True) == []
+    real = json.loads((L.HERE / "approvals.json").read_text(encoding="utf-8"))
+    assert all(L.approvals_problems(real, n, True) == [] for n in L.LAUNCH_NAMES)
+
+
+@pytest.mark.parametrize("rel", ["experiments/c1c_count/c1c_count_rev2c.py", "experiments/c1c_count/CUTOFF_REV2.md",
+                                 "experiments/c1c_count/CUTOFF_REV2.sha256"])
+def test_cpu5c_refuses_an_uncommitted_script_or_limit(repo, monkeypatch, rel):
+    t = contract_tasks("cpu5c", 10)
+    assert L.local_problems("cpu5c", t, True) == []
+    monkeypatch.setattr(L, "head_problem", lambda r: "%s is not committed" % r if r == rel else None)
+    assert any(rel in p for p in L.local_problems("cpu5c", t, True))
 
 
 NO_ROOT_WORDS = {"launches": good_approvals()["launches"]}
@@ -1174,7 +1225,7 @@ def test_parse_args():
     assert L.parse_args(["cpu5", "--status", "--allow-root"])[:2] == ("cpu5", "--status")
     with pytest.raises(SystemExit) as e:
         L.parse_args(["cpu6", "--plan"])
-    assert "{cpu1|cpu2|cpu3|cpu4|cpu5|cpu5t}" in str(e.value)
+    assert "{cpu1|cpu2|cpu3|cpu4|cpu5|cpu5t|cpu5c}" in str(e.value)
     assert L.parse_args(["cpu5t", "--plan", "--tasks=t.json"])[:2] == ("cpu5t", "--plan")
     for bad in (["cpu1", "--tasks=t.json"], ["cpu1", "--plan", "--submit", "--tasks=t"], ["cpu6", "--plan"],
                 ["cpu1", "--plan", "--bogus"], ["cpu1", "--dry-run", "--tasks=t", "--out=x"],

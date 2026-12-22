@@ -1,0 +1,24 @@
+[
+ {
+  "id": "c1c_count",
+  "cmd": [
+   "python",
+   "-B",
+   "experiments/c1c_count/c1c_count_rev2c.py",
+   "runs/e1b/main",
+   "experiments/c1c_count/out/c1c_count.json"
+  ],
+  "python": "3.13.14",
+  "with": [
+   "numpy==2.4.3"
+  ],
+  "timeout_min": 10,
+  "outputs": [
+   "experiments/c1c_count/out/c1c_count.json"
+  ],
+  "needs": [
+   "experiments/c1c_count/c1c_count_rev2c.py",
+   "runs/e1b/main"
+  ]
+ }
+]
