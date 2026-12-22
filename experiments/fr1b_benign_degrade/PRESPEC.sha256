@@ -1,0 +1,4 @@
+# SHA-256 of PRESPEC.md with CRLF read as LF, taken before any FR-1b data existed: runs/fr1b/ is absent, so there's
+# no launch record, no g6e instance is live in us-east-1 or us-east-2, and nothing is under the S3 prefix e1/fr1b/.
+# PRESPEC.md section 9 binds GATES.md, plan.json, the gate, the launcher, the job and the seven files they import.
+ef9138c8f4e0d2c93dfc810a976acb724dc981b81b58d8270d8bb99cceb68181  PRESPEC.md  2026-12-22T00:57:45Z

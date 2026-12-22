@@ -1,0 +1,17 @@
+{
+ "stages": {
+  "yield": {
+   "usd": 61,
+   "words": "2026-12-13 \"Yes, go ahead with both\"",
+   "note": "His reply to the question \"Yes or no to FR-1b's first paid stage and four downloads?\", which named: the 18 yield runs (healthy twin runs: count_vowels, is_prime, second_largest x seeds 700-702, both spike shapes), one g6e.xlarge on demand each, under the root login, before the 01-30 no-launch default (D15), with no AWS budget alert and at most one capacity resubmit; USD 48 expected, USD 127 worst case, stage line USD 61. usd 61 is plan.json's stage line, which stops no instance; the timers bound the stage at USD 126.70, named in the question as the USD 127 worst case. His yes lifts D15 for the yield stage only. The same reply covered the four downloads, which spend nothing and stay outside the repo. Supply and extension each need their own yes. On 2026-12-13 he also lifted the plan's USD 1,000 running total; each stage still needs its own yes."
+  }
+ },
+ "stamp": {
+  "kind": "ots",
+  "receipt": "experiments/fr1b_benign_degrade/GATES.md.ots"
+ },
+ "caller_root": {
+  "words": "2026-12-13 \"Yes, go ahead with both\"",
+  "note": "The question he answered named the root login for the yield runs and said that no AWS budget alert exists. The launcher's --allow-root check (root_consent_problem, FR-1's, copied unchanged) isn't scoped to a stage, so these words pass it for every stage as the launcher checks it. The supply and extension questions must each name the root login, as they name D15 and the missing budget alert."
+ }
+}
