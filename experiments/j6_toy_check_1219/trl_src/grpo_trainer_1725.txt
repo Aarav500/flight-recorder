@@ -1,0 +1,1 @@
+output_reward_func = [reward if reward is not None else torch.nan for reward in output_reward_func]

@@ -1,0 +1,2 @@
+old_per_token_logps = inputs.get("old_per_token_logps")
+old_per_token_logps = per_token_logps.detach() if old_per_token_logps is None else old_per_token_logps

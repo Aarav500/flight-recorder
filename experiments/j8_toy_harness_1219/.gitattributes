@@ -1,0 +1,2 @@
+# LF on checkout and in the index for every file here, whatever core.autocrlf says (the pins are SHA-256 of LF text).
+* text eol=lf

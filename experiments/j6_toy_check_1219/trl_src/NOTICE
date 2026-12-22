@@ -1,0 +1,10 @@
+The .txt files in this folder are excerpts of TRL 1.14.2 (trl/trainer/grpo_trainer.py and trl/trainer/utils.py),
+copied from the wheel trl-1.14.2-py3-none-any.whl with their common leading indentation removed. fragments.json gives
+each excerpt's source file, line range and removed indentation.
+
+TRL is Copyright 2020-2026 The HuggingFace Team and is licensed under the Apache License, Version 2.0. The full
+license text ships in the wheel as trl-1.14.2.dist-info/licenses/LICENSE and is also at
+http://www.apache.org/licenses/LICENSE-2.0
+
+The excerpts are unmodified apart from the removed indentation. README.md in the folder above lists how the toy adapts
+them to run without TRL's imports; those adaptations are made at run time, not in these files.

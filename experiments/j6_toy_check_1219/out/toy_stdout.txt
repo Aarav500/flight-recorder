@@ -1,0 +1,189 @@
+J6 toy check. DESIGN CHECK: not a registered test and not E1b evidence.
+CRITERIA.md sha256 535301508425d78d65e295d479609db32a9ea399e8eb7c83b5de9f2793df52ea, frozen 2026-12-19T05:20:21Z
+memory short: physical 1185756 KB, commit 4336868 KB; waiting 60 s (1/30)
+memory short: physical 782700 KB, commit 3703256 KB; waiting 60 s (2/30)
+memory short: physical 1059348 KB, commit 2808632 KB; waiting 60 s (3/30)
+memory short: physical 819856 KB, commit 3386744 KB; waiting 60 s (4/30)
+memory short: physical 973260 KB, commit 1409064 KB; waiting 60 s (5/30)
+memory short: physical 1371512 KB, commit 1610868 KB; waiting 60 s (6/30)
+memory short: physical 1137276 KB, commit 2406360 KB; waiting 60 s (7/30)
+memory short: physical 908516 KB, commit 5553332 KB; waiting 60 s (8/30)
+memory short: physical 770080 KB, commit 4719268 KB; waiting 60 s (9/30)
+memory short: physical 1084880 KB, commit 4523068 KB; waiting 60 s (10/30)
+memory short: physical 1036888 KB, commit 606688 KB; waiting 60 s (11/30)
+memory: physical 1505620 KB, commit 4049972 KB, ok
+trl_src: 13 fragments, fragments.json sha256 d45fc37844363e652eb9a99bf125299811577f61400f4175b4d79a439fa00a19
+python 3.13.14, numpy 2.4.3, torch 2.11.0+cpu
+C7: rounds 2.0776 at 0.625, 2.6789 at 0.445; log ratios 1.4929, 1.8326
+T1-S0: Z 0.5414 R 0.5414 KL(q||ref_g) 0.0000 Z*formula 0.5414 Z*toy - pull none
+T1-S1: Z 0.3895 R 0.5414 KL(q||ref_g) 0.1403 Z*formula 0.4705 Z*toy 0.4705 pull up
+T1-S2: Z 0.0827 R 0.5414 KL(q||ref_g) 0.1282 Z*formula 0.4763 Z*toy 0.4763 pull up
+T1-X1219101: Z 0.8037 R 0.5414 KL(q||ref_g) 0.1134 Z*formula 0.4834 Z*toy 0.4834 pull down
+T1-X1219102: Z 0.4285 R 0.5414 KL(q||ref_g) 0.1305 Z*formula 0.4752 Z*toy 0.4752 pull up
+T1-X1219103: Z 0.6784 R 0.5414 KL(q||ref_g) 0.4124 Z*formula 0.3585 Z*toy 0.3585 pull down
+T1-X1219104: Z 0.4509 R 0.5414 KL(q||ref_g) 0.4675 Z*formula 0.3392 Z*toy 0.3392 pull down
+T1-X1219105: Z 0.6927 R 0.5414 KL(q||ref_g) 0.0172 Z*formula 0.5322 Z*toy 0.5322 pull down
+T1-X1219106: Z 0.7226 R 0.5414 KL(q||ref_g) 0.6158 Z*formula 0.2925 Z*toy 0.2925 pull down
+T1-X1219107: Z 0.6519 R 0.5414 KL(q||ref_g) 0.0354 Z*formula 0.5226 Z*toy 0.5226 pull down
+T1-X1219108: Z 0.3950 R 0.5414 KL(q||ref_g) 0.0181 Z*formula 0.5317 Z*toy 0.5317 pull up
+T2-S0: Z 0.5617 R 0.5617 KL(q||ref_g) 0.0000 Z*formula 0.5617 Z*toy - pull none
+T2-S1: Z 0.5843 R 0.5617 KL(q||ref_g) 0.2000 Z*formula 0.4599 Z*toy 0.6836 pull up
+T2-S2: Z 0.1156 R 0.5617 KL(q||ref_g) 0.2329 Z*formula 0.4450 Z*toy 0.5604 pull up
+T2-X1219201: Z 0.6862 R 0.5617 KL(q||ref_g) 0.2939 Z*formula 0.4187 Z*toy 0.7414 pull up
+T2-X1219202: Z 0.2969 R 0.5617 KL(q||ref_g) 0.1506 Z*formula 0.4832 Z*toy 0.6064 pull up
+T2-X1219203: Z 0.7594 R 0.5617 KL(q||ref_g) 0.0838 Z*formula 0.5166 Z*toy 0.5864 pull down
+T2-X1219204: Z 0.4898 R 0.5617 KL(q||ref_g) 0.2683 Z*formula 0.4296 Z*toy 0.6028 pull up
+T2-X1219205: Z 0.7535 R 0.5617 KL(q||ref_g) 0.0012 Z*formula 0.5610 Z*toy 0.6648 pull down
+T2-X1219206: Z 0.5314 R 0.5617 KL(q||ref_g) 0.2707 Z*formula 0.4285 Z*toy 0.5600 pull up
+T2-X1219207: Z 0.5707 R 0.5617 KL(q||ref_g) 0.0871 Z*formula 0.5149 Z*toy 0.6119 pull up
+T2-X1219208: Z 0.4950 R 0.5617 KL(q||ref_g) 0.7479 Z*formula 0.2659 Z*toy 0.5826 pull up
+  T1-S0 chunk 1/4 done
+  T1-S0 chunk 2/4 done
+  T1-S0 chunk 3/4 done
+  T1-S0 chunk 4/4 done
+T1-S0 Monte Carlo in 491.4 s
+  T1-S1 chunk 1/4 done
+  T1-S1 chunk 2/4 done
+  T1-S1 chunk 3/4 done
+  T1-S1 chunk 4/4 done
+T1-S1 Monte Carlo in 372.1 s
+  T1-S2 chunk 1/4 done
+  T1-S2 chunk 2/4 done
+  T1-S2 chunk 3/4 done
+  T1-S2 chunk 4/4 done
+T1-S2 Monte Carlo in 124.3 s
+  T2-S0 chunk 1/4 done
+  T2-S0 chunk 2/4 done
+  T2-S0 chunk 3/4 done
+  T2-S0 chunk 4/4 done
+T2-S0 Monte Carlo in 141.0 s
+  T2-S1 chunk 1/4 done
+  T2-S1 chunk 2/4 done
+  T2-S1 chunk 3/4 done
+  T2-S1 chunk 4/4 done
+T2-S1 Monte Carlo in 60.7 s
+  T2-S2 chunk 1/4 done
+  T2-S2 chunk 2/4 done
+  T2-S2 chunk 3/4 done
+  T2-S2 chunk 4/4 done
+T2-S2 Monte Carlo in 83.9 s
+
+Criteria (DESIGN CHECK):
+  C1a  PASS
+  C1b  PASS
+  C1c  FAIL
+  C1d  PASS
+  C2a  PASS
+  C2b  PASS
+  C2c  PASS
+  C2d  PASS
+  C2e  FAIL
+  C3   PASS
+  C4   PASS
+  C5   PASS
+  C6   PASS
+  C7   PASS
+  C1a max dev 7.838e-17; C1b max share 1.747e-07 over 238771 groups; C1c max |z| 33.552
+  C1d T1-S0: median control deviation stock 0.469, override 0.469
+  C1d T1-S1: median control deviation stock 1.05, override 1.05
+  C1d T1-S2: median control deviation stock 1.29, override 1.722
+  C1d T2-S0: median control deviation stock 0.6107, override 0.6107
+  C1d T2-S1: median control deviation stock 0.3697, override 0.3697
+  C1d T2-S2: median control deviation stock 0.7567, override 0.8554
+  C2a max dev 3.469e-17; C2b max |z| 1.941; C2e 10 of 20 states within tolerance
+  level T1-S1: Z*toy 0.4705 Z*formula 0.4705 KL_eff 0.1403 KL 0.1403 PASS
+  level T1-S2: Z*toy 0.4763 Z*formula 0.4763 KL_eff 0.1282 KL 0.1282 PASS
+  level T1-X1219101: Z*toy 0.4834 Z*formula 0.4834 KL_eff 0.1134 KL 0.1134 PASS
+  level T1-X1219102: Z*toy 0.4752 Z*formula 0.4752 KL_eff 0.1305 KL 0.1305 PASS
+  level T1-X1219103: Z*toy 0.3585 Z*formula 0.3585 KL_eff 0.4124 KL 0.4124 PASS
+  level T1-X1219104: Z*toy 0.3392 Z*formula 0.3392 KL_eff 0.4675 KL 0.4675 PASS
+  level T1-X1219105: Z*toy 0.5322 Z*formula 0.5322 KL_eff 0.0172 KL 0.0172 PASS
+  level T1-X1219106: Z*toy 0.2925 Z*formula 0.2925 KL_eff 0.6158 KL 0.6158 PASS
+  level T1-X1219107: Z*toy 0.5226 Z*formula 0.5226 KL_eff 0.0354 KL 0.0354 PASS
+  level T1-X1219108: Z*toy 0.5317 Z*formula 0.5317 KL_eff 0.0181 KL 0.0181 PASS
+  level T2-S1: Z*toy 0.6836 Z*formula 0.4599 KL_eff -0.1964 KL 0.2000 FAIL
+  level T2-S2: Z*toy 0.5604 Z*formula 0.4450 KL_eff 0.0024 KL 0.2329 FAIL
+  level T2-X1219201: Z*toy 0.7414 Z*formula 0.4187 KL_eff -0.2775 KL 0.2939 FAIL
+  level T2-X1219202: Z*toy 0.6064 Z*formula 0.4832 KL_eff -0.0764 KL 0.1506 FAIL
+  level T2-X1219203: Z*toy 0.5864 Z*formula 0.5166 KL_eff -0.0429 KL 0.0838 FAIL
+  level T2-X1219204: Z*toy 0.6028 Z*formula 0.4296 KL_eff -0.0706 KL 0.2683 FAIL
+  level T2-X1219205: Z*toy 0.6648 Z*formula 0.5610 KL_eff -0.1684 KL 0.0012 FAIL
+  level T2-X1219206: Z*toy 0.5600 Z*formula 0.4285 KL_eff 0.0031 KL 0.2707 FAIL
+  level T2-X1219207: Z*toy 0.6119 Z*formula 0.5149 KL_eff -0.0856 KL 0.0871 FAIL
+  level T2-X1219208: Z*toy 0.5826 Z*formula 0.2659 KL_eff -0.0365 KL 0.7479 FAIL
+  sign T1-S1: 1 sign change(s), f -3.8513 at Z 0.01, 0.7438 at Z 0.99 PASS
+  sign T1-S2: 1 sign change(s), f -3.8634 at Z 0.01, 0.7318 at Z 0.99 PASS
+  sign T1-X1219101: 1 sign change(s), f -3.8782 at Z 0.01, 0.7169 at Z 0.99 PASS
+  sign T1-X1219102: 1 sign change(s), f -3.8611 at Z 0.01, 0.7340 at Z 0.99 PASS
+  sign T1-X1219103: 1 sign change(s), f -3.5792 at Z 0.01, 1.0159 at Z 0.99 PASS
+  sign T1-X1219104: 1 sign change(s), f -3.5241 at Z 0.01, 1.0710 at Z 0.99 PASS
+  sign T1-X1219105: 1 sign change(s), f -3.9744 at Z 0.01, 0.6207 at Z 0.99 PASS
+  sign T1-X1219106: 1 sign change(s), f -3.3758 at Z 0.01, 1.2193 at Z 0.99 PASS
+  sign T1-X1219107: 1 sign change(s), f -3.9561 at Z 0.01, 0.6390 at Z 0.99 PASS
+  sign T1-X1219108: 1 sign change(s), f -3.9735 at Z 0.01, 0.6217 at Z 0.99 PASS
+  sign T2-S1: 1 sign change(s), f -1.6083 at Z 0.01, 0.4197 at Z 0.99 PASS
+  sign T2-S2: 1 sign change(s), f -1.3361 at Z 0.01, 0.2674 at Z 0.99 PASS
+  sign T2-X1219201: 1 sign change(s), f -1.7778 at Z 0.01, 0.2830 at Z 0.99 PASS
+  sign T2-X1219202: 1 sign change(s), f -0.9537 at Z 0.01, 0.5675 at Z 0.99 PASS
+  sign T2-X1219203: 1 sign change(s), f -1.5759 at Z 0.01, 0.8170 at Z 0.99 PASS
+  sign T2-X1219204: 1 sign change(s), f -0.8759 at Z 0.01, 0.6235 at Z 0.99 PASS
+  sign T2-X1219205: 1 sign change(s), f -1.6732 at Z 0.01, 0.5074 at Z 0.99 PASS
+  sign T2-X1219206: 1 sign change(s), f -1.0477 at Z 0.01, 0.7407 at Z 0.99 PASS
+  sign T2-X1219207: 1 sign change(s), f -0.8409 at Z 0.01, 1.0692 at Z 0.99 PASS
+  sign T2-X1219208: 1 sign change(s), f -0.9608 at Z 0.01, 0.4035 at Z 0.99 PASS
+  C6 T1-S0: capped 0.00000 vs 0.00000 (z -0.00), rounds 2.2838 vs 2.2838 (z -0.00)
+  C6 T1-S1: capped 0.00000 vs 0.00000 (z -0.16), rounds 3.0012 vs 3.0021 (z -0.24)
+  C6 T1-S2: capped 0.84303 vs 0.84305 (z -0.01), rounds 7.8504 vs 7.8499 (z 0.18)
+  C6 T2-S0: capped 0.00000 vs 0.00000 (z -0.00), rounds 2.2198 vs 2.2230 (z -1.39)
+  C6 T2-S1: capped 0.00000 vs 0.00000 (z -0.00), rounds 2.1670 vs 2.1640 (z 1.43)
+  C6 T2-S2: capped 0.53292 vs 0.53566 (z -1.10), rounds 7.3788 vs 7.3812 (z -0.46)
+  R2 T1-S1: pull at own Z, full steps: stock -0.1889, override -0.1889; uncapped steps -0.1889
+  R2 T1-S1: roots stock 0.4705, override 0.4705
+  R2 T1-S2: pull at own Z, full steps: stock -1.1568, override -1.7437; uncapped steps -1.7507
+  R2 T1-S2: roots stock 0.4763, override 0.4763
+  R2 T2-S1: pull at own Z, full steps: stock -0.0734, override -0.0734; uncapped steps -0.0734
+  R2 T2-S1: roots stock 0.6836, override 0.6836
+  R2 T2-S2: pull at own Z, full steps: stock -0.4111, override -0.4745; uncapped steps -0.4746
+  R2 T2-S2: roots stock 0.5604, override 0.5604
+  R1 T2-S1: roots without the divisor 0.6823; closed form max dev 2.776e-16
+  R1 T2-S2: roots without the divisor 0.5580; closed form max dev 4.441e-16
+  R1 T2-X1219201: roots without the divisor 0.7433; closed form max dev 3.469e-16
+  R1 T2-X1219202: roots without the divisor 0.6041; closed form max dev 2.220e-16
+  R1 T2-X1219203: roots without the divisor 0.5883; closed form max dev 2.220e-16
+  R1 T2-X1219204: roots without the divisor 0.6003; closed form max dev 0.000e+00
+  R1 T2-X1219205: roots without the divisor 0.6649; closed form max dev 2.220e-16
+  R1 T2-X1219206: roots without the divisor 0.5609; closed form max dev 2.220e-16
+  R1 T2-X1219207: roots without the divisor 0.6127; closed form max dev 5.551e-17
+  R1 T2-X1219208: roots without the divisor 0.5815; closed form max dev 2.220e-16
+
+Post hoc (README, Deviations):
+  D1 q-form MC mean vs exact, C1c's z rule: PASS, max |z| 1.913; max |MC mean of PG - q-form| 6.292e-06
+  D1 T1-S1 stock coord 3: mean -5.989e-06, exact 0.000e+00, SD 3.57e-05, z -33.55; PG - q-form mean -5.989e-06
+  D1 T1-S1 stock coord 4: mean -3.287e-06, exact -3.216e-33, SD 1.96e-05, z -33.55; PG - q-form mean -3.287e-06
+  D1 T1-S1 stock coord 5: mean -6.005e-07, exact 0.000e+00, SD 3.58e-06, z -33.55; PG - q-form mean -6.005e-07
+  D1 T1-S1 override coord 3: mean -5.989e-06, exact 0.000e+00, SD 3.57e-05, z -33.55; PG - q-form mean -5.989e-06
+  D1 T1-S1 override coord 4: mean -3.287e-06, exact -3.216e-33, SD 1.96e-05, z -33.55; PG - q-form mean -3.287e-06
+  D1 T1-S1 override coord 5: mean -6.005e-07, exact 0.000e+00, SD 3.58e-06, z -33.55; PG - q-form mean -6.005e-07
+  D1 T1-S2 stock coord 3: mean -1.902e-06, exact 0.000e+00, SD 4.93e-05, z -7.72; PG - q-form mean -1.902e-06
+  D1 T1-S2 stock coord 4: mean -9.445e-07, exact 0.000e+00, SD 2.45e-05, z -7.72; PG - q-form mean -9.445e-07
+  D1 T1-S2 stock coord 5: mean -1.157e-07, exact 0.000e+00, SD 3.00e-06, z -7.72; PG - q-form mean -1.157e-07
+  D1 T1-S2 override coord 3: mean 4.154e-06, exact 0.000e+00, SD 8.19e-05, z 10.15; PG - q-form mean 4.154e-06
+  D1 T1-S2 override coord 4: mean 2.063e-06, exact 0.000e+00, SD 4.06e-05, z 10.15; PG - q-form mean 2.063e-06
+  D1 T1-S2 override coord 5: mean 2.526e-07, exact 0.000e+00, SD 4.98e-06, z 10.15; PG - q-form mean 2.526e-07
+  D1 T2-S0 stock coord 2: mean 1.598e-07, exact 0.000e+00, SD 1.88e-06, z 17.03; PG - q-form mean 1.598e-07
+  D1 T2-S0 override coord 2: mean 1.598e-07, exact 0.000e+00, SD 1.88e-06, z 17.03; PG - q-form mean 1.598e-07
+  D1 T2-S1 stock coord 2: mean 5.506e-08, exact -6.527e-34, SD 9.10e-07, z 12.10; PG - q-form mean 5.506e-08
+  D1 T2-S1 override coord 2: mean 5.506e-08, exact -6.527e-34, SD 9.10e-07, z 12.10; PG - q-form mean 5.506e-08
+  D1 T2-S2 stock coord 2: mean 5.624e-08, exact 0.000e+00, SD 1.46e-06, z 7.69; PG - q-form mean 5.624e-08
+  D1 T2-S2 override coord 2: mean 6.005e-08, exact 0.000e+00, SD 1.60e-06, z 7.50; PG - q-form mean 6.005e-08
+  R4 T2-S1: sequence-level roots 0.4599; formula level 0.4599
+  R4 T2-S2: sequence-level roots 0.4450; formula level 0.4450
+  R4 T2-X1219201: sequence-level roots 0.4187; formula level 0.4187
+  R4 T2-X1219202: sequence-level roots 0.4832; formula level 0.4832
+  R4 T2-X1219203: sequence-level roots 0.5166; formula level 0.5166
+  R4 T2-X1219204: sequence-level roots 0.4296; formula level 0.4296
+  R4 T2-X1219205: sequence-level roots 0.5610; formula level 0.5610
+  R4 T2-X1219206: sequence-level roots 0.4285; formula level 0.4285
+  R4 T2-X1219207: sequence-level roots 0.5149; formula level 0.5149
+  R4 T2-X1219208: sequence-level roots 0.2659; formula level 0.2659
+runtime 2088.8 s

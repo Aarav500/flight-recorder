@@ -1,0 +1,2 @@
+loss_mask = completion_mask if tool_mask is None else completion_mask * tool_mask
+num_items_in_batch = self.accelerator.gather(loss_mask.sum()).sum()

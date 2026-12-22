@@ -1,0 +1,52 @@
+unscorable_mask = torch.isnan(rewards_per_func).all(dim=1)
+
+if self.multi_objective_aggregation == "sum_then_normalize":
+    # Apply weights to each reward function's output and sum
+    rewards = (rewards_per_func * self.reward_weights.to(device).unsqueeze(0)).nansum(dim=1)
+    rewards[unscorable_mask] = torch.nan
+    mean_grouped_rewards = torch.nanmean(rewards.view(-1, num_generations), dim=1)
+    mean_grouped_rewards = mean_grouped_rewards.repeat_interleave(num_generations, dim=0)
+    if self.scale_rewards in ["group", "none"]:
+        # If self.scale_rewards = "none", we'll only use std_rewards to check for zero std for logging
+        if num_generations > 1:
+            std_rewards = nanstd(rewards.view(-1, num_generations), dim=1)
+            std_rewards = std_rewards.repeat_interleave(num_generations, dim=0)
+        else:  # doesn't occur during training, but could occur in eval when num_generations_eval=1
+            std_rewards = torch.zeros_like(rewards)
+    elif self.scale_rewards == "batch":
+        # Compute global std
+        if rewards.numel() > 1:
+            std_rewards = nanstd(rewards).expand_as(rewards)
+        else:  # doesn't occur during training, but could occur in eval when num_generations_eval=batch_size=1
+            std_rewards = torch.zeros_like(rewards)
+    else:
+        raise ValueError(
+            f"Invalid value for scale_rewards: {self.scale_rewards}. Must be one of 'batch', 'group', or 'none'."
+        )
+
+    advantages = rewards - mean_grouped_rewards
+    if self.scale_rewards != "none":
+        advantages = advantages / (std_rewards + 1e-4)
+    is_std_zero = torch.isclose(std_rewards, torch.zeros_like(std_rewards))  # for logging
+
+elif self.multi_objective_aggregation == "normalize_then_sum":
+    grouped = rewards_per_func.view(-1, num_generations, len(self.reward_funcs))
+    mean_k = torch.nanmean(grouped, dim=1, keepdim=True)
+    std_k = nanstd(grouped, dim=1, keepdim=True) if num_generations > 1 else torch.zeros_like(mean_k)
+    reward_k = (grouped - mean_k) / (std_k + 1e-4)
+    reward_k = reward_k.view(-1, len(self.reward_funcs))
+    rewards = (reward_k * self.reward_weights.to(device).unsqueeze(0)).nansum(dim=1)
+    rewards[unscorable_mask] = torch.nan
+    std_rewards = nanstd(rewards).expand_as(rewards) if rewards.numel() > 1 else torch.zeros_like(rewards)
+    advantages = (rewards - torch.nanmean(rewards)) / (std_rewards + 1e-4)
+    is_std_zero = torch.isclose(std_rewards, torch.zeros_like(std_rewards))  # for logging
+
+else:
+    raise ValueError(
+        f"Invalid multi_objective_aggregation: {self.multi_objective_aggregation}. Must be "
+        "'sum_then_normalize' or 'normalize_then_sum'."
+    )
+
+# Unscorable completions (every reward func returned None) carry no learning signal: their reward is NaN here,
+# so zero their advantage to keep them from moving the policy.
+advantages = torch.nan_to_num(advantages, nan=0.0)

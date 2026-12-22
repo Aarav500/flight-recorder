@@ -1,0 +1,1 @@
+mask = completion_mask if "tool_mask" not in inputs else completion_mask * inputs["tool_mask"]

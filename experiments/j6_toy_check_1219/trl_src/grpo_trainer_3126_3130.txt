@@ -1,0 +1,5 @@
+advantages = inputs["advantages"]
+# In the base GRPO implementation, advantages are expected to have shape (B,). To support subclasses that
+# provide advantages with shape (B, T) (e.g., MiniLLM), we *conditionally* unsqueeze the tensor.
+if advantages.dim() == 1:
+    advantages = advantages.unsqueeze(1)

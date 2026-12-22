@@ -1,0 +1,41 @@
+f32_order.py, post hoc check D2 for C1c. DESIGN CHECK: not a registered test and not E1b evidence.
+memory short: physical 965168 KB, commit 3625060 KB; waiting 60 s (1/30)
+memory: physical 1463040 KB, commit 4175700 KB, ok
+python 3.13.14, numpy 2.4.3, torch 2.11.0+cpu
+
+Part 1. 8 equal float32 rewards x: group mean minus x, by CPU torch nanmean, left-to-right, pairwise
+  x 0.90: torch +5.960e-08, left-to-right +5.960e-08, pairwise +0.000e+00
+  x 0.60: torch -5.960e-08, left-to-right -5.960e-08, pairwise +0.000e+00
+  x 0.30: torch -2.980e-08, left-to-right -2.980e-08, pairwise +0.000e+00
+  x 0.70: torch -5.960e-08, left-to-right -5.960e-08, pairwise +0.000e+00
+  x 0.85: torch -5.960e-08, left-to-right -5.960e-08, pairwise +0.000e+00
+  x 0.40: torch +2.980e-08, left-to-right +2.980e-08, pairwise +0.000e+00
+  x 0.95: torch -5.960e-08, left-to-right -5.960e-08, pairwise +0.000e+00
+  x 0.80: torch +5.960e-08, left-to-right +5.960e-08, pairwise +0.000e+00
+  x 0.10: torch +7.451e-09, left-to-right +7.451e-09, pairwise +0.000e+00
+  x 0.05: torch +3.725e-09, left-to-right +3.725e-09, pairwise +0.000e+00
+  x 0.55: torch +0.000e+00, left-to-right +0.000e+00, pairwise +0.000e+00
+  x 0.35: torch -2.980e-08, left-to-right -2.980e-08, pairwise +0.000e+00
+  x 0.75: torch +0.000e+00, left-to-right +0.000e+00, pairwise +0.000e+00
+  x 0.65: torch +5.960e-08, left-to-right +5.960e-08, pairwise +0.000e+00
+  x 0.50: torch +0.000e+00, left-to-right +0.000e+00, pairwise +0.000e+00
+  x 0.45: torch +2.980e-08, left-to-right +2.980e-08, pairwise +0.000e+00
+  x 0.00: torch +0.000e+00, left-to-right +0.000e+00, pairwise +0.000e+00
+  x 1.00: torch +0.000e+00, left-to-right +0.000e+00, pairwise +0.000e+00
+  CPU torch equals the left-to-right sum at every x: True
+
+Part 2. m equal accepted rewards: does every, some or no summation order give the mean exactly?
+  x 0.90: m 2 every, m 3 none, m 4 every, m 5 every, m 6 none, m 7 some, m 8 some
+  x 0.60: m 2 every, m 3 every, m 4 every, m 5 every, m 6 some, m 7 some, m 8 some
+  x 0.30: m 2 every, m 3 every, m 4 every, m 5 every, m 6 some, m 7 some, m 8 some
+  x 0.70: m 2 every, m 3 every, m 4 every, m 5 every, m 6 every, m 7 some, m 8 some
+  x 0.85: m 2 every, m 3 none, m 4 every, m 5 every, m 6 none, m 7 some, m 8 some
+  x 0.40: m 2 every, m 3 every, m 4 every, m 5 every, m 6 every, m 7 some, m 8 some
+  scan of 3101 float32 values (3000 uniform on [0, 1] from seed 12345, plus 0.00 to 1.00 by 0.01):
+    m 2: every order exact 3101, some orders 0, no order 0
+    m 3: every order exact 2566, some orders 0, no order 535
+    m 4: every order exact 3101, some orders 0, no order 0
+    m 5: every order exact 2042, some orders 618, no order 441
+    m 6: every order exact 2157, some orders 409, no order 535
+    m 7: every order exact 1299, some orders 1488, no order 314
+    m 8: every order exact 728, some orders 2373, no order 0

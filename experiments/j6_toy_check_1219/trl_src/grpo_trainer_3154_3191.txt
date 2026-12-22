@@ -1,0 +1,38 @@
+log_ratio = per_token_logps - old_per_token_logps
+if self.importance_sampling_level == "token":
+    log_importance_weights = log_ratio
+elif self.importance_sampling_level == "sequence":
+    log_importance_weights = (log_ratio * mask).sum(-1) / mask.sum(-1).clamp(min=1.0)
+    log_importance_weights = log_importance_weights.unsqueeze(-1)
+else:
+    raise ValueError(
+        f"Unknown importance sampling level: {self.importance_sampling_level}. Possible values are 'token' "
+        "and 'sequence'."
+    )
+
+coef_1 = torch.exp(log_importance_weights)
+
+# Compute the KL divergence between the model and the reference model
+if self.beta != 0.0:
+    ref_per_token_logps = inputs["ref_per_token_logps"]
+    per_token_kl = (
+        torch.exp(ref_per_token_logps - per_token_logps) - (ref_per_token_logps - per_token_logps) - 1
+    )
+    # Importance sampling correction for the KL divergence
+    if self.args.use_bias_correction_kl:
+        per_token_kl = per_token_kl * coef_1
+
+# From here, log_importance_weights (and all subsequent tensors, coef_1, coef_2, etc.) shape depends on
+# importance_sampling_level: "token" level: (B, T); "sequence" level: (B, 1)
+if self.loss_type == "cispo":
+    clamped_ratios = torch.clamp(coef_1, max=self.epsilon_high).detach()
+    per_token_loss = -clamped_ratios * advantages * per_token_logps
+elif self.loss_type in ["grpo", "bnpo", "dr_grpo", "dapo", "luspo"]:
+    coef_2 = torch.clamp(coef_1, 1 - self.epsilon_low, 1 + self.epsilon_high)
+    # Two-sided clipping
+    if self.args.delta is not None:
+        coef_1 = torch.clamp(coef_1, max=self.args.delta)
+
+    per_token_loss1 = coef_1 * advantages
+    per_token_loss2 = coef_2 * advantages
+    per_token_loss = -torch.min(per_token_loss1, per_token_loss2)

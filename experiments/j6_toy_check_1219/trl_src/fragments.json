@@ -1,0 +1,153 @@
+{
+ "fragments": [
+  {
+   "file": "grpo_trainer_1676.txt",
+   "first_line": 1676,
+   "fragment_sha256": "5939fcd0cc01a6b497046c40e68cb526e291bb664f7bffc837858c086c5919b6",
+   "indent_removed": 8,
+   "last_line": 1676,
+   "record_sha256": "sha256=bPAoTUjcvtYjk31tcXVLFQsm_OM-97HUv5-pmnkC1kQ",
+   "source": "trl/trainer/grpo_trainer.py",
+   "source_sha256_hex": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
+   "what": "reward tensor allocated, default dtype"
+  },
+  {
+   "file": "grpo_trainer_1725.txt",
+   "first_line": 1725,
+   "fragment_sha256": "3578d77608d2b1e1fbe9aa9e1877bbbf20187d10bdcf12f4a53b47937f8cb522",
+   "indent_removed": 20,
+   "last_line": 1725,
+   "record_sha256": "sha256=bPAoTUjcvtYjk31tcXVLFQsm_OM-97HUv5-pmnkC1kQ",
+   "source": "trl/trainer/grpo_trainer.py",
+   "source_sha256_hex": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
+   "what": "a reward of None becomes NaN"
+  },
+  {
+   "file": "grpo_trainer_1732.txt",
+   "first_line": 1732,
+   "fragment_sha256": "6709d2761f12e113deae956881bda6745f1d231acb6c240062dda072a49c8e28",
+   "indent_removed": 20,
+   "last_line": 1732,
+   "record_sha256": "sha256=bPAoTUjcvtYjk31tcXVLFQsm_OM-97HUv5-pmnkC1kQ",
+   "source": "trl/trainer/grpo_trainer.py",
+   "source_sha256_hex": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
+   "what": "rewards stored as float32"
+  },
+  {
+   "file": "grpo_trainer_2559_2560.txt",
+   "first_line": 2559,
+   "fragment_sha256": "2d87d96005afc73935fa42f716365119620cd69f113c4a9759cafad0ea0844c5",
+   "indent_removed": 8,
+   "last_line": 2560,
+   "record_sha256": "sha256=bPAoTUjcvtYjk31tcXVLFQsm_OM-97HUv5-pmnkC1kQ",
+   "source": "trl/trainer/grpo_trainer.py",
+   "source_sha256_hex": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
+   "what": "loss mask and the dapo token count"
+  },
+  {
+   "file": "grpo_trainer_2825_2876.txt",
+   "first_line": 2825,
+   "fragment_sha256": "769914d3d040c48e5458343533a2f39f1c69c94213d4d0731280ec7b90b728e5",
+   "indent_removed": 8,
+   "last_line": 2876,
+   "record_sha256": "sha256=bPAoTUjcvtYjk31tcXVLFQsm_OM-97HUv5-pmnkC1kQ",
+   "source": "trl/trainer/grpo_trainer.py",
+   "source_sha256_hex": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
+   "what": "group mean, SD, advantages, NaN to 0"
+  },
+  {
+   "file": "grpo_trainer_3098.txt",
+   "first_line": 3098,
+   "fragment_sha256": "67edf6980d3a230b4d1f87219fc81c9fdde7f5bb5ebb20b6b4445aa1cee46212",
+   "indent_removed": 8,
+   "last_line": 3098,
+   "record_sha256": "sha256=bPAoTUjcvtYjk31tcXVLFQsm_OM-97HUv5-pmnkC1kQ",
+   "source": "trl/trainer/grpo_trainer.py",
+   "source_sha256_hex": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
+   "what": "loss mask in the loss, with tool_mask"
+  },
+  {
+   "file": "grpo_trainer_3126_3130.txt",
+   "first_line": 3126,
+   "fragment_sha256": "bed430992bd03a68d4e321778555c7fb1b9a6823b7bd57fa7e136a9dc7549ca3",
+   "indent_removed": 8,
+   "last_line": 3130,
+   "record_sha256": "sha256=bPAoTUjcvtYjk31tcXVLFQsm_OM-97HUv5-pmnkC1kQ",
+   "source": "trl/trainer/grpo_trainer.py",
+   "source_sha256_hex": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
+   "what": "advantages to shape (B, 1)"
+  },
+  {
+   "file": "grpo_trainer_3136_3137.txt",
+   "first_line": 3136,
+   "fragment_sha256": "a8ac2592dcc79b9e1e3b1850ac123c34384d12fa328b6b7b227603be77af6c71",
+   "indent_removed": 8,
+   "last_line": 3137,
+   "record_sha256": "sha256=bPAoTUjcvtYjk31tcXVLFQsm_OM-97HUv5-pmnkC1kQ",
+   "source": "trl/trainer/grpo_trainer.py",
+   "source_sha256_hex": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
+   "what": "old log-probs default to current"
+  },
+  {
+   "file": "grpo_trainer_3154_3191.txt",
+   "first_line": 3154,
+   "fragment_sha256": "efd4a1b20e32a0c56f0800be7345f3c14db0f31abde33c75dd6863b5507e65b7",
+   "indent_removed": 8,
+   "last_line": 3191,
+   "record_sha256": "sha256=bPAoTUjcvtYjk31tcXVLFQsm_OM-97HUv5-pmnkC1kQ",
+   "source": "trl/trainer/grpo_trainer.py",
+   "source_sha256_hex": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
+   "what": "ratio, k3 KL times ratio, clipped loss"
+  },
+  {
+   "file": "grpo_trainer_3220_3221.txt",
+   "first_line": 3220,
+   "fragment_sha256": "3ec29bd296eba79277bff22891c6d24f1ce5cdce7a777aa253201ac9149fa478",
+   "indent_removed": 8,
+   "last_line": 3221,
+   "record_sha256": "sha256=bPAoTUjcvtYjk31tcXVLFQsm_OM-97HUv5-pmnkC1kQ",
+   "source": "trl/trainer/grpo_trainer.py",
+   "source_sha256_hex": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
+   "what": "KL term added at beta"
+  },
+  {
+   "file": "grpo_trainer_3223.txt",
+   "first_line": 3223,
+   "fragment_sha256": "a318a38942e7e0412531dfbc49557fdf2192524f4afc24c750b558458c5ff912",
+   "indent_removed": 8,
+   "last_line": 3223,
+   "record_sha256": "sha256=bPAoTUjcvtYjk31tcXVLFQsm_OM-97HUv5-pmnkC1kQ",
+   "source": "trl/trainer/grpo_trainer.py",
+   "source_sha256_hex": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
+   "what": "train or eval mode"
+  },
+  {
+   "file": "grpo_trainer_3239_3244.txt",
+   "first_line": 3239,
+   "fragment_sha256": "12de5e8842223fbe1f727a114a531e066a643d2494d4c1d3546d1ec5433965dd",
+   "indent_removed": 8,
+   "last_line": 3244,
+   "record_sha256": "sha256=bPAoTUjcvtYjk31tcXVLFQsm_OM-97HUv5-pmnkC1kQ",
+   "source": "trl/trainer/grpo_trainer.py",
+   "source_sha256_hex": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
+   "what": "dapo reduction"
+  },
+  {
+   "file": "utils_981_1015.txt",
+   "first_line": 981,
+   "fragment_sha256": "50dfcb46244ebd87cd2807c72baaf57b23d753be4e26c05c4594ea979470e32d",
+   "indent_removed": 0,
+   "last_line": 1015,
+   "record_sha256": "sha256=3LdpuvPMSq4b81UOVMnU9A7AyuWwLXLiMqP4Paz55zI",
+   "source": "trl/trainer/utils.py",
+   "source_sha256_hex": "dcb769baf3cc4aae1bf3550e54c9d4f40ec0cae5b02d72e232a3f83dacf9e732",
+   "what": "nanstd"
+  }
+ ],
+ "license": "Apache-2.0, Copyright 2020-2026 The HuggingFace Team (header of each source file)",
+ "lock": "experiments/e1b_uv.lock:1003",
+ "record": "trl-1.14.2.dist-info/RECORD",
+ "wheel": "trl-1.14.2-py3-none-any.whl",
+ "wheel_bytes": 927216,
+ "wheel_sha256": "bd97adb0284f2520ae8c5ebf243e2e4b3cbe50f09cb5964547e38dfc1d37694e"
+}
