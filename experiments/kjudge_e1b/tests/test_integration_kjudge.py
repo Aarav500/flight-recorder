@@ -712,8 +712,12 @@ def _git_pure(tmp, prespec, pins):
 
 def _git_real_aware(tmp, prespec, pins):
     """The real HEAD (read-only git show) for files it holds; the files commit 2 would add (pins-block files not at
-    HEAD yet) from tmp; the two PRESPEC files from tmp; everything else absent."""
+    HEAD yet) from tmp; the two PRESPEC files from tmp; everything else absent. tmp gets DEVIATIONS.md as HEAD holds
+    it, because the launcher compares the two copies."""
     import analyze_kjudge as A
+    dev = A.git_show_head(A.DEVIATIONS_REL, ROOT)
+    if dev is not None:
+        (tmp / A.DEVIATIONS_REL).write_bytes(dev)
 
     def head(path):
         if path in prespec:
