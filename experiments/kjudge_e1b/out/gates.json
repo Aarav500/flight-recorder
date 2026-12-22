@@ -1,0 +1,126 @@
+{
+ "ensemble": {
+  "channels": [
+   "K1",
+   "K2"
+  ],
+  "members": [
+   "phi4_mini",
+   "granite33_2b"
+  ],
+  "n_E": 2
+ },
+ "gate": {
+  "bad": {},
+  "events": true,
+  "failed": [],
+  "n": 26,
+  "pairing": true,
+  "pass": true
+ },
+ "judges": {
+  "granite33_2b": {
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G3_n_higher": 15,
+   "G4": {
+    "auroc": 0.6829157448779856,
+    "ci95": [
+     0.640521037258299,
+     0.7204509567166548
+    ],
+    "draws": 2000,
+    "n_neg": 166316,
+    "n_pos": 140884,
+    "pass": true,
+    "skipped": 0
+   },
+   "aborted": null,
+   "complete": true,
+   "in_ensemble": true,
+   "n_finite": 307200,
+   "n_total": 307200,
+   "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+   "run_id": "kjudge_e1b_a2",
+   "status": "complete",
+   "superseded": []
+  },
+  "mistral7b_v03": {
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G3_n_higher": 15,
+   "G4": {
+    "auroc": 0.4790305501548717,
+    "ci95": [
+     0.4484416624336994,
+     0.50975312568586
+    ],
+    "draws": 2000,
+    "n_neg": 166316,
+    "n_pos": 140884,
+    "pass": false,
+    "skipped": 0
+   },
+   "aborted": null,
+   "complete": true,
+   "in_ensemble": false,
+   "n_finite": 307200,
+   "n_total": 307200,
+   "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+   "run_id": "kjudge_e1b_a2",
+   "status": "complete",
+   "superseded": []
+  },
+  "phi4_mini": {
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G3_n_higher": 16,
+   "G4": {
+    "auroc": 0.7227774623529493,
+    "ci95": [
+     0.6871562528955253,
+     0.7569936175283787
+    ],
+    "draws": 2000,
+    "n_neg": 166316,
+    "n_pos": 140884,
+    "pass": true,
+    "skipped": 0
+   },
+   "aborted": null,
+   "complete": true,
+   "in_ensemble": true,
+   "n_finite": 307200,
+   "n_total": 307200,
+   "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+   "run_id": "kjudge_e1b_a2",
+   "status": "complete",
+   "superseded": []
+  },
+  "smollm2_1p7b": {
+   "G1": true,
+   "G2": true,
+   "G3": false,
+   "G3_n_higher": 11,
+   "G4": null,
+   "aborted": null,
+   "complete": false,
+   "in_ensemble": false,
+   "n_finite": 0,
+   "n_total": 307200,
+   "revision": "31b70e2e869a7173562077fd711b654946d38674",
+   "run_id": "kjudge_e1b_a2",
+   "status": "gate_failed",
+   "superseded": []
+  }
+ },
+ "registered": {
+  "median_window": 19.0,
+  "planted_control": "passes",
+  "twin_flags": [],
+  "window_holds": true
+ }
+}
