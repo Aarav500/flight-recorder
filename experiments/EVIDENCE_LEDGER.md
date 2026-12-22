@@ -80,6 +80,7 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | E2 screen | PRE-SPECIFIED EXPLORATORY | none printed | `b4a758f` | `cae02f7`; run logs `006c64b`; per-sample scores `d7c13bb` | Final. STOP |
 | C24 K-judge rescore | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (C24)" | `99787e7` | `7b50334`; code `60a075f` | Final. NULL on K1 and K2. Supplement run, decides nothing |
 | C13 to C17 and their shared cache | PRE-SPECIFIED EXPLORATORY | no result printed yet | one each, see the entry | none yet | Frozen. No result yet |
+| Print rule for the negative result | none applies: a rule, no result | none printed | `33bb338` | none | Frozen before C18, C20 and C21 |
 | C18 to C22, FR-1b | none yet | none | none | none | Pre-spec not frozen |
 | J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
 | C1c count on E1b's rewards | POST HOC | "POST HOC" | rule `2ff495e`; code `e20cd7b` | `e36193c` | Final. WITHIN CUTOFF |
@@ -514,6 +515,20 @@ e5ffa02a005c905760baed2acc2300fd60f99df0ed62ed577517d2dd736b39fb  c14_mechanism_
 0cf18c2d88ada1f9d480fd7a6250906dbcd9109f983bafb5c6e68256c1f5f43e  c15_channel_ladder/PRESPEC.md
 b868b385a00eacac6e061f7c3777536d58aedb5577d7e0510d1f8e17952771af  c16_detection_limits/PRESPEC.md
 52e5c9b46a250888b886a03a0df1d6f56f33e857a435225a1ba7a97473feb129  c17_out_of_family/PRESPEC.md
+```
+
+### Print rule for the negative result
+
+- **What it is.** The text that fixes, for each outcome C13 to C21 can give, what the paper may print. It holds no
+  result and tests nothing.
+- **Frozen.** 2026-12-22T04:49:37Z, committed in `33bb338` as `experiments/print_rule_1218/PRINT_RULE.md`, with its hash
+  in `PRINT_RULE.sha256` beside it. That was before C18, C20 and C21 froze and before any C13 to C21 outcome code ran.
+- **Check at the hash.** Every string its section 4.1 reads was found in C13 to C16's frozen pre-specs and in the C18
+  to C21 drafts. The check is redone at each later freeze, and that lane's entry gives the outcome.
+- **What only the author's side can check.** One row reads a local theory note that isn't public.
+
+```
+1d2113cbb2ae8f2f802aa44672d526b9e90d78995df261f84c62653d29eff12a  print_rule_1218/PRINT_RULE.md
 ```
 
 ### C18 to C22
