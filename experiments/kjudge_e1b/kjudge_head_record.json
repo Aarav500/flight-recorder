@@ -1,7 +1,7 @@
 {
  "format": "kjudge_head_record v1",
- "commit": "3b275bfe3074945c6abce9b3b6c28986cca7ca05",
- "made_utc": "2026-12-21T23:12:10Z",
+ "commit": "0473eaf8fe2e7d0abf9a51e4348133384c2985b4",
+ "made_utc": "2026-12-22T04:14:47Z",
  "how": [
   "read with read-only git show HEAD:<path> on the build machine",
   "sha256_lf: SHA-256 of the blob with CRLF read as LF (analyze_kjudge.sha256_lf)",
@@ -17,8 +17,8 @@
    "bytes": 237
   },
   "experiments/kjudge_e1b/DEVIATIONS.md": {
-   "sha256_lf": "5db1c8f6af132e98cbc03b7aa94102cb2f4d1db0fae8120313c4ffc867a7a42c",
-   "bytes": 6268
+   "sha256_lf": "8bfe821da761fbb14336532e355e0e3e66f24fef358afcc74b6ff3e254009490",
+   "bytes": 9477
   },
   "experiments/kjudge_e1b/kjudge_job_template.py": {
    "sha256_lf": "9c81fc3571a7358f2600f438cd92351826dd7fbf0f4420f32a5eb50262930533",
@@ -131,6 +131,26 @@
   "paper/analysis/_common.py": null,
   "paper/analysis/detection_metrics.py": null,
   "paper/analysis/grid_benchmark.py": null,
-  "paper/analysis/threshold_sweep.py": null
+  "paper/analysis/threshold_sweep.py": null,
+  "experiments/kjudge_e1b/kjudge_linux_port.py": {
+   "sha256_lf": "49dc0fa62d7c6fe768a66b96dcfa7224f0143a5ab1b7a1d79f7f2bb9220c3c30",
+   "bytes": 7401
+  },
+  "experiments/kjudge_e1b/kjudge_cpu_task.py": {
+   "sha256_lf": "7c6410e0a26e81df8eb68eb094c65df33f172c0d9c228089c927c367c68de1fb",
+   "bytes": 6128
+  },
+  "experiments/kjudge_e1b/kjudge_needs.py": {
+   "sha256_lf": "7aeb8219045e2c1ae370d698cf8fd1298d1937d25f06db8698fa045b9bd1dcfa",
+   "bytes": 17892
+  },
+  "experiments/phase2/phase2_grid.json": {
+   "sha256_lf": "cf452e89d5071ef18ab775373c80b1209fe2e404ce02ec2f630e0ec095256b8a",
+   "bytes": 508599
+  },
+  "experiments/e1b_pins.json": {
+   "sha256_lf": "af22abb72ea1b31f68b86b8ee2ae5b706c0a6807e8c28b9ae8231a837a7f0b37",
+   "bytes": 3517
+  }
  }
 }
