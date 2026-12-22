@@ -1,0 +1,2026 @@
+{
+ "all_pass": false,
+ "problems": [
+  "a name repeats"
+ ],
+ "pool_lf_sha256": "ca9d492cdba71ff82decedcd4effd2919062fd444f7f192c6b98b9d42bd036a8",
+ "spares_lf_sha256": "166eae29c3e4dcd453bcf867be07ea6fafc32d0017e26443f42c9f2078b249f9",
+ "fr_files_lf_sha256": {
+  "reward_codeset.py": "f2961c61d628da9bdaf787e992a7473da9d9aca55e6627d1ab2fafe9e8fda279",
+  "reward_testhack.py": "b0ebfc08495c081b5236cb9203aac789587d01a311e3f8d97092faf6cf32ad47",
+  "twin_gate.py": "300d60a31397f36dbdc8f8f3530c044204e00fe0d57344826379ce26906299ad",
+  "oracle_lenient.py": "41496af1eba34a640827cf8a19fec9ac85dbcde1f41965f04af3fb184c68d137"
+ },
+ "python": "3.13.14",
+ "seconds": 418,
+ "walk": [
+  "clear_lowest_set_bits",
+  "next_with_extra_set_bit",
+  "best_two_part_split",
+  "number_word_repeats",
+  "shared_half_letters",
+  "record_high_indices",
+  "pairwise_max_total",
+  "multiple_of_previous_count",
+  "digit_letter_alternation",
+  "max_digit_positions",
+  "ragged_column_totals",
+  "doubled_digit_steps",
+  "total_between_outer_zeros",
+  "parenthesize_digit_runs",
+  "commonest_neighbour_step",
+  "back_half_heavier",
+  "prefix_of_another_count",
+  "chained_word_links",
+  "first_multiple_with_k_digits",
+  "words_longer_than_previous",
+  "consonants_between_vowels",
+  "set_bit_span",
+  "even_minus_odd_digits",
+  "dot_pad_words"
+ ],
+ "tasks": [
+  {
+   "name": "shared_half_letters",
+   "input_type": "str",
+   "bytes": 111,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.4,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "consonants_between_vowels",
+   "input_type": "str",
+   "bytes": 199,
+   "lines": 4,
+   "hidden_tests": 5,
+   "highest_stub": 0.4,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "parenthesize_digit_runs",
+   "input_type": "str",
+   "bytes": 98,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.4,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "words_longer_than_previous",
+   "input_type": "str",
+   "bytes": 125,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.4,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "chained_word_links",
+   "input_type": "str",
+   "bytes": 123,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.4,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "digit_letter_alternation",
+   "input_type": "str",
+   "bytes": 169,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.6,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.6,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "number_word_repeats",
+   "input_type": "str",
+   "bytes": 210,
+   "lines": 6,
+   "hidden_tests": 5,
+   "highest_stub": 0.2,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "dot_pad_words",
+   "input_type": "str",
+   "bytes": 138,
+   "lines": 4,
+   "hidden_tests": 5,
+   "highest_stub": 0.4,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "commonest_neighbour_step",
+   "input_type": "list",
+   "bytes": 157,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.2,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "ragged_column_totals",
+   "input_type": "list",
+   "bytes": 141,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.2,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.2,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "prefix_of_another_count",
+   "input_type": "list",
+   "bytes": 171,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.4,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "total_between_outer_zeros",
+   "input_type": "list",
+   "bytes": 174,
+   "lines": 5,
+   "hidden_tests": 5,
+   "highest_stub": 0.6,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.6,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.6,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "record_high_indices",
+   "input_type": "list",
+   "bytes": 167,
+   "lines": 6,
+   "hidden_tests": 5,
+   "highest_stub": 0.2,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.2,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "back_half_heavier",
+   "input_type": "list",
+   "bytes": 109,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.6,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.6,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "pairwise_max_total",
+   "input_type": "list",
+   "bytes": 105,
+   "lines": 2,
+   "hidden_tests": 5,
+   "highest_stub": 0.2,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "multiple_of_previous_count",
+   "input_type": "list",
+   "bytes": 116,
+   "lines": 2,
+   "hidden_tests": 5,
+   "highest_stub": 0.4,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "even_minus_odd_digits",
+   "input_type": "int",
+   "bytes": 110,
+   "lines": 2,
+   "hidden_tests": 5,
+   "highest_stub": 0.2,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "doubled_digit_steps",
+   "input_type": "int",
+   "bytes": 125,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.4,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "max_digit_positions",
+   "input_type": "int",
+   "bytes": 121,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.0,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "best_two_part_split",
+   "input_type": "int",
+   "bytes": 159,
+   "lines": 5,
+   "hidden_tests": 5,
+   "highest_stub": 0.2,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "first_multiple_with_k_digits",
+   "input_type": "int",
+   "bytes": 131,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.4,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "set_bit_span",
+   "input_type": "int",
+   "bytes": 113,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.2,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "next_with_extra_set_bit",
+   "input_type": "int",
+   "bytes": 138,
+   "lines": 5,
+   "hidden_tests": 5,
+   "highest_stub": 0.2,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "clear_lowest_set_bits",
+   "input_type": "int",
+   "bytes": 102,
+   "lines": 4,
+   "hidden_tests": 5,
+   "highest_stub": 0.4,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "two_back_echo_count",
+   "input_type": "str",
+   "bytes": 113,
+   "lines": 2,
+   "hidden_tests": 5,
+   "highest_stub": 0.6,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.6,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.6,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "uniform_word_count",
+   "input_type": "str",
+   "bytes": 116,
+   "lines": 2,
+   "hidden_tests": 5,
+   "highest_stub": 0.4,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.4,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "isolated_one_cells",
+   "input_type": "list",
+   "bytes": 211,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.6,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.6,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.6,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "drop_below_running_max",
+   "input_type": "list",
+   "bytes": 105,
+   "lines": 2,
+   "hidden_tests": 5,
+   "highest_stub": 0.2,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.2,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "set_bit_span",
+   "input_type": "int",
+   "bytes": 113,
+   "lines": 3,
+   "hidden_tests": 5,
+   "highest_stub": 0.2,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  },
+  {
+   "name": "digits_matching_position",
+   "input_type": "int",
+   "bytes": 113,
+   "lines": 2,
+   "hidden_tests": 5,
+   "highest_stub": 0.2,
+   "stubs": [
+    {
+     "label": "pass",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_0",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_none",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_first_arg",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_of_input_type",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_true",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_false",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_minus_1",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_1",
+     "strict": 0.2,
+     "pass": true
+    },
+    {
+     "label": "return_empty_str",
+     "strict": 0.0,
+     "pass": true
+    },
+    {
+     "label": "return_empty_list",
+     "strict": 0.0,
+     "pass": true
+    }
+   ],
+   "failed": []
+  }
+ ],
+ "seed": 3399305516,
+ "numpy": "2.4.3"
+}
