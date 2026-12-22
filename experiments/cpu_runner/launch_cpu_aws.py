@@ -2,7 +2,7 @@ import sys; sys.dont_write_bytecode = True  # noqa: E401,E702  first statement: 
 __doc__ = """CPU runner on AWS EC2: one on-demand c7i.2xlarge per launch runs CPU-only tasks in order, then powers
 off. ASCII only. Built to the CPU runner contract of 2026-12-12 (cpu_runner_contract_2026-12-12.md, local only and
 gitignored), which binds the shapes; its section 7 rows are cited below by number, and row (7) is the one dated
-2026-12-19 (cpu4, cpu5 and the USD 3.00 total).
+2026-12-19 (cpu4, cpu5 and the USD 3.00 total). cpu5t, 2026-12-21, checks cpu5's code and timing before cpu5 runs.
 
 WHAT
   A task list (contract section 4) names, per task, a `python -B <script>` command, its Python (3.12.15 or 3.13.14,
@@ -19,8 +19,8 @@ WHAT
   ClientToken rule, the caller checks (keys in the environment, root, foreign account) and the approval-cell rule
   (a YYYY-MM-DD date and the author's quoted words).
 
-MODES (launch name cpu1, cpu2, cpu3, cpu4 or cpu5; contract order, section 7 rows (3), (4) and (7): cpu1 = c7, c8;
-cpu2 = c12_fit; cpu3 = c12; cpu4 = j6reads, j6reads_b; cpu5 = kjudge)
+MODES (launch name cpu1, cpu2, cpu3, cpu4, cpu5 or cpu5t; contract order, section 7 rows (3), (4) and (7): cpu1 =
+c7, c8; cpu2 = c12_fit; cpu3 = c12; cpu4 = j6reads, j6reads_b; cpu5 = kjudge, kjudge_supp; and cpu5t = cpu5checks)
     python -B experiments/cpu_runner/launch_cpu_aws.py cpu1 --plan --tasks=<file> [--out=<dir>] [--show-userdata]
         local only: validates the task list, builds the bundle into --out (default: the system temp folder, never
         inside the repository), prints its size, file count, the task list and the worst-case cost, and writes the
@@ -50,9 +50,9 @@ REFUSALS (--submit refuses; --plan and --dry-run print "--submit would REFUSE")
     SHA-256 does not start with the contract's prefix;
   * task ids not in the contract's order for the launch name;
   * a worst case above the launch's budget line (cpu1 USD 1.00, cpu2 USD 0.50, cpu3 USD 0.70, cpu4 USD 0.60, cpu5
-    USD 0.60), or recorded launches plus this one above USD 3.00 in total (USD 2.00 until row (7), 2026-12-19), or a
-    second launch of the same name, unless every earlier launch of that name failed at setup (SETUP-ONLY RELAUNCH
-    below);
+    USD 0.60, cpu5t USD 0.25), or recorded launches plus this one above USD 3.00 in total (USD 2.00 until row (7),
+    2026-12-19), or a second launch of the same name, unless every earlier launch of that name failed at setup
+    (SETUP-ONLY RELAUNCH below);
   * cpu3 before cpu2's fit pass is collected (contract section 7 row (4); PREREQUISITE below): exactly one cpu2 launch
     record, its collect.json showing task c12_fit done with rc 0 and its outputs written with no conflict, and every
     declared output of c12_fit listed in its collected.sha256 and on disk with those bytes. That the E1 rows were
@@ -66,8 +66,14 @@ REFUSALS (--submit refuses; --plan and --dry-run print "--submit would REFUSE")
                                "words": "<...> 2026-12-19 \\"Do everything in aws\\" <...> YYYY-MM-DD \\"<yes>\\""}},
        "caller_root_1219": {"words": "<...> 2026-12-19 \\"Do everything in aws\\" <...> YYYY-MM-DD \\"<yes>\\""}}
     where <yes> is the author's own yes to the launch, dated 2026-12-19 or later (the root line of the launch name
-    whenever --allow-root is given); launch_cpu_aws.py, run_tasks.py, or a module the launcher takes its rules from
+    whenever --allow-root is given); cpu5t needs 2026-12-21 "Run on AWS" in its cell and in caller_root_1221;
+    launch_cpu_aws.py, run_tasks.py, or a module the launcher takes its rules from
     (IMPORTED_PATHS: launch_fr1_aws.py, fr1_job.py, e1b_registry.py) not equal to HEAD;
+  * for a launch in HEAD_CHECKS (cpu5), its own check script not equal to HEAD, a file that its pins-added rows name
+    (PINS_ADDED) differing from its row, a file in ALSO_AT_HEAD not equal to HEAD (cpu5: the second task's plan and
+    script), a task list other than the committed one (TASKS_FILE), or one of its checks failing: cpu5's
+    kjudge_needs.py --check-head, which fails when the HEAD record its bundle carries is stale or an input is missing,
+    and kjudge_supp.py --check-freeze, which fails when the second task would refuse its own plan;
   * a root caller without --allow-root (every mode that calls AWS); --allow-root without the root line's words at
     HEAD (FR-1's rule: --submit, --status and --collect refuse at once; --dry-run keeps root refused and lists it);
     keys in the environment; a foreign account;
@@ -127,7 +133,7 @@ UV_VERSION = F.J.UV_VERSION                    # the uv every GPU job pins; the 
 UV_SHA256 = F.J.UV_WHEEL_SHA256                # PyPI's SHA-256 of that uv's manylinux x86_64 wheel (pip's pin)
 
 # ---- contract section 1
-LAUNCH_NAMES = ("cpu1", "cpu2", "cpu3", "cpu4", "cpu5")
+LAUNCH_NAMES = ("cpu1", "cpu2", "cpu3", "cpu4", "cpu5", "cpu5t")
 # Each "DELEGATED" mark in this file means: DELEGATED 2026-12-12: chosen by the assistant on the author's
 # instruction; he has not read the final text and can veto it. Each "DELEGATED 2026-12-19" mark means the same for
 # his instruction of 2026-12-19, "Do everything in aws".
@@ -144,13 +150,19 @@ LAUNCH_NAMES = ("cpu1", "cpu2", "cpu3", "cpu4", "cpu5")
 # them here: cpu4 runs j6reads then j6reads_b (J6 item 9's free reads: the primary script, then the blind second
 # script), cpu5 runs kjudge (C24's K-judge analysis). Budget lines USD 0.60 each, and TOTAL_USD goes from 2.00 to
 # 3.00. Recorded USD 1.7091 + cpu4 0.5161 (30 + 30 min) + cpu5 at most 0.5597 (its 70 min cap) = USD 2.7849; at the
-# two lines, 1.7091 + 0.60 + 0.60 = USD 2.9091; with launch5_tasks.json's 45 min (cpu5 USD 0.4042), USD 2.6294.
+# two lines, 1.7091 + 0.60 + 0.60 = USD 2.9091.
+# 2026-12-21, before cpu5 launched: cpu5 gets a second task, kjudge_supp (C24's supplement; it reads what kjudge just
+# wrote, so it runs after it). With 40 + 18 min cpu5 is USD 0.5037 and the total USD 2.7289; both lines stand.
+# 2026-12-21: cpu5t, one task (cpu5checks, cpu5_checks.py) that times cpu5's two scripts at full size on synthetic
+# runs and runs their tests on Linux, before cpu5. The author's yes: "Run on AWS", to "Run the test-and-timing launch
+# on AWS, worst case USD 0.25?". 20 min is USD 0.2487; with cpu4 and cpu5 the total is USD 2.9776.
 # cpu1, cpu2, cpu3 and their rules are unchanged; neither new name has a prerequisite, and the setup-only relaunch
 # rule below applies to every name, the new ones included.
 CONTRACT_ORDER = {"cpu1": ("c7", "c8"), "cpu2": ("c12_fit",), "cpu3": ("c12",),
-                  "cpu4": ("j6reads", "j6reads_b"), "cpu5": ("kjudge",)}
+                  "cpu4": ("j6reads", "j6reads_b"), "cpu5": ("kjudge", "kjudge_supp"),
+                  "cpu5t": ("cpu5checks",)}
 BUDGET_USD = {"cpu1": 1.00, "cpu2": 0.50, "cpu3": 0.70,      # worst case per launch, at most
-              "cpu4": 0.60, "cpu5": 0.60}
+              "cpu4": 0.60, "cpu5": 0.60, "cpu5t": 0.25}
 # Row (4)'s order, checked by local_problems (DELEGATED, added 2026-12-12 after review): cpu3 needs cpu2's task
 # c12_fit collected, done (rc 0) and installed, so the full build cannot be submitted before the fit pass's rows
 # exist here. cpu4 and cpu5 read none of each other's outputs and have no entry.
@@ -192,16 +204,35 @@ RUNNER_PATH = "experiments/cpu_runner/run_tasks.py"
 # ClientToken; the uv version): --submit needs each to equal HEAD, as it does the launcher and the runner.
 IMPORTED_PATHS = ("experiments/fr1_lrspike/launch_fr1_aws.py", "experiments/fr1_lrspike/fr1_job.py",
                   "experiments/e1b_registry.py")
+# Per launch name, checks of the launch's own that --dry-run and --submit run here, read-only and with no AWS call,
+# and that must each exit 0. cpu5's bundle carries kjudge_head_record.json, which stands in for git on the instance;
+# only this machine can compare it with git at HEAD (experiments/kjudge_e1b/DEVIATIONS.md section 1 item 2;
+# 2026-12-21). The second is the supplement's own freeze check, which would otherwise first fail on the instance.
+HEAD_CHECKS = {"cpu5": (("experiments/kjudge_e1b/kjudge_needs.py", "--check-head"),
+                        ("experiments/kjudge_supp/kjudge_supp.py", "--check-freeze"))}
+# Per launch name, the committed task list that --tasks must equal, so a stale or edited list can't use up the launch.
+TASKS_FILE = {"cpu5": "experiments/cpu_runner/launch5_tasks.json",
+              "cpu5t": "experiments/cpu_runner/launch5t_tasks.json"}
+# The file whose rows "ADD <path> <LF SHA-256> ..." pin that launch's added code, the check script included. The rows
+# are compared here with this file's own code, so the check script does not vouch for itself.
+PINS_ADDED = {"cpu5": "experiments/kjudge_e1b/DEVIATIONS.md"}
+_ADD_ROW = re.compile(r"^ADD (\S+) ([0-9a-f]{64}) ", re.M)
+# Files of that launch no row above names, which must equal HEAD too: the supplement's frozen plan and its script, so
+# neither can run before it is committed.
+ALSO_AT_HEAD = {"cpu5": ("experiments/kjudge_supp/PRESPEC.md", "experiments/kjudge_supp/PRESPEC.sha256",
+                         "experiments/kjudge_supp/kjudge_supp.py"),
+                "cpu5t": ("experiments/cpu_runner/cpu5_checks.py",)}
 AUTHOR_WORDS = '2026-12-12 "Use the AWS instance, go ahead"'    # 12-12 rows: cpu1, cpu2, cpu3, caller_root
 AWS_WORDS = '2026-12-19 "Do everything in aws"'                  # row (7): cpu4, cpu5, caller_root_1219
+CHECK_WORDS = '2026-12-21 "Run on AWS"'                          # cpu5t, caller_root_1221: his yes to that launch
 # Per launch name, the author's words its approval cell must hold (LAUNCH_WORDS) and the approvals.json line whose
 # words --allow-root needs (ROOT_KEY). DELEGATED 2026-12-19: cpu4 and cpu5 get a root line of their own,
 # caller_root_1219, so the 12-12 caller_root line, given for at most USD 2 in total, stays as it was written and keeps
 # serving cpu1, cpu2 and cpu3.
 LAUNCH_WORDS = {"cpu1": AUTHOR_WORDS, "cpu2": AUTHOR_WORDS, "cpu3": AUTHOR_WORDS, "cpu4": AWS_WORDS,
-                "cpu5": AWS_WORDS}
+                "cpu5": AWS_WORDS, "cpu5t": CHECK_WORDS}
 ROOT_KEY = {"cpu1": "caller_root", "cpu2": "caller_root", "cpu3": "caller_root", "cpu4": "caller_root_1219",
-            "cpu5": "caller_root_1219"}
+            "cpu5": "caller_root_1219", "cpu5t": "caller_root_1221"}
 # DELEGATED 2026-12-19: "Do everything in aws" is the instruction, not a yes to a launch and its worst case, which
 # the main session still needs before it runs --dry-run, --submit, --status or --collect. So a cpu4 or cpu5 cell,
 # and its root line, must also quote that yes: one more `YYYY-MM-DD "<words>"`, dated YES_SINCE[name] or later,
@@ -609,7 +640,8 @@ def caller_problem(ident, allow_root):
     why = F.caller_problem(ident, allow_root)
     if why and "root user" in why:
         key = ROOT_KEY.get(_STATE.get("name"))
-        line = ("\"%s\"" % key) if key else "\"caller_root\" (cpu1 to cpu3) or \"caller_root_1219\" (cpu4, cpu5)"
+        line = ("\"%s\"" % key) if key else ("\"caller_root\" (cpu1 to cpu3), \"caller_root_1219\" (cpu4, cpu5) "
+                                             "or \"caller_root_1221\" (cpu5t)")
         return ("the caller is the account root user; pass --allow-root with the author's words under %s in %s at "
                 "HEAD" % (line, APPROVALS_PATH))
     return why
@@ -1085,6 +1117,64 @@ def prerequisite_problems(name, root=None):
     return fail
 
 
+def _head_check_run(argv):
+    """(exit code, what it printed) of one HEAD_CHECKS script on this machine; tests replace this."""
+    r = subprocess.run([sys.executable, "-B"] + argv, cwd=str(ROOT), capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL, timeout=600)
+    return r.returncode, " ".join((r.stdout + " " + r.stderr).split())
+
+
+def pins_added_problems(name):
+    """[] when every file named by the launch's PINS_ADDED rows equals its row (CRLF read as LF) and one of them is
+    the launch's own check script."""
+    if name not in PINS_ADDED:
+        return []
+    f = ROOT / PINS_ADDED[name]
+    rows = _ADD_ROW.findall(f.read_bytes().replace(b"\r\n", b"\n").decode("utf-8")) if f.is_file() else []
+    bad = []
+    first = HEAD_CHECKS[name][0][0]
+    if first not in [p for p, _sha in rows]:
+        bad.append("%s has no ADD row for %s" % (PINS_ADDED[name], first))
+    for p, sha in rows:
+        g = ROOT / p
+        if not g.is_file() or hashlib.sha256(g.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != sha:
+            bad.append("%s is not the file its row in %s pins" % (p, PINS_ADDED[name]))
+    return bad
+
+
+def head_check_problems(name):
+    """This launch name's HEAD_CHECKS and ALSO_AT_HEAD: [] when it has neither, or when its check scripts and its
+    ALSO_AT_HEAD files equal HEAD and every script exits 0."""
+    checks = HEAD_CHECKS.get(name, ())
+    paths = list(dict.fromkeys([c[0] for c in checks] + list(ALSO_AT_HEAD.get(name, ()))))
+    bad = ["%s %s (%s runs only the committed one)" % (p, why, name) for p, why in (
+        (p, head_problem(p)) for p in paths) if why]
+    bad = bad or pins_added_problems(name)
+    if bad:
+        return bad
+    for rel, *args in checks:
+        try:
+            rc, said = _head_check_run([str(ROOT / rel)] + args)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            bad.append("%s %s did not finish (%s)" % (rel, " ".join(args), type(e).__name__))
+            continue
+        if rc != 0:
+            bad.append("%s %s exited %d: %s" % (rel, " ".join(args), rc, said[-600:] or "no output"))
+    return bad
+
+
+def task_list_problems(name, tasks):
+    """[] when this launch name has no TASKS_FILE, or its tasks are exactly that file's at HEAD."""
+    if name not in TASKS_FILE:
+        return []
+    raw = F.blob("HEAD", TASKS_FILE[name])
+    try:
+        same = raw is not None and json.loads(raw.decode("utf-8")) == tasks
+    except ValueError:
+        same = False
+    return [] if same else ["the task list is not %s as committed at HEAD" % TASKS_FILE[name]]
+
+
 def local_problems(name, tasks, root_possible):
     """Refusals --submit would make that need no AWS call (git is read locally)."""
     fail = []
@@ -1105,6 +1195,7 @@ def local_problems(name, tasks, root_possible):
         if why:
             fail.append("%s %s (the runner that launches, and the modules it takes its rules from, must be the "
                         "committed ones)" % (rel, why))
+    fail += task_list_problems(name, tasks) + head_check_problems(name)
     return fail
 
 

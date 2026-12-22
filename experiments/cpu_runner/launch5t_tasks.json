@@ -1,0 +1,72 @@
+[
+ {
+  "id": "cpu5checks",
+  "cmd": [
+   "python",
+   "-B",
+   "experiments/cpu_runner/cpu5_checks.py"
+  ],
+  "python": "3.13.14",
+  "with": [
+   "numpy==2.4.3",
+   "scipy==1.17.1",
+   "pytest==9.0.3"
+  ],
+  "timeout_min": 20,
+  "outputs": [
+   "runs/kjudge/checks"
+  ],
+  "needs": [
+   "experiments/kjudge_e1b/kjudge_cpu_task.py",
+   "experiments/kjudge_e1b/kjudge_linux_port.py",
+   "experiments/kjudge_e1b/kjudge_needs.py",
+   "experiments/kjudge_e1b/kjudge_head_record.json",
+   "experiments/kjudge_e1b/DEVIATIONS.md",
+   "experiments/kjudge_e1b/PRESPEC.md",
+   "experiments/kjudge_e1b/PRESPEC.sha256",
+   "experiments/kjudge_e1b/kjudge_job_template.py",
+   "experiments/kjudge_e1b/bake_kjudge_job.py",
+   "experiments/kjudge_e1b/launch_kjudge_aws.py",
+   "experiments/kjudge_e1b/analyze_kjudge.py",
+   "experiments/kjudge_e1b/gate_items.json",
+   "scripts/e1b_job.py",
+   "experiments/e1b_uv.lock",
+   "flightrecorder/__init__.py",
+   "flightrecorder/repro/__init__.py",
+   "flightrecorder/repro/reward_judge.py",
+   "flightrecorder/repro/reward_testhack.py",
+   "flightrecorder/repro/reward_codeset.py",
+   "flightrecorder/repro/twin_gate.py",
+   "experiments/fr1_lrspike/launch_fr1_aws.py",
+   "experiments/e1b_primary.py",
+   "experiments/e1_primary.py",
+   "experiments/e1_detectors.py",
+   "experiments/e1_event.py",
+   "experiments/event_candidates/sustained_drop_v2.py",
+   "experiments/e1b_offline_gate.py",
+   "experiments/e1b_labels.py",
+   "experiments/e1b_registry.py",
+   "benchmark/score_prime.py",
+   "experiments/e1b_primary_results.json",
+   "experiments/e1b_explore/out/xb4.json",
+   "anticipatory/curvature_detectors.py",
+   "benchmark/harness.py",
+   "paper/analysis/_common.py",
+   "paper/analysis/detection_metrics.py",
+   "paper/analysis/grid_benchmark.py",
+   "paper/analysis/threshold_sweep.py",
+   "experiments/phase2/phase2_grid.json",
+   "experiments/e1b_pins.json",
+   "experiments/kjudge_supp/kjudge_supp.py",
+   "experiments/kjudge_supp/PRESPEC.md",
+   "experiments/kjudge_supp/PRESPEC.sha256",
+   "experiments/kjudge_supp/tests",
+   "experiments/kjudge_e1b/tests",
+   "experiments/cpu_runner/cpu5_checks.py",
+   "experiments/cpu_runner/launch_cpu_aws.py",
+   "experiments/cpu_runner/run_tasks.py",
+   "experiments/cpu_runner/launch5_tasks.json",
+   "experiments/fr1_lrspike/fr1_job.py"
+  ]
+ }
+]

@@ -26,8 +26,10 @@ the assistant on the author's instruction; he has not read the final text and ca
 * `launch3_tasks.json`: the cpu3 task list: c12 only (C12's full build), from `c12_needs.task_entry()`.
 * `launch4_tasks.json` (row (7); the main session writes it): the cpu4 task list: j6reads then j6reads_b, from
   `j6_needs.task_entry_a()` and `j6_needs.task_entry_b()` in `experiments/j6_free_reads_1219/`.
-* `launch5_tasks.json` (row (7); the main session writes it): the cpu5 task list: kjudge only, from
-  `kjudge_needs.task_entry()` in `experiments/kjudge_e1b/`.
+* `launch5_tasks.json` (row (7); the main session writes it): the cpu5 task list: kjudge then kjudge_supp, from
+  `kjudge_needs.task_entry()` in `experiments/kjudge_e1b/` and `kjudge_supp.task_entry()` in
+  `experiments/kjudge_supp/`.
+* `launch5t_tasks.json` and `cpu5_checks.py`: launch cpu5t and the script it runs (section "cpu5t").
 * `tests/`: CPU tests with tiny synthetic fixtures. No AWS call, no process start, no network.
 * `approvals.json`: the main session's: it writes and commits it (shape below). The launcher reads every launch's
   line from it at HEAD, cpu3's, cpu4's and cpu5's included.
@@ -35,7 +37,8 @@ the assistant on the author's instruction; he has not read the final text and ca
 ## Modes
 
 Launch names are `cpu1` (c7 then c8; worst case at most USD 1.00), `cpu2` (c12_fit; at most USD 0.50), `cpu3`
-(c12; at most USD 0.70), `cpu4` (j6reads then j6reads_b; at most USD 0.60) and `cpu5` (kjudge; at most USD 0.60).
+(c12; at most USD 0.70), `cpu4` (j6reads then j6reads_b; at most USD 0.60), `cpu5` (kjudge then kjudge_supp; at most
+USD 0.60) and `cpu5t` (cpu5checks; at most USD 0.25).
 Contract section 7 row (3), 2026-12-12: N1's prep and the C11 SFT rebuild ran locally and are not runner tasks, so
 cpu1 runs c7 then c8. Row (4), 2026-12-12, replaces row (3)'s cpu2 line: C12 runs in two passes so that P4's fix
 path stays open (a definition bug found in the E1 fit is fixed before the E1b check runs). cpu2 runs task c12_fit,
@@ -67,7 +70,9 @@ yes names both launches and their worst case):
   `j6reads_b` (`experiments/j6_free_reads_1219/check_b/reads_b.py`, the blind second script), 30 min each, under
   Python 3.13.14. Budget line USD 0.60.
 * `cpu5` runs task `kjudge` (`experiments/kjudge_e1b/kjudge_cpu_task.py`, C24's K-judge analysis), under Python
-  3.13.14, with a timeout of at most 70 min. Budget line USD 0.60.
+  3.13.14, with a timeout of at most 70 min. Budget line USD 0.60. Added 2026-12-21, before cpu5 launched: a second
+  task, `kjudge_supp` (`experiments/kjudge_supp/kjudge_supp.py`, C24's supplement), which reads what `kjudge` has just
+  written and so runs after it.
 * The total for every CPU launch together goes from USD 2.00 to USD 3.00 (arithmetic under "Worst case").
 * The two are independent: neither has a prerequisite (`PREREQUISITE` stays cpu3's alone), and either may launch
   first. cpu1, cpu2 and cpu3 and their rules (cpu3's prerequisite, the setup-only relaunch) are unchanged; the
@@ -77,6 +82,22 @@ yes names both launches and their worst case):
 * The task scripts are their own lanes' files, not this runner's. Per the contract, each patches only its memory
   probe on Linux, where physical memory is read as MemAvailable and the commit headroom as MemAvailable + SwapFree
   from `/proc/meminfo`, and changes no rule, threshold, estimand, input or output.
+
+### cpu5t, 2026-12-21: cpu5's tests and timing, before cpu5
+
+cpu5 launches once, and a task that runs past its timeout is stopped with nothing to show for it. So cpu5t first runs
+`cpu5_checks.py` on the same instance type. The author's yes was "Run on AWS" (2026-12-21), to "Run the
+test-and-timing launch on AWS, worst case USD 0.25?". It does two things:
+
+* It times C24's analysis and then its supplement on 96 synthetic runs and four synthetic judges, and records the peak
+  memory. cpu5 gives them 40 and 18 min.
+* It runs the K-judge port's tests and the supplement's tests on Linux. Eight port tests are left out, because three
+  need git and five check that the run files are there. They run on the author's machine.
+
+The bundle holds code, plans and tests, with no run file and no judge result, and the script computes no result of the
+study. The K-judge and supplement files in it may not be committed yet, so the log prints each one's LF SHA-256, and
+cpu5 may use the outcome only for files with those hashes. `launch5t_tasks.json` and `cpu5_checks.py` must equal HEAD.
+Logs come back in `runs/kjudge/checks/`, which git ignores. The last line reads `CHECKS PASSED` or `CHECKS FAILED`.
 
 ### Commands
 
@@ -115,9 +136,9 @@ Every AWS call goes through one gate that allows, per mode, only the kinds liste
 `--submit`: those plus the two uploads and one RunInstances). The caller is checked before the first call: access
 keys in the environment are refused, the account must be the bucket's, and the root user needs `--allow-root`.
 `--allow-root` counts only when `approvals.json` at HEAD holds the launch name's root line (FR-1's rule):
-`caller_root` for cpu1 to cpu3, `caller_root_1219` for cpu4 and cpu5. `--submit`, `--status` and `--collect` refuse
-at once without it; `--dry-run` goes on, keeps a root caller refused, and lists the missing words among what
-`--submit` would refuse; `--plan` makes no AWS call and only lists them.
+`caller_root` for cpu1 to cpu3, `caller_root_1219` for cpu4 and cpu5, `caller_root_1221` for cpu5t. `--submit`,
+`--status` and `--collect` refuse at once without it; `--dry-run` goes on, keeps a root caller refused, and lists the
+missing words among what `--submit` would refuse; `--plan` makes no AWS call and only lists them.
 
 ## Task list (contract section 4)
 
@@ -221,32 +242,35 @@ launcher's `--status` and `--collect` refuse a status.json whose rc is not an in
     budget check    = (backstop + 5 boot slack) / 60 x hourly  <= the launch's budget line
 
 With these numbers the timeouts may sum to at most 137 min for cpu1 (two tasks, c7 and c8), 60 min for cpu2 (one
-task, c12_fit), 92 min for cpu3 (one task, c12), 73 min for cpu4 (two tasks, j6reads and j6reads_b) and 76 min for
-cpu5 (one task, kjudge). `launch1_tasks.json` asks for 45 + 60 = 105 min: backstop 10 + 48 + 63 + 2 = 123 min,
-contract figure USD 0.7649, budget check (128 min) USD 0.7960, under the USD 1.00 line. `launch2_tasks.json` and
-`launch3_tasks.json` each ask for 45 min: backstop 10 + 48 + 2 = 60 min, contract figure USD 0.3731, budget check
-(65 min) USD 0.4042, under the USD 0.50 and USD 0.70 lines. Row (4)'s total: cpu1 0.7960 + 0.50 + 0.70 = USD
-1.996, within USD 2 (the three task files' worst cases come to USD 1.6044).
+task, c12_fit), 92 min for cpu3 (one task, c12), and 73 min each for cpu4 (two tasks, j6reads and j6reads_b) and
+cpu5 (two tasks, kjudge and kjudge_supp). `launch1_tasks.json` asks for 45 + 60 = 105 min: backstop
+10 + 48 + 63 + 2 = 123 min, contract figure USD 0.7649, budget check (128 min) USD 0.7960, under the USD 1.00 line.
+`launch2_tasks.json` and `launch3_tasks.json` each ask for 45 min: backstop 10 + 48 + 2 = 60 min, contract figure USD
+0.3731, budget check (65 min) USD 0.4042, under the USD 0.50 and USD 0.70 lines. Row (4)'s total: cpu1 0.7960 + 0.50
++ 0.70 = USD 1.996, within USD 2 (the three task files' worst cases come to USD 1.6044).
 
 Row (7), 2026-12-19, at the same hourly figure USD 0.373111. A USD 0.60 line allows floor(0.60 / 0.373111 x 60)
 = 96 billed minutes, so the timeouts may sum to at most 96 - 5 boot slack - 10 setup - 2 end - 3 per task: 73 min
-for cpu4 (two tasks) and 76 min for cpu5 (one task).
+for a launch of two tasks (cpu4, and cpu5 since 2026-12-21) and 76 min for one task (cpu5 before that).
 
 * cpu4 asks for 30 + 30 = 60 min (`launch4_tasks.json`): backstop 10 + 33 + 33 + 2 = 78 min, contract figure
   78 / 60 x 0.373111 = USD 0.4850, budget check (83 min) USD 0.5161, under the USD 0.60 line.
 * cpu5's timeout is the K-judge lane's choice, at most 70 min (`launch5_tasks.json`). At 70 min: backstop
   10 + 73 + 2 = 85 min, contract figure USD 0.5286, budget check (90 min) USD 0.5597, under the USD 0.60 line. At a
   timeout of T min (T at most 70), the backstop is T + 15 min and the budget check (T + 20) / 60 x 0.373111;
-  `--plan` prints the figure for the file as written. `launch5_tasks.json` asks for 45 min: backstop 60 min,
-  contract figure USD 0.3731, budget check (65 min) USD 0.4042.
+  `--plan` prints the figure for the file as written. `launch5_tasks.json` asks for 40 min and, for `kjudge_supp`
+  (2026-12-21), 18 min: backstop 10 + 43 + 21 + 2 = 76 min, contract figure USD 0.4726, budget check (81 min) USD
+  0.5037.
 * The new total, with the recorded launches counted as the launcher counts them (`counted_usd`): the setup-failed
   cpu1_20261212T1850Z at its bound, USD 0.1047 (submitted 18:52:10, first seen ended 19:04:00, plus the 5 min boot
   slack, at USD 0.373111/h), and cpu1_20261212T2006Z, cpu2_20261212T2029Z and cpu3_20261212T2052Z at the worst
   cases their `launch.json` holds, USD 0.7960, 0.4042 and 0.4042: USD 1.7091 recorded. Then cpu4 0.5161 and cpu5 at
   most 0.5597 come to at most USD 2.7849; at the two budget lines, 1.7091 + 0.60 + 0.60 = USD 2.9091. Both are
   within USD 3.00 and both are over the old USD 2.00, which is why the total moves (DELEGATED 2026-12-19). With
-  the task files as written (cpu5 at 45 min, USD 0.4042), the total is USD 2.6294, and cpu4 and cpu5 together are
-  USD 0.9203, inside the author's 2026-12-19 yes to "about USD 1.02 together".
+  the task files as written (cpu5 USD 0.5037), the total is USD 2.7289, and cpu4 and cpu5 together are USD 1.0198,
+  the "about USD 1.02 together" the author said yes to on 2026-12-19.
+* cpu5t (2026-12-21) asks for 20 min: backstop 10 + 23 + 2 = 35 min, budget check (40 min) USD 0.2487, under its USD
+  0.25 line. The total for every CPU launch is then 1.7091 + 0.5161 + 0.2487 + 0.5037 = USD 2.9776.
 
 Recorded launches plus a new one must stay at or under USD 3.00 (USD 2.00 until row (7)), and each launch name
 launches once. The one exception (contract section 7 row (5), 2026-12-12, DELEGATED): a name may launch again when
@@ -272,29 +296,39 @@ The pinned prices are AWS's list prices read with `pricing get-products` on 2026
 
     {"caller_root": {"words": "<what was approved> 2026-12-12 \"Use the AWS instance, go ahead\""},
      "caller_root_1219": {"words": "<what was approved> 2026-12-19 \"Do everything in aws\" <...> <yes>"},
+     "caller_root_1221": {"words": "<what was approved> 2026-12-21 \"Run on AWS\" <...>"},
      "launches": {
        "cpu1": {"usd": 1.00, "words": "<what was approved> 2026-12-12 \"Use the AWS instance, go ahead\""},
        "cpu2": {"usd": 0.50, "words": "<what was approved> 2026-12-12 \"Use the AWS instance, go ahead\""},
        "cpu3": {"usd": 0.70, "words": "<what was approved> 2026-12-12 \"Use the AWS instance, go ahead\""},
        "cpu4": {"usd": 0.60, "words": "<what was approved> 2026-12-19 \"Do everything in aws\" <...> <yes>"},
-       "cpu5": {"usd": 0.60, "words": "<what was approved> 2026-12-19 \"Do everything in aws\" <...> <yes>"}}}
+       "cpu5": {"usd": 0.60, "words": "<what was approved> 2026-12-19 \"Do everything in aws\" <...> <yes>"},
+       "cpu5t": {"usd": 0.25, "words": "<what was approved> 2026-12-21 \"Run on AWS\" <...>"}}}
 
 Each `words` cell must hold a YYYY-MM-DD date, the author's words in quotes, nothing like "not yet" or "pending"
 (FR-1's rule, which refuses the word "not" anywhere in the cell), and the exact text of its round:
 `2026-12-12 "Use the AWS instance, go ahead"` for cpu1, cpu2, cpu3 and `caller_root`; `2026-12-19 "Do everything in
-aws"` for cpu4, cpu5 and `caller_root_1219` (`LAUNCH_WORDS`). A 2026-12-19 cell must also hold `<yes>`: the
+aws"` for cpu4, cpu5 and `caller_root_1219`; `2026-12-21 "Run on AWS"`, which is itself his yes, for cpu5t and
+`caller_root_1221` (`LAUNCH_WORDS`). A 2026-12-19 cell must also hold `<yes>`: the
 author's yes to the launch as `YYYY-MM-DD "<his own words>"`, straight quotes, dated 2026-12-19 or later, other
 than "Do everything in aws" itself (`YES_SINCE`; DELEGATED 2026-12-19: that sentence is his instruction, not the
 yes naming both launches and their worst case that the main session needs first). `usd` must equal the launch's
 budget line (so a cpu2 line still at row (3)'s USD 0.95, or a cpu4 line at anything but USD 0.60, is refused).
 `--allow-root` needs the launch name's root line in every mode that calls AWS: `caller_root` for cpu1 to cpu3,
-`caller_root_1219` for cpu4 and cpu5 (`ROOT_KEY`; DELEGATED 2026-12-19: a line of its own, so the 12-12 line, given
-for at most USD 2 in total, stays as it was written and keeps serving cpu1 to cpu3).
+`caller_root_1219` for cpu4 and cpu5, `caller_root_1221` for cpu5t (`ROOT_KEY`; DELEGATED 2026-12-19: a line of its
+own, so the 12-12 line, given for at most USD 2 in total, stays as it was written and keeps serving cpu1 to cpu3).
 `launch_cpu_aws.py` and `run_tasks.py` must also equal their committed versions at HEAD, so the public repository
 holds the runner that ran, and so must the modules the launcher imports its safety rules from:
 `experiments/fr1_lrspike/launch_fr1_aws.py` (caller and approval rules, bucket, account, instance profile,
 ClientToken), `experiments/fr1_lrspike/fr1_job.py` (the uv version and its wheel's SHA-256) and
 `experiments/e1b_registry.py`.
+For cpu5, `--submit` also runs `experiments/kjudge_e1b/kjudge_needs.py --check-head` (`HEAD_CHECKS`; 2026-12-21) and
+refuses unless it exits 0; `--dry-run` runs it too and lists the refusal. The bundle carries a record of what HEAD
+holds, because the instance has no git, and only this machine can tell whether that record is stale. The launcher
+first compares the files `experiments/kjudge_e1b/DEVIATIONS.md` pins in its ADD rows, that script included, with code
+of its own (`PINS_ADDED`). It also refuses unless the second task's plan and script equal HEAD (`ALSO_AT_HEAD`) and
+`kjudge_supp.py --check-freeze` exits 0, so the supplement can't run before its plan is committed or with a file that
+differs from its pins; and unless the task list equals `launch5_tasks.json` at HEAD (`TASKS_FILE`).
 
 ## What comes back (contract section 6)
 
