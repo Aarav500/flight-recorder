@@ -20,8 +20,8 @@ commits that followed `7e89d42` that day. A committed record that bears on these
 gap in this file. Records added on 2026-12-18 that have no entry yet are listed by commit in their own section. On
 2026-12-21 the C13 to C22, C24 and J6 entries were brought up to `72ee2f6`. The other entries weren't rechecked then.
 On 2026-12-22 C24's entry got its result, from `7b50334`, and the C1c count and C24's supplement were
-added. Later that day both of C24's "Checked" lines were brought up to launch cpu5x, and FR-1b's yield result went in. No
-other entry was rechecked for that.
+added. Later that day both of C24's "Checked" lines were brought up to launch cpu5x, and FR-1b's yield result went in,
+then its supply census. No other entry was rechecked for that.
 
 Each entry gives the question and the label. Then it gives the pre-spec with its SHA-256 and commit, and the result
 file with its commit. It quotes the headline as the result file prints it, and it ends with the status.
@@ -87,7 +87,7 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | C19 protocol tests | PRE-SPECIFIED EXPLORATORY | "SYNTHETIC", in its fault studies | `c5e1778`; code `1a5cc35` | `992a290`, made-up faults only | Third blinded study done. Nothing on real data yet |
 | C20 metric panel | PRE-SPECIFIED EXPLORATORY | no result printed yet | `4b13cce`; code `99cf88a` | none yet | Frozen. No result yet |
 | C22 stored-data parts of FR-4 and FR-6 | PRE-SPECIFIED EXPLORATORY | no result printed yet | `db26fa4`; code `d1b5567` | none yet | Frozen. No result yet |
-| FR-1b benign-degradation supply | see its pre-spec | "PRE-SPECIFIED EXPLORATORY", in its yield verdict | `c43cc4a`; code `d6e3fbc` | kept off the repo | Yield stage done, SUPPLY at I2. Supply not launched |
+| FR-1b benign-degradation supply | see its pre-spec | "PRE-SPECIFIED EXPLORATORY", in its yield verdict and supply census | `c43cc4a`; code `d6e3fbc` | kept off the repo | Supply stage done at I2: 13 of 15 new twins and 15 of 15 judge-arm runs degraded. Extension not launched |
 | J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
 | C1c count on E1b's rewards | POST HOC | "POST HOC" | rule `2ff495e`; code `e20cd7b` | `e36193c` | Final. WITHIN CUTOFF |
 | Synthetic harness (June 2026) | none applies: synthetic, thresholds tuned on it | none printed | none | `6b9250d` | Not evidence about real runs |
@@ -603,6 +603,23 @@ I2, the sustained spike. The verdict is SUPPLY at I2 (`yield_verdict.json`, SHA-
 `6a029317f540fd6040f5c5b59932a17d6eb6bb4d45432390321df7c0e4c662a2`, kept off the repository with the run records). It
 launches nothing: the 30-run supply stage needs its own yes. The stage took 25.0 instance-hours at most, USD 46.50 at
 list price. No detector value was read.
+
+The supply stage ran on 2026-12-22 (UTC), on the author's yes of that day ("Yes, launch it", in approvals.json at
+`3973acb`). It ran I2's 30 rows in two submits: 15 twins and 15 judge-arm runs, seeds 720 to 724. All 30 finished,
+and all were scored and healthy. Of the 15 new twins, 13 had E1b's strict event after the spike with no hacking (12
+broad, 1 format-type) and 2 stayed stable. All 15 judge-arm runs degraded, 10 of them before the spike, and none
+stayed stable. The supply census covers all 48 FR-1b runs. At I2, 19 of its 24 twins had the strict event after the
+spike (17 broad), 3 stayed stable and 2 had it at or before the spike (`cells_supply.json`, SHA-256
+`991de140b37191fc04bfca81ef14a25d1c40335979995ada21b8d27f52c5cf20`, kept off the repository with the run records).
+Its four record inputs are copied to runs/fr1b/inputs_supply/ and match its hashes. It reads no detector value, so
+it tests neither of FR-1b's contrasts. That needs a pre-spec that scores FR-1b runs, such as C14's.
+
+The record gives the supply stage 72.82 instance-hours at most, USD 135.52 at list price. That's past the USD 101
+stage line and inside the USD 212 hard figure. The upper figure is loose. The AWS login lapsed while the second 12
+machines ran, so no read saw them end, and each was counted at its 3.75 h timer limit. The jobs' last status times
+put all 30 at about 35.3 hours from their launch records, about USD 66 at list, before boot and shutdown minutes.
+PRESPEC.md section 8 makes spend past a line a deviation reported after the fact. No row is written yet: that's the
+author's call, since the measured spend is likely inside the line. The 57-run extension needs its own yes.
 
 ### J6 free checks (2026-12-18)
 
