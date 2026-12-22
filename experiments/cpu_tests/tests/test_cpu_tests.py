@@ -4,6 +4,7 @@ fake; a real aws process fails the test before it starts. Run from the repositor
 
     python -B -m pytest -q -p no:cacheprovider experiments/cpu_tests/tests
 """
+import hashlib
 import json
 import os
 import shutil
@@ -547,7 +548,8 @@ def test_root_needs_the_flag_and_the_words(lab):
 
 
 @pytest.mark.parametrize("need", [
-    "runs/old.txt", "Runs/old.txt", "docs/a.md", "experiments/usd0_1210/causal/c3_forms.py", "paper/draft.md",
+    "runs/old.txt", "Runs/old.txt", "docs/a.md", "experiments/usd0_1210/causal/c3_other.py", "experiments/usd0_1210",
+    "experiments/usd0_1210/causal", "experiments/USD0_1210/causal/c3_forms.py", "paper/draft.md",
     "paper/analysis", "e2gen/runs/r/sealed/s.json", "a/.git/config", "a/key.pem", ".env", "../x",
     "_ext/apps/train.jsonl"])
 def test_refuses_a_forbidden_path(lab, need):
@@ -557,6 +559,24 @@ def test_refuses_a_forbidden_path(lab, need):
     r["needs"].append(need)
     lab.suites((r, files))
     assert need in refusal(L.cli, ["--plan", "--suites=good"])
+
+
+def test_the_one_held_back_file_ships_by_exact_path_and_bytes(lab, capsys, monkeypatch):
+    """experiments/usd0_1210/causal/c3_forms.py, on the author's word. Its neighbours stay behind, and so does it
+    once a byte differs."""
+    (held, _), = L.HELD_OK.items()
+    lab.put(held, "x = 1\n")
+    lab.put(held.replace("c3_forms", "c3_other"), "x = 2\n")
+    r, files = row("good", GOOD)
+    r["needs"].append(held)
+    lab.suites((r, files))
+    assert "isn't the version the author let through" in refusal(L.cli, ["--plan", "--suites=good"])
+    monkeypatch.setitem(L.HELD_OK, held, hashlib.sha256(b"x = 1\n").hexdigest())
+    capsys.readouterr()
+    assert L.cli(["--plan", "--suites=good", "--out=" + str(lab.tmp / "o")]) == 0
+    assert "on the author's word: " + held in capsys.readouterr().out
+    manifest = (lab.tmp / "o" / "MANIFEST.sha256").read_text()
+    assert held in manifest and "c3_other" not in manifest
 
 
 def test_a_sealed_folder_inside_a_needed_one_stays_behind(lab, capsys):
@@ -641,6 +661,9 @@ def test_suites_json_and_approvals():
     appr = json.loads(APPROVALS)
     assert appr["total_usd"] == L.TOTAL_USD and M.approvals_problems(appr, L.NAME, True) == []
     assert M.RUNS_DIR == M.LOCK.parent == REAL / "runs" / "cpu_tests"
+    (held, sha), = L.HELD_OK.items()        # one file; not in git, so a clone doesn't have it
+    if (REAL / held).is_file():
+        assert hashlib.sha256((REAL / held).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == sha
     assert shutil.which("git")
 
 

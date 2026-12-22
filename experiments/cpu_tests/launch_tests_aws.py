@@ -43,6 +43,10 @@ PER_BOOT = "/var/lib/cloud/scripts/per-boot/cpu-tests-stop.sh"
 WORDS = '2026-12-22 "AWs for all the things"'
 UTC = "%Y-%m-%dT%H:%M:%SZ"
 OWN = "experiments/cpu_tests/"
+# The one file of a held-back folder that may ship, for the suites that import it: code, no data. The author's words,
+# 2026-12-22: "yes, copy c3_forms.py and run them on AWS". Exact path and exact LF SHA-256; it never goes into git.
+HELD_OK = {"experiments/usd0_1210/causal/c3_forms.py":
+           "a809cce977ea6488b11f6add4383672d15a68a3ab79c21c013ab20eee8cf9e89"}
 
 
 def load_runner():
@@ -72,6 +76,8 @@ def load_runner():
         if not hasattr(m, key):
             raise SystemExit("REFUSE: the CPU runner has no %s any more; bring load_runner up to date" % key)
         setattr(m, key, val)
+    inner = m.excluded
+    m.excluded = lambda rel: None if rel in HELD_OK else inner(rel)     # an exact match, so Usd0_1210/... stays out
     return m
 
 
@@ -149,6 +155,8 @@ def build(rows, pins, minutes, head, pid, out):
             raise SystemExit("REFUSE: %s is reached through a link to another folder" % rel)
         data = src.read_bytes()
         lf[rel] = hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+        if lf[rel] != HELD_OK.get(rel, lf[rel]):
+            raise SystemExit("REFUSE: %s isn't the version the author let through" % rel)
         (stage / rel).parent.mkdir(parents=True, exist_ok=True)
         (stage / rel).write_bytes(data)
     if plan_id(stage) != pid:
@@ -170,6 +178,8 @@ def build(rows, pins, minutes, head, pid, out):
     for d in ("stage", "check"):
         shutil.rmtree(out / d)
     M.say("bundle: %d files, %.1f MB, sha256 %s" % (b["files"], b["bytes"] / 1e6, b["sha256"]))
+    for rel in sorted(HELD_OK.keys() & lf.keys()):
+        M.say("  shipped from a held-back folder, on the author's word: %s" % rel)
     for rel, why in skipped:
         M.say("  not shipped: %s (%s)" % (rel, why))
     return tasks, b, lf

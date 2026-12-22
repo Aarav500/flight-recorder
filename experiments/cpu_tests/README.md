@@ -56,8 +56,12 @@ instance ids. `--collect` writes nowhere else in the repository.
 
 * The working tree's bytes of the files each suite names under `needs`, uncommitted edits included. The record holds
   each file's LF SHA-256, HEAD's commit id and the plan id.
-* Never: `runs/`, `docs/`, `experiments/usd0_1210/`, `paper/` (but for the four files the CPU runner allows), sealed
-  folders, `.git` folders, keys and credentials. A file reached through a link or a Windows junction stops the launch.
+* Never: `runs/`, `docs/`, `experiments/usd0_1210/` (but for the one file below), `paper/` (but for the four files the
+  CPU runner allows), sealed folders, `.git` folders, keys and credentials. A file reached through a link or a Windows
+  junction stops the launch.
+* `experiments/usd0_1210/causal/c3_forms.py`, code without data, goes with the suites that import it: "yes, copy
+  c3_forms.py and run them on AWS" (the author, 2026-12-22). The launcher holds it to one path and one SHA-256
+  (`HELD_OK`). It's still kept out of git, so those suites can't run from a clone.
 * For suites with `needs_git`: a git bundle of HEAD and its history, no other branch, ref or stash. The launcher
   refuses unless HEAD is on `origin/main`, as this PC knows it. That history does hold tracked files under `runs/`
   and `docs/`, which are on GitHub already. On the machine they stay in git's objects: nothing is checked out, so a
@@ -88,8 +92,7 @@ folder and match exactly; a name without `[parameters]` stands for all its param
 * `withheld_failures`: tests that fail, on any system, because the rules above keep a file or a commit back. They're
   deselected in the same way. This list isn't in the build contract: such tests neither skip nor fail for the
   platform, so neither list of the contract fits them.
-* `blocked`: why a whole suite can't run there. Four suites need `experiments/usd0_1210/causal/c3_forms.py` just to
-  be collected.
+* `blocked`: why a whole suite can't run there. No row has it now.
 
 When a lane adds a file its tests read, or freezes a draft (`PRESPEC_DRAFT.md` becomes `PRESPEC.md` with its
 `.sha256`), update the row's `needs`. `--plan` refuses a file that's gone. It can't see one that was never listed:
