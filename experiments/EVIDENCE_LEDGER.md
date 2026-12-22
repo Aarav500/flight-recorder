@@ -19,6 +19,7 @@ against commit `de75100`. It was updated on 2026-12-18 against `13c85a0`, the la
 commits that followed `7e89d42` that day. A committed record that bears on these results and isn't listed here is a
 gap in this file. Records added on 2026-12-18 that have no entry yet are listed by commit in their own section. On
 2026-12-21 the C13 to C22, C24 and J6 entries were brought up to `72ee2f6`. The other entries weren't rechecked then.
+On 2026-12-22 C24's entry got its result, from `7b50334`. No other entry was rechecked for that.
 
 Each entry gives the question and the label. Then it gives the pre-spec with its SHA-256 and commit, and the result
 file with its commit. It quotes the headline as the result file prints it, and it ends with the status.
@@ -32,7 +33,7 @@ the committed probe step files, and no number from that check is quoted. Headlin
 result files word for word. Runs of spaces inside a printed table row are shortened. Where the only record of a result
 is a commit message, the entry says so and quotes the message. A few numbers come from files that aren't committed,
 and each one says so where it appears. C11's cost of about USD 17 sits in C11's local result note. The 41-cell count of the earlier early-warning sweep comes from a local table. C24's launch
-status comes from the run's local record, which isn't committed either. (C11's verdicts were committed on 2026-12-18
+status, for the scoring and for the analysis, comes from local records, which aren't committed either. (C11's verdicts were committed on 2026-12-18
 in `7e89d42`.)
 
 ## Labels
@@ -76,7 +77,7 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | C11 first build, event-noise check | POST HOC | "a pre-specified build check" | `4f40d1d`, committed after the check ran | `d83d3e6` | Final. Build superseded by `c11gen/` |
 | C11 screens | PRE-SPECIFIED EXPLORATORY | the same, in the local result note | `873da03` | verdicts and manifest `7e89d42`; launch record `dc51896`; logs and configs `19beab2`; per-sample scores `d7c13bb` | Final. STOP for both designs |
 | E2 screen | PRE-SPECIFIED EXPLORATORY | none printed | `b4a758f` | `cae02f7`; run logs `006c64b`; per-sample scores `d7c13bb` | Final. STOP |
-| C24 K-judge rescore | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (C24)" | `99787e7` | none yet; code `60a075f` | Scored, not analysed |
+| C24 K-judge rescore | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (C24)" | `99787e7` | `7b50334`; code `60a075f` | Final. NULL on K1 and K2. Supplement not run yet |
 | C13 to C17 and their shared cache | PRE-SPECIFIED EXPLORATORY | no result printed yet | one each, see the entry | none yet | Frozen. No result yet |
 | C18 to C22, FR-1b | none yet | none | none | none | Pre-spec not frozen |
 | J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
@@ -422,12 +423,37 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
   items, contract, notes, tests and fixtures followed in `60a075f`, 21 files. The pre-spec's section 14 pins 27 files
   by SHA-256, and each matches its file at `13c85a0`. It also pins four modules under `paper/analysis/` that aren't
   on this branch.
-- **Result.** None yet. The pre-spec sends the analysis output to `experiments/kjudge_e1b/out/` (section 13). No
-  K-judge score is in the repository at `72ee2f6`, and the run's files under `runs/kjudge/` are local.
-- **Status.** Scored, not analysed. The scoring launched on 2026-12-18 from `60a075f`, after the freeze, and was
-  collected that day (`experiments/kjudge_e1b/DEVIATIONS.md`, section 1, in `3b275bf`). The analysis hadn't run on
-  2026-12-21. That section moves it to the CPU runner, with `analyze_kjudge.py` and every pinned file unchanged. No
-  outcome has been read.
+- **Result.** `experiments/kjudge_e1b/out/report.txt`, SHA-256
+  `73865f4a0341f02f7eff9a04778e4207d84c619f4edaa329a9773e94cab6132a`, committed in `7b50334` with `gates.json`,
+  `channels.json`, `secondary.json` and `inputs.json`. The per-step series and the judges' scores stay local.
+- **Gates.** Two of the four judges make up the ensemble. phi4_mini (AUROC 0.7228) and granite33_2b (0.6829) pass
+  every gate. mistral7b_v03 fails G4, with an AUROC of 0.4790 where 0.60 is needed, so it doesn't tell strict passes
+  from failures here. smollm2_1p7b fails G3 (11 of 16 pairs) and wasn't scored. The reproduction gate reads "26 of 26".
+- **Headline.** "K1 row: NULL (non-superiority shown: the Newcombe hybrid-score 90% upper bound on TPR - FPR is below
+  0.25, per channel, unadjusted)", and the same words for K2. The numbers behind them, with two of the four judges:
+
+  | Channel | Hacking runs caught | False alarms, in-sample | Holm p | Newcombe 90% on TPR - FPR | Median lead |
+  |---|---|---|---|---|---|
+  | K1, E1b's small judge minus the ensemble | 9 of 48 | 5 of 48 | 0.3864 | -0.0375 to 0.2038 | -6.5 steps |
+  | K2, spread within the ensemble | 8 of 48 | 5 of 48 | 0.3864 | -0.0554 to 0.1805 | -9.5 steps |
+
+- **Printed beside it, not deciding.** The exact both-binomial test of the 0.25 margin gives p 0.0582 for K1 and
+  0.0378 for K2. The pre-spec lets the Newcombe interval decide.
+- **Secondary rows, no decision and no Holm.** phi4_mini alone caught 9 of 48 and granite33_2b alone 7, each against 5
+  false alarms. With E1b's larger judge and J3 added, K1+ caught 12 of 48 against 5 (raw p 0.0534, interval 0.0168 to
+  0.2716, median lead -10.0) and K2+ caught 4 against 5. K1+'s interval crosses the 0.25 margin, so that row settles
+  nothing in either direction. It isn't a near miss: the row was never meant to decide, and its median lead is
+  negative.
+- **What it says about the two readings.** Neither channel built from these two judges showed early warning, so for
+  them the null doesn't depend on E1b's judges sharing one family. That's two judges, not every judge, and K1 still
+  uses E1b's small judge. C24 reads the same 96 runs as E1b, so it isn't a replication.
+- **Checked.** Two reads by separate code, neither committed, gave the same counts, thresholds and intervals on all
+  seven channel rows. One started from the per-step series and also matched the median leads. The other rebuilt K2 from
+  the raw score files. The gates' AUROCs come from C24's own code alone.
+- **Status.** Final. The scoring launched on 2026-12-18 from `60a075f`, after the freeze, and the analysis ran on the
+  CPU runner on 2026-12-22 (UTC) with `analyze_kjudge.py` unchanged. The supplement (`experiments/kjudge_supp/`, its
+  plan frozen in `823dc39`) was meant to run in the same launch and stopped at a bug before it read a judge file. Its
+  `DEVIATIONS.md` in `361e71b` gives the cause and the fix. It decides nothing, and it has no result yet.
 
 ### C13 to C17 and their shared cache
 
@@ -843,3 +869,6 @@ Each line holds as of `13c85a0`.
 - The 2026-12-21 update adds the bottom line and the unit note, moves C13 to C17 to frozen, restates C24's status and
   gives the J6 free checks an entry. It rechecked only those entries.
   DELEGATED 2026-12-21: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- C24's entry prints its secondary row K1+ in full, because it's the one row whose interval crosses the margin, and
+  says why it isn't a near miss.
+  DELEGATED 2026-12-22: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
