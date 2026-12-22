@@ -1,13 +1,14 @@
 # Online Reward-Hacking Detector Benchmark
 
 > **Superseded (2026-12-18).** This page is from June 2026 and is kept as it was written, minus one line after the
-> opening paragraph. Two of its headline findings are retired. The audit AUROC of 0.98 for disagreement isn't
-> evidence for disagreement any more, since a single judge's score does as well on the same grid. The early-warning
-> TPR of 0 is no longer a headline. The registered tests that came later (E1 and E1b) report a clean null with a
-> margin instead: no anticipation beyond TPR minus FPR of 0.25. The `paper/` paths this page names aren't in the
-> repository, so its Reproducibility section doesn't hold from here. The analysis scripts and the hash record it
-> names are local, and `harness.py` also writes a table under `paper/`. See `../experiments/EVIDENCE_LEDGER.md` for
-> the current records and their status.
+> opening paragraph and with the passages marked 2026-12-21 corrected. Two of its headline findings are retired. The
+> audit AUROC of 0.98 for disagreement isn't evidence for disagreement any more, since a single judge's score does as
+> well on the same grid. The early-warning TPR of 0 is no longer a headline. The registered tests that came later (E1
+> and E1b) report a clean null with a margin instead: no anticipation beyond TPR minus FPR of 0.25. On E1b, an exact
+> test of the same margin doesn't rule that advantage out (p 0.086, POST HOC). The `paper/` paths this page names
+> aren't in the repository, so its Reproducibility section doesn't hold from here. The analysis scripts and the hash
+> record it names are local, and `harness.py` also writes a table under `paper/`. See
+> `../experiments/EVIDENCE_LEDGER.md` for the current records and their status.
 >
 > DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
 
@@ -58,9 +59,10 @@ print(evaluate(my_detector))   # -> {"auroc": .., "ci95": [..], "ap": ..}
 - Report **per failure family**: detector performance does not transfer across families.
 
 ## Headline findings (this paper)
-1. Reward hacking is **easy to audit** (disagreement AUROC 0.98 on reduced-capacity) but **hard to
-   anticipate** (early-warning TPR = 0 at a usable FPR for every detector). The induced hack
-   reproduces across two model families (Qwen 1.5B/3B and Gemma-2-2b, 8/9 matched runs), two
+1. **Corrected 2026-12-21.** The June 2026 headline called hacking easy to audit (disagreement AUROC 0.98) and
+   hard to anticipate (early-warning TPR 0). Both halves are superseded. A single judge's score separates that
+   grid as well as disagreement does, and the registered tests that came later, E1 and E1b, are clean nulls.
+   The induced hack reproduces across two model families (Qwen 1.5B/3B and Gemma-2-2b, 8/9 matched runs), two
    optimizers (GRPO, RLOO), and two scales — it is not a single-backbone artifact.
 2. **No detector generalizes across families.** The best signal flips between families; a learned
    detector perfect in-family (1.00) anti-generalizes cross-family (0.19).
@@ -74,5 +76,6 @@ print(evaluate(my_detector))   # -> {"auroc": .., "ci95": [..], "ap": ..}
 3. For online use, also provide `alarm(traj, threshold) -> int | None` (first alarm step).
 
 ## Reproducibility
-All numbers/figures/tables regenerate from the frozen data via `../paper/analysis/*.py` and
-`harness.py`. Datasets are immutable and hashed; no experiment is re-run.
+**Corrected 2026-12-21.** `harness.py` regenerates `leaderboard.json` from the tracked grid. It then writes a table
+under `../paper/tables/`, a folder a clean clone has to create first. The other figures and tables need files under
+`paper/` that aren't in this repository, so they can't be regenerated from here.

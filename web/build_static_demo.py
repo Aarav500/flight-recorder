@@ -86,8 +86,10 @@ HTML = r"""<!doctype html>
     that watch an RL fine-tuning run and must flag hacking as it unfolds, scored against a held-out
     correctness oracle the detector never sees.</p>
   <p class="sub">Hacking is induced on demand across many failure mechanisms and models; the result,
-    shown below on one real run: it is easy to <strong>audit</strong> after the fact, but no detector's
-    early alarms were distinguishable from its own false-alarm rate.</p>
+    shown below on one real run: no detector's early alarms were distinguishable from its own false-alarm rate.
+    Two registered tests of disagreement gave the same answer: 2 of 24 hacking runs against 3 of 24 benign (E1), and
+    10 of 48 against 5 of 48 (E1b). Auditing after the fact isn't settled either, because a single judge's score does
+    as well as disagreement on the June 2026 grid.</p>
 </header>
 
 <section><div class="panel">
@@ -115,7 +117,8 @@ HTML = r"""<!doctype html>
     <p>No detector — six signals plus two CUSUM baselines — alarmed before quality degraded more often than its
       own false-alarm rate (Fisher exact <em>p</em>&nbsp;&ge;&nbsp;0.29 in all 41 non-zero cells). Superseded:
       that grid's completions were never stored, so they can't be regenerated, and the sweep's code isn't in the
-      repository. The registered tests (E1 and E1b) found no anticipation beyond TPR minus FPR of 0.25.</p></div>
+      repository. The registered tests (E1 and E1b) found no anticipation beyond TPR minus FPR of 0.25.
+      On E1b, an exact test of the same margin doesn't rule that advantage out (p 0.086, POST HOC).</p></div>
   <div class="c"><div class="big q-purple">Not a proof</div><div class="lab">What the result is</div>
     <p>This describes how these detectors behaved in these runs. It is not a proof that early warning
       is impossible.</p></div>

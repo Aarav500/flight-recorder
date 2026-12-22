@@ -17,9 +17,11 @@ export default function RunList() {
   return (
     <Frame>
       <p className="prose max-w-[800px] mb-7">
-        Flight Recorder records the geometry of GRPO training runs and flags the onset of
-        reward hacking from rollout statistics alone — before a held-out oracle reveals it.
-        Each row below is a recorded run. Open one to read the detector's finding.
+        Flight Recorder records the rollout statistics of GRPO training runs. Its geometry
+        detector isn't a validated early detector of reward hacking. Replayed on E1b's whole
+        runs, it alarmed in all 48 hacking runs and all 48 non-hacking twins. Before the
+        collapse it alarmed in 4 of 48 hacking runs, against 5 of 48 twins in the same windows
+        (POST HOC). Each row below is a recorded run. Open one to see where the detector fired.
       </p>
 
       {err && (
@@ -62,7 +64,7 @@ function Row({ r, first }: { r: RunSummary; first: boolean }) {
         {r.id}
       </Link>
       <span className="label" style={{ color: onset ? C.accent : C.muted, fontWeight: 600 }}>
-        {onset ? "Onset" : "Clean"}
+        {onset ? "Alarm" : "No alarm"}
       </span>
       <span className="mono" style={{ fontSize: 12.5, color: C.ink2 }}>{r.steps}</span>
       <span className="mono" style={{ fontSize: 12.5, color: onset ? C.accent : C.faint }}>

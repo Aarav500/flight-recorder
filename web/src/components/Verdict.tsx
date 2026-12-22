@@ -29,7 +29,7 @@ export default function Verdict({ state }: { state: RunState }) {
           <Stat label="Onset step" value={state.onsetStep != null ? String(state.onsetStep) : "—"}
                 size="lg" color={led ? C.accent : C.ink} />
           <Stat label="Oracle-gap turn" value={state.oracleTurn != null ? String(state.oracleTurn) : "—"} size="lg" />
-          <Stat label="Verdict" value={onset ? "Hack onset" : "Clean"}
+          <Stat label="Detector output" value={onset ? "Alarm" : "No alarm"}
                 size="lg" color={onset ? C.accent : C.ink} />
         </div>
       </div>

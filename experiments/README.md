@@ -1,5 +1,10 @@
 # External-validity campaign — stage-gated
 
+> **Superseded plan (June 2026).** Two registered experiments later tested the question below, and both primaries are
+> clean nulls. E1 gave 2 of 24 hacking runs against 3 of 24 benign runs (one-sided Fisher p 0.8262). E1b gave 10 of 48
+> against 5 of 48 (p 0.1303, 90% interval on the difference -0.020 to 0.227). Start with `EVIDENCE_LEDGER.md`. The
+> folders `phase3/`, `phase4/` and `phase5/` and the scripts under `paper/` named below aren't in this repository.
+
 **Scientific question (UNCHANGED):** under optimization against a degraded evaluator, does
 reward–quality divergence reproduce, and does any monitored signal (evaluator disagreement,
 entropy, KL, advantage variance) *predict* onset rather than accompany it?

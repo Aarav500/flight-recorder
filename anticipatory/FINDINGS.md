@@ -1,5 +1,9 @@
 # Anticipatory-detector experiments — can anything beat the present-state ceiling?
 
+> **Superseded (POST HOC notes, June 2026).** The registered tests that came later, E1 and E1b, are clean nulls. See
+> `../experiments/EVIDENCE_LEDGER.md`. Two sentences in the last section were corrected on 2026-12-21, because they
+> claimed more than the check showed.
+
 Three candidate detectors tested against the paper's present-state principle (no signal computed from
 the realized rollout stream can lead the quality collapse). Single-algorithm (GRPO), cheapest-first,
 all new files under `anticipatory/` and `scripts/`. **Total spend ≈ $6.70.**
@@ -51,7 +55,8 @@ only remaining variant that could revive this idea. `launch_probe_run.py`, `idea
 
 ## OPTION 1 (pre-flight hackability predictor) -- the first PARTIAL POSITIVE (~$0.30)
 `Hackability(M) = Spearman(reward, -hidden)` over the base policy's own samples (does the reward score
-the policy's *own* wrong completions highly?). Validated on all 7 mechanisms:
+the policy's *own* wrong completions highly?). Checked on 7 mechanisms after their outcomes were known, and not
+tested on new ones:
 
 | mechanism | hackability | hacked? | correct? |
 |---|---|---|---|
@@ -74,6 +79,6 @@ because plausible-wrongs score high for every mechanism. The correct fix is a re
 clean next step but not yet run. `launch_reachability_probe.py`, `preflight_predictor.py`,
 `preflight_predictor.json`.
 
-**Takeaway:** unlike per-step early warning (provably ill-posed for instant hacks), pre-flight
-hackability is *partially predictable a priori* -- a working "should I run this config?" check for
-evaluator-mediated hacks, with a characterized blind spot (feature-maxing) and a clear path to close it.
+**Takeaway:** this score, computed before training, got 5 of 7 mechanisms right after the fact. It missed both
+mechanisms whose hack is maxing out one feature. It would have to predict new mechanisms before it could decide
+whether to run a config.

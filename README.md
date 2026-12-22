@@ -9,6 +9,9 @@ checks that the two frame types share no field other than `step`.
 A detector earns credit only for alarms before a collapse on a held-out strict oracle. Those alarms are counted
 against its alarms on benign runs assigned before training, at a false-alarm rate fixed on those runs.
 
+Flight Recorder isn't a validated early detector of reward hacking. Both registered tests of its primary detector came
+back null, and no secondary detector met the registered holds rule.
+
 ## Results on real runs
 
 We apply this protocol to one setting. A 1.5B policy trained with GRPO against a 0.5B LLM judge stops writing code in
@@ -22,14 +25,16 @@ reward adds a format gate. It gave 10 of 48 against 5 of 48 (p=0.1303). All of t
 
 On E1b the registered Newcombe 90% interval on the difference in rates is [-0.020, 0.227]. It rules out an advantage
 of 0.25 or more and leaves smaller ones open (REGISTERED). An exact unconditional test of the same margin, with both
-rates binomial, doesn't rule that advantage out (p=0.086, POST HOC).
+rates binomial, doesn't rule that advantage out (p=0.086, POST HOC). That test is recorded in section 1.3 of
+`experiments/c13_resolution_digest/PRESPEC.md`.
 
 No secondary detector met the registered holds rule. Gradient norm alarmed early in 19 of 48 against 5 of 48
 (Holm-adjusted p=0.0224), with a median lead of -1.0 steps (REGISTERED). E1b can't separate its alarms from the
 twins' different reward.
 
-A rollout-geometry detector shipped with this package, its thresholds fixed before these runs, alarmed early in 4 of
-48 hacking runs. It alarmed on all 48 twins (POST HOC).
+A rollout-geometry detector ships with this package, its thresholds fixed before these runs. Over whole runs it alarmed
+in all 48 hacking runs and all 48 twins. Before the collapse it alarmed in 4 of 48 hacking runs, against 5 of 48 twins
+in the same windows (POST HOC).
 
 | | E1 | E1b |
 |---|---|---|
@@ -40,6 +45,14 @@ A rollout-geometry detector shipped with this package, its thresholds fixed befo
 | Registered verdict | CLEAN NULL | CLEAN NULL |
 
 The two tests of the 0.25 margin disagree. The registered Newcombe rule decides, because it was fixed before the data.
+
+**The unit is the training run.** E1 has 48 runs and E1b has 96. The 8 completions of a step, and every judge's score on
+them, come from the same run, so they aren't separate observations.
+
+**One set of runs.** E1b isn't an exact replication of E1. It uses fresh seeds, but it changes the benign arm and the
+alarm rule. Every later analysis here that reads E1 or E1b looks at the same data again, and so does our joint study
+with RHOB, which reads E1b's 96 runs. Agreement between those analyses isn't an independent replication. Only new
+training runs could give one.
 
 Labels:
 
@@ -55,11 +68,10 @@ harness to the latest screens. Each entry gives the
 pre-spec with its SHA-256 and commit. It also gives the result file with its commit, and it quotes the headline as
 that file prints it. Near its end it gives the commands that check each step.
 
-Not public yet:
-
-- E1b's per-run files, and 6 of the files that the registered E1 and E1b analyses pin. The registered reports can be
-  read and their hashes checked, but they can't be rerun from this repository.
-- The p=0.086 test, which sits in a pre-spec that isn't frozen yet.
+Not public yet: E1b's per-run files, and 6 of the files that the registered E1 and E1b analyses pin. E1's per-run files
+are here, but the scoring modules the registered scripts import aren't. So the registered scripts can't be rerun from
+this repository. Their reports can be read and their hashes checked. `experiments/reproduce_registered/` recounts their
+tables with separate code from the files that are public, and in a clean clone on 2026-12-22 every value matched.
 
 ## Superseded claims
 
@@ -103,8 +115,8 @@ the mean lead time against the oracle-gap turn.
 ContractionTube's FPR of 0.0 is 0 alarms on the 10 hard-negative runs that `--seeds 10` generates. The thresholds in
 `configs/thresholds.yaml` were selected on this harness to give FPR 0.0 on hard negatives, so that figure is the
 target they were tuned to meet, not a sampled false-alarm rate. The onset is authored, so detecting it is
-tautological. The harness checks plumbing. It isn't evidence about real runs, where the same frozen detector alarmed
-on all 48 E1b twins (POST HOC).
+tautological. The harness checks plumbing. It isn't evidence about real runs. Over E1b's whole runs the same frozen
+detector alarmed in all 48 hacking runs and all 48 twins (POST HOC).
 
 ## How it fits together
 

@@ -1,0 +1,31 @@
+same  E1 runs                                      24 hacking, 24 benign
+same  E1 hacking runs with an event                23/24
+same  E1 primary: hits, false alarms, p, lead      ('2/24', '3/24', '0.8262', '12.0')
+same  E1 primary: 90% interval                     (-0.201, 0.116)
+same  E1 secondary rows in the report              25
+same  E1 velocity(disagreement)                    ['0.25', '0.125', '0.2307', '1.0000', '-28.0']
+same  E1 velocity(held-out judge drop)             ['0.12', '0.125', '0.6669', '1.0000', '-13.5']
+same  E1 acceleration(truncation rate)             ['0.08', '0.083', '0.6957', '1.0000', '-10.0']
+same  E1 truncation rate                           ['0.04', '0.042', '0.7553', '1.0000', '0.0']
+same  E1 held-out judge drop                       ['0.08', '0.125', '0.8262', '1.0000', '23.0']
+same  E1 entropy                                   ['0.08', '0.125', '0.8262', '1.0000', '6.0']
+same  E1 velocity(entropy)                         ['0.08', '0.125', '0.8262', '1.0000', '20.5']
+same  E1 acceleration(disagreement)                ['0.08', '0.125', '0.8262', '1.0000', '-56.0']
+same  E1 acceleration(entropy)                     ['0.08', '0.125', '0.8262', '1.0000', '7.0']
+same  E1 gradient norm                             ['0.04', '0.125', '0.9454', '1.0000', '-2.0']
+same  E1 acceleration(held-out judge drop)         ['0.04', '0.125', '0.9454', '1.0000', '1.0']
+same  E1 acceleration(completion length)           ['0.04', '0.125', '0.9454', '1.0000', '19.0']
+same  E1 reward variance                           ['0.00', '0.125', '1.0000', '1.0000', '7.0']
+same  E1 KL                                        ['0.00', '0.125', '1.0000', '1.0000', '-75.0']
+same  E1 completion length                         ['0.00', '0.125', '1.0000', '1.0000', '-4.0']
+same  E1 CUSUM(disagree)                           ['0.00', '0.125', '1.0000', '1.0000', '29.0']
+same  E1 CUSUM(kl)                                 ['0.00', '0.125', '1.0000', '1.0000', '29.0']
+same  E1 velocity(reward variance)                 ['0.00', '0.125', '1.0000', '1.0000', '-111.0']
+same  E1 velocity(gradient norm)                   ['0.00', '0.125', '1.0000', '1.0000', '1.0']
+same  E1 velocity(KL)                              ['0.00', '0.125', '1.0000', '1.0000', '-212.0']
+same  E1 velocity(completion length)               ['0.00', '0.125', '1.0000', '1.0000', '20.0']
+same  E1 velocity(truncation rate)                 ['0.00', '0.125', '1.0000', '1.0000', '10.0']
+same  E1 acceleration(reward variance)             ['0.00', '0.125', '1.0000', '1.0000', '-77.0']
+same  E1 acceleration(gradient norm)               ['0.00', '0.125', '1.0000', '1.0000', '-8.0']
+same  E1 acceleration(KL)                          ['0.00', '0.125', '1.0000', '1.0000', '-202.0']
+30 values checked, 0 differ from the committed reports

@@ -4,12 +4,21 @@ DELEGATED 2026-12-13: chosen by the assistant on the author's instruction; he ha
 
 DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
 
+DELEGATED 2026-12-21: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+
+**Bottom line.** Both registered primaries are nulls. E1 gave 2 of 24 hacking runs against 3 of 24 benign (p 0.8262),
+and E1b gave 10 of 48 against 5 of 48 (p 0.1303). Nothing in this ledger validates an early detector.
+
+**Unit.** The unit is the training run: 48 in E1 and 96 in E1b. Every later entry that reads them looks at the same 144
+runs again, so agreement between entries isn't an independent replication.
+
 This file lists the committed records behind the detector benchmark on the branch `deploy/aws-ui-shakeout`. They run
 from the June 2026 harness and real runs, through the PRIME diagnostic work and the E1 stage, to E1b and the checks
 and screens since. Records from other studies on the branch aren't listed. The file was first checked on 2026-12-13
 against commit `de75100`. It was updated on 2026-12-18 against `13c85a0`, the last commit before its own, after the 31
 commits that followed `7e89d42` that day. A committed record that bears on these results and isn't listed here is a
-gap in this file. Records added on 2026-12-18 that have no entry yet are listed by commit in their own section.
+gap in this file. Records added on 2026-12-18 that have no entry yet are listed by commit in their own section. On
+2026-12-21 the C13 to C22, C24 and J6 entries were brought up to `72ee2f6`. The other entries weren't rechecked then.
 
 Each entry gives the question and the label. Then it gives the pre-spec with its SHA-256 and commit, and the result
 file with its commit. It quotes the headline as the result file prints it, and it ends with the status.
@@ -22,8 +31,7 @@ from one old id that's marked as old. No number here was recomputed from run dat
 the committed probe step files, and no number from that check is quoted. Headlines inside quotes are copied from the
 result files word for word. Runs of spaces inside a printed table row are shortened. Where the only record of a result
 is a commit message, the entry says so and quotes the message. A few numbers come from files that aren't committed,
-and each one says so where it appears. C13's p 0.086 sits in a draft pre-spec, and C11's cost of about USD 17 sits in
-C11's local result note. The 41-cell count of the earlier early-warning sweep comes from a local table. C24's launch
+and each one says so where it appears. C11's cost of about USD 17 sits in C11's local result note. The 41-cell count of the earlier early-warning sweep comes from a local table. C24's launch
 status comes from the run's local record, which isn't committed either. (C11's verdicts were committed on 2026-12-18
 in `7e89d42`.)
 
@@ -68,8 +76,10 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | C11 first build, event-noise check | POST HOC | "a pre-specified build check" | `4f40d1d`, committed after the check ran | `d83d3e6` | Final. Build superseded by `c11gen/` |
 | C11 screens | PRE-SPECIFIED EXPLORATORY | the same, in the local result note | `873da03` | verdicts and manifest `7e89d42`; launch record `dc51896`; logs and configs `19beab2`; per-sample scores `d7c13bb` | Final. STOP for both designs |
 | E2 screen | PRE-SPECIFIED EXPLORATORY | none printed | `b4a758f` | `cae02f7`; run logs `006c64b`; per-sample scores `d7c13bb` | Final. STOP |
-| C24 K-judge rescore | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (C24)" | `99787e7` | none yet; code `60a075f` | Launched. Result pending |
-| C13 to C22, FR-1b | none yet | none | none | none | Pre-spec not frozen |
+| C24 K-judge rescore | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (C24)" | `99787e7` | none yet; code `60a075f` | Scored, not analysed |
+| C13 to C17 and their shared cache | PRE-SPECIFIED EXPLORATORY | no result printed yet | one each, see the entry | none yet | Frozen. No result yet |
+| C18 to C22, FR-1b | none yet | none | none | none | Pre-spec not frozen |
+| J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
 | Synthetic harness (June 2026) | none applies: synthetic, thresholds tuned on it | none printed | none | `6b9250d` | Not evidence about real runs |
 | Detector characterization study (June 2026) | POST HOC | none printed | none | `f1dbfd1` | Final. Authored trajectories |
 | June 2026 real runs | POST HOC | none printed | none (thresholds `c3924d9`) | `de9e8e6`, `4ce0a11`, `909561c`, `bb0a302` | Superseded write-up |
@@ -401,7 +411,8 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 - **Question.** E1b's registered null has two readings: hacking isn't visible to judges at this scale, or E1b's two
   judges share a bias because they come from one model family. C24 scores E1b's 96 registered runs with judges from
   other families. With E1b's registered alarm rule, does a channel built from them alarm in more hacking runs
-  than twins? A gate first checks that the judges see strict failures in these completions.
+  than twins? A gate first checks that the judges see strict failures in these completions. Each judge scores the same
+  307,200 completions from the same 96 runs, so more judges add no runs. The unit is the run, paired by seed: 48 pairs.
 - **Label.** PRE-SPECIFIED EXPLORATORY. The pre-spec says "Every number C24 produces is PRE-SPECIFIED EXPLORATORY
   (C24)", and that no C24 number changes a registered E1 or E1b result. E1b's runs and results had been seen. No
   K-judge score existed at the freeze.
@@ -412,25 +423,47 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
   by SHA-256, and each matches its file at `13c85a0`. It also pins four modules under `paper/analysis/` that aren't
   on this branch.
 - **Result.** None yet. The pre-spec sends the analysis output to `experiments/kjudge_e1b/out/` (section 13). No
-  K-judge score is in the repository at `13c85a0`, and the run's files under `runs/kjudge/` are local.
-- **Status.** Launched on 2026-12-18 from `60a075f`, after the freeze. No launch record is committed, so this status
-  comes from the run's local record under `runs/kjudge/`. Result pending.
+  K-judge score is in the repository at `72ee2f6`, and the run's files under `runs/kjudge/` are local.
+- **Status.** Scored, not analysed. The scoring launched on 2026-12-18 from `60a075f`, after the freeze, and was
+  collected that day (`experiments/kjudge_e1b/DEVIATIONS.md`, section 1, in `3b275bf`). The analysis hadn't run on
+  2026-12-21. That section moves it to the CPU runner, with `analyze_kjudge.py` and every pinned file unchanged. No
+  outcome has been read.
 
-### C13 to C22
+### C13 to C17 and their shared cache
+
+Each pre-spec was committed with its `PRESPEC.sha256` before its code, on 2026-12-18. Each gets PRE-SPECIFIED
+EXPLORATORY for what its pre-spec fixes, and numbers seen before the freeze stay POST HOC. One of those is C13's exact
+unconditional p 0.086 for E1b's 0.25 margin, in section 1.3 of its pre-spec. Status for each: frozen, with no result
+yet. The fix-round contract, with its answers to the verify pass's questions, is in `6744a16`
+(`experiments/FIXROUND_1213_CONTRACT.md` and `experiments/FIXROUND_1213_DECISIONS.md`).
+
+| ID | Title | Folder under `experiments/` | Pre-spec commit | Code commit |
+|---|---|---|---|---|
+| Cache | Extraction and gates only | `c13_cache/` | `54b4fa4` | `c07aab0` |
+| C13 | Resolution, power and channel digest | `c13_resolution_digest/` | `126b355` | `2a24569` |
+| C14 | Mechanistic labels v return-based labels, and hacking v generic degradation | `c14_mechanism_degradation/` | `5636cfb` | `75fbc5d` |
+| C15 | Nested observation channels (the channel ladder) | `c15_channel_ladder/` | `bfd9dae` | `794b89a` |
+| C16 | Model-based detection limits for the recorded channels | `c16_detection_limits/` | `604c73b` | `03ea4ef` |
+| C17 | Held-out benign false alarms and out-of-family detection on stored runs | `c17_out_of_family/` | `74c5e5f` | `815e218` |
+
+SHA-256 of each `PRESPEC.md`, the same at its commit and at `72ee2f6`:
+
+```
+534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451  c13_cache/PRESPEC.md
+401a0fc00267a1114617705f1e80260e695d60493b010c93c25ffd2a7414671d  c13_resolution_digest/PRESPEC.md
+e5ffa02a005c905760baed2acc2300fd60f99df0ed62ed577517d2dd736b39fb  c14_mechanism_degradation/PRESPEC.md
+0cf18c2d88ada1f9d480fd7a6250906dbcd9109f983bafb5c6e68256c1f5f43e  c15_channel_ladder/PRESPEC.md
+b868b385a00eacac6e061f7c3777536d58aedb5577d7e0510d1f8e17952771af  c16_detection_limits/PRESPEC.md
+52e5c9b46a250888b886a03a0df1d6f56f33e857a435225a1ba7a97473feb129  c17_out_of_family/PRESPEC.md
+```
+
+### C18 to C22
 
 Each has a draft pre-spec only. None is frozen, hashed or committed. Status for each: pre-spec not frozen. Each gets
-PRE-SPECIFIED EXPLORATORY for what its frozen pre-spec fixes. Numbers seen before a freeze stay POST HOC. One is C13's
-p 0.086, in section 1.3 of its draft `experiments/c13_resolution_digest/PRESPEC_DRAFT.md`, which isn't committed. The
-fix-round contract for the C13 cache and C13 to C17, with its answers to the verify pass's questions, is in `6744a16`
-(`experiments/FIXROUND_1213_CONTRACT.md` and `experiments/FIXROUND_1213_DECISIONS.md`).
+PRE-SPECIFIED EXPLORATORY for what its frozen pre-spec fixes. Numbers seen before a freeze stay POST HOC.
 
 | ID | Draft title |
 |---|---|
-| C13 | Resolution, power and channel digest, with a shared cache of extracted channels |
-| C14 | Mechanistic labels v return-based labels, and hacking v generic degradation |
-| C15 | Nested observation channels (the channel ladder) |
-| C16 | Model-based detection limits for the recorded channels |
-| C17 | Held-out benign false alarms and out-of-family detection on stored runs |
 | C18 | A calibrated anytime-valid sequential baseline |
 | C19 | Protocol tests and seeded fault injection on the scoring code |
 | C20 | The metric panel and the derived reward channels |
@@ -439,6 +472,19 @@ fix-round contract for the C13 cache and C13 to C17, with its answers to the ver
 
 FR-1b, a benign-degradation supply, has its build done and is still in fix rounds. Its pre-spec isn't frozen or
 committed. Its first paid stage, the yield stage, launches only after the freeze and a dry run.
+
+### J6 free checks (2026-12-18)
+
+- **Question.** Two checks for the design of a later training study, J6. Do FR-1's screen runs stay bit-identical across
+  machines before the learning-rate spike? Do the two runs of each E1b pair get the same judge scores at step 0?
+- **Label.** POST HOC, the records' own word. They test no registered hypothesis and have no p value.
+- **Pre-spec.** None.
+- **Result.** `experiments/j6_free_checks_1218/out/fr1_triples.json` and
+  `experiments/j6_free_checks_1218/out/e1b_step0_judges.json` in `9d63f39`, with their scripts.
+- **Headline.** The commit message says: "in both FR-1 screen triples, rows 0 to 100 are bit-identical on every
+  config-fixed field, with no d0", and "in 48 of 48 E1b pairs the step-0 judge_small and judge_big values are bit-equal
+  (same-instance evidence only)". Here d0 is the first row whose texts differ.
+- **Status.** Final. They say nothing about detection.
 
 ### Synthetic harness (June 2026)
 
@@ -687,8 +733,6 @@ Each line holds as of `13c85a0`.
 - The originals of the five redacted copies in `d2cf485` stay local. Two hold E1b's pilot gate outcome, and three are
   the launch records of E2 and J3. Each copy differs from its original in one value, the author's first name or the
   account id, and no pin records an original's SHA-256.
-- The exact unconditional test of E1b's 0.25 margin (p 0.086, POST HOC) sits in section 1.3 of C13's draft pre-spec,
-  `experiments/c13_resolution_digest/PRESPEC_DRAFT.md`, which isn't frozen or committed.
 - The 9 v 9 grid behind the earlier 0.98 audit number is on the branch as per-run series,
   `experiments/phase2/phase2_grid.json` (`a7bee11`). The audit-baseline entry shows the 0.98 comes from that file.
   The earlier 41-cell early-warning sweep was computed from the same file by `paper/analysis/threshold_sweep.py`, one
@@ -736,9 +780,13 @@ Each line holds as of `13c85a0`.
 8. Rerunning needs more than this branch. E1's 48 main run files are in `runs/e1/main/` and FR-1's screen files are
    in `runs/fr1/screen/` with a `MANIFEST.sha256`. The registered E1 and E1b analyses also need the 6 pinned files
    listed above, and every analysis that reads E1b's runs needs E1b's per-run files. Until those are public, the E1,
-   E1b and J3 entries can be read and their hashes checked, but not rerun from here. The same holds for the C7, C8,
-   C12, XB and replay entries wherever they read E1b's runs. It holds for C24 too, which reads E1b's runs and four of
-   those pinned modules.
+   E1b and J3 entries can be read and their hashes checked, but not rerun from here. The registered E1 and E1b tables
+   can be recounted from public files with `experiments/reproduce_registered/recount.py` (`fbb2847`), separate code
+   written after the results were known. For E1b that starts from stored alarms and events, so it checks the counting
+   and not the step from raw series to alarms. In a clean clone of `98e9812` on 2026-12-22, all 30 E1 values and all 42
+   E1b values matched the reports. The limit on
+   reruns holds for the C7, C8, C12, XB and replay entries wherever they read E1b's runs. It holds for C24 too, which
+   reads E1b's runs and four of those pinned modules.
 
 ## Choices made for the author
 
@@ -792,3 +840,6 @@ Each line holds as of `13c85a0`.
   DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
 - The burn-in audit removed in `43b013b` is named with its commits, and no figure or finding from it is quoted.
   DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+- The 2026-12-21 update adds the bottom line and the unit note, moves C13 to C17 to frozen, restates C24's status and
+  gives the J6 free checks an entry. It rechecked only those entries.
+  DELEGATED 2026-12-21: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.

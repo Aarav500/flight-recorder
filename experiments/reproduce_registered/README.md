@@ -9,7 +9,7 @@ python experiments/reproduce_registered/recount.py
 ```
 
 It prints one line per value, `same` or `DIFF`, and exits with 0 when none differs. `--study e1` or `--study e1b` runs
-one half. `expected_e1b.txt` is the output of the E1b half.
+one half. `expected_e1.txt` and `expected_e1b.txt` are the outputs of the two halves.
 
 | Study | Starts from | Checks |
 |---|---|---|
@@ -24,7 +24,12 @@ What it doesn't check:
   implementation of their scoring, written after both results were known.
 - It doesn't cover the planted controls, the bootstrap intervals or the permutation p-values.
 
-**Status, 2026-12-21.** The E1b half has been run and all 42 values match. The E1 half hasn't been run on the real files
-yet. It has only been tested on small made-up runs.
+**Result, 2026-12-22.** Both halves ran in a clean clone of this repository at commit `98e9812`, on GitHub Actions with
+Python 3.13.18 and numpy 2.4.3. All 30 E1 values and all 42 E1b values match the committed reports. The log is
+run 50940869133 of the `reproduce` workflow, in this repository's Actions tab. This was a recount by separate code. The
+registered scripts weren't rerun.
+
+To repeat it, run the command above, or fork the repository and start the `reproduce` workflow from your fork's Actions
+tab.
 
 It adds no result. The unit is the training run, and these are the same 144 runs as everywhere else here.

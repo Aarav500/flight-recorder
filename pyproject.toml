@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "flightrecorder"
 version = "0.1.0"
-description = "Reward-hacking onset detection for RL post-training runs"
+description = "Per-step recorder and detector test bench for RL post-training runs"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
