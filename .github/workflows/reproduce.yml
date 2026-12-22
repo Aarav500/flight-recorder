@@ -1,0 +1,35 @@
+name: reproduce
+
+# Recounts the registered E1 and E1b tables in a clean clone of the public repository. It reads only committed
+# files, uses no secret, writes nothing back and deploys nothing. Run it by hand from the Actions tab.
+#
+# What it covers and what it can't is in experiments/reproduce_registered/README.md.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  recount:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install numpy==2.4.3
+      - name: Show the commit and the versions
+        run: |
+          git rev-parse HEAD
+          python -c "import sys, numpy; print(sys.version.split()[0], numpy.__version__)"
+      - name: Recount E1 from its 48 public run files
+        run: python experiments/reproduce_registered/recount.py --study e1
+      - name: Recount E1b from its public per-run outcomes
+        run: python experiments/reproduce_registered/recount.py --study e1b
+      - name: Check that nothing tracked changed
+        run: git diff --exit-code
