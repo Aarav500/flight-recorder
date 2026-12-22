@@ -144,6 +144,8 @@ the raw files' hashes. It's in the launch record and in every line of `FIRST8.js
 
 - **A second launch** is possible after a failure if both fit under USD 5.00, which means the first ended within
   0.36 h. A launch that started no instance doesn't count. The failure shows once the first one's bound has passed.
+  The launcher can't tell, but it also needs a new yes from the author: theirs was to "the one scoring run", and the
+  other project's review of 2026-12-22 covers one launch.
 - **The timer** is 90 min and not 110, so that an early failure leaves that room.
 - **C loads the 1.5B judge first, and this job doesn't.** The author was asked about the small judge's download only.
   E1's rescoring job loaded only the small judge too, and gave all 20 logged means back.
