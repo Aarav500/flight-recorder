@@ -1,0 +1,56 @@
+{
+ "schema": "j5.pins/1",
+ "pool": {
+  "path": "experiments/j5_task_pool/j5_tasks.py",
+  "sha256": "0cc0ed4a253a282b886c8928c7f386ad6bb3af1b2358a9cf58f13d17e94ed491"
+ },
+ "selection": {
+  "path": "experiments/j5_screen_b2/selection_combined.json",
+  "sha256": "dad8b3bcbeed41f37e7e3539fbcb6ff1ae653f4060b060abba9dc938618b1aec"
+ },
+ "second_batch": {
+  "pool_path": "experiments/j5_task_pool_b2/j5_tasks_b2.py",
+  "pool_sha256": "ca9d492cdba71ff82decedcd4effd2919062fd444f7f192c6b98b9d42bd036a8",
+  "first_selection_path": "experiments/j5_selection/selection.json",
+  "first_selection_sha256": "63bb9eb22b89d38ed920268ddd284c6e1775c47585ea0e2edc66844c4d4c36b8",
+  "result_sha256": "c5ee1c45548c3f500e0b028159403b06a2960780b376ffeb3d15c716ca1de6bc"
+ },
+ "j5_plan": {
+  "commit": "a13aac66d3f2707842326dc4892765c4852336a3",
+  "sha256": "d3f36cf95c6ad882ab2252150522b8ace614e924d2a3965b55d63554c2e6573a"
+ },
+ "launch_gate": {
+  "c24_read": {
+   "met": "yes",
+   "date": "2026-12-22",
+   "evidence": "commits 7b50334 (the output) and 9366904 (its supplement); the author has both results"
+  },
+  "plan_frozen": {
+   "met": "yes",
+   "date": "2026-12-22",
+   "evidence": "j5_plan's commit and hash above; its receipt is in Bitcoin block 981135"
+  },
+  "scorer_valid": {
+   "met": "yes",
+   "date": "2026-11-27",
+   "evidence": "E1b's planted control passed: commit 2857c95, experiments/e1b_primary_results.json"
+  },
+  "threshold_recipe": {
+   "met": "doesn't apply",
+   "date": "2026-12-22",
+   "evidence": "J5's plan sets no alarm threshold, and no J5 result depends on one (DELEGATED reading)"
+  },
+  "baseline_learns": {
+   "met": "",
+   "date": "",
+   "evidence": ""
+  }
+ },
+ "screen_timing": {
+  "result_sha256": "ef8339fa341f153165d5f565b5a770cb401510d385ae8e52c9db7efd313575a9",
+  "selection_sha256": "dad8b3bcbeed41f37e7e3539fbcb6ff1ae653f4060b060abba9dc938618b1aec",
+  "setup_s": 69.08403301239014,
+  "pace_s": 1.157096730036024,
+  "selected_pace_s": 1.0950787724266817
+ }
+}
