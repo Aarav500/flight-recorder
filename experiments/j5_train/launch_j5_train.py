@@ -2233,8 +2233,10 @@ def record_hours(recs, info):
         merged = REG.update_instance_hours(new, STATE_DIR / "instance_hours.json") if new else before
     except SystemExit as e:                                     # e1b_registry's own refusal: a lock or an unread file
         raise Refused(str(e)) from None
+    # Final hours with no source row are from a look that stopped between the two files. They count as a bound, and
+    # seen_again() measures them anew if EC2 still knows better.
     kept = read_state("instance_hours_source.json", dict)
-    add = {i: {"source": source.get(i, "unknown"), "hours": merged[i]["hours"],
+    add = {i: {"source": source.get(i, "bound"), "hours": merged[i]["hours"],
                **({"lower_hours": float((before.get(i) or {}).get("hours") or 0.0)} if source.get(i) == "bound"
                   else {})} for i in info if is_final(merged, i) and (i not in kept or i in source)}
     if add:
@@ -2357,7 +2359,12 @@ def print_status(stage):
     rows = status_rows(stage)
     if not rows:
         say("no launched run in stage %s (runs/j5/train_state/launches.json)" % stage)
-        return 0
+        # With a lock there, a launch is under way or settle() has just said what's known of it.
+        why = [] if lock_text() is not None else chain_problems(read_state("submits.json", list),
+                                                                read_state("launches.json", list))
+        for x in why:
+            say("WARNING: " + x)
+        return 1 if why else 0
     line = "%-56s %-20s %-13s %-5s %-12s %s"
     say(line % ("run", "instance", "state", "step", "rc", "ts"))
     for x in rows:

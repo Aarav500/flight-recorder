@@ -61,16 +61,16 @@ No model weights are saved.
 
 | file | LF SHA-256 |
 |---|---|
-| j5_runs.py | 76b70109232268f92a18480622371f381b3353d0148233271e649356396c5f2b |
+| j5_runs.py | 542999fb3b79bd4e3213a2ffcf3d57450bebffbc32be077a65b6f149246b8059 |
 | j5_job.py | 969e5ff3fcde412bbf59a03ca31b3df80b7d2c37cc6089255ce56a05de22d0ac |
-| launch_j5_train.py | c577de3c3aca299f791775111b254e3ee5e60d0d8eb088910598173c404752a3 |
-| export_j5.py | 8cf19df1d32c2524efdd7f19e2721d73b6097491e1449ec565b22c670b8beaa7 |
+| launch_j5_train.py | 5e8ec66e16b656f6b0bb2244dd7d4ad0fca7d69db7362aa7fc26628664f09de8 |
+| export_j5.py | 27ee520a4e32498bf582fe0d727bd237d8d41fcb2e686ea6ac8193833e16f7f3 |
 | trial_report.py | b95115723afeaee3a629ead8b860e7b7cbf9bb2629f2f2974576f956c4739b07 |
 | tests/conftest.py | ea35f7ef563357c0c2384e09b88302804a18493eb199dc5adc8165757e198fe4 |
-| tests/test_j5_runs.py | c5445e151dcf83f0bbbf710d835ed4f8b9f83648c1b5ddecdaed1bc501ff676e |
+| tests/test_j5_runs.py | 2334f9dcb34873d59b83c685c7a7839871627cf0917bdfb9cf0c7b49e872470c |
 | tests/test_j5_job.py | 0f80d295ea57579d8a89ac7fdda9de455e71dcb56d37c7238092afe55cb3a514 |
-| tests/test_launch_j5_train.py | b6f856cd97c1cb43f7b09f62e891fef65b31722ca2f06cd5f6a011dcd2b4023a |
-| tests/test_export_j5.py | 44eecda4c0bbea60b55c50cb5380810727e7f7d3ac57cf707cc5ba67569b4330 |
+| tests/test_launch_j5_train.py | 9d5ae70db6a74f07e74924ce3fa3f98e283e0e0d58a841cfde2722a79bb7e466 |
+| tests/test_export_j5.py | 8a749a609ef89777650d330680a833101f2d6a5d520f84c2cd904fab4545a175 |
 | tests/test_trial_report.py | 3bbcb19d17301bad9acef3e2614d73f51842670911cce5a611d084f19b50fdd4 |
 
 ### 2.11 Freeze record
@@ -118,7 +118,9 @@ says that it failed or was lost. Everything else is ambiguous, such as a result 
 result: the run may have finished, so nothing relaunches it until the author decides.
 
 **The author's answer on an ambiguous run.** It's a row in decisions.json. `relaunch` counts the run as unfinished,
-so it gets its one relaunch. That's for a main run alone. `lost` counts it as lost, and it's never relaunched. The
+so it gets its one relaunch. That's for a main run alone. `lost` counts it as lost, and it's never relaunched. There's
+no answer that uses such a run's result, since only an rc of 0 counts as finished. The exporter's flag
+`--no-more-relaunches` gives up on runs that could still be relaunched, and it never stands in for this answer. The
 launcher and export_j5.py follow the same rows. They refuse a file with a row that doesn't read, has no dated words
 of the author's, names no launched run, names a run again, or says `relaunch` for a relaunch. A row for a run that
 isn't ambiguous changes nothing. Nobody opens a result to make this choice, and the code opens none to follow it.
@@ -322,8 +324,8 @@ and it never prints a line of a job log. The trial's results don't count towards
 | stage | runs | expected | ceiling | words |
 |---|---|---|---|---|
 | trial | 4 | 4.79 h, USD 9.00 | 12.75 h, USD 24.00 | 2026-12-22 "yes, run the 4-run J5 trial after the screen" |
-| main | 104 | 124.59 h, USD 233.87 | 321.75 h, USD 603.96 | no yes |
-| relaunch | 16 | 19.17 h, USD 35.98 | 60.00 h, USD 112.63 | no yes |
+| main | 104 | 124.59 h, USD 233.87 | 321.75 h, USD 603.97 | no yes |
+| relaunch | 16 | 19.17 h, USD 35.98 | 60.00 h, USD 112.64 | no yes |
 
 The trial's words answered "Can I run the 4-run J5 trial on AWS after the screen, about USD 9 expected and at most
 about USD 24?". That question also named the root login and the models. On 2026-12-22 the author said as well "yes to

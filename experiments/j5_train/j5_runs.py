@@ -399,7 +399,8 @@ def read_decisions(path, launched) -> dict:
         if not isinstance(row, dict) or set(row) != set(DECISION_KEYS) \
                 or not all(isinstance(v, str) for v in row.values()):
             raise BadRuns("%s doesn't hold the four texts %s" % (where, ", ".join(DECISION_KEYS)))
-        run, said, why = row["run_id"], row["decision"], words_problem(row["words"])
+        # The author may well say "do not relaunch it", so NOT_YET looks only outside the quotes here.
+        run, said, why = row["run_id"], row["decision"], words_problem(QUOTED.sub('"said"', row["words"]))
         if said not in DECISIONS:
             raise BadRuns("%s has a decision that isn't %s" % (where, " or ".join(DECISIONS)))
         if why:

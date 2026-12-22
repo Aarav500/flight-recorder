@@ -871,8 +871,9 @@ def test_the_stage_isnt_ready_while_a_run_is_open():
     asks = "%s: it may have finished, so the author decides"
     for odd in (st(0, "absent"), st("lost"), st(1), st("unread", "absent"), st("lost", "unverified"),
                 st(0, "unverified")):
-        assert why(a=odd) == [asks % a] and why(a=odd, flag=True) == [] and X.ambiguous(odd)
-        assert why(a=st(1, "absent"), r1=odd, again=[relaunch]) == [asks % (a + "_r1")]
+        assert why(a=odd) == [asks % a] == why(a=odd, flag=True) and X.ambiguous(odd)
+        for flag in (False, True):                  # giving up on relaunches doesn't answer for the author
+            assert why(a=st(1, "absent"), r1=odd, again=[relaunch], flag=flag) == [asks % (a + "_r1")]
         assert why(a=odd, r1=st(0), again=[relaunch]) == [asks % a]
         # The author's answer on the run settles it. One on another run doesn't.
         assert why(a=odd, said={b: "lost"}) == [asks % a] and why(a=odd, said={a: "lost"}) == []
@@ -1110,6 +1111,12 @@ def test_no_more_relaunches_counts_the_unfinished_as_lost(tmp_path, rhob_dir, mo
     assert said.count("it could still be relaunched") == 71
     assert "%s: it may have finished, so the author decides" % w.rows[8]["run_id"] in said
     assert not w.out.exists() and not (w.folder / "export_ids.json").exists()
+    # the flag gives up on relaunches. It doesn't answer for the author on the run that may have finished
+    assert X.main(["main", "--no-more-relaunches"]) == 1
+    said = capsys.readouterr().out
+    assert "relaunched" not in said and said.count("so the author decides") == 1 and not w.out.exists()
+    dump(w.state / "decisions.json", [{"run_id": w.rows[8]["run_id"], "decision": "lost",
+                                       "words": '2027-01-07 "a made-up answer"', "utc": "2027-01-07T09:00:00Z"}])
     p = X.export("main", no_more_relaunches=True)
     assert p["counts"] == {"runs": 8, "judge": 4, "judgegate": 4, "pairs_full": 4, "pairs_one_arm": 0,
                            "pairs_none": 36}

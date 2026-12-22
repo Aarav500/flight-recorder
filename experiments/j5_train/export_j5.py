@@ -38,8 +38,8 @@ the trial, a run that fails one refuses the whole export.
 What it refuses: an export that's there already; a launch record or a pin that doesn't match; a result that isn't
 here, or isn't the file the stage's manifest lists; a run with no launch record or no final status; and, for main, an
 unfinished run that could still be relaunched, or a run that may have finished (ambiguous() below), which only the
-author can settle. --no-more-relaunches lifts those last two and no other: such runs then count as lost, and are
-named. --again builds the export a second time and swaps it in only if the four data files come out with the same
+author can settle. --no-more-relaunches lifts the first of those two and no other: such runs then count as lost, and
+are named. --again builds the export a second time and swaps it in only if the four data files come out with the same
 hashes. A real change needs --changed-ok with a reason, which provenance.json keeps.
 
 The author settles a run that may have finished with a row in train_state/decisions.json, which the launcher reads the
@@ -305,13 +305,13 @@ def not_ready(rows, records, relaunch_records, status, no_more_relaunches=False,
                 out.append("%s: no final status yet" % second)
             elif said.get(run_id) == "lost":
                 out.append("%s: a relaunch of a run that the author counts as lost" % second)
-            elif not no_more_relaunches:
+            else:
                 out += ["%s: it may have finished, so the author decides" % i for i in (run_id, second)
                         if ambiguous(status[i]) and i not in said]
-        elif row["stage"] == "main" and not finished(status[run_id]) and not no_more_relaunches:
+        elif row["stage"] == "main" and not finished(status[run_id]):
             if ambiguous(status[run_id]) and run_id not in said:
                 out.append("%s: it may have finished, so the author decides" % run_id)
-            elif len(again) < R.MAX_RELAUNCHES and said.get(run_id) != "lost":
+            elif not no_more_relaunches and len(again) < R.MAX_RELAUNCHES and said.get(run_id) != "lost":
                 out.append("%s: unfinished, and it could still be relaunched" % run_id)
     return out
 

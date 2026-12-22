@@ -531,6 +531,8 @@ def test_the_authors_answers(tmp_path):
     f = tmp_path / "decisions.json"
     assert R.read_decisions(f, LAUNCHED) == {}
     for rows, want in (([], {}), ([answer()], {"j5_judge_b_s1600": "lost"}),
+                       ([answer(words='2027-01-07 "no, do not relaunch it, count it as lost"')],
+                        {"j5_judge_b_s1600": "lost"}),
                        ([answer(decision="relaunch"), answer(run_id="j5_judge_b_s1600_r1"),
                          answer(run_id="j5trial_judge_a_s1690")],
                         {"j5_judge_b_s1600": "relaunch", "j5_judge_b_s1600_r1": "lost",

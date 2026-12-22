@@ -2255,6 +2255,28 @@ def test_status_prints_the_runs_and_settles_the_hours(w):
     assert L.read_state("instance_hours_source.json", dict)[iid] == {"source": "end", "hours": 5.0}
 
 
+def test_a_look_that_stopped_between_the_two_hours_files_leaves_a_bound(w):
+    """The hours are final and nothing says where they came from. The next look calls them a bound, and measures them
+    anew once EC2 gives an end time."""
+    submit(w, "trial")
+    iid = records(w)[0]["instance_id"]
+    w.end(iid, 5.0)
+    go(w, "trial", "--status", rc=0)
+    L.write_json(L.STATE_DIR / "instance_hours_source.json", {})
+    L.write_json(L.STATE_DIR / "instance_hours.json", {iid: {"hours": 5.1, "final": True}})
+    assert "5.10 h, final (bound)" in go(w, "trial", "--status", rc=0)
+    out = go(w, "trial", "--status", rc=0)
+    assert "measured anew" in out and "5.00 h, final (end)" in out
+
+
+def test_a_lost_launch_file_isnt_a_quiet_stage(w):
+    assert "WARNING" not in go(w, "trial", "--status", rc=0)
+    submit(w, "trial")
+    (L.STATE_DIR / "launches.json").unlink()
+    out = go(w, "trial", "--status", rc=1)
+    assert "no launched run in stage trial" in out and "WARNING: submits.json entry 1 says that j5trial_" in out
+
+
 @pytest.mark.parametrize("gone", [True, False])
 def test_an_ended_instance_without_an_end_time_gets_a_bound(w, gone):
     submit(w, "trial")
@@ -2893,8 +2915,11 @@ def test_the_plans_figures_are_the_codes():
     a = json.loads((LANE / "approvals.json").read_text(encoding="ascii"))
     assert seven["trial"]["ceiling"] == "12.75 h, USD 24.00" and seven["trial"]["words"] == a["trial"]["words"]
     n = tasks_pinned()                              # the draft's row is for 20, and the freeze writes it for N
-    for stage, name, runs in (("main", "main, %d tasks" % n, 8 * n), ("relaunch", "16 relaunches", 16)):
-        assert (seven[stage]["expected"], seven[stage]["ceiling"]) == (rows[name]["expected"], rows[name]["at most"])
+    for stage, name, runs, usd in (("main", "main, %d tasks" % n, 8 * n, L.main_floor_usd(n)),
+                                   ("relaunch", "16 relaunches", 16, 16 * L.RELAUNCH_USD)):
+        # the least ceiling a cell may name: section 4's hours, and its cost rounded up to the cent, never down
+        ceiling = "%s, USD %.2f" % (rows[name]["at most"].split(",")[0], usd)
+        assert (seven[stage]["expected"], seven[stage]["ceiling"]) == (rows[name]["expected"], ceiling)
         assert seven[stage]["runs"] == str(runs) and seven[stage]["words"] == "no yes"
     flat = " ".join(text.split())
     record = {r["what"]: r["value"] for r in L.table(L.section(text, "2.11"))}
