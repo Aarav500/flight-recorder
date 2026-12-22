@@ -618,8 +618,9 @@ The record gives the supply stage 72.82 instance-hours at most, USD 135.52 at li
 stage line and inside the USD 212 hard figure. The upper figure is loose. The AWS login lapsed while the second 12
 machines ran, so no read saw them end, and each was counted at its 3.75 h timer limit. The jobs' last status times
 put all 30 at about 35.3 hours from their launch records, about USD 66 at list, before boot and shutdown minutes.
-PRESPEC.md section 8 makes spend past a line a deviation reported after the fact. No row is written yet: that's the
-author's call, since the measured spend is likely inside the line. The 57-run extension needs its own yes.
+PRESPEC.md section 8 makes spend past a line a deviation reported after the fact. The author asked for one, so
+FR-1b's DEVIATIONS.md has it as row 1, with a note that the measured spend is likely inside the line. The 57-run
+extension needs its own yes.
 
 ### J6 free checks (2026-12-18)
 

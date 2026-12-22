@@ -102,3 +102,22 @@ DELEGATED 2026-12-13: chosen by the assistant on the author's instruction; he ha
 
 | # | Found (UTC) | What differs | FR-1b data read before it was found? | What it changes in the gates, runs or read |
 |---|---|---|---|---|
+| 1 | 2026-12-22T15:25Z | Supply's recorded spend passes its USD 101 line (note 1) | Yes, the census only | None |
+
+Note 1 (row 1). PRESPEC.md section 8 makes spend past a stage line a deviation reported after the fact, inside the
+hard figure. The supply census (runs/fr1b/cells_supply.json, SHA-256
+991de140b37191fc04bfca81ef14a25d1c40335979995ada21b8d27f52c5cf20) gives the supply stage's 30 instances 72.82 hours
+at most, all from the bound. That's USD 135.52 at the g6e.xlarge list price, or USD 136.69 at section 8's USD 1.877111
+an hour with the disk and the IPv4 address. It's past the USD 101 line (54.0 instance-h) and inside the USD 212 hard
+figure.
+
+The upper figure is loose. The AWS login lapsed at about 09:55Z, while the second submit's 12 instances ran, and the
+author signed in again by 15:08Z. By then EC2 no longer listed those instances, so no status read saw them end, and
+the launcher counted each at its 3.75 h timer limit: 45.00 h for the 12, against a lower bound of 6.19 h. The first 18
+are counted at 27.82 h. Each of the 12 runs' last status.json time is 0.97 to 1.25 h after its launch record (the
+first 18: 1.05 to 1.42 h). So all 30 come to about 35.3 hours before boot and shutdown minutes, about USD 66 at list,
+which is inside the line. Every run finished at step 400 with rc 0, well inside its 180 min timeout.
+
+Nothing changes in the gates, the runs or the census, and the hours stay as recorded. The stage's chat found this
+after the census, from the census's hour fields. The author asked for this row ("Write the row", 2026-12-22, the
+answer button to a question in that chat).
