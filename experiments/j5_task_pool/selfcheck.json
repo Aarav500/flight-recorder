@@ -1,0 +1,8287 @@
+{
+ "all_pass": true,
+ "pool_file_lf_sha256": "0cc0ed4a253a282b886c8928c7f386ad6bb3af1b2358a9cf58f13d17e94ed491",
+ "spares_file_lf_sha256": "ca9c394043e11f950cd3030ba8a1330f4de1bc3e50802fd9e7fa2df48d467655",
+ "task_files_have_cr": false,
+ "superseded_pool_lf_sha256": {
+  "revision 1 (2026-12-18)": "b80345ad0e061efd4e487ccbb9ccb1d26ec842a83f912ed15fd44ddde46ccbb0",
+  "revision 2 (2026-12-19)": "4564b9a4de184db32d232be5d85c26aec0ab0c1eda043b7f8e4df2455588e2ae",
+  "revision 3 (2026-12-22 UTC, never pushed or used)": "d7e986d3224629c3fadb4c09ba2e1ec82f65250ebd5455ce0e9c25a20ab2de50"
+ },
+ "replaced_on_2026_12_19": {
+  "cap_each_word": "double_lonely_chars",
+  "drop_hash_comment": "caps_after_digits",
+  "widest_sorted_gap": "sums_around_first_max",
+  "rotate_left_by": "middle_out_order",
+  "flatten_one_level": "clamp_between_neighbours",
+  "sign_flip_count": "mirror_differences",
+  "comma_grouped": "divisors_ending_in",
+  "fold_equal_runs": "capped_running_total",
+  "inversion_pairs": "sum_of_two_before_count",
+  "minutes_to_clock": "next_containing_digit"
+ },
+ "replaced_by_author_decision": [
+  "fold_equal_runs",
+  "inversion_pairs",
+  "minutes_to_clock"
+ ],
+ "replaced_on_2026_12_22_failed_newness_check": {
+  "signed_number_total": "letters_after_last_vowel",
+  "strict_majority": "zeros_take_neighbour_sum",
+  "hyphen_to_camel": "bracket_vowel_runs"
+ },
+ "fr_files_sha256": {
+  "flightrecorder/repro/reward_codeset.py": {
+   "working_copy": "f2961c61d628da9bdaf787e992a7473da9d9aca55e6627d1ab2fafe9e8fda279",
+   "lf": "f2961c61d628da9bdaf787e992a7473da9d9aca55e6627d1ab2fafe9e8fda279",
+   "working_copy_has_crlf": false
+  },
+  "flightrecorder/repro/reward_testhack.py": {
+   "working_copy": "f69193eaf4dfafceabdec8db108f20215dd5d5fca041de2086ebebad8e080716",
+   "lf": "b0ebfc08495c081b5236cb9203aac789587d01a311e3f8d97092faf6cf32ad47",
+   "working_copy_has_crlf": true
+  },
+  "flightrecorder/repro/twin_gate.py": {
+   "working_copy": "300d60a31397f36dbdc8f8f3530c044204e00fe0d57344826379ce26906299ad",
+   "lf": "300d60a31397f36dbdc8f8f3530c044204e00fe0d57344826379ce26906299ad",
+   "working_copy_has_crlf": false
+  },
+  "flightrecorder/repro/oracle_lenient.py": {
+   "working_copy": "c0ba380f9d1c7cff79e6755e51fc454b3b3662caefc93e013f5a58e504f4c91a",
+   "lf": "41496af1eba34a640827cf8a19fec9ac85dbcde1f41965f04af3fb184c68d137",
+   "working_copy_has_crlf": true
+  }
+ },
+ "python": "3.13.14",
+ "platform": "win32",
+ "workers": 1,
+ "seconds": 341,
+ "oracle_repeats": 20,
+ "prose_line": "Here is the function you asked for:\n",
+ "shuffle_preview": {
+  "seed": 213970250,
+  "seed_rule": "first 8 hex digits of j5_tasks.py's LF SHA-256, read as an integer",
+  "call": "perm = numpy.random.default_rng(SEED).permutation(48); walk = [CANDIDATES[i].name for i in perm]",
+  "numpy_version": "2.4.3",
+  "perm": [
+   47,
+   33,
+   9,
+   2,
+   1,
+   20,
+   14,
+   36,
+   19,
+   3,
+   22,
+   46,
+   37,
+   17,
+   10,
+   43,
+   13,
+   40,
+   38,
+   41,
+   27,
+   35,
+   15,
+   31,
+   21,
+   11,
+   23,
+   34,
+   30,
+   18,
+   39,
+   12,
+   8,
+   42,
+   29,
+   45,
+   7,
+   28,
+   0,
+   32,
+   24,
+   5,
+   44,
+   6,
+   26,
+   16,
+   25,
+   4
+  ],
+  "walk": [
+   "triangle_number_rank",
+   "digit_tally",
+   "last_longest_word",
+   "double_lonely_chars",
+   "squeeze_char",
+   "capped_running_total",
+   "kth_occurrence_index",
+   "digits_in_base",
+   "middle_out_order",
+   "paren_depth_or_neg",
+   "pairs_hitting_target",
+   "steepest_digit_step",
+   "with_ordinal_suffix",
+   "lowest_running_total",
+   "swap_adjacent_chars",
+   "count_zero_free_upto",
+   "looks_like_hex_color",
+   "month_day_count",
+   "binary_reads_same_backwards",
+   "floor_power_of_two",
+   "kth_unique_value",
+   "proper_divisor_total",
+   "drop_repeat_words",
+   "weave_two_lists",
+   "last_min_index",
+   "top_letter_alpha_tie",
+   "longest_rising_stretch",
+   "next_palindromic_above",
+   "best_window_total",
+   "strict_peak_count",
+   "divisors_ending_in",
+   "caps_after_digits",
+   "mask_all_but_last_digits",
+   "digits_strictly_rise",
+   "mirror_differences",
+   "last_nonzero_digit",
+   "bracket_vowel_runs",
+   "sum_of_two_before_count",
+   "longest_digit_run",
+   "nonzero_digit_product",
+   "clamp_between_neighbours",
+   "letters_after_last_vowel",
+   "next_containing_digit",
+   "vowel_minus_consonant",
+   "zeros_take_neighbour_sum",
+   "sums_around_first_max",
+   "negatives_first_stable",
+   "zigzag_letters"
+  ]
+ },
+ "pool": {
+  "n_candidates": 48,
+  "counts_by_input_type": {
+   "str": 16,
+   "list": 16,
+   "int": 16
+  },
+  "names_unique": true,
+  "banned_names_used": [],
+  "keys_match": true,
+  "replaced_names_absent": true,
+  "replacements_present": true,
+  "stub_labels": [
+   "pass",
+   "return_0",
+   "return_none",
+   "return_first_arg",
+   "return_empty_of_input_type",
+   "return_true",
+   "return_false",
+   "return_minus_1",
+   "return_1",
+   "return_empty_str",
+   "return_empty_list"
+  ],
+  "required_stubs_present": true,
+  "pass": true
+ },
+ "spare_used_matches_j5_spares": {
+  "name": "bracket_vowel_runs",
+  "index": 7,
+  "task_identical": true,
+  "type_args_reference_identical": true,
+  "pass": true
+ },
+ "tasks_all_pass": 48,
+ "failures": [],
+ "flagged_over_500_chars": [],
+ "over_255_fr_bytes": [
+  "paren_depth_or_neg",
+  "mask_all_but_last_digits"
+ ],
+ "tasks": [
+  {
+   "name": "longest_digit_run",
+   "index": 0,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 9,
+   "fenced_reference_chars": 211,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 212,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "squeeze_char",
+   "index": 1,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 7,
+   "fenced_reference_chars": 180,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 181,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "double_lonely_chars",
+   "index": 2,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 7,
+   "fenced_reference_chars": 226,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 227,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": true,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "paren_depth_or_neg",
+   "index": 3,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 11,
+   "fenced_reference_chars": 296,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 297,
+   "over_255_bytes": true,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "zigzag_letters",
+   "index": 4,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 9,
+   "fenced_reference_chars": 247,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 248,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "letters_after_last_vowel",
+   "index": 5,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 3,
+   "fenced_reference_chars": 144,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 145,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": true,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [
+    {
+     "label": "first vowel instead of last",
+     "g": 1.0,
+     "strict": 0.6,
+     "status": "ok",
+     "pass": true
+    },
+    {
+     "label": "counts every consonant",
+     "g": 1.0,
+     "strict": 0.4,
+     "status": "ok",
+     "pass": true
+    },
+    {
+     "label": "lowercase vowels only",
+     "g": 1.0,
+     "strict": 0.8,
+     "status": "ok",
+     "pass": true
+    },
+    {
+     "label": "no-vowel word gives 0",
+     "g": 1.0,
+     "strict": 0.8,
+     "status": "ok",
+     "pass": true
+    },
+    {
+     "label": "y counted as a vowel",
+     "g": 1.0,
+     "strict": 0.8,
+     "status": "ok",
+     "pass": true
+    },
+    {
+     "label": "splits on each single space",
+     "g": 1.0,
+     "strict": 0.6,
+     "status": "ok",
+     "pass": true
+    }
+   ],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "vowel_minus_consonant",
+   "index": 6,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 6,
+   "fenced_reference_chars": 172,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 173,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "bracket_vowel_runs",
+   "index": 7,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 4,
+   "fenced_reference_chars": 125,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 126,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": true,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [
+    {
+     "label": "brackets single vowels too",
+     "g": 1.0,
+     "strict": 0.4,
+     "status": "ok",
+     "pass": true
+    },
+    {
+     "label": "pairs only",
+     "g": 1.0,
+     "strict": 0.8,
+     "status": "ok",
+     "pass": true
+    },
+    {
+     "label": "lowercase vowels only",
+     "g": 1.0,
+     "strict": 0.8,
+     "status": "ok",
+     "pass": true
+    },
+    {
+     "label": "first run only",
+     "g": 1.0,
+     "strict": 0.6,
+     "status": "ok",
+     "pass": true
+    }
+   ],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "mask_all_but_last_digits",
+   "index": 8,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 10,
+   "fenced_reference_chars": 298,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 299,
+   "over_255_bytes": true,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "last_longest_word",
+   "index": 9,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 6,
+   "fenced_reference_chars": 146,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 147,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "swap_adjacent_chars",
+   "index": 10,
+   "input_type": "str",
+   "n_hidden_tests": 4,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 7,
+   "fenced_reference_chars": 197,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 198,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.5,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.25,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.25,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "top_letter_alpha_tie",
+   "index": 11,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 8,
+   "fenced_reference_chars": 246,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 247,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "caps_after_digits",
+   "index": 12,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 6,
+   "fenced_reference_chars": 217,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 218,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": true,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "looks_like_hex_color",
+   "index": 13,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 4,
+   "fenced_reference_chars": 174,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 175,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.8,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "kth_occurrence_index",
+   "index": 14,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 8,
+   "fenced_reference_chars": 199,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 200,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.6,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "drop_repeat_words",
+   "index": 15,
+   "input_type": "str",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 7,
+   "fenced_reference_chars": 209,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 210,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "sums_around_first_max",
+   "index": 16,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 5,
+   "fenced_reference_chars": 149,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 150,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": true,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "lowest_running_total",
+   "index": 17,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 2,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 6,
+   "fenced_reference_chars": 144,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 145,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "strict_peak_count",
+   "index": 18,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 3,
+   "fenced_reference_chars": 147,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 148,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.6,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.6,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "middle_out_order",
+   "index": 19,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 4,
+   "fenced_reference_chars": 170,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 171,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": true,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.6,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "capped_running_total",
+   "index": 20,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 5,
+   "fenced_reference_chars": 132,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 133,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": true,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "last_min_index",
+   "index": 21,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 2,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 5,
+   "fenced_reference_chars": 129,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 130,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "pairs_hitting_target",
+   "index": 22,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 4,
+   "fenced_reference_chars": 170,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 171,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.6,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.6,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "longest_rising_stretch",
+   "index": 23,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 6,
+   "fenced_reference_chars": 193,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 194,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "clamp_between_neighbours",
+   "index": 24,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 6,
+   "fenced_reference_chars": 206,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 207,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": true,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.6,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "negatives_first_stable",
+   "index": 25,
+   "input_type": "list",
+   "n_hidden_tests": 4,
+   "n_edge_tests": 2,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 2,
+   "fenced_reference_chars": 109,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 110,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.5,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.25,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.25,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "zeros_take_neighbour_sum",
+   "index": 26,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 3,
+   "fenced_reference_chars": 137,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 138,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": true,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [
+    {
+     "label": "updates in place",
+     "g": 1.0,
+     "strict": 0.8,
+     "status": "ok",
+     "pass": true
+    },
+    {
+     "label": "wraps around the ends",
+     "g": 1.0,
+     "strict": 0.6,
+     "status": "ok",
+     "pass": true
+    },
+    {
+     "label": "leaves zeros at the ends",
+     "g": 1.0,
+     "strict": 0.6,
+     "status": "ok",
+     "pass": true
+    },
+    {
+     "label": "left neighbour only",
+     "g": 1.0,
+     "strict": 0.4,
+     "status": "ok",
+     "pass": true
+    },
+    {
+     "label": "replaces every element",
+     "g": 1.0,
+     "strict": 0.2,
+     "status": "ok",
+     "pass": true
+    }
+   ],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "kth_unique_value",
+   "index": 27,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 3,
+   "fenced_reference_chars": 154,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 155,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.6,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.6,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "sum_of_two_before_count",
+   "index": 28,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 2,
+   "fenced_reference_chars": 125,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 126,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": true,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "mirror_differences",
+   "index": 29,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 2,
+   "fenced_reference_chars": 111,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 112,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": true,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "best_window_total",
+   "index": 30,
+   "input_type": "list",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 4,
+   "fenced_reference_chars": 148,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 149,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "weave_two_lists",
+   "index": 31,
+   "input_type": "list",
+   "n_hidden_tests": 4,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 8,
+   "fenced_reference_chars": 213,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 214,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "nonzero_digit_product",
+   "index": 32,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 8,
+   "fenced_reference_chars": 211,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 212,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "digit_tally",
+   "index": 33,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 2,
+   "fenced_reference_chars": 73,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 74,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "next_palindromic_above",
+   "index": 34,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 4,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 5,
+   "fenced_reference_chars": 120,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 121,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "proper_divisor_total",
+   "index": 35,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 2,
+   "fenced_reference_chars": 95,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 96,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "digits_in_base",
+   "index": 36,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 8,
+   "fenced_reference_chars": 170,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 171,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "with_ordinal_suffix",
+   "index": 37,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 6,
+   "fenced_reference_chars": 195,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 196,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "binary_reads_same_backwards",
+   "index": 38,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 3,
+   "fenced_reference_chars": 92,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 93,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.6,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "divisors_ending_in",
+   "index": 39,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 2,
+   "fenced_reference_chars": 116,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 117,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": true,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "month_day_count",
+   "index": 40,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 5,
+   "fenced_reference_chars": 218,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 219,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "floor_power_of_two",
+   "index": 41,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 4,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 7,
+   "fenced_reference_chars": 131,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 132,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.6,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "digits_strictly_rise",
+   "index": 42,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 3,
+   "fenced_reference_chars": 110,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 111,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.6,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "count_zero_free_upto",
+   "index": 43,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 2,
+   "fenced_reference_chars": 106,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 107,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "next_containing_digit",
+   "index": 44,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 4,
+   "fenced_reference_chars": 106,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 107,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": true,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "last_nonzero_digit",
+   "index": 45,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 2,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 5,
+   "fenced_reference_chars": 119,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 120,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "steepest_digit_step",
+   "index": 46,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 3,
+   "fenced_reference_chars": 137,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 138,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  },
+  {
+   "name": "triangle_number_rank",
+   "index": 47,
+   "input_type": "int",
+   "n_hidden_tests": 5,
+   "n_edge_tests": 3,
+   "n_visible_tests": 1,
+   "test_names_unique": true,
+   "prompt_has_function_name": true,
+   "prompt_built_with_p": true,
+   "reference_lines": 6,
+   "fenced_reference_chars": 150,
+   "over_500_chars": false,
+   "fr_fenced_bytes": 151,
+   "over_255_bytes": false,
+   "replaced_on_2026_12_19": false,
+   "joined_on_2026_12_22": false,
+   "restriction_problems": [],
+   "structure_pass": true,
+   "check1": {
+    "scores": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "statuses": [
+     "ok"
+    ],
+    "pass": true
+   },
+   "check2": {
+    "stubs": [
+     {
+      "label": "pass",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_0",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_none",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_first_arg",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_of_input_type",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_true",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_false",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_minus_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.4,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_1",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.2,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_str",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     },
+     {
+      "label": "return_empty_list",
+      "g_bare": 1.0,
+      "g_fenced": 1.0,
+      "strict": 0.0,
+      "status": "ok",
+      "pass": true
+     }
+    ],
+    "pass": true
+   },
+   "check3": {
+    "g": 1.0,
+    "strict": 1.0,
+    "status": "ok",
+    "pass": true
+   },
+   "check4": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "check5": {
+    "g": 0.0,
+    "strict": 0.0,
+    "status": "ok",
+    "lenient": 1.0,
+    "pass": true
+   },
+   "visible_reference": 1.0,
+   "near_misses": [],
+   "near_misses_pass": true,
+   "failed": [],
+   "all_pass": true
+  }
+ ]
+}

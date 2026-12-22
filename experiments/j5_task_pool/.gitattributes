@@ -1,0 +1,3 @@
+# LF on checkout and in the index, whatever core.autocrlf says: the hashes are of LF text.
+* text eol=lf
+*.ots binary
