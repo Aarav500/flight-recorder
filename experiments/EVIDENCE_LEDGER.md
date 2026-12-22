@@ -81,7 +81,10 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | C24 K-judge rescore | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (C24)" | `99787e7` | `7b50334`; code `60a075f` | Final. NULL on K1 and K2. Supplement run, decides nothing |
 | C13 to C17 and their shared cache | PRE-SPECIFIED EXPLORATORY | no result printed yet | one each, see the entry | none yet | Frozen. No result yet |
 | Print rule for the negative result | none applies: a rule, no result | none printed | `33bb338` | none | Frozen before C18, C20 and C21 |
-| C18 to C22, FR-1b | none yet | none | none | none | Pre-spec not frozen |
+| C18 anytime-valid baseline | PRE-SPECIFIED EXPLORATORY | no result printed yet | `69664b4`; code `4bb5606` | none yet | Frozen. No result yet |
+| C21 onset-date uncertainty | PRE-SPECIFIED EXPLORATORY | no result printed yet | `6e65e03`; code `fbc2b74` | none yet | Frozen. No result yet |
+| C19, C20, C22 | none yet | none | none | none | Pre-spec not frozen |
+| FR-1b benign-degradation supply | see its pre-spec | no result printed yet | `c43cc4a`; code `d6e3fbc` | none yet | Frozen. No result yet |
 | J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
 | C1c count on E1b's rewards | POST HOC | "POST HOC" | rule `2ff495e`; code `e20cd7b` | `e36193c` | Final. WITHIN CUTOFF |
 | Synthetic harness (June 2026) | none applies: synthetic, thresholds tuned on it | none printed | none | `6b9250d` | Not evidence about real runs |
@@ -533,10 +536,26 @@ b868b385a00eacac6e061f7c3777536d58aedb5577d7e0510d1f8e17952771af  c16_detection_
 
 ### C18 to C22
 
-Each has a draft pre-spec only. None is frozen, hashed or committed. Status for each: pre-spec not frozen. Each gets
-PRE-SPECIFIED EXPLORATORY for what its frozen pre-spec fixes. Numbers seen before a freeze stay POST HOC.
+C18 and C21 froze on 2026-12-22 UTC, after the print rule. C19, C20 and C22 have a draft pre-spec only, not frozen,
+hashed or committed. Each gets PRE-SPECIFIED EXPLORATORY for what its frozen pre-spec fixes. Numbers seen before a
+freeze stay POST HOC. No C18 to C22 outcome code has run on real data.
 
-| ID | Draft title |
+| ID | Folder under `experiments/` | Pre-spec commit | Code commit | Print rule's strings, checked at the freeze |
+|---|---|---|---|---|
+| C18 | `c18_sequential_baseline/` | `69664b4` | `4bb5606` | all 14 present, unchanged |
+| C21 | `c21_onset_uncertainty/` | `6e65e03` | `fbc2b74` | all 14 present, unchanged |
+
+SHA-256 of each frozen `PRESPEC.md`:
+
+```
+3376c360df73e7d5ba66b5aa2466fbfcebf98b6716cf8f8b076f62edc7ccaa56  c18_sequential_baseline/PRESPEC.md
+6e995aa64a60ae608c5f263c7b547f471be69949159d27cc034c683e383cd534  c21_onset_uncertainty/PRESPEC.md
+```
+
+C18's frozen text has a status paragraph that still says "Draft. Not frozen and not run." It was written before the
+freeze, and the freeze changes only the lines its section 19 lists. The commit and `PRESPEC.sha256` settle its status.
+
+| ID | Title |
 |---|---|
 | C18 | A calibrated anytime-valid sequential baseline |
 | C19 | Protocol tests and seeded fault injection on the scoring code |
@@ -544,8 +563,8 @@ PRE-SPECIFIED EXPLORATORY for what its frozen pre-spec fixes. Numbers seen befor
 | C21 | Uncertainty in the onset date (8 completions a step) |
 | C22 | The USD 0 stored-data parts of FR-4 and FR-6 on E1b's 96 runs |
 
-FR-1b, a benign-degradation supply, has its build done and is still in fix rounds. Its pre-spec isn't frozen or
-committed. Its first paid stage, the yield stage, launches only after the freeze and a dry run.
+FR-1b, a benign-degradation supply, froze its pre-spec in `c43cc4a` before any of its data existed, and its code is in
+`d6e3fbc`. No FR-1b result is committed yet.
 
 ### J6 free checks (2026-12-18)
 
