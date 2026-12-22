@@ -4,6 +4,21 @@
    "usd": 61,
    "words": "2026-12-13 \"Yes, go ahead with both\"",
    "note": "His reply to the question \"Yes or no to FR-1b's first paid stage and four downloads?\", which named: the 18 yield runs (healthy twin runs: count_vowels, is_prime, second_largest x seeds 700-702, both spike shapes), one g6e.xlarge on demand each, under the root login, before the 01-30 no-launch default (D15), with no AWS budget alert and at most one capacity resubmit; USD 48 expected, USD 127 worst case, stage line USD 61. usd 61 is plan.json's stage line, which stops no instance; the timers bound the stage at USD 126.70, named in the question as the USD 127 worst case. His yes lifts D15 for the yield stage only. The same reply covered the four downloads, which spend nothing and stay outside the repo. Supply and extension each need their own yes. On 2026-12-13 he also lifted the plan's USD 1,000 running total; each stage still needs its own yes."
+  },
+  "supply": {
+   "usd": 101,
+   "words": "2026-12-22 \"Yes, launch it\"",
+   "note": [
+    "The author's reply in the supply stage's own chat, about 06:39Z on 2026-12-22. It is the text of the",
+    "answer button shown with the question \"Yes or no to FR-1b's supply stage as listed above?\". The question",
+    "named: the 30 supply runs at I2 (15 twins and 15 judge-arm runs, seeds 720-724), one g6e.xlarge on demand",
+    "each, in at most 3 submits; about USD 80 expected, the USD 101 stage line, and at most USD 212 (the timers'",
+    "bound); the AWS root login; no AWS budget alert (0 budgets, checked before the question); that it lifts D15,",
+    "the 01-30 no-launch default, for this stage only; I2's yields, 6 of 9 LD and 5 of 9 broad; and PRESPEC",
+    "section 11's nearest power rows (0.32 LD v PS and 0.38 EPD v LD at 19/48, 0.05 to 0.06 at 10/48; the plan's",
+    "range 0.24 to 0.38 at 19/48), so the stage can show only large differences. It said the 57-run extension",
+    "is not covered and needs its own yes. usd 101 is plan.json's stage line, which stops no instance."
+   ]
   }
  },
  "stamp": {
