@@ -1,0 +1,7 @@
+{
+ "schema": "j6.pins/1",
+ "plan": {"commit": "", "sha256": "", "job_pins": ""},
+ "launch_order.jsonl": "266f6d06a9c2200195e126d7dc1401af50b004d568cef5e2f9cb59bfa88687c1",
+ "j6_reduce.py": "6cd4fa5a5f145ae7fd30c6d6c49b223e73fe73d72685b1ffed6b86fb08d2007e",
+ "job": {"j6c_job.py": "", "j6c_logic.py": "", "diffcheck.py": ""}
+}
