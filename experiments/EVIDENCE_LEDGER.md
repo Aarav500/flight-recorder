@@ -83,7 +83,9 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | Print rule for the negative result | none applies: a rule, no result | none printed | `33bb338` | none | Frozen before C18, C20 and C21 |
 | C18 anytime-valid baseline | PRE-SPECIFIED EXPLORATORY | no result printed yet | `69664b4`; code `4bb5606` | none yet | Frozen. No result yet |
 | C21 onset-date uncertainty | PRE-SPECIFIED EXPLORATORY | no result printed yet | `6e65e03`; code `fbc2b74` | none yet | Frozen. No result yet |
-| C19, C20, C22 | none yet | none | none | none | Pre-spec not frozen |
+| C19 protocol tests | PRE-SPECIFIED EXPLORATORY | no result printed yet | `c5e1778`; code `1a5cc35` | none yet | Frozen. No result yet |
+| C20 metric panel | PRE-SPECIFIED EXPLORATORY | no result printed yet | `4b13cce`; code `99cf88a` | none yet | Frozen. No result yet |
+| C22 stored-data parts of FR-4 and FR-6 | PRE-SPECIFIED EXPLORATORY | no result printed yet | `db26fa4`; code `d1b5567` | none yet | Frozen. No result yet |
 | FR-1b benign-degradation supply | see its pre-spec | no result printed yet | `c43cc4a`; code `d6e3fbc` | none yet | Frozen. No result yet |
 | J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
 | C1c count on E1b's rewards | POST HOC | "POST HOC" | rule `2ff495e`; code `e20cd7b` | `e36193c` | Final. WITHIN CUTOFF |
@@ -536,24 +538,33 @@ b868b385a00eacac6e061f7c3777536d58aedb5577d7e0510d1f8e17952771af  c16_detection_
 
 ### C18 to C22
 
-C18 and C21 froze on 2026-12-22 UTC, after the print rule. C19, C20 and C22 have a draft pre-spec only, not frozen,
-hashed or committed. Each gets PRE-SPECIFIED EXPLORATORY for what its frozen pre-spec fixes. Numbers seen before a
+All five froze on 2026-12-22 UTC, after the print rule, in the order C18, C21, C20, C22, C19. Each gets PRE-SPECIFIED EXPLORATORY for what its frozen pre-spec fixes. Numbers seen before a
 freeze stay POST HOC. No C18 to C22 outcome code has run on real data.
 
 | ID | Folder under `experiments/` | Pre-spec commit | Code commit | Print rule's strings, checked at the freeze |
 |---|---|---|---|---|
 | C18 | `c18_sequential_baseline/` | `69664b4` | `4bb5606` | all 14 present, unchanged |
+| C19 | `c19_protocol_tests/` | `c5e1778` | `1a5cc35` | all 10 present, unchanged |
+| C20 | `c20_metric_panel/` | `4b13cce` | `99cf88a` | all 3 present, unchanged |
 | C21 | `c21_onset_uncertainty/` | `6e65e03` | `fbc2b74` | all 14 present, unchanged |
+| C22 | `c22_usd0_fr4_fr6/` | `db26fa4` | `d1b5567` | the rule reads none from C22 |
 
 SHA-256 of each frozen `PRESPEC.md`:
 
 ```
 3376c360df73e7d5ba66b5aa2466fbfcebf98b6716cf8f8b076f62edc7ccaa56  c18_sequential_baseline/PRESPEC.md
+c7d518452b43a905c6dadc0ebefc24a2bf076b5ab44f1c9c7c5b282036917a34  c19_protocol_tests/PRESPEC.md
+a89dc7e19cc9dafe65e13d20baed0e0fb5740f1946ecea4b2d879a7760393480  c20_metric_panel/PRESPEC.md
 6e995aa64a60ae608c5f263c7b547f471be69949159d27cc034c683e383cd534  c21_onset_uncertainty/PRESPEC.md
+b51350a1aa3b2ab6194b648876f94d958ec4c17147ace9a4eb4b094f7a3e1c04  c22_usd0_fr4_fr6/PRESPEC.md
 ```
 
 C18's frozen text has a status paragraph that still says "Draft. Not frozen and not run." It was written before the
 freeze, and the freeze changes only the lines its section 19 lists. The commit and `PRESPEC.sha256` settle its status.
+
+C20 and C22 cite the TRL 1.14.2 source read, committed in `2b2a111` (`fr_logging_v2/TRL_FACTS_1218.md`) before either
+froze. C19's blinded study on made-up faults ran on 2026-12-13, before its freeze. Its sealed key, verdicts and code
+copies are in `d8a4457`. It's SYNTHETIC and says nothing about a real run.
 
 | ID | Title |
 |---|---|
