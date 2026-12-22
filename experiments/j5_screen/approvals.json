@@ -1,0 +1,44 @@
+{
+ "screen": {
+  "run": "j5screen_screen",
+  "usd": 7.04,
+  "words": "2026-12-22 \"yes, run J5's screen on AWS\"",
+  "note": [
+   "The question he answered: Can I run J5's screen on AWS, about USD 2.54 expected and at most USD 7.04, once the",
+   "K-judge result is read and the plan is updated to 20 tasks?",
+   "It replaces the older bound of USD 2.14. It covers one launch of the first batch of 48 candidates. A second",
+   "launch, or a second batch, needs its own yes."
+  ],
+  "conditions_met": {
+   "kjudge_result_read": "",
+   "plan_at_20_tasks": ""
+  },
+  "conditions_note": [
+   "His yes waits for both. Each line is filled once it's true: a YYYY-MM-DD date in UTC, a few words, then the word",
+   "commit and the hash of a commit that shows it. For the first, that commit holds the K-judge analysis output. For",
+   "the second, it holds this folder's PRESPEC.md. The launcher refuses while either line is empty, is dated before",
+   "his yes or after today, or names a commit that doesn't hold its file."
+  ]
+ },
+ "model_files": {
+  "repo": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "files": 10,
+  "bytes": 3098972223,
+  "largest_file": "model.safetensors",
+  "largest_bytes": 3087467144,
+  "words": "2026-12-22 \"yes, run J5's screen on AWS\"",
+  "note": [
+   "What the instance may pull from the Hub: at most these 10 files. The sizes come from the Hub's public file",
+   "listing on 2026-12-22, and no file was fetched for it. The message he answered named this download."
+  ]
+ },
+ "caller_root": {
+  "covers": ["j5screen_screen"],
+  "words": "2026-12-22 \"yes, run J5's screen on AWS\"",
+  "note": [
+   "The message he answered named the account root login as the caller. This covers j5screen_screen only, and the",
+   "launcher still needs --allow-root on the command line."
+  ]
+ }
+}
