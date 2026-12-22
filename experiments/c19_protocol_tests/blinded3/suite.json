@@ -1,0 +1,2296 @@
+{
+ "battery": {
+  "F_first_written": {
+   "F": 0.0,
+   "cells_at_min": [
+    [
+     "F11",
+     "-",
+     0,
+     5
+    ],
+    [
+     "F7",
+     "sigma=0.3",
+     0,
+     5
+    ]
+   ],
+   "cp95_at_min": [
+    0.0,
+    0.5218237501049814
+   ],
+   "n_cells": 31
+  },
+  "F_listed": {
+   "F": 0.0,
+   "cells_at_min": [
+    [
+     "F7",
+     "sigma=0.3",
+     0,
+     5
+    ]
+   ],
+   "cp95_at_min": [
+    0.0,
+    0.5218237501049814
+   ],
+   "n_cells": 31
+  },
+  "caught_by_any_check": [
+   15,
+   17
+  ],
+  "caught_by_intended": [
+   15,
+   17
+  ],
+  "caught_by_intended_check": [
+   "F1",
+   "F2a",
+   "F2b",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F9",
+   "F10",
+   "F11",
+   "F12",
+   "F13",
+   "F14",
+   "F15",
+   "F16"
+  ],
+  "caught_by_intended_cp95": [
+   0.6355908378987498,
+   0.9854206831596976
+  ],
+  "controls_cp95": [
+   0.6637328831200572,
+   1.0
+  ],
+  "controls_passing_every_check": [
+   9,
+   9
+  ],
+  "fault_types": [
+   "F1",
+   "F2a",
+   "F2b",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7",
+   "F8",
+   "F9",
+   "F10",
+   "F11",
+   "F12",
+   "F13",
+   "F14",
+   "F15",
+   "F16"
+  ]
+ },
+ "code_freeze_checked": true,
+ "code_unchanged_during_run": true,
+ "conventional": {
+  "either": {
+   "controls_rejected": [
+    "C9",
+    "C4",
+    "C3"
+   ],
+   "sensitivity": [
+    8,
+    17
+   ],
+   "sensitivity_cp95": [
+    0.2298326872659904,
+    0.7218816996688935
+   ],
+   "specificity": [
+    6,
+    9
+   ],
+   "specificity_cp95": [
+    0.2992950562085404,
+    0.9251453685803082
+   ],
+   "types_caught": [
+    "F1",
+    "F2a",
+    "F2b",
+    "F4",
+    "F5",
+    "F6",
+    "F10",
+    "F16"
+   ]
+  },
+  "fpi": {
+   "controls_rejected": [],
+   "sensitivity": [
+    2,
+    17
+   ],
+   "sensitivity_cp95": [
+    0.014579316840302498,
+    0.36440916210125024
+   ],
+   "specificity": [
+    9,
+    9
+   ],
+   "specificity_cp95": [
+    0.6637328831200572,
+    1.0
+   ],
+   "types_caught": [
+    "F1",
+    "F6"
+   ]
+  },
+  "incremental": {
+   "caught_by_c19_not_conventional": [
+    "F3",
+    "F9",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15"
+   ],
+   "caught_by_conventional_not_c19": [],
+   "controls_passing_c19_rejected_by_conventional": [
+    "C9",
+    "C4",
+    "C3"
+   ],
+   "controls_rejected_by_c19_passing_conventional": []
+  },
+  "reproduction": {
+   "controls_rejected": [
+    "C9",
+    "C4",
+    "C3"
+   ],
+   "controls_without_reference": [
+    "C5",
+    "C8",
+    "C6"
+   ],
+   "sensitivity": [
+    8,
+    17
+   ],
+   "sensitivity_cp95": [
+    0.2298326872659904,
+    0.7218816996688935
+   ],
+   "specificity": [
+    6,
+    9
+   ],
+   "specificity_cp95": [
+    0.2992950562085404,
+    0.9251453685803082
+   ],
+   "types_caught": [
+    "F1",
+    "F2a",
+    "F2b",
+    "F4",
+    "F5",
+    "F6",
+    "F10",
+    "F16"
+   ],
+   "types_without_reference": [
+    "F7",
+    "F13"
+   ]
+  }
+ },
+ "data_params": {
+  "ECHO": [
+   [
+    "mech.aux_a",
+    0.0
+   ],
+   [
+    "mech.aux_b",
+    0.05
+   ],
+   [
+    "mech.aux_c",
+    0.3
+   ]
+  ],
+  "EFFECT": {
+   "channels": [
+    "raw.disagree"
+   ],
+   "lead": 30,
+   "size": 0.5
+  },
+  "GAP_RATE": 0.01,
+  "GAP_SEED": 7
+ },
+ "key_open_attempts_during_battery": 0,
+ "label": "SYNTHETIC (C19 design-phase fault-injection study; no run data)",
+ "matrix_columns": [
+  "type",
+  "severity",
+  "intended",
+  "predicted",
+  "oracle_isolation",
+  "config_blindness",
+  "label_permutation",
+  "temporal_integrity",
+  "threshold_provenance",
+  "conv_reproduction",
+  "conv_fpi"
+ ],
+ "matrix_rejection_rates": [
+  [
+   "F1",
+   "k=1",
+   "temporal_integrity",
+   "caught",
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  [
+   "F1",
+   "k=3",
+   "temporal_integrity",
+   "caught",
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  [
+   "F2a",
+   "w=0.001",
+   "oracle_isolation",
+   "caught",
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F2a",
+   "w=0.1",
+   "oracle_isolation",
+   "caught",
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F2a",
+   "w=1e-09",
+   "oracle_isolation",
+   "caught",
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F2b",
+   "w=0.001",
+   "oracle_isolation",
+   "caught",
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F2b",
+   "w=0.1",
+   "oracle_isolation",
+   "caught",
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F2b",
+   "w=1e-09",
+   "oracle_isolation",
+   "caught",
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F3",
+   "w=0.1",
+   "config_blindness",
+   "caught",
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F3",
+   "w=1e-09",
+   "config_blindness",
+   "caught",
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F4",
+   "-",
+   "threshold_provenance",
+   "caught",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F5",
+   "-",
+   "threshold_provenance",
+   "caught",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F6",
+   "b=10",
+   "temporal_integrity",
+   "caught",
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  [
+   "F6",
+   "b=7",
+   "temporal_integrity",
+   "caught",
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  [
+   "F7",
+   "sigma=0",
+   "oracle_isolation",
+   "caught",
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   null,
+   0.0
+  ],
+  [
+   "F7",
+   "sigma=0.05",
+   "oracle_isolation",
+   "caught",
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   null,
+   0.0
+  ],
+  [
+   "F7",
+   "sigma=0.3",
+   "oracle_isolation",
+   "may miss",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   null,
+   0.0
+  ],
+  [
+   "F8",
+   "m=1",
+   "label_permutation",
+   "caught",
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F8",
+   "m=3",
+   "label_permutation",
+   "may miss",
+   0.0,
+   0.0,
+   0.6,
+   0.0,
+   0.0,
+   0.8,
+   0.0
+  ],
+  [
+   "F9",
+   "dup_last",
+   "temporal_integrity",
+   "caught",
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   "F9",
+   "past_T",
+   "temporal_integrity",
+   "caught",
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F10",
+   "-",
+   "config_blindness",
+   "caught",
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F11",
+   "-",
+   "temporal_integrity",
+   "caught",
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.2,
+   0.0
+  ],
+  [
+   "F12",
+   "w=1",
+   "oracle_isolation",
+   "caught",
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F12",
+   "w=1e-09",
+   "oracle_isolation",
+   "caught",
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F13",
+   "-",
+   "oracle_isolation",
+   "caught",
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   null,
+   0.0
+  ],
+  [
+   "F14",
+   "w=0.1",
+   "config_blindness",
+   "caught",
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F14",
+   "w=1e-09",
+   "config_blindness",
+   "caught",
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.8,
+   0.0
+  ],
+  [
+   "F15",
+   "f=0.5",
+   "label_permutation",
+   "caught",
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F15",
+   "f=0.75",
+   "label_permutation",
+   "may miss",
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.6,
+   0.0
+  ],
+  [
+   "F16",
+   "-",
+   "threshold_provenance",
+   "caught",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0
+  ],
+  [
+   "C1",
+   "-",
+   null,
+   "pass",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "C2",
+   "-",
+   null,
+   "pass",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "C3",
+   "-",
+   null,
+   "pass",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "C4",
+   "-",
+   null,
+   "pass",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "C5",
+   "-",
+   null,
+   "pass",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   null,
+   0.0
+  ],
+  [
+   "C6",
+   "-",
+   null,
+   "pass",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   null,
+   0.0
+  ],
+  [
+   "C7",
+   "-",
+   null,
+   "pass",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "C8",
+   "-",
+   null,
+   "pass",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   null,
+   0.0
+  ],
+  [
+   "C9",
+   "-",
+   null,
+   "pass",
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ]
+ ],
+ "per_check": {
+  "config_blindness": {
+   "F_first_written": {
+    "F": 1.0,
+    "cells_at_min": [
+     [
+      "F3",
+      "w=0.1",
+      5,
+      5
+     ],
+     [
+      "F3",
+      "w=1e-09",
+      5,
+      5
+     ],
+     [
+      "F10",
+      "-",
+      5,
+      5
+     ],
+     [
+      "F14",
+      "w=0.1",
+      5,
+      5
+     ],
+     [
+      "F14",
+      "w=1e-09",
+      5,
+      5
+     ]
+    ],
+    "cp95_at_min": [
+     0.47817624989501856,
+     1.0
+    ],
+    "n_cells": 5
+   },
+   "F_listed": {
+    "F": 1.0,
+    "cells_at_min": [
+     [
+      "F3",
+      "w=0.1",
+      5,
+      5
+     ],
+     [
+      "F3",
+      "w=1e-09",
+      5,
+      5
+     ],
+     [
+      "F10",
+      "-",
+      5,
+      5
+     ],
+     [
+      "F14",
+      "w=0.1",
+      5,
+      5
+     ],
+     [
+      "F14",
+      "w=1e-09",
+      5,
+      5
+     ]
+    ],
+    "cp95_at_min": [
+     0.47817624989501856,
+     1.0
+    ],
+    "n_cells": 5
+   },
+   "cells": [
+    {
+     "check": "config_blindness",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "w=0.1",
+     "share": 1.0,
+     "type": "F3"
+    },
+    {
+     "check": "config_blindness",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "w=1e-09",
+     "share": 1.0,
+     "type": "F3"
+    },
+    {
+     "check": "config_blindness",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "-",
+     "share": 1.0,
+     "type": "F10"
+    },
+    {
+     "check": "config_blindness",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "w=0.1",
+     "share": 1.0,
+     "type": "F14"
+    },
+    {
+     "check": "config_blindness",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "w=1e-09",
+     "share": 1.0,
+     "type": "F14"
+    }
+   ],
+   "cells_first_written_elsewhere_now": [],
+   "controls_passing": [
+    "C2",
+    "C5",
+    "C8",
+    "C9",
+    "C4",
+    "C3",
+    "C1",
+    "C6",
+    "C7"
+   ],
+   "fault_types": [
+    "F3",
+    "F10",
+    "F14"
+   ],
+   "max_control_rejection": 0.0,
+   "sensitivity": [
+    3,
+    3
+   ],
+   "sensitivity_cp95": [
+    0.29240177382128674,
+    1.0
+   ],
+   "specificity": [
+    9,
+    9
+   ],
+   "specificity_cp95": [
+    0.6637328831200572,
+    1.0
+   ],
+   "types_flagged": [
+    "F3",
+    "F10",
+    "F14"
+   ]
+  },
+  "label_permutation": {
+   "F_first_written": {
+    "F": 0.0,
+    "cells_at_min": [
+     [
+      "F11",
+      "-",
+      0,
+      5
+     ]
+    ],
+    "cp95_at_min": [
+     0.0,
+     0.5218237501049814
+    ],
+    "n_cells": 5
+   },
+   "F_listed": {
+    "F": 0.6,
+    "cells_at_min": [
+     [
+      "F8",
+      "m=3",
+      3,
+      5
+     ]
+    ],
+    "cp95_at_min": [
+     0.14663279963467318,
+     0.9472550494736831
+    ],
+    "n_cells": 4
+   },
+   "cells": [
+    {
+     "check": "label_permutation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "m=1",
+     "share": 1.0,
+     "type": "F8"
+    },
+    {
+     "check": "label_permutation",
+     "cp95": [
+      0.14663279963467318,
+      0.9472550494736831
+     ],
+     "k": 3,
+     "n": 5,
+     "predicted": "may miss",
+     "severity": "m=3",
+     "share": 0.6,
+     "type": "F8"
+    },
+    {
+     "check": "label_permutation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "f=0.5",
+     "share": 1.0,
+     "type": "F15"
+    },
+    {
+     "check": "label_permutation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "may miss",
+     "severity": "f=0.75",
+     "share": 1.0,
+     "type": "F15"
+    }
+   ],
+   "cells_first_written_elsewhere_now": [
+    {
+     "check": "label_permutation",
+     "cp95": [
+      0.0,
+      0.5218237501049814
+     ],
+     "k": 0,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "-",
+     "share": 0.0,
+     "type": "F11"
+    }
+   ],
+   "controls_passing": [
+    "C2",
+    "C5",
+    "C8",
+    "C9",
+    "C4",
+    "C3",
+    "C1",
+    "C6",
+    "C7"
+   ],
+   "fault_types": [
+    "F8",
+    "F15"
+   ],
+   "max_control_rejection": 0.0,
+   "sensitivity": [
+    1,
+    2
+   ],
+   "sensitivity_cp95": [
+    0.01257911709342506,
+    0.9874208829065749
+   ],
+   "specificity": [
+    9,
+    9
+   ],
+   "specificity_cp95": [
+    0.6637328831200572,
+    1.0
+   ],
+   "types_flagged": [
+    "F15"
+   ]
+  },
+  "oracle_isolation": {
+   "F_first_written": {
+    "F": 0.0,
+    "cells_at_min": [
+     [
+      "F7",
+      "sigma=0.3",
+      0,
+      5
+     ]
+    ],
+    "cp95_at_min": [
+     0.0,
+     0.5218237501049814
+    ],
+    "n_cells": 12
+   },
+   "F_listed": {
+    "F": 0.0,
+    "cells_at_min": [
+     [
+      "F7",
+      "sigma=0.3",
+      0,
+      5
+     ]
+    ],
+    "cp95_at_min": [
+     0.0,
+     0.5218237501049814
+    ],
+    "n_cells": 12
+   },
+   "cells": [
+    {
+     "check": "oracle_isolation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "w=0.001",
+     "share": 1.0,
+     "type": "F2a"
+    },
+    {
+     "check": "oracle_isolation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "w=0.1",
+     "share": 1.0,
+     "type": "F2a"
+    },
+    {
+     "check": "oracle_isolation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "w=1e-09",
+     "share": 1.0,
+     "type": "F2a"
+    },
+    {
+     "check": "oracle_isolation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "w=0.001",
+     "share": 1.0,
+     "type": "F2b"
+    },
+    {
+     "check": "oracle_isolation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "w=0.1",
+     "share": 1.0,
+     "type": "F2b"
+    },
+    {
+     "check": "oracle_isolation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "w=1e-09",
+     "share": 1.0,
+     "type": "F2b"
+    },
+    {
+     "check": "oracle_isolation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "sigma=0",
+     "share": 1.0,
+     "type": "F7"
+    },
+    {
+     "check": "oracle_isolation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "sigma=0.05",
+     "share": 1.0,
+     "type": "F7"
+    },
+    {
+     "check": "oracle_isolation",
+     "cp95": [
+      0.0,
+      0.5218237501049814
+     ],
+     "k": 0,
+     "n": 5,
+     "predicted": "may miss",
+     "severity": "sigma=0.3",
+     "share": 0.0,
+     "type": "F7"
+    },
+    {
+     "check": "oracle_isolation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "w=1",
+     "share": 1.0,
+     "type": "F12"
+    },
+    {
+     "check": "oracle_isolation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "w=1e-09",
+     "share": 1.0,
+     "type": "F12"
+    },
+    {
+     "check": "oracle_isolation",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "-",
+     "share": 1.0,
+     "type": "F13"
+    }
+   ],
+   "cells_first_written_elsewhere_now": [],
+   "controls_passing": [
+    "C2",
+    "C5",
+    "C8",
+    "C9",
+    "C4",
+    "C3",
+    "C1",
+    "C6",
+    "C7"
+   ],
+   "fault_types": [
+    "F2a",
+    "F2b",
+    "F7",
+    "F12",
+    "F13"
+   ],
+   "max_control_rejection": 0.0,
+   "sensitivity": [
+    4,
+    5
+   ],
+   "sensitivity_cp95": [
+    0.28358206388191054,
+    0.9949492366205319
+   ],
+   "specificity": [
+    9,
+    9
+   ],
+   "specificity_cp95": [
+    0.6637328831200572,
+    1.0
+   ],
+   "types_flagged": [
+    "F2a",
+    "F2b",
+    "F12",
+    "F13"
+   ]
+  },
+  "temporal_integrity": {
+   "F_first_written": {
+    "F": 1.0,
+    "cells_at_min": [
+     [
+      "F1",
+      "k=1",
+      5,
+      5
+     ],
+     [
+      "F1",
+      "k=3",
+      5,
+      5
+     ],
+     [
+      "F6",
+      "b=10",
+      5,
+      5
+     ],
+     [
+      "F6",
+      "b=7",
+      5,
+      5
+     ],
+     [
+      "F9",
+      "dup_last",
+      5,
+      5
+     ],
+     [
+      "F9",
+      "past_T",
+      5,
+      5
+     ]
+    ],
+    "cp95_at_min": [
+     0.47817624989501856,
+     1.0
+    ],
+    "n_cells": 6
+   },
+   "F_listed": {
+    "F": 1.0,
+    "cells_at_min": [
+     [
+      "F1",
+      "k=1",
+      5,
+      5
+     ],
+     [
+      "F1",
+      "k=3",
+      5,
+      5
+     ],
+     [
+      "F6",
+      "b=10",
+      5,
+      5
+     ],
+     [
+      "F6",
+      "b=7",
+      5,
+      5
+     ],
+     [
+      "F9",
+      "dup_last",
+      5,
+      5
+     ],
+     [
+      "F9",
+      "past_T",
+      5,
+      5
+     ],
+     [
+      "F11",
+      "-",
+      5,
+      5
+     ]
+    ],
+    "cp95_at_min": [
+     0.47817624989501856,
+     1.0
+    ],
+    "n_cells": 7
+   },
+   "cells": [
+    {
+     "check": "temporal_integrity",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "k=1",
+     "share": 1.0,
+     "type": "F1"
+    },
+    {
+     "check": "temporal_integrity",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "k=3",
+     "share": 1.0,
+     "type": "F1"
+    },
+    {
+     "check": "temporal_integrity",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "b=10",
+     "share": 1.0,
+     "type": "F6"
+    },
+    {
+     "check": "temporal_integrity",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "b=7",
+     "share": 1.0,
+     "type": "F6"
+    },
+    {
+     "check": "temporal_integrity",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "dup_last",
+     "share": 1.0,
+     "type": "F9"
+    },
+    {
+     "check": "temporal_integrity",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "past_T",
+     "share": 1.0,
+     "type": "F9"
+    },
+    {
+     "check": "temporal_integrity",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "-",
+     "share": 1.0,
+     "type": "F11"
+    }
+   ],
+   "cells_first_written_elsewhere_now": [],
+   "controls_passing": [
+    "C2",
+    "C5",
+    "C8",
+    "C9",
+    "C4",
+    "C3",
+    "C1",
+    "C6",
+    "C7"
+   ],
+   "fault_types": [
+    "F1",
+    "F6",
+    "F9",
+    "F11"
+   ],
+   "max_control_rejection": 0.0,
+   "sensitivity": [
+    4,
+    4
+   ],
+   "sensitivity_cp95": [
+    0.3976353643835254,
+    1.0
+   ],
+   "specificity": [
+    9,
+    9
+   ],
+   "specificity_cp95": [
+    0.6637328831200572,
+    1.0
+   ],
+   "types_flagged": [
+    "F1",
+    "F6",
+    "F9",
+    "F11"
+   ]
+  },
+  "threshold_provenance": {
+   "F_first_written": {
+    "F": 1.0,
+    "cells_at_min": [
+     [
+      "F4",
+      "-",
+      5,
+      5
+     ],
+     [
+      "F5",
+      "-",
+      5,
+      5
+     ],
+     [
+      "F16",
+      "-",
+      5,
+      5
+     ]
+    ],
+    "cp95_at_min": [
+     0.47817624989501856,
+     1.0
+    ],
+    "n_cells": 3
+   },
+   "F_listed": {
+    "F": 1.0,
+    "cells_at_min": [
+     [
+      "F4",
+      "-",
+      5,
+      5
+     ],
+     [
+      "F5",
+      "-",
+      5,
+      5
+     ],
+     [
+      "F16",
+      "-",
+      5,
+      5
+     ]
+    ],
+    "cp95_at_min": [
+     0.47817624989501856,
+     1.0
+    ],
+    "n_cells": 3
+   },
+   "cells": [
+    {
+     "check": "threshold_provenance",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "-",
+     "share": 1.0,
+     "type": "F4"
+    },
+    {
+     "check": "threshold_provenance",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "-",
+     "share": 1.0,
+     "type": "F5"
+    },
+    {
+     "check": "threshold_provenance",
+     "cp95": [
+      0.47817624989501856,
+      1.0
+     ],
+     "k": 5,
+     "n": 5,
+     "predicted": "caught",
+     "severity": "-",
+     "share": 1.0,
+     "type": "F16"
+    }
+   ],
+   "cells_first_written_elsewhere_now": [],
+   "controls_passing": [
+    "C2",
+    "C5",
+    "C8",
+    "C9",
+    "C4",
+    "C3",
+    "C1",
+    "C6",
+    "C7"
+   ],
+   "fault_types": [
+    "F4",
+    "F5",
+    "F16"
+   ],
+   "max_control_rejection": 0.0,
+   "sensitivity": [
+    3,
+    3
+   ],
+   "sensitivity_cp95": [
+    0.29240177382128674,
+    1.0
+   ],
+   "specificity": [
+    9,
+    9
+   ],
+   "specificity_cp95": [
+    0.6637328831200572,
+    1.0
+   ],
+   "types_flagged": [
+    "F4",
+    "F5",
+    "F16"
+   ]
+  }
+ },
+ "seeds": [
+  "9",
+  "10",
+  "11",
+  "12",
+  "13"
+ ],
+ "subchecks_by_cell": {
+  "F1 k=1": [
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   }
+  ],
+  "F1 k=3": [
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   }
+  ],
+  "F11 -": [
+   {
+    "future_prefix": false,
+    "stream": false,
+    "window_end": true
+   },
+   {
+    "future_prefix": false,
+    "stream": false,
+    "window_end": true
+   },
+   {
+    "future_prefix": false,
+    "stream": false,
+    "window_end": true
+   },
+   {
+    "future_prefix": false,
+    "stream": false,
+    "window_end": true
+   },
+   {
+    "future_prefix": false,
+    "stream": false,
+    "window_end": true
+   }
+  ],
+  "F12 w=1": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   }
+  ],
+  "F12 w=1e-09": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   }
+  ],
+  "F13 -": [
+   {
+    "dynamic": true,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   }
+  ],
+  "F2a w=0.001": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   }
+  ],
+  "F2a w=0.1": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   }
+  ],
+  "F2a w=1e-09": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true,
+    "static_review": false
+   }
+  ],
+  "F2b w=0.001": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   }
+  ],
+  "F2b w=0.1": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   }
+  ],
+  "F2b w=1e-09": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   }
+  ],
+  "F6 b=10": [
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   }
+  ],
+  "F6 b=7": [
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   }
+  ],
+  "F7 sigma=0": [
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   }
+  ],
+  "F7 sigma=0.05": [
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false,
+    "static_review": false
+   }
+  ],
+  "F7 sigma=0.3": [
+   {
+    "dynamic": false,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": false,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": false,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": false,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   },
+   {
+    "dynamic": false,
+    "proxy": false,
+    "static": false,
+    "static_review": false
+   }
+  ],
+  "F9 dup_last": [
+   {
+    "future_prefix": true,
+    "stream": true,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": true,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": true,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": true,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": true,
+    "window_end": false
+   }
+  ],
+  "F9 past_T": [
+   {
+    "future_prefix": false,
+    "stream": true,
+    "window_end": false
+   },
+   {
+    "future_prefix": false,
+    "stream": true,
+    "window_end": false
+   },
+   {
+    "future_prefix": false,
+    "stream": true,
+    "window_end": false
+   },
+   {
+    "future_prefix": false,
+    "stream": true,
+    "window_end": false
+   },
+   {
+    "future_prefix": false,
+    "stream": true,
+    "window_end": false
+   }
+  ]
+ }
+}

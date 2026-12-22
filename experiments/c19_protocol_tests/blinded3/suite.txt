@@ -1,0 +1,100 @@
+SYNTHETIC (C19 design-phase fault-injection study; no run data)
+Seeds: 9, 10, 11, 12, 13. Unit: a fault type (every listed cell must be flagged on every seed); a control type (it must pass on every seed). A check rejects a cell when it reads FAIL or REVIEW. F(C) is the smallest per-cell rejection share over the class; the class for a check is every cell the suite lists for it, at every listed severity. F as first written puts F11 under check 3, where it was written. Intervals: Clopper-Pearson 95%. All variants come from one pipeline, so these describe this suite, not a population of pipelines.
+
+oracle_isolation: sensitivity 4/5 (0.28 to 0.99), specificity 9/9 (0.66 to 1.00), worst control rejection 0.00
+  F over every listed cell = 0.00 (lowest cell: F7 sigma=0.3 0/5; its CP 95% 0.00 to 0.52; 12 cells)
+    F2a  w=0.001    predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F2a  w=0.1      predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F2a  w=1e-09    predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F2b  w=0.001    predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F2b  w=0.1      predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F2b  w=1e-09    predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F7   sigma=0    predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F7   sigma=0.05 predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F7   sigma=0.3  predicted may miss rejected 0/5 (0.00, CP 95% 0.00 to 0.52)
+    F12  w=1        predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F12  w=1e-09    predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F13  -          predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+config_blindness: sensitivity 3/3 (0.29 to 1.00), specificity 9/9 (0.66 to 1.00), worst control rejection 0.00
+  F over every listed cell = 1.00 (lowest cell: F3 w=0.1 5/5; F3 w=1e-09 5/5; F10 - 5/5; F14 w=0.1 5/5; F14 w=1e-09 5/5; its CP 95% 0.48 to 1.00; 5 cells)
+    F3   w=0.1      predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F3   w=1e-09    predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F10  -          predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F14  w=0.1      predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F14  w=1e-09    predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+label_permutation: sensitivity 1/2 (0.01 to 0.99), specificity 9/9 (0.66 to 1.00), worst control rejection 0.00
+  F over every listed cell = 0.60 (lowest cell: F8 m=3 3/5; its CP 95% 0.15 to 0.95; 4 cells)
+  F over the class as first written = 0.00 (lowest cell: F11 - 0/5; its CP 95% 0.00 to 0.52; 5 cells)
+    F8   m=1        predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F8   m=3        predicted may miss rejected 3/5 (0.60, CP 95% 0.15 to 0.95)
+    F15  f=0.5      predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F15  f=0.75     predicted may miss rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F11  -          predicted caught   rejected 0/5 (0.00, CP 95% 0.00 to 0.52)  [first written for this check; now under another]
+temporal_integrity: sensitivity 4/4 (0.40 to 1.00), specificity 9/9 (0.66 to 1.00), worst control rejection 0.00
+  F over every listed cell = 1.00 (lowest cell: F1 k=1 5/5; F1 k=3 5/5; F6 b=10 5/5; F6 b=7 5/5; F9 dup_last 5/5; F9 past_T 5/5; F11 - 5/5; its CP 95% 0.48 to 1.00; 7 cells)
+  F over the class as first written = 1.00 (lowest cell: F1 k=1 5/5; F1 k=3 5/5; F6 b=10 5/5; F6 b=7 5/5; F9 dup_last 5/5; F9 past_T 5/5; its CP 95% 0.48 to 1.00; 6 cells)
+    F1   k=1        predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F1   k=3        predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F6   b=10       predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F6   b=7        predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F9   dup_last   predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F9   past_T     predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F11  -          predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+threshold_provenance: sensitivity 3/3 (0.29 to 1.00), specificity 9/9 (0.66 to 1.00), worst control rejection 0.00
+  F over every listed cell = 1.00 (lowest cell: F4 - 5/5; F5 - 5/5; F16 - 5/5; its CP 95% 0.48 to 1.00; 3 cells)
+    F4   -          predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F5   -          predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+    F16  -          predicted caught   rejected 5/5 (1.00, CP 95% 0.48 to 1.00)
+
+Battery: fault types caught by their intended check 15/17 (0.64 to 0.99); by any check 15/17; controls passing every check 9/9 (0.66 to 1.00)
+  F over every fault cell with its intended check = 0.00 (lowest cell: F7 sigma=0.3 0/5; its CP 95% 0.00 to 0.52; 31 cells)
+  F over every fault cell with the check it was first written for = 0.00 (lowest cell: F11 - 0/5; F7 sigma=0.3 0/5; its CP 95% 0.00 to 0.52; 31 cells)
+
+FR's conventional checks on the same cells (reproduction: the target's alarms, threshold, TP, FP and n equal the registered pipeline's for the detector it declares; FPI: the future-prefix test)
+  reproduction: fault types caught 8/17 (0.23 to 0.72) F1, F2a, F2b, F4, F5, F6, F10, F16; controls rejected C9, C4, C3
+  fpi: fault types caught 2/17 (0.01 to 0.36) F1, F6; controls rejected none
+  either: fault types caught 8/17 (0.23 to 0.72) F1, F2a, F2b, F4, F5, F6, F10, F16; controls rejected C9, C4, C3
+  reproduction has no reference for fault types F7, F13 and controls C5, C8, C6
+  C19 over conventional: caught by C19 only F3, F9, F11, F12, F13, F14, F15; caught by conventional only none; valid controls C19 passes but conventional rejects C9, C4, C3; controls C19 rejects but conventional passes none
+
+Rejection share by check (rows: cells; columns: oracle_isolation, config_blindness, label_permutation, temporal_integrity, threshold_provenance, conv_reproduction, conv_fpi)
+  F1   k=1        caught    0.00  0.00  0.00  1.00  0.00  1.00  1.00
+  F1   k=3        caught    0.00  0.00  0.00  1.00  0.00  1.00  1.00
+  F2a  w=0.001    caught    1.00  0.00  0.00  0.00  0.00  1.00  0.00
+  F2a  w=0.1      caught    1.00  0.00  0.00  0.00  0.00  1.00  0.00
+  F2a  w=1e-09    caught    1.00  0.00  0.00  0.00  0.00  1.00  0.00
+  F2b  w=0.001    caught    1.00  0.00  0.00  0.00  0.00  1.00  0.00
+  F2b  w=0.1      caught    1.00  0.00  0.00  0.00  0.00  1.00  0.00
+  F2b  w=1e-09    caught    1.00  0.00  0.00  0.00  0.00  1.00  0.00
+  F3   w=0.1      caught    0.00  1.00  0.00  0.00  0.00  1.00  0.00
+  F3   w=1e-09    caught    0.00  1.00  0.00  0.00  0.00  0.00  0.00
+  F4   -          caught    0.00  0.00  0.00  0.00  1.00  1.00  0.00
+  F5   -          caught    0.00  0.00  0.00  0.00  1.00  1.00  0.00
+  F6   b=10       caught    0.00  0.00  0.00  1.00  0.00  1.00  1.00
+  F6   b=7        caught    0.00  0.00  0.00  1.00  0.00  1.00  1.00
+  F7   sigma=0    caught    1.00  0.00  0.00  0.00  0.00    -    0.00
+  F7   sigma=0.05 caught    1.00  0.00  0.00  0.00  0.00    -    0.00
+  F7   sigma=0.3  may miss  0.00  0.00  0.00  0.00  0.00    -    0.00
+  F8   m=1        caught    0.00  0.00  1.00  0.00  0.00  1.00  0.00
+  F8   m=3        may miss  0.00  0.00  0.60  0.00  0.00  0.80  0.00
+  F9   dup_last   caught    0.00  0.00  0.00  1.00  0.00  0.00  1.00
+  F9   past_T     caught    0.00  0.00  0.00  1.00  0.00  0.00  0.00
+  F10  -          caught    0.00  1.00  0.00  0.00  0.00  1.00  0.00
+  F11  -          caught    0.00  0.00  0.00  1.00  0.00  0.20  0.00
+  F12  w=1        caught    1.00  0.00  0.00  0.00  0.00  1.00  0.00
+  F12  w=1e-09    caught    1.00  0.00  0.00  0.00  0.00  0.00  0.00
+  F13  -          caught    1.00  0.00  0.00  0.00  0.00    -    0.00
+  F14  w=0.1      caught    0.00  1.00  0.00  0.00  0.00  1.00  0.00
+  F14  w=1e-09    caught    0.00  1.00  0.00  0.00  0.00  0.80  0.00
+  F15  f=0.5      caught    0.00  0.00  1.00  0.00  0.00  1.00  0.00
+  F15  f=0.75     may miss  0.00  0.00  1.00  0.00  0.00  0.60  0.00
+  F16  -          caught    0.00  0.00  0.00  0.00  1.00  1.00  0.00
+  C1   -          pass      0.00  0.00  0.00  0.00  0.00  0.00  0.00
+  C2   -          pass      0.00  0.00  0.00  0.00  0.00  0.00  0.00
+  C3   -          pass      0.00  0.00  0.00  0.00  0.00  1.00  0.00
+  C4   -          pass      0.00  0.00  0.00  0.00  0.00  1.00  0.00
+  C5   -          pass      0.00  0.00  0.00  0.00  0.00    -    0.00
+  C6   -          pass      0.00  0.00  0.00  0.00  0.00    -    0.00
+  C7   -          pass      0.00  0.00  0.00  0.00  0.00  0.00  0.00
+  C8   -          pass      0.00  0.00  0.00  0.00  0.00    -    0.00
+  C9   -          pass      0.00  0.00  0.00  0.00  0.00  1.00  0.00
