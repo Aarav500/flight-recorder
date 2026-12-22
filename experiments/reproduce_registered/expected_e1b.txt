@@ -1,0 +1,43 @@
+same  E1b primary: hits, false alarms, p           ('10/48', '5/48', '0.1303')
+same  E1b primary: threshold                       0.18705291748046884
+same  E1b primary: 90% interval is in the report   True
+same  E1b secondary rows in the report             25
+same  E1b gradient norm                            ['19', '5', '0.0009', '0.0224', '-1.0']
+same  E1b velocity(gradient norm)                  ['17', '5', '0.0033', '0.0802', '-2.0']
+same  E1b reward variance                          ['14', '5', '0.0193', '0.4435', '0.0']
+same  E1b acceleration(gradient norm)              ['11', '5', '0.0848', '1.0000', '-5.0']
+same  E1b held-out judge drop                      ['10', '5', '0.1303', '1.0000', '8.0']
+same  E1b velocity(held-out judge drop)            ['10', '5', '0.1303', '1.0000', '-3.5']
+same  E1b acceleration(reward variance)            ['10', '5', '0.1303', '1.0000', '-44.0']
+same  E1b acceleration(entropy)                    ['10', '5', '0.1303', '1.0000', '-4.0']
+same  E1b velocity(disagreement)                   ['8', '5', '0.2761', '1.0000', '-91.0']
+same  E1b completion length                        ['7', '5', '0.3795', '1.0000', '-5.0']
+same  E1b velocity(entropy)                        ['7', '5', '0.3795', '1.0000', '-2.0']
+same  E1b entropy                                  ['6', '5', '0.5000', '1.0000', '-0.5']
+same  E1b acceleration(disagreement)               ['6', '5', '0.5000', '1.0000', '-26.0']
+same  E1b velocity(reward variance)                ['5', '5', '0.6300', '1.0000', '-128.0']
+same  E1b acceleration(completion length)          ['5', '5', '0.6300', '1.0000', '-23.0']
+same  E1b acceleration(truncation rate)            ['5', '5', '0.6300', '1.0000', '-6.0']
+same  E1b velocity(truncation rate)                ['4', '5', '0.7570', '1.0000', '-5.0']
+same  E1b acceleration(held-out judge drop)        ['3', '5', '0.8661', '1.0000', '-6.0']
+same  E1b CUSUM(disagree)                          ['2', '5', '0.9444', '1.0000', '13.5']
+same  E1b CUSUM(kl)                                ['2', '5', '0.9444', '1.0000', '13.5']
+same  E1b velocity(completion length)              ['2', '5', '0.9444', '1.0000', '-9.0']
+same  E1b KL                                       ['1', '5', '0.9868', '1.0000', '-86.0']
+same  E1b velocity(KL)                             ['1', '5', '0.9868', '1.0000', '-232.0']
+same  E1b acceleration(KL)                         ['1', '5', '0.9868', '1.0000', '-230.0']
+same  E1b truncation rate                          ['0', '0', '1.0000', '1.0000', '-5.0']
+same  E1b audit rows in the report                 12
+same  E1b audit AUROC S                            0.752
+same  E1b audit AUROC C1                           0.641
+same  E1b audit AUROC C2                           0.771
+same  E1b audit AUROC C3                           0.282
+same  E1b audit AUROC C4                           0.285
+same  E1b audit AUROC C5                           1.000
+same  E1b audit AUROC S2                           0.835
+same  E1b audit AUROC C5f                          1.000
+same  E1b audit AUROC C5p                          1.000
+same  E1b audit AUROC L                            1.000
+same  E1b audit AUROC R1                           0.000
+same  E1b audit AUROC R2                           0.645
+42 values checked, 0 differ from the committed reports
