@@ -19,12 +19,16 @@ FIELDS (prefix grpo_ for reward-side fields, trl_ for fields copied from the tra
                                           raw rewards). It's a reward statistic, not an advantage statistic.
   grpo_raw_std_samp                       mean over groups of the ddof-1 SD. An earlier stored-data check (U0,
                                           POST HOC) found TRL 1.14.2's logged reward_std equal to the ddof-1 SD of a
-                                          step's rewards within 3.7e-08 on E1 and E1b, one group per step.
+                                          step's rewards within 3.7e-08 on E1 and E1b, one group per step. TRL's
+                                          reward_std is the ddof-1 SD over the whole step batch (TRL_FACTS_1218.md
+                                          Q3), so the two are equal only when a step holds one group.
   grpo_raw_range                          mean over groups of max - min.
   grpo_n_distinct                         mean over groups of the number of distinct reward values (resolution).
   grpo_tied_frac                          share of groups with max - min <= tie_tol (default 1e-12, an all-equal rule):
                                           the fraction of equal-reward groups. TRL's own frac_reward_zero_std is
-                                          the cross-check.
+                                          the cross-check. TRL's rule differs at the edges (TRL_FACTS_1218.md Q3): it
+                                          counts a group whose ddof-1 SD is torch.isclose to 0, and a group with one
+                                          finite reward has a NaN SD there (not zero) but counts as tied here.
   grpo_adv_unnorm_mean_abs, _max_abs      |r_i - mean_g| over the step, mean and max.
   grpo_adv_denom, grpo_adv_denom_min      the normalization denominator. scale "group": s_g + eps per group (mean
                                           over groups, and the smallest). scale "batch": s_batch + eps. scale "none":
@@ -46,16 +50,16 @@ FIELDS (prefix grpo_ for reward-side fields, trl_ for fields copied from the tra
                                           grad_norm, reward_std, frac_reward_zero_std (pick_trl()). "/" becomes "_".
                                           The PPO clip_ratio/* keys aren't new: stored E1, E1b and FR-1 trl_history
                                           already holds five of them (C20's schema read,
-                                          experiments/c20_metric_panel/PRESPEC_DRAFT.md:297). They're copied so new
+                                          experiments/c20_metric_panel/PRESPEC.md section 17). They're copied so new
                                           runs carry the same columns in LOG.
 
-WHAT IS NOT VERIFIED (read before using any denominator field)
-  TRL 1.14.2's exact advantage code isn't on this machine (trl isn't installed, and reading its wheel is a
-  download the author approves separately). The defaults here, eps 1e-4, ddof 1, scale "group", are the TRL 0.x
-  GRPOTrainer behaviour as remembered, not read from 1.14.2. The earlier stored-data check (U0, POST HOC) pins the
-  logged reward_std to ddof 1, not the denominator itself. Until the source read, a new job should pass these three
-  as constants it states, and implied_denominator() can recover the denominator TRL actually used from TRL's own
-  advantages, if the job captures them (callback_draft.AdvantageTap, UNTESTED).
+WHAT THE TRL SOURCE READ SETTLED (TRL_FACTS_1218.md, 2026-12-18)
+  The defaults here are TRL 1.14.2's, read from the wheel E1b's lock pins: eps 1e-4 added to the SD, ddof 1
+  (TRL's nanstd applies Bessel's correction), and scale "group", the scale_rewards default (facts Q1 and Q2). TRL
+  divides each group of num_generations consecutive completions by its own ddof-1 SD plus 1e-4. A test compares the
+  defaults with trl_facts.py. TRL holds rewards as float32 (facts Q15), so its denominators match these to float32
+  precision, not exactly. Nothing here has run inside a Trainer: implied_denominator() recovers the denominator TRL
+  actually used from its own advantages, when a job captures them (callback_draft.install_advantage_tap).
 
 USE IN A JOB (sketch; nothing here edits a job)
     row.update(grpo_stats.step_stats(raw_reward, group_size=GEN, eps=EPS, ddof=DDOF, scale=SCALE))   # in reward_fn
@@ -122,7 +126,9 @@ def step_stats(rewards: Sequence[float], group_size: int | None = None, *, eps: 
 
     rewards: the step's rewards, group-major (the first group_size values are one prompt's completions).
     group_size: completions per prompt (GRPO's G). None means the whole step is one group, as in E1b.
-    eps, ddof, scale: the advantage normalization assumed for the denominator fields. NOT VERIFIED for TRL 1.14.2.
+    eps, ddof, scale: the advantage normalization for the denominator fields. The defaults are TRL 1.14.2's
+    (TRL_FACTS_1218.md Q1: eps 1e-4, ddof 1; Q2: scale_rewards "group"), held here as literals because the bundle
+    ships this file on its own; tests/test_trl_facts.py compares them with trl_facts.py.
     trl_log: the trainer's log dict for the same step, if the caller has it; its picks are added (pick_trl)."""
     if scale not in SCALES:
         raise ValueError("scale must be one of %s" % (SCALES,))
@@ -196,9 +202,10 @@ def pick_trl(logs: Mapping) -> dict:
     frac_reward_zero_std, when present and numeric. Key names follow TRL 1.14.2's history as FR-1's sealed-field
     list records them (experiments/fr1_lrspike/screen_read.py:73-77); the prefix match keeps any clip_ratio/* name.
     C20's schema read found five clip_ratio keys in stored E1, E1b and FR-1 trl_history (high_max, high_mean,
-    low_mean, low_min, region_mean; experiments/c20_metric_panel/PRESPEC_DRAFT.md:297).
-    grad_norm here is the trainer's PRE-clip total norm (transformers 4.57.6 trainer.py:2715-2729 returns the norm
-    clip_grad_norm_ measured before clipping; 5.19.0 not read)."""
+    low_mean, low_min, region_mean; experiments/c20_metric_panel/PRESPEC.md section 17).
+    grad_norm here is the trainer's PRE-clip total norm (TRL_FACTS_1218.md Q7: transformers 5.19.0's _clip_grad_norm
+    returns the pre-clip norm and that value is logged). The five clip_ratio/* keys are exactly 0 under E1b's config,
+    where the PPO ratio is 1 by construction (facts Q4)."""
     out = {}
     for k, v in logs.items():
         if not isinstance(k, str):
@@ -212,10 +219,18 @@ def pick_trl(logs: Mapping) -> dict:
 
 def implied_denominator(rewards: Sequence[float], advantages: Sequence[float], group_size: int | None = None,
                         tol: float = 1e-12) -> list:
-    """The denominator the trainer actually used, per group, from its own advantages: (r_i - mean_g) / A_i over the
-    group's members with |r_i - mean_g| > tol and A_i != 0, averaged (they agree if the normalization is one divisor
-    per group). None for a tied group. For a job that captures TRL's advantages (callback_draft.AdvantageTap), this
-    settles the eps and ddof question for that run without reading TRL's source: compare with s_g + eps."""
+    """The denominator the trainer actually used, per group, from its own advantages. With c_i = r_i - mean_g, it's
+    the least-squares fit of c_i = d * A_i through the origin, d = sum(c_i A_i) / sum(A_i^2), over the group's members
+    with |c_i| > tol and A_i != 0. If the normalization is one divisor per group, every member's c_i / A_i is that
+    divisor and the fit returns it. None for a tied group. For a job that captures TRL's advantages
+    (callback_draft.install_advantage_tap), this checks the run's eps and ddof against the source read: compare with
+    s_g + eps (step_stats' grpo_adv_denom on the same rewards).
+    TRL works in float32 (TRL_FACTS_1218.md Q15), so round the raw rewards to float32 before calling this. Then the
+    default tol is enough. A member at its group's float32 mean gets an advantage of float32 rounding noise (about
+    1e-7), so its own ratio c_i / A_i means nothing. Before 2026-12-18 this function averaged the ratios, and that one
+    member could move the result by 0.03; the fit weights it by A_i^2, about 1e-14 (tests/test_grpo_stats.py, the
+    float32 cases). A larger absolute tol such as 1e-3 isn't needed, and it returns None for an untied group whose
+    members all lie within tol of the mean, such as float16 rewards saturated near 1."""
     R = _groups(rewards, group_size)
     A = np.asarray(advantages, dtype=float).ravel().reshape(R.shape)
     out = []
@@ -226,16 +241,23 @@ def implied_denominator(rewards: Sequence[float], advantages: Sequence[float], g
             continue
         c = r[ok] - np.mean(r[ok])
         use = (np.abs(c) > tol) & (a[ok] != 0)
-        out.append(_f(np.mean(c[use] / a[ok][use])) if use.any() else None)
+        if not use.any():
+            out.append(None)
+            continue
+        au = a[ok][use]
+        out.append(_f(np.sum(c[use] * au) / np.sum(au * au)))
     return out
 
 
 def crosscheck(stats: Mapping, rel_tol: float = 1e-5) -> dict:
     """Runtime checks a job can print at step 0 and store (not outcome quantities): our ddof-1 SD against TRL's
-    reward_std, and our tied share against TRL's frac_reward_zero_std. A value is None when either side is missing."""
+    reward_std, and our tied share against TRL's frac_reward_zero_std. A check is left out when either side is
+    missing. TRL's reward_std is the ddof-1 SD over the whole step batch (TRL_FACTS_1218.md Q3), while
+    grpo_raw_std_samp is a mean of per-group SDs, so the reward_std check is made only when the step holds one group
+    (grpo_n_groups 1, or absent), as every E1b step does."""
     out = {}
     a, b = stats.get("grpo_raw_std_samp"), stats.get("trl_reward_std")
-    if a is not None and b is not None:
+    if a is not None and b is not None and stats.get("grpo_n_groups", 1) == 1:
         out["check_reward_std_absdiff"] = abs(a - b)
         out["check_reward_std_ok"] = abs(a - b) <= rel_tol * max(abs(b), 1e-12) or abs(a - b) <= 1e-7
     a, b = stats.get("grpo_tied_frac"), stats.get("trl_frac_reward_zero_std")

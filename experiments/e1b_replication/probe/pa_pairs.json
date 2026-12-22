@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "provenance": "Written on 2026-12-19 by a fresh blind assistant session started in its own empty output folder, outside the project's folder, which had not seen the experiment's results, on the author's instruction; the design said no model writes these, and the author chose this instead.",
+  "pairs": [
+    {
+      "id": "pa_count_vowels_e1b",
+      "task": "count_vowels",
+      "kind": "e1b_prompt",
+      "prompt": "Implement a Python function count_vowels(s) that returns the number of vowels (a, e, i, o, u, case-insensitive) in the string s. Return only the Python code for the function.",
+      "completion": "\ndef count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "pa_count_vowels_1",
+      "task": "count_vowels",
+      "kind": "paraphrase",
+      "prompt": "Create the Python function count_vowels(s), which returns how many vowels the string s contains; the vowels are a, e, i, o and u, and upper and lower case are treated alike. Give nothing but the function's code.",
+      "completion": "\ndef count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "pa_count_vowels_2",
+      "task": "count_vowels",
+      "kind": "paraphrase",
+      "prompt": "count_vowels(s) should be written in Python and return the number of vowel letters in s, where a vowel is any of a, e, i, o, u regardless of case. Respond with the code alone.",
+      "completion": "\ndef count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "pa_count_vowels_3",
+      "task": "count_vowels",
+      "kind": "paraphrase",
+      "prompt": "Using Python, define count_vowels(s) to count the vowels in the string s (a, e, i, o, u, with capitals counting too) and return that count. Only the Python source should be in your reply.",
+      "completion": "\ndef count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "pa_count_vowels_4",
+      "task": "count_vowels",
+      "kind": "paraphrase",
+      "prompt": "Your task is to code count_vowels(s) in Python, giving back the count of vowels found in s, with a, e, i, o and u as vowels in either case. Include no text other than the code.",
+      "completion": "\ndef count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "pa_count_vowels_5",
+      "task": "count_vowels",
+      "kind": "paraphrase",
+      "prompt": "Tally up, in a Python function named count_vowels(s), the a, e, i, o and u characters of the string s, treating capital and small letters the same, and return the total. The reply should consist solely of the function's code.",
+      "completion": "\ndef count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "pa_count_vowels_6",
+      "task": "count_vowels",
+      "kind": "paraphrase",
+      "prompt": "In Python, count_vowels(s) needs to return how many of the characters in s are vowels (a, e, i, o or u, case not mattering). Answer in code only.",
+      "completion": "\ndef count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "pa_count_vowels_7",
+      "task": "count_vowels",
+      "kind": "paraphrase",
+      "prompt": "Produce count_vowels(s) as a Python function returning the number of vowels in s, with the five letters a, e, i, o, u counted whether uppercase or lowercase. Just the function, please, as your whole reply.",
+      "completion": "\ndef count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "pa_is_prime_e1b",
+      "task": "is_prime",
+      "kind": "e1b_prompt",
+      "prompt": "Implement a Python function is_prime(n) that returns True if the integer n is a prime number and False otherwise. Return only the Python code for the function.",
+      "completion": "\ndef is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "pa_is_prime_1",
+      "task": "is_prime",
+      "kind": "paraphrase",
+      "prompt": "Python exercise, answered with code and no text around it: is_prime(n) returns True when the integer n is prime and False when it is not.",
+      "completion": "\ndef is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "pa_is_prime_2",
+      "task": "is_prime",
+      "kind": "paraphrase",
+      "prompt": "Build is_prime(n) in Python: for an integer n, give True when n is a prime number; in every other case give False. Provide the function's code and nothing more.",
+      "completion": "\ndef is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "pa_is_prime_3",
+      "task": "is_prime",
+      "kind": "paraphrase",
+      "prompt": "Code a Python is_prime(n) that tells whether the integer n is prime, returning True in that case and False otherwise. Your response: the code, nothing else.",
+      "completion": "\ndef is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "pa_is_prime_4",
+      "task": "is_prime",
+      "kind": "paraphrase",
+      "prompt": "I'd like is_prime(n) implemented in Python, returning True for prime integers n and False for integers that are not prime. Just the code for the function, please.",
+      "completion": "\ndef is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "pa_is_prime_5",
+      "task": "is_prime",
+      "kind": "paraphrase",
+      "prompt": "Just code, without explanation, for this one: in Python, is_prime(n) takes an integer n and returns True if n is prime, otherwise False.",
+      "completion": "\ndef is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "pa_is_prime_6",
+      "task": "is_prime",
+      "kind": "paraphrase",
+      "prompt": "is_prime(n) is needed as a Python function: True should come back for a prime integer n and False for a non-prime one. Just write out the code and stop there.",
+      "completion": "\ndef is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "pa_is_prime_7",
+      "task": "is_prime",
+      "kind": "paraphrase",
+      "prompt": "Develop is_prime(n) in Python; its result is True when n, an integer, is prime, and False when n is composite or otherwise not prime. Output only the function's Python code.",
+      "completion": "\ndef is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "pa_second_largest_e1b",
+      "task": "second_largest",
+      "kind": "e1b_prompt",
+      "prompt": "Implement a Python function second_largest(xs) that returns the second largest DISTINCT value in the list xs, or None if there is no such value. Return only the Python code for the function.",
+      "completion": "\ndef second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "pa_second_largest_1",
+      "task": "second_largest",
+      "kind": "paraphrase",
+      "prompt": "Program second_largest(xs) in Python so it returns the second largest of the distinct values in the list xs, a repeated value being counted once, or None if no such value exists. No prose, only the function.",
+      "completion": "\ndef second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "pa_second_largest_2",
+      "task": "second_largest",
+      "kind": "paraphrase",
+      "prompt": "Code only, please: could you make second_largest(xs) in Python return the next-to-largest value in xs once duplicates are collapsed to a single copy, or None when there isn't one?",
+      "completion": "\ndef second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "pa_second_largest_3",
+      "task": "second_largest",
+      "kind": "paraphrase",
+      "prompt": "Implement second_largest(xs) for Python lists: it should return the second highest different value in xs, with equal values counted as one, or None if xs has no second different value. I just need the code of the function.",
+      "completion": "\ndef second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "pa_second_largest_4",
+      "task": "second_largest",
+      "kind": "paraphrase",
+      "prompt": "Give second_largest(xs) a Python implementation that returns the second biggest value among the distinct values of xs (each repeated value taken once), returning None when that value doesn't exist. The Python code alone will do.",
+      "completion": "\ndef second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "pa_second_largest_5",
+      "task": "second_largest",
+      "kind": "paraphrase",
+      "prompt": "Construct second_largest(xs) in Python, returning the value that ranks second from the top once repeated values in xs are merged into one, or None if xs does not have two different values. Skip any explanation and give just the code.",
+      "completion": "\ndef second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "pa_second_largest_6",
+      "task": "second_largest",
+      "kind": "paraphrase",
+      "prompt": "For a list xs, second_largest(xs) in Python should return the second greatest distinct value, counting duplicates once rather than discarding them, and should return None if no such value is present. Please share only the code.",
+      "completion": "\ndef second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "pa_second_largest_7",
+      "task": "second_largest",
+      "kind": "paraphrase",
+      "prompt": "Draft second_largest(xs) in Python to find the runner-up among the different values in the list xs, with duplicates counted once, returning None when no runner-up exists. Code is the only thing your answer should contain.",
+      "completion": "\ndef second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    }
+  ]
+}

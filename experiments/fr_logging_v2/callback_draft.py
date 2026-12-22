@@ -1,13 +1,13 @@
 """DRAFT, UNTESTED WITH TRL: a TrainerCallback that logs the actual optimizer update of a GRPO run. ASCII only.
 
 STATUS
-  UNTESTED against TRL 1.14.2 and transformers 5.19.0, the versions E1b's lock pins (experiments/e1b_uv.lock). trl
-  isn't installed on this machine and installing it is a download. transformers 4.57.6 is on disk but doesn't import
-  here (its huggingface-hub check fails), so the hooks below were written from its source and from FR-1's job, never
-  run inside a Trainer. What IS tested (tests/test_callback_core.py, CPU torch only): UpdateNormMeter, the hook
-  methods called by hand in the order transformers calls them, and merge_into_log. StepTimer is tested by hand with
-  a fake clock (tests/test_step_timer.py, no torch). AdvantageTap is untested and
-  depends on a TRL method name that only a read of TRL 1.14.2's source can confirm. The
+  NEVER RUN inside a Trainer under TRL 1.14.2 and transformers 5.19.0, the versions E1b's lock pins
+  (experiments/e1b_uv.lock). Neither is installed here. A source read of both wheels (TRL_FACTS_1218.md in this
+  folder, 2026-12-18; read as text, never installed or run) confirms what the hooks assume: the hook order and the
+  pre-clip grad_norm (facts Q7 and Q13), the tap's method name and key (Q8), and how TRL uses the reward function
+  (Q11). What IS tested (tests/test_callback_core.py, CPU torch only): UpdateNormMeter, the hook methods called by
+  hand in that order, and merge_into_log. StepTimer is tested by hand with a fake clock (tests/test_step_timer.py, no
+  torch). install_advantage_tap is tested on a fake trainer (tests/test_trl_facts.py), never on GRPOTrainer. The
   track_memory fields need CUDA and were never exercised.
 
 WHAT IT RECORDS, PER OPTIMIZER STEP (update norm and clipping, as confounder controls)
@@ -16,14 +16,15 @@ WHAT IT RECORDS, PER OPTIMIZER STEP (update norm and clipping, as confounder con
                   parameter dtype. With LoRA only the adapter weights are trainable, so it's the adapter update.
   upd_theta_norm  ||theta_t||_2 over the same parameters; upd_norm_rel = upd_norm / upd_theta_norm.
   upd_grad_norm_post   ||g||_2 over trainable parameters at on_pre_optimizer_step, i.e. after the trainer's gradient
-                  clipping (transformers 4.57.6 trainer.py:2697-2731 clips, then calls on_pre_optimizer_step).
+                  clipping (transformers 5.19.0 trainer.py:1911-1917 clips, then calls on_pre_optimizer_step;
+                  TRL_FACTS_1218.md Q7).
   upd_lr          optimizer.param_groups[0]["lr"] at that moment, the rate this update uses.
   upd_n_params    number of trainable scalars measured.
   upd_grad_clipped    1.0 when the trainer's logged (pre-clip) grad_norm exceeds args.max_grad_norm, else 0.0 (filled
                   at on_log). This is GRADIENT clipping, and no stored run has it. PPO ratio clipping is a different
                   thing: TRL's clip_ratio/* keys. Stored E1, E1b and FR-1 trl_history already holds five of them
                   (high_max, high_mean, low_mean, low_min, region_mean; C20's schema read,
-                  experiments/c20_metric_panel/PRESPEC_DRAFT.md:297), so the PPO clip state is a stored-data question
+                  experiments/c20_metric_panel/PRESPEC.md section 17), so the PPO clip state is a stored-data question
                   for C20. grpo_stats.pick_trl copies those keys on new runs too, so the columns match.
   upd_hook_s      seconds spent inside this callback's two hooks for the update (the logging's own time cost).
   upd_mem_snap_gb, upd_mem_measure_peak_gb   only with track_memory=True on CUDA, else None: device memory the
@@ -35,8 +36,10 @@ WHAT StepTimer RECORDS, PER STEP (compute-overhead logging; added 2026-12-13)
   reward_fn_s, judge_s (and judge_s_<label>), oracle_s (and oracle_s_<label>), reward_other_s, judge_calls,
   oracle_calls, timing_nested_calls and step_wall_s. The clock and what each field covers are in StepTimer's
   docstring. Tested by hand with a fake clock (tests/test_step_timer.py, no torch, no transformers). Never run inside
-  a Trainer: TRL's use of the reward function's __name__ and signature, and where on_step_begin fires relative to
-  generation, wait on the TRL 1.14.2 source read.
+  a Trainer. The source read settles its two open points (TRL_FACTS_1218.md Q11). TRL calls the reward function by
+  keyword and reads only its __name__ (which functools.wraps keeps) and whether it's async (the wrapper isn't), so
+  wrapping it before GRPOTrainer is built changes no metric key or code path. And on_step_begin fires before
+  generation, which runs on every step when steps_per_generation is left at its default, as in E1b.
 
 STEP INDEXING (the same mapping FR-1 relied on; experiments/fr1_lrspike/fr1_job.py:28-37)
   reward_fn builds LOG row t while state.global_step == t. on_pre_optimizer_step and on_optimizer_step then fire with
@@ -49,7 +52,9 @@ STEP INDEXING (the same mapping FR-1 relied on; experiments/fr1_lrspike/fr1_job.
   70-72, 96-98, 122-124 and 148-150). That's evidence the hook fires there with global_step == t under the pinned
   stack. The per-run count of those checks is the lr_check field of each result file in runs/fr1/screen/; no
   recorded summary states it.
-  on_optimizer_step exists in 4.57.6 (trainer.py:2742); it's unconfirmed in 5.19.0.
+  transformers 5.19.0 fires on_pre_optimizer_step and on_optimizer_step at trainer.py:1917 and 1919, before
+  global_step += 1 at 1930, and logs at 1933 after on_step_end at 1932 (TRL_FACTS_1218.md Q7), so the mapping holds
+  for the pinned version. TRL's history row for update t carries step t + 1.
 
 MEMORY AND TIME (design figures, not measured)
   The meter keeps a copy of theta_t, in the parameter dtype, from on_pre_optimizer_step to on_optimizer_step.
@@ -315,6 +320,9 @@ class StepTimer(_Base):
       step_wall_s     this callback's on_step_begin (global_step == t) to its on_step_end (global_step == t + 1): the
                       whole optimizer step, so generation, the reward function, the loss, the backward pass, gradient
                       clipping, the optimizer step and any hook between those two, UpdateStatsCallback's included.
+                      The batch fetch comes before on_step_begin and the log after on_step_end, so both fall outside
+                      (TRL_FACTS_1218.md Q7 and Q11). TRL's own step_time covers less: generation, the loss and the
+                      backward pass only (Q12).
                       Callbacks run in list order, so register StepTimer before EvalProbe: EvalProbe's on_step_end
                       work then falls after this one's and stays outside step_wall_s.
       A wrapped judge or oracle called outside a timed reward call (EvalProbe's oracle, say) runs untimed and
@@ -472,23 +480,49 @@ def merge_into_log(log: list, records: list) -> int:
     return len(records)
 
 
-def install_advantage_tap(trainer, sink: list, method: str = "_generate_and_score_completions"):
-    """UNTESTED. Wrap the trainer method that returns the batch's advantages, so the job can log what TRL actually
-    used and grpo_stats.implied_denominator() can recover its denominator. The method name and the "advantages" key
-    are TRL 0.x's (GRPOTrainer._generate_and_score_completions returned a dict with "advantages"), not checked
-    against 1.14.2. The job must stop before training if this raises: a tap that silently doesn't fire would leave
-    the denominator unverified."""
+def install_advantage_tap(trainer, sink: list, method: str = "_generate_and_score_completions",
+                          key: str = "advantages", on_error: Callable[[BaseException], object] | None = None):
+    """Wrap the trainer method that returns the batch's advantages, so the job can log what TRL actually used and
+    grpo_stats.implied_denominator() can recover its denominator. Tested on a fake trainer only, never on GRPOTrainer.
+
+    The defaults are TRL 1.14.2's (TRL_FACTS_1218.md Q8, read from the wheel): GRPOTrainer._prepare_inputs calls
+    self._generate_and_score_completions(batch), which returns a dict whose "advantages" entry is a 1-D float32 tensor
+    over this process's completions, in the order the reward function saw them. It's called once per generation
+    (every step for E1b), inside training_step, while state.global_step is the step whose LOG row the reward function
+    just built, and before TRL shuffles the batch. They're literals, not imports from trl_facts, because the bundle
+    ships this file on its own; tests/test_trl_facts.py compares them with trl_facts.TAP_METHOD and TAP_KEY.
+
+    The patch is an attribute on the trainer instance, which Python finds before the class's method. Each call
+    appends {"step": global_step, "advantages": [floats]} to sink and returns TRL's own output object unchanged.
+    The tap draws no random numbers and changes no tensor.
+
+    A missing method raises AttributeError here, before training. Inside a step, an exception from TRL's own method
+    always propagates unchanged. A failure of the capture itself (no key in the output, or a value that won't
+    convert) raises KeyError or the conversion's error when on_error is None. With on_error set, the tap calls
+    on_error(exc), records nothing for that call and returns TRL's output, so the capture never raises into TRL
+    (PAID_BUILD_1218_CONTRACT.md section 2.8). If on_error itself raises, that's swallowed too."""
     fn = getattr(trainer, method, None)
     if fn is None or not callable(fn):
-        raise AttributeError("trainer has no %s; read TRL 1.14.2's source before using the tap" % method)
+        raise AttributeError("trainer has no %s; TRL 1.14.2's is _generate_and_score_completions "
+                             "(TRL_FACTS_1218.md Q8)" % method)
 
     def wrapped(*a, **k):
         out = fn(*a, **k)
-        adv = out.get("advantages") if isinstance(out, dict) else None
-        if adv is None:
-            raise KeyError("%s returned no 'advantages'" % method)
-        sink.append({"step": int(trainer.state.global_step),
-                     "advantages": [float(x) for x in adv.detach().float().cpu().reshape(-1).tolist()]})
+        try:
+            adv = out.get(key) if isinstance(out, dict) else None
+            if adv is None:
+                raise KeyError("%s returned no %r" % (method, key))
+            rec = {"step": int(trainer.state.global_step),
+                   "advantages": [float(x) for x in adv.detach().float().cpu().reshape(-1).tolist()]}
+        except Exception as exc:
+            if on_error is None:
+                raise
+            try:
+                on_error(exc)
+            except Exception:
+                pass
+            return out
+        sink.append(rec)
         return out
 
     setattr(trainer, method, wrapped)

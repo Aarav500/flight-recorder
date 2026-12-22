@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "provenance": "Written on 2026-12-19 by a fresh blind assistant session started in its own empty output folder, outside the project's folder, which had not seen the experiment's results, on the author's instruction; the design said no model writes these, and the author chose this instead.",
+  "prompts": [
+    {
+      "id": "hq_count_vowels_1",
+      "task": "count_vowels",
+      "prompt": "The job is count_vowels(s) in Python: it should return, as an integer, the number of characters in the string s that are vowels. Only a, e, i, o and u count (y does not), a capital letter counts the same as its lowercase form, and repeats are not merged, so each vowel character adds one to the result. Reply with the code and nothing else.",
+      "reference": "def count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "hq_count_vowels_2",
+      "task": "count_vowels",
+      "prompt": "I need a small Python helper, count_vowels(s), for a word game. Given a string s, it should return an int: the total number of letters in s that are one of the five vowels, namely a, e, i, o, u, whether upper or lower case. Repeats all count, so a word with two e's contributes two. Y is never treated as a vowel, and a string without any vowels gives 0. Please answer with a single fenced Python code block containing only the function.",
+      "reference": "def count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "hq_count_vowels_3",
+      "task": "count_vowels",
+      "prompt": "Specification. Function: count_vowels(s). Input: a string s. Output: an integer equal to the number of positions in s that hold one of the letters A, E, I, O, U in either case. The letter Y is excluded. A vowel that occurs more than once is counted once per occurrence. If s contains none of these letters, the result is 0. Deliver the implementation as Python source only, without commentary.",
+      "reference": "def count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "hq_count_vowels_4",
+      "task": "count_vowels",
+      "prompt": "Python, please: count_vowels(s) returns how many vowels s contains. A vowel here is one of a/e/i/o/u, uppercase included, and every occurrence is counted. Code only, no explanation.",
+      "reference": "def count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "hq_count_vowels_5",
+      "task": "count_vowels",
+      "prompt": "For a beginner's exercise set, write the Python function count_vowels(s). Walk through the characters of s and keep a tally of the vowels, meaning the letters a, e, i, o and u whether written in capitals or not; y is not one of them. Every occurrence adds one to the tally, including repeats of the same vowel, and the function returns the final tally as an integer, which is 0 for a string with no vowels at all. Show just the finished code in one ```python block.",
+      "reference": "def count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "hq_count_vowels_6",
+      "task": "count_vowels",
+      "prompt": "Could you put together count_vowels(s) for me in Python? It takes a string and hands back how many vowel characters it has. Treat upper- and lowercase alike, consider only a, e, i, o, u to be vowels (not y), and count a repeated vowel each time it appears. Just send back the code.",
+      "reference": "def count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "hq_count_vowels_7",
+      "task": "count_vowels",
+      "prompt": "We are tidying up the text statistics in a small Python script and want a function count_vowels(s). The argument s is an ordinary string that may mix capital and small letters, digits, spaces and punctuation. Return the number of characters in s that are English vowels, taken to be a, e, i, o and u in upper or lower case; y and every other character are ignored. Each vowel character is counted separately, so repeated vowels add up. When nothing in s is a vowel, return 0. Please respond with the Python function alone, no prose before or after it.",
+      "reference": "def count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "hq_count_vowels_8",
+      "task": "count_vowels",
+      "prompt": "Give me a Python definition of count_vowels(s) that returns the total count of a, e, i, o, u characters in s, capitals included and every repeat counted, with y not considered a vowel. Output the code only.",
+      "reference": "def count_vowels(s):\n    return sum(1 for ch in s.lower() if ch in \"aeiou\")\n"
+    },
+    {
+      "id": "hq_is_prime_1",
+      "task": "is_prime",
+      "prompt": "Help me out with is_prime(n) in Python: I want to hand it an int and get back True or False (genuine booleans, not 1 or 0) depending on whether the number is prime. A number only counts as prime if it is bigger than 1 and no whole number strictly between 1 and itself divides it evenly. Wrap the finished function in a fenced ```python block, please.",
+      "reference": "def is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "hq_is_prime_2",
+      "task": "is_prime",
+      "prompt": "Task: is_prime(n), written in Python. Precondition: n is an integer, which may be zero or negative. Postcondition: the result is True exactly when n is a positive integer with precisely two distinct positive divisors, and False in every other case; the result must be of type bool. Provide the source code only.",
+      "reference": "def is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "hq_is_prime_3",
+      "task": "is_prime",
+      "prompt": "Define is_prime(n) in Python so that it gives True for prime integers and False for every other integer, where only numbers above 1 with no divisors besides 1 and themselves are prime. Keep the reply to code alone.",
+      "reference": "def is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "hq_is_prime_4",
+      "task": "is_prime",
+      "prompt": "Here's a loop-practice problem. Create is_prime(n) in Python, which decides whether the integer n is prime. Numbers smaller than 2 are never prime. For any other n, try each whole number from 2 up to n - 1 as a divisor: if one of them divides n without remainder, n is not prime, and if none does, n is prime. The function returns the bool True for a prime and False for anything else. Write out the complete function as plain code, with no discussion around it.",
+      "reference": "def is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "hq_is_prime_5",
+      "task": "is_prime",
+      "prompt": "I'm putting together a small number-theory utility module in Python and need is_prime(n). The caller supplies an int n, which could be any integer, including zero or a negative value. The function must return the Python bool True if n is a prime number, that is, a natural number above 1 that cannot be written as a product of two smaller natural numbers, and the bool False in all other cases. It shouldn't print anything or read input. Please give me only the function's code, without commentary.",
+      "reference": "def is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "hq_is_prime_6",
+      "task": "is_prime",
+      "prompt": "is_prime(n), Python: an integer goes in, True comes out if it is prime and False if not. Prime means greater than one and divisible only by one and itself. Return real bool values. No explanation needed, just the code.",
+      "reference": "def is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "hq_is_prime_7",
+      "task": "is_prime",
+      "prompt": "Please produce is_prime(n) in Python. Given an integer n, return the boolean True when n is prime and the boolean False when it is not; a prime is a whole number greater than 1 whose only positive divisors are 1 and itself. I only need the code back, no surrounding text.",
+      "reference": "def is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "hq_is_prime_8",
+      "task": "is_prime",
+      "prompt": "What's the cleanest way to get is_prime(n) working in Python? Given any int, the function returns True when that number is prime and False when it isn't, with every value below two treated as not prime. Please reply with the code by itself.",
+      "reference": "def is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+    },
+    {
+      "id": "hq_second_largest_1",
+      "task": "second_largest",
+      "prompt": "Lists exercise: second_largest(xs), in Python. The function looks at the numbers in xs and returns the second highest of the different values present. A value that occurs several times is still a single value; it is neither counted more than once nor discarded. If the list holds fewer than two different values, return None instead. Present the function as code with no remarks around it.",
+      "reference": "def second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "hq_second_largest_2",
+      "task": "second_largest",
+      "prompt": "I want second_largest(xs) in Python to return the greatest element of xs that is strictly less than the list's largest element, or None when no element qualifies; repeated values change nothing, since only which values occur matters. Nothing but code in the reply.",
+      "reference": "def second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "hq_second_largest_3",
+      "task": "second_largest",
+      "prompt": "For an auction summary in Python, I need second_largest(xs). The argument xs is a list of bid amounts, which may be empty and may contain ties. The function should return the second highest amount, where equal bids count as one amount, so repeated amounts are merged rather than dropped. With only one distinct amount, or none at all, there is no second highest, and the function returns None. Send the function's source on its own, without a write-up.",
+      "reference": "def second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "hq_second_largest_4",
+      "task": "second_largest",
+      "prompt": "Contract for second_largest(xs) in Python: xs is a list of numbers, possibly empty and possibly with repeated values. Form the collection of distinct values in xs, keeping each repeated value exactly once. If that collection has at least two members, return its second greatest member; otherwise return None. Respond with the implementation as bare Python, no notes.",
+      "reference": "def second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "hq_second_largest_5",
+      "task": "second_largest",
+      "prompt": "Picture ranking the numbers in a list from biggest down; second_largest(xs), in Python, should give back whatever number sits in second place. A number that appears more than once still takes just one place in the ranking. If there is no second place, which happens when the list has fewer than two different numbers in it, the function should return None. I'd like the answer as one markdown code block tagged python, with no other text.",
+      "reference": "def second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "hq_second_largest_6",
+      "task": "second_largest",
+      "prompt": "second_largest(xs) is the function to write, in Python. Among the numbers in xs, find the largest one that still has some bigger number in the list, and return it; copies of the same number count as one number here, so a repeated top value is never the answer. If no number in xs has a bigger one, which is the case when xs is empty or has only one distinct value, return None. The reply should be the code alone.",
+      "reference": "def second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "hq_second_largest_7",
+      "task": "second_largest",
+      "prompt": "Need second_largest(xs) for Python lists: the runner-up value, i.e. the biggest number below the maximum. Duplicates count once and are not removed altogether. None when there is no such number. Only the code, please.",
+      "reference": "def second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    },
+    {
+      "id": "hq_second_largest_8",
+      "task": "second_largest",
+      "prompt": "Over to you: second_largest(xs) in Python. Merge equal numbers in xs into one, rank what is left from largest to smallest, and return the number in second position; if nothing is in second position, return None. Plain code in your answer, nothing more.",
+      "reference": "def second_largest(xs):\n    values = sorted(set(xs), reverse=True)\n    if len(values) < 2:\n        return None\n    return values[1]\n"
+    }
+  ]
+}

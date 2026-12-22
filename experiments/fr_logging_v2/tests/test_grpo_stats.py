@@ -153,6 +153,72 @@ def test_implied_denominator_recovers_s_plus_eps():
     assert out[0] == A(math.sqrt(0.5) + 1e-4) and out[1] is None
 
 
+# ---- implied_denominator on TRL-style float32 advantages (review finding R3-4) -----------------------------------
+
+def _trl_adv_f32(r):
+    """TRL 1.14.2's group advantage (grpo_trainer.py:2829-2853, utils.py:997-1004; TRL_FACTS_1218.md Q1, Q15),
+    re-implemented by hand in numpy float32 for one group: float32 mean, ddof-1 SD, (r - mean) / (SD + 1e-4). Nothing
+    is imported from TRL. Reduction order is sequential, so the rounding noise is float32's, though not bit-equal to
+    torch's."""
+    r = np.asarray(r, dtype=np.float32)
+    n = np.float32(len(r))
+    m = np.float32(0)
+    for x in r:
+        m = np.float32(m + x)
+    m = np.float32(m / n)
+    d = (r - m).astype(np.float32)
+    v = np.float32(0)
+    for x in d:
+        v = np.float32(v + x * x)
+    v = np.float32(np.float32(v / n) * np.float32(len(r) / (len(r) - 1)))
+    return (d / np.float32(np.float32(np.sqrt(v)) + np.float32(1e-4))).astype(np.float32)
+
+
+# The review's input: float32 rewards whose member 6 (0-based) is the group's mean.
+R3_REWARDS = [0.12446033, 0.73359048, 0.18782474, 0.39249179, 0.23189987, 0.84122801, 0.39007455, 0.21902663]
+
+
+def test_implied_denominator_member_at_the_float32_mean():
+    r = np.asarray(R3_REWARDS, dtype=np.float32).astype(float)       # rounded to float32 first (facts Q15)
+    want = G.step_stats(r)["grpo_adv_denom"]
+    assert want == A(0.2639400, abs=1e-7)
+    adv = _trl_adv_f32(r).astype(float)
+    assert 0 < abs(adv[6]) < 1e-6                                     # float32 noise, not a real advantage
+    d = G.implied_denominator(r, adv)[0]
+    assert abs(d - want) <= 1e-5                                      # the README smoke gate's bound
+    # The member's own ratio is meaningless; an unweighted mean of ratios (the pre-fix rule) misses by about 0.03.
+    c = r - r.mean()
+    old = float(np.mean((c / adv)[np.abs(c) > 1e-12]))
+    assert abs(old - want) > 0.02
+    # The same with the advantage the review measured for that member from a torch float32 re-implementation.
+    adv2 = ((r - r.mean()) / want).astype(np.float32).astype(float)
+    adv2[6] = 1.13e-07
+    assert abs(G.implied_denominator(r, adv2)[0] - want) <= 1e-5
+
+
+def test_implied_denominator_saturated_float16_group():
+    # float16 rewards saturated near 1: untied, but every member within 1e-3 of the mean. A 1e-3 tol would give None.
+    r = np.array([1.0] * 6 + [1.0 - 2 ** -11, 1.0 - 2 ** -10], dtype=np.float16).astype(np.float32).astype(float)
+    want = G.step_stats(r)["grpo_adv_denom"]
+    assert np.max(np.abs(r - r.mean())) < 1e-3
+    adv = _trl_adv_f32(r).astype(float)
+    assert abs(G.implied_denominator(r, adv)[0] - want) <= 1e-5
+    assert G.implied_denominator(r, adv, tol=1e-3) == [None]
+
+
+def test_implied_denominator_float32_many_groups():
+    rng = np.random.default_rng(1218)
+    worst = 0.0
+    for i in range(600):
+        x = rng.random(7).astype(np.float32)
+        last = np.float32(np.mean(x.astype(float))) if i % 2 == 0 else np.float32(rng.random())
+        r = np.append(x, last).astype(np.float32).astype(float)
+        adv = _trl_adv_f32(r).astype(float)
+        d = G.implied_denominator(r, adv)[0]
+        worst = max(worst, abs(d - G.step_stats(r)["grpo_adv_denom"]))
+    assert worst <= 1e-6
+
+
 def test_crosscheck():
     s = G.step_stats([1.0] + [0.0] * 7)
     s["trl_reward_std"] = math.sqrt(1 / 8)

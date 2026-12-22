@@ -1,0 +1,24 @@
+{
+ "smoke": {
+  "usd": 10.0,
+  "words": "2026-12-18 \"Do all of these\"",
+  "note": "His reply to: Does 'do all of these' count as your per-stage yes for the paid items as listed (powered replication up to USD 1,950 worst case plus about USD 87 of riders, FR-6 lean-30 up to USD 279, the probe rider and the 13.5 MB wheels download), or should I ask each one when it's built? This cell is the smoke legs' line: USD 10 and 10 GPU-hours, three legs (blocks 3 and 4)."
+ },
+ "primary": {
+  "usd": 970.0,
+  "words": "2026-12-18 \"Do all of these\"",
+  "note": "His reply to the same question. This cell is the main queue and its replacements: USD 970 and 520 GPU-hours (blocks 3, 4 and 6)."
+ },
+ "caller_root": {
+  "words": "",
+  "note": "Empty until the author answers one question that names the root login (the only AWS profile here), the missing AWS budget alert and D15 (the 01-30 no-launch default) for this stage."
+ },
+ "neutrality_override": {
+  "words": "",
+  "note": "Empty unless the author, shown d0, d1 and d2 and the rider health from a failed or missing neutrality verdict, says in dated, quoted words to launch the main queue with riders anyway."
+ },
+ "hours_ratio_override": {
+  "words": "",
+  "note": "Empty unless the author, shown the smoke legs' B to A hours ratio (above 1.30, or none recorded) and what it means for the replacements under the USD 970 line (contract 4.5), says in dated, quoted words to launch the main queue anyway."
+ }
+}
