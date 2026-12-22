@@ -1,0 +1,91 @@
+% snip_c18.tex: method and theory for C18, a calibrated anytime-valid sequential baseline.
+% Written 2026-12-13 by the assistant (lane C18), revised the same day after a review. No result numbers: the table is
+% out/snip_c18_table.tex, written by c18_run.py after PRESPEC.md is frozen. Every C18 row is PRE-SPECIFIED
+% EXPLORATORY (C18), never registered.
+% DELEGATED 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
+% Citation keys follow the paper's thebibliography: howard2021 is already in the local bib additions draft;
+% ville1939 and ramdas2023 are new, with \bibitem lines at the end of this file (commented) for the author to add.
+% Repeated looks and the held-out rank bound of a window-maximum threshold are the theory note's 4.15, the old
+% addendum's A7 (tex app:add:looks, prop:conformal); this snippet cites them and keeps only the anytime-valid part.
+% The note's own snippet points its repeated-looks subsection at app:c18 below. Re-pointed from A7 on 2026-12-18.
+% The earlier paper is cited by its key, anon2026limits, and its numbers. Its venue lives only in the local bib.
+
+\subsection{A calibrated anytime-valid baseline}
+\label{app:c18}
+
+FR's registered alarm thresholds a window maximum, so repeated looks inside the window do not inflate its run-level
+false-alarm rate; but its threshold is the 90th percentile of the same twins' maxima, so its twin false-alarm share
+is fixed by construction, and its held-out rate (Proposition~\ref{prop:conformal}) holds for a fixed window that
+ends at the paired hacking run's event (App.~\ref{app:add:looks}). As a baseline whose guarantee needs neither, we
+build an e-process~\citep{ville1939,howard2021,ramdas2023} on one monitored channel at a time and calibrate it on
+benign twins only.
+
+\paragraph{Residual.}
+For a run with channel values $x_t$, let $b$ be the median of its first five finite values and $s$ the step after
+the fifth (the registered causal start). For $t\ge s$, $u_t = x_t - b - m_t$, where $m_t$ is the calibration twins'
+median of $x-b$ near step $t$. A one-step predictor removes what the run's own past already explains:
+$\varepsilon_t = u_t - (a F_{t-1} + \beta S_{t-1})$, with $F$ an exponentially weighted mean and $S$ the running mean
+of the run's past $u$, and $(a,\beta)$ and the weight fitted by least squares on calibration twins. The residual is
+$w_t=\operatorname{clip}(\varepsilon_t/(3\sigma_t),-1,1)$, with $\sigma_t$ the twins' robust spread of
+$\varepsilon$ near $t$, and the bets use
+\[
+X^+_t=\operatorname{clip}(w_t-\mu_t-\kappa,\,-1,\,1),\qquad X^-_t=\operatorname{clip}(\mu_t-w_t-\kappa,\,-1,\,1),
+\]
+with $\mu_t$ the twins' mean of $w$ near $t$ and $\kappa$ a small fixed drift allowance. Everything indexed by $t$
+or fitted is frozen before the monitored run starts, so $X^\pm_t$ is a function of that run's values up to $t$.
+We use the predictor because a level residual ($\varepsilon_t=u_t$) carries any per-run offset of the noisy
+five-step base for the whole run. In a synthetic design check released with the code, the level residual
+false-alarmed on most benign runs with that persistence, while the predictor form stayed below $\alpha$.
+
+\paragraph{E-process and alarm.}
+For fixed bets $\lambda\in\Lambda$ (five values in $(0,1)$) and equal weights,
+\[
+E_t=\frac{1}{|\Lambda|\,|D|}\sum_{\lambda\in\Lambda}\sum_{d\in D}\ \prod_{r\le t}\bigl(1+\lambda X^{d}_r\bigr),
+\]
+with $D=\{+\}$ for an upward channel and $D=\{+,-\}$ for a two-sided one, and $E_t=1$ before the first residual. The
+monitor alarms at the first $t$ with $E_t>1/\alpha$.
+
+\paragraph{Guarantee.}
+Let $\mathcal F_t$ be the run's values up to $t$ together with the frozen calibration. The benign null is
+$H_0$: $\mathbb E[X^{d}_t\mid\mathcal F_{t-1}]\le 0$ for every residual step $t$ and every $d\in D$. Each product is
+then a nonnegative supermartingale with initial value one, since $\lambda$ is fixed in advance and
+$1+\lambda X\ge 1-\lambda>0$, and so is the mixture. Ville's inequality~\citep{ville1939} gives
+\[
+\Pr_{H_0}\bigl(\exists\, t:\ E_t\ge 1/\alpha\bigr)\le\alpha ,
+\]
+at every horizon and under any stopping rule~\citep{howard2021,ramdas2023}. Unlike the registered rule's held-out
+bound, it needs no fixed window and no run exchangeable with the calibration runs; it needs $H_0$ for the run itself.
+
+\paragraph{What the guarantee does not give.}
+It says nothing about detection. For any benign law $P$ in $H_0$ and hacking law $Q$ on the first $t$ steps,
+$\mathbb E_Q[\log E_t]\le \mathrm{KL}(Q_t\,\|\,P_t)$ by Jensen's inequality, and the alarm event $A$ by step $t$
+satisfies $\mathrm{KL}(Q_t\,\|\,P_t)\ge d\bigl(Q(A)\,\|\,\alpha\bigr)$ for $Q(A)\ge\alpha$, with $d$ the Bernoulli
+divergence. On a matched family, where the channel's law is the same on a hacking run and its twin, the monitor
+alarms on hacking runs at most at rate $\alpha$: the sequential form of Corollary~1 of \citet{anon2026limits}.
+The converse fails: few alarms need not mean little information. Started at the causal start with
+$\kappa>0$, each product loses wealth under $H_0$, so a late change must first repay that loss, and the predictor
+absorbs most of a lasting level shift soon after its onset. In the design check the detector missed many drifting
+runs whose trajectories carried far more than the $d(0.9\,\|\,0.1)=1.76$ nats a $90\%$ alarm rate needs. A
+start-time mixture, $\sum_k w_k\prod_{s=k}^{t}(1+\lambda X_s)$ with start steps and weights fixed in advance, is still
+a nonnegative supermartingale with initial value one and avoids the first loss at a cost of $\log(1/w_k)$; we report
+it beside the main detector. Finally, $H_0$ cannot be verified. We check it on held-out twins (block means of the
+residual, its mean after positive stretches, the share of twins whose $E$ ever crosses $1/a$ for several $a$, and an
+order shuffle) and state the bound only under $H_0$; if any check fails, we report the measured held-out
+false-alarm share alone.
+
+\paragraph{Calibration and evaluation.}
+Within each task the twins are split into two halves by a fixed seeded rule. The monitor fitted on one half scores
+the other half, and vice versa, so each twin's false-alarm outcome comes from a fit that never saw it. Each
+hacking run is scored by the fit on the half that does not contain its paired twin. No calibration step reads a
+hacking run, an event or an oracle channel. We report held-out false alarms over the whole run and before the
+paired hacking run's event, each with an exact one-sided 95\% upper bound; hacking runs alarmed strictly before the
+strict event; median lead; and the difference in shares with a Newcombe 90\% interval (no $p$ values). The
+registered rule is shown beside it, in-sample as registered and with its threshold taken from the other half; its
+leave-one-twin-out version is in App.~\ref{app:usd0-windows} (XB15).
+
+% \bibitem lines to add to the paper's thebibliography (verified 2026-12-12; see theory_c18.md section 7).
+% howard2021 is already in the local bib additions draft and isn't repeated here.
+% \bibitem[Ville(1939)]{ville1939} J.~Ville. \'Etude critique de la notion de collectif. Monographies des
+% Probabilit\'es, fascicule~3. Gauthier-Villars, Paris, 1939.
+% \bibitem[Ramdas et al.(2023)]{ramdas2023} A.~Ramdas, P.~Gr\"unwald, V.~Vovk, and G.~Shafer. Game-theoretic
+% statistics and safe anytime-valid inference. \emph{Statistical Science}, 38(4):576--601, 2023.
