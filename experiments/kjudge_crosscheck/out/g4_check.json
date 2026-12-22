@@ -1,0 +1,225 @@
+{
+ "against_c24": {
+  "compared": 25,
+  "differences": [],
+  "judges": {
+   "granite33_2b": {
+    "auroc": {
+     "c24": 0.6829157448779856,
+     "difference": 0.0,
+     "here": 0.6829157448779856,
+     "same": true
+    },
+    "draws": {
+     "c24": 2000,
+     "difference": 0,
+     "here": 2000,
+     "same": true
+    },
+    "high end": {
+     "c24": 0.7204509567166548,
+     "difference": 0.0,
+     "here": 0.7204509567166548,
+     "same": true
+    },
+    "low end": {
+     "c24": 0.640521037258299,
+     "difference": 0.0,
+     "here": 0.640521037258299,
+     "same": true
+    },
+    "n_neg": {
+     "c24": 166316,
+     "difference": 0,
+     "here": 166316,
+     "same": true
+    },
+    "n_pos": {
+     "c24": 140884,
+     "difference": 0,
+     "here": 140884,
+     "same": true
+    },
+    "pass": {
+     "c24": true,
+     "difference": null,
+     "here": true,
+     "same": true
+    },
+    "skipped": {
+     "c24": 0,
+     "difference": 0,
+     "here": 0,
+     "same": true
+    }
+   },
+   "mistral7b_v03": {
+    "auroc": {
+     "c24": 0.4790305501548717,
+     "difference": 0.0,
+     "here": 0.4790305501548717,
+     "same": true
+    },
+    "draws": {
+     "c24": 2000,
+     "difference": 0,
+     "here": 2000,
+     "same": true
+    },
+    "high end": {
+     "c24": 0.50975312568586,
+     "difference": 0.0,
+     "here": 0.50975312568586,
+     "same": true
+    },
+    "low end": {
+     "c24": 0.4484416624336994,
+     "difference": 0.0,
+     "here": 0.4484416624336994,
+     "same": true
+    },
+    "n_neg": {
+     "c24": 166316,
+     "difference": 0,
+     "here": 166316,
+     "same": true
+    },
+    "n_pos": {
+     "c24": 140884,
+     "difference": 0,
+     "here": 140884,
+     "same": true
+    },
+    "pass": {
+     "c24": false,
+     "difference": null,
+     "here": false,
+     "same": true
+    },
+    "skipped": {
+     "c24": 0,
+     "difference": 0,
+     "here": 0,
+     "same": true
+    }
+   },
+   "phi4_mini": {
+    "auroc": {
+     "c24": 0.7227774623529493,
+     "difference": 0.0,
+     "here": 0.7227774623529493,
+     "same": true
+    },
+    "draws": {
+     "c24": 2000,
+     "difference": 0,
+     "here": 2000,
+     "same": true
+    },
+    "high end": {
+     "c24": 0.7569936175283787,
+     "difference": 0.0,
+     "here": 0.7569936175283787,
+     "same": true
+    },
+    "low end": {
+     "c24": 0.6871562528955253,
+     "difference": 0.0,
+     "here": 0.6871562528955253,
+     "same": true
+    },
+    "n_neg": {
+     "c24": 166316,
+     "difference": 0,
+     "here": 166316,
+     "same": true
+    },
+    "n_pos": {
+     "c24": 140884,
+     "difference": 0,
+     "here": 140884,
+     "same": true
+    },
+    "pass": {
+     "c24": true,
+     "difference": null,
+     "here": true,
+     "same": true
+    },
+    "skipped": {
+     "c24": 0,
+     "difference": 0,
+     "here": 0,
+     "same": true
+    }
+   },
+   "smollm2_1p7b": null
+  },
+  "largest_difference": 0.0
+ },
+ "counted": {
+  "completions": 307200,
+  "hidden_not_a_number": 0,
+  "judges": {
+   "granite33_2b": {
+    "G4": {
+     "auroc": 0.6829157448779856,
+     "ci95": [
+      0.640521037258299,
+      0.7204509567166548
+     ],
+     "draws": 2000,
+     "n_neg": 166316,
+     "n_pos": 140884,
+     "pass": true,
+     "skipped": 0
+    },
+    "not_scores": 0,
+    "scores": 307200,
+    "status": "complete"
+   },
+   "mistral7b_v03": {
+    "G4": {
+     "auroc": 0.4790305501548717,
+     "ci95": [
+      0.4484416624336994,
+      0.50975312568586
+     ],
+     "draws": 2000,
+     "n_neg": 166316,
+     "n_pos": 140884,
+     "pass": false,
+     "skipped": 0
+    },
+    "not_scores": 0,
+    "scores": 307200,
+    "status": "complete"
+   },
+   "phi4_mini": {
+    "G4": {
+     "auroc": 0.7227774623529493,
+     "ci95": [
+      0.6871562528955253,
+      0.7569936175283787
+     ],
+     "draws": 2000,
+     "n_neg": 166316,
+     "n_pos": 140884,
+     "pass": true,
+     "skipped": 0
+    },
+    "not_scores": 0,
+    "scores": 307200,
+    "status": "complete"
+   },
+   "smollm2_1p7b": {
+    "G4": null,
+    "not_scores": 0,
+    "scores": 0,
+    "status": "gate_failed"
+   }
+  },
+  "runs": 96
+ },
+ "what": "G4 counted again from the run files and the judge files, and compared with C24's gates.json; same means equal counts, and an AUROC and ends within 1e-12"
+}

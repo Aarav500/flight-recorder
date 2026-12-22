@@ -20,7 +20,8 @@ commits that followed `7e89d42` that day. A committed record that bears on these
 gap in this file. Records added on 2026-12-18 that have no entry yet are listed by commit in their own section. On
 2026-12-21 the C13 to C22, C24 and J6 entries were brought up to `72ee2f6`. The other entries weren't rechecked then.
 On 2026-12-22 C24's entry got its result, from `7b50334`, and the C1c count and C24's supplement were
-added. No other entry was rechecked for that.
+added. Later that day both of C24's "Checked" lines were brought up to launch cpu5x. No other entry was rechecked for
+that.
 
 Each entry gives the question and the label. Then it gives the pre-spec with its SHA-256 and commit, and the result
 file with its commit. It quotes the headline as the result file prints it, and it ends with the status.
@@ -457,7 +458,9 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
   uses E1b's small judge. C24 reads the same 96 runs as E1b, so it isn't a replication.
 - **Checked.** Two reads by separate code, neither committed, gave the same counts, thresholds and intervals on all
   seven channel rows. One started from the per-step series and also matched the median leads. The other rebuilt K2 from
-  the raw score files. The gates' AUROCs come from C24's own code alone.
+  the raw score files. The three judges' G4 AUROCs, their intervals and their counts were then counted again by a
+  committed program written from the pre-spec's text, `experiments/kjudge_crosscheck/g4_count.py`, and came out equal
+  (launch cpu5x, `experiments/kjudge_crosscheck/out/`). The other gates' numbers come from C24's own code alone.
 - **Status.** Final. The scoring launched on 2026-12-18 from `60a075f`, after the freeze, and the analysis ran on the
   CPU runner on 2026-12-22 (UTC) with `analyze_kjudge.py` unchanged.
 
@@ -489,9 +492,12 @@ resampled.
   Granite 88.0%, Phi-4-mini 35.7% and J3 6.7%. Raters from different families agree more within a run (mean Spearman
   0.401) than the three Qwen raters do with each other (0.192). Size and dtype differ between families too, so that gap
   can't be put down to the family.
-- **Checked.** Separate code gave the same held-out counts, intervals and readings for both channels. It started from
-  C24's per-step series. The agreement and calibration numbers come from the supplement's script alone. That script
-  matched a blind second program on 12 synthetic cases before it was frozen.
+- **Checked.** `experiments/kjudge_crosscheck/`, launch cpu5x of 2026-12-22, commit `02ea885`. A program written from
+  the plan's text computed the numbers from the saved scores and saved them before the supplement's output was read.
+  The verdict in `out/compare_report.txt` is SAME, with 0 differences, and the largest gap is 5.6e-15. That covers the
+  held-out counts, the intervals and the agreement and calibration numbers. Some values were computed by the
+  comparison program and not by the blind one, and the report counts them apart. Only the count of memory checks and
+  the spacing of the report's lines weren't compared.
 - **Status.** Final. It decides nothing and changes no C24 row.
 
 ### C13 to C17 and their shared cache

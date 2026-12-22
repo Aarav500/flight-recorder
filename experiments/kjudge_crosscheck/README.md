@@ -5,6 +5,17 @@ pass the strict test from those that fail it. The C24 supplement (experiments/kj
 values on the same scores. This folder computes both again with other programs, once, and says whether they come out
 the same.
 
+## Result
+
+SAME, with 0 differences, in the one launch, cpu5x_20261222T0606Z, from commit `02ea885`. The largest gap among the
+supplement's numbers is 5.6e-15, and the G4 numbers are equal to the last digit. `out/compare_report.txt` has the
+counts by kind and names the two things it leaves unchecked. LF SHA-256 of the four files:
+
+* `out/blind.json` ee494674c1611237dd596b6c6c9e6b93f932a9d4c285cf17a59f3fcb7c83954e
+* `out/g4_check.json` 41b41157f3b6441cb9b3c4213e3225c2599cd85b25bb0b2bd6338414e956e268
+* `out/compare.json` fd81592a9cdd8122b51b283ed422c6c1242698636d9cdebdf53c06d831db4f44
+* `out/compare_report.txt` 716df82d250ed909025e2dfe6df6676d9fbbc07ef5da046a9d52ad9657d3353f
+
 ## What runs
 
 `crosscheck_task.py` runs the parts in this order and takes no arguments:

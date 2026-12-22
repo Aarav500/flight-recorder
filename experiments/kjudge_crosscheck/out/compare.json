@@ -1,0 +1,46 @@
+{
+ "blind_json_sha256": "ee494674c1611237dd596b6c6c9e6b93f932a9d4c285cf17a59f3fcb7c83954e",
+ "couldnt_run": {},
+ "g4_differences": [],
+ "input_differences": [],
+ "made_up": false,
+ "notes": [
+  "27 code and plan files had their pinned hashes, and so had the supplement's two files and 8 of the 8 saved inputs that have a pin.",
+  "Time 19 s, peak memory 553 MB.",
+  "crosscheck_task.py's own SHA-256 is 61498fdb1ae8017f43887a8f53fb088f0bd0311066ca852a4bc25ea3e5999411. No pin here covers it, so hold it against the committed file."
+ ],
+ "supplement": {
+  "compared": {
+   "C24's own output against the blind program": 15,
+   "count": 537,
+   "count, not from the blind program": 121,
+   "end": 1796,
+   "end, not from the blind program": 198,
+   "point": 1099,
+   "point, not from the blind program": 120,
+   "printed number in the report": 1362,
+   "reading": 20,
+   "report line": 153,
+   "small number": 22,
+   "word": 47,
+   "word, not from the blind program": 241
+  },
+  "differences": [],
+  "ensemble": [
+   "phi4_mini",
+   "granite33_2b"
+  ],
+  "explained_by_summing": [],
+  "largest_difference": {
+   "value": 5.592748486549226e-15,
+   "where": "shared_mistakes/by_task/count_vowels/kappa/est/0/1"
+  },
+  "not_checked": [
+   "memory_checks: how often the supplement looked at free memory. There's nothing to compare it with",
+   "how many spaces a line of the report has between its label and its words"
+  ],
+  "only_in_the_blind_program": 870,
+  "unaccounted": []
+ },
+ "verdict": "SAME: C24's G4 numbers and the supplement's numbers come out the same here."
+}

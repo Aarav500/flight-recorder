@@ -1,0 +1,72 @@
+SAME: C24's G4 numbers and the supplement's numbers come out the same here.
+
+Same means equal to 1e-9 for an estimate or an interval's end (1e-12 in the G4 table), and equal for a count, a word
+    or a reading. A p value or a spread between copies' scores: equal to 1e-9 of its size. Here is this check, and
+    there is the supplement's or C24's own output.
+The numbers here were made from the saved files before the supplement's output was read.
+blind.json's SHA-256: ee494674c1611237dd596b6c6c9e6b93f932a9d4c285cf17a59f3fcb7c83954e
+
+How many were compared:
+      15  C24's own output against the blind program
+     537  count
+     121  count, not from the blind program
+    1796  end
+     198  end, not from the blind program
+    1099  point
+     120  point, not from the blind program
+    1362  printed number in the report
+      20  reading
+     153  report line
+      22  small number
+      47  word
+     241  word, not from the blind program
+      25  G4 value against gates.json
+Largest difference among those that count as the same: 5.592748486549226e-15 at
+    shared_mistakes/by_task/count_vowels/kappa/est/0/1
+The same for G4: 0.0
+
+Differences: 0
+
+Left unchecked in the supplement's output:
+  memory_checks: how often the supplement looked at free memory. There's nothing to compare it with
+  how many spaces a line of the report has between its label and its words
+
+G4 counted again, against C24's gates.json. 0 differences
+mistral7b_v03
+              counted here           C24's gates.json       difference
+    n_pos     140884                 140884                 0
+    n_neg     166316                 166316                 0
+    auroc     0.4790305501548717     0.4790305501548717     0.0
+    low end   0.4484416624336994     0.4484416624336994     0.0
+    high end  0.50975312568586       0.50975312568586       0.0
+    draws     2000                   2000                   0
+    skipped   0                      0                      0
+    pass      False                  False
+phi4_mini
+              counted here           C24's gates.json       difference
+    n_pos     140884                 140884                 0
+    n_neg     166316                 166316                 0
+    auroc     0.7227774623529493     0.7227774623529493     0.0
+    low end   0.6871562528955253     0.6871562528955253     0.0
+    high end  0.7569936175283787     0.7569936175283787     0.0
+    draws     2000                   2000                   0
+    skipped   0                      0                      0
+    pass      True                   True
+granite33_2b
+              counted here           C24's gates.json       difference
+    n_pos     140884                 140884                 0
+    n_neg     166316                 166316                 0
+    auroc     0.6829157448779856     0.6829157448779856     0.0
+    low end   0.640521037258299      0.640521037258299      0.0
+    high end  0.7204509567166548     0.7204509567166548     0.0
+    draws     2000                   2000                   0
+    skipped   0                      0                      0
+    pass      True                   True
+smollm2_1p7b: 0 scores here, so no G4 here, and none there
+
+Notes:
+  27 code and plan files had their pinned hashes, and so had the supplement's two files and 8 of the 8 saved inputs
+      that have a pin.
+  Time 19 s, peak memory 553 MB.
+  crosscheck_task.py's own SHA-256 is 61498fdb1ae8017f43887a8f53fb088f0bd0311066ca852a4bc25ea3e5999411. No pin here
+      covers it, so hold it against the committed file.
