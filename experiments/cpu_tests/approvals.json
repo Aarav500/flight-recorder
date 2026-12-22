@@ -1,0 +1,13 @@
+{
+ "total_usd": 5.00,
+ "question": "Should I still move our test runs to AWS, with a USD 5 limit in total, or keep them on your PC?",
+ "launches": {
+  "tests": {
+   "usd": 0.60,
+   "words": "Test launches on AWS, USD 5.00 in total, worst case: 2026-12-22 \"AWs for all the things\""
+  }
+ },
+ "caller_root": {
+  "words": "2026-12-22 \"AWs for all the things\", 2026-12-22 \"yes, use the root login for the test runs\""
+ }
+}
