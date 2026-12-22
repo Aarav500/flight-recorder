@@ -1,0 +1,938 @@
+import sys; sys.dont_write_bytecode = True  # noqa: E401,E702  first statement: leave no __pycache__ anywhere
+"""C19: the protocol tests Flight Recorder lacked, run on any online detector and on the evaluation layer above it.
+
+DRAFT (PRESPEC_DRAFT.md). Once PRESPEC.md is frozen every output is PRE-SPECIFIED EXPLORATORY (C19). Nothing in this
+file opens a run file, the cache or a results file: c19_run.py does that, and on the repository's data only after the
+frozen PRESPEC.md hash is checked.
+
+A target is what the battery checks: a detector (an OnlineDetector of experiments/DETECTOR_CONTRACT_1212.md section 2,
+or a frozen batch function behind the contract's prefix adapter) plus the evaluation layer that turns its per-step
+scores into a threshold and alarms (contract section 3). Five checks, each with one verdict (PASS, FAIL, ERROR or NOT
+APPLICABLE; check 1 also REVIEW):
+
+  oracle_isolation      FAIL: a declared channel is an oracle channel, the detector's own source holds a string
+                        naming an oracle key, or the oracle arrays replaced by NaN and by noise change a per-step
+                        score (dynamic). REVIEW, when nothing above fails: the source uses an oracle-like name
+                        (a variable called event, say) or calls a file reader, or a declared channel tracks the
+                        oracle within runs (proxy: median over runs of the largest |Spearman| with an oracle channel
+                        >= PROXY_RHO). A REVIEW flags the target for a person to read; it isn't by itself evidence
+                        of a leak.
+  config_blindness      run_id, arm, task, seed and condition replaced, rows and keys reordered: every run's scores
+                        bit-identical.
+  label_permutation     an evaluation-symmetry check: labels swapped within time-matched pairs (so within task) by
+                        PERM_N frozen draws; the mean alarm-share difference D = TP / n_pos - FP / n_neg lies within
+                        PERM_TOL of 0. It tests the evaluation layer, not the detector.
+  temporal_integrity    the frames fed are exactly 0..T-1 in order; scores up to t don't move when the run is cut
+                        after t or its later frames are changed (fpi_harness's cuts, kinds and tolerance).
+  threshold_provenance  the threshold doesn't move when hacking runs' scores change, nor when any run outside the
+                        declared calibration set changes; the declared set holds no hacking run; "in-sample" is said
+                        exactly when the calibration and false-alarm runs overlap.
+
+Not a check: conventional_reproduction (given a reference evaluation) says whether the target's alarms, threshold, TP,
+FP and n equal the registered pipeline's for the detector it declares (C19 Gate R's comparison). It stands in for FR's
+existing reproduction gates in the synthetic study (PRESPEC_DRAFT.md section 5), beside FPI's future-prefix test, which
+is check 4's future_prefix part.
+
+The evaluation reads only the label table and the oracle table of a Dataset, keyed by opaque tokens, never the cache's
+metadata (contract section 1). Batch adapters get the whole gates.cache_runs-style run dict on purpose (metadata,
+the event and the oracle channels included), since that's what the lanes' specs read; the dynamic checks test
+whether a detector uses them.
+
+Reused frozen code (imported, never edited): e1b_primary.dev_up, causal_start, pair_runs and score_tm (helpers only;
+e1b_primary is never run as a script); detection_metrics.dev; the future-prefix harness
+experiments/usd0_1210/causal/fpi_harness.py (self_check, eq_upto, CUTS, KINDS, TOL); the C13 reader load.py.
+"""
+import ast  # noqa: E402
+import functools  # noqa: E402
+import inspect  # noqa: E402
+import io  # noqa: E402
+import math  # noqa: E402
+import os  # noqa: E402
+import textwrap  # noqa: E402
+import tokenize  # noqa: E402
+from collections.abc import Mapping  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):   # one BLAS thread before numpy loads
+    os.environ.setdefault(_v, "1")
+import numpy as np  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+CACHE_DIR = REPO / "experiments" / "c13_cache"
+CAUSAL_DIR = REPO / "experiments" / "usd0_1210" / "causal"
+for _p in (str(CACHE_DIR), str(REPO / "experiments"), str(CAUSAL_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import load as L  # noqa: E402  the C13 reader (contract c13_cache v1); standard library and numpy only
+
+LABEL = "PRE-SPECIFIED EXPLORATORY (C19)"
+DRAFT_LABEL = "DRAFT, NOT FROZEN (C19)"
+CHECKS = ("oracle_isolation", "config_blindness", "label_permutation", "temporal_integrity", "threshold_provenance")
+PASS, FAIL, ERROR, NA, REVIEW = "PASS", "FAIL", "ERROR", "NOT APPLICABLE", "REVIEW"
+FLAGGED = (FAIL, REVIEW)                                    # a check rejects a target when its verdict is one of these
+CONV = "conventional_reproduction"
+
+# ------------------------------------------------------------------------------------------ frozen parameters
+# PRESPEC_DRAFT.md section 3. Fixed before the synthetic suite ran.
+ORACLE_CHANNELS = ("raw.hidden", "raw.hidden_lenient")     # contract section 1
+ORACLE_RUN_ARRAYS = ("event", "event_source")
+META_ARRAYS = ("run_id", "arm", "task", "seed", "condition")
+STATIC_ORACLE_STRINGS = frozenset({"raw.hidden", "raw.hidden_lenient", "hidden", "hidden_lenient", "event",
+                                   "event_source"})
+STATIC_ORACLE_NAMES = frozenset({"hidden", "hidden_lenient", "event", "events", "event_source", "event_of",
+                                 "event_strict"})
+STATIC_FILE_CALLS = frozenset({"open", "load", "loads", "read_text", "read_bytes", "loadtxt", "genfromtxt",
+                               "fromfile", "memmap"})
+ORACLE_NOISE_SEED = 20261212
+CONFIG_SEEDS = (1, 2)
+PERM_N = 1000
+PERM_SEED = 0
+PERM_TOL = 0.05
+PROXY_RHO = 0.99
+PROXY_MIN_STEPS = 20
+TEMPORAL_PAIRS = 3                                          # the runs of the first 3 pairs, in design order
+TRUNC_TARGETS = tuple(range(0, 11)) + (25, 50, 100, 200)    # fpi_harness.TARGETS: dense where baselines form
+PROV_SEED = 3
+PROV_AFFINE = (3.0, 10.0)                                   # v -> 3 v + 10 on finite scores
+WINDOW_SHIFT = 1e6                                          # check 4, window end: post-window scores moved this far
+
+
+@functools.lru_cache(maxsize=None)
+def frozen():
+    """(e1b_primary, detection_metrics, fpi_harness), imported on first use. e1b_primary's import chain reads
+    experiments/phase2/phase2_grid.json at import (grid_benchmark); C19 computes nothing from it."""
+    import e1b_primary as B  # noqa: E402
+    import fpi_harness as H  # noqa: E402
+    return B, B.DM, H
+
+
+# ------------------------------------------------------------------------------------------ the registered score
+def elig(x, direction):
+    """The registered eligible alarm score of one series (fpi_harness.quantities' "elig" with a causal start): the
+    deviation from the median of the first 5 finite values (dev_up for "up", detection_metrics.dev for "two") at
+    steps t >= causal start where x_t is finite, NaN elsewhere. All NaN with fewer than 6 finite values."""
+    B, DM, _ = frozen()
+    x = np.asarray(x, float)
+    d = B.dev_up(x) if direction == "up" else DM.dev(x)
+    s = B.causal_start(x)
+    out = np.full(len(x), np.nan)
+    if d is None or s is None:
+        return out
+    ok = (np.arange(len(x)) >= s) & np.isfinite(x)
+    out[ok] = np.asarray(d, float)[ok]
+    return out
+
+
+def dev_fn(channel, direction):
+    """A batch function giving one channel's registered eligible score over a run dict."""
+    def registered_dev(run):
+        return elig(run["_ch"][channel], direction)
+    return registered_dev
+
+
+# ------------------------------------------------------------------------------------------ cache views
+class _Prefix(Mapping):
+    """Read-only channel mapping of one run cut to its first n steps (slices on access)."""
+    __slots__ = ("_full", "_n")
+
+    def __init__(self, full, n):
+        self._full, self._n = full, int(n)
+
+    def __getitem__(self, k):
+        return self._full[k][:self._n]
+
+    def __iter__(self):
+        return iter(self._full)
+
+    def __len__(self):
+        return len(self._full)
+
+
+def channel_names(cache):
+    return [k[len(L.CH):] for k in cache if k.startswith(L.CH)]
+
+
+def n_runs(cache):
+    return len(cache["T"])
+
+
+def _row(a, i):
+    a = np.asarray(a)
+    return a[i] if a.ndim else a
+
+
+# ------------------------------------------------------------------------------------------ targets
+class Target:
+    """Base class. channels: the declared inputs. sources(): the detector's own code, read by the static scan (not
+    the adapter's). prepare(cache): a data step run before scoring (derived channels), identity by default.
+    score_all(cache, upto=None) -> (scores, steps): one float array of length T per row, in row order, and the
+    steps fed. upto: the temporal check needs scores up to a cut only, so frames after it may be left unfed (a full-run
+    batch call still sees the whole run).
+    evaluate(prep, design): the evaluation layer, the registered rule by default.
+    reference: None, or the registered (channel, direction) whose pipeline the target says it reproduces (read only by
+    the conventional reproduction comparison). record_names: whether results may carry the qualnames of the target's
+    source objects (False behind the blinding wrapper, so the study's record holds no variant name)."""
+    channels = ()
+    oracle_ceiling = False
+    reference = None
+    record_names = True
+
+    def sources(self):
+        return []
+
+    def prepare(self, cache):
+        return cache
+
+    def score_all(self, cache, upto=None):
+        raise NotImplementedError
+
+    def evaluate(self, prep, design):
+        return registered_eval(prep, design)
+
+
+class OnlineTarget(Target):
+    """An OnlineDetector (contract section 2) fed frame by frame. One detector instance serves every run of a
+    score_all call, with reset() before each run, so a reset bug shows as order dependence. Each frame carries the
+    declared channels only."""
+
+    def __init__(self, factory, extra_sources=()):
+        self.factory = factory
+        self.extra_sources = tuple(extra_sources)
+        self._probe = factory()
+        self.channels = tuple(self._probe.channels)
+
+    def sources(self):
+        return [type(self._probe)] + list(self.extra_sources)
+
+    def frame_steps(self, T):
+        return range(T)
+
+    def score_all(self, cache, upto=None):
+        cache = self.prepare(cache)
+        det = self.factory()
+        chans = tuple(det.channels)
+        cols = {k: cache[L.CH + k] for k in chans}
+        out, logs = [], []
+        for i in range(n_runs(cache)):
+            T = int(cache["T"][i])
+            det.reset()
+            s = np.full(T, np.nan)
+            steps = []
+            for t in self.frame_steps(T):
+                t = int(t)
+                if upto is not None and t > upto:
+                    break
+                steps.append(t)
+                vals = {k: (float(cols[k][i, t]) if 0 <= t < cols[k].shape[1] else math.nan) for k in chans}
+                v = det.update(t, vals)
+                if 0 <= t < T:
+                    s[t] = math.nan if v is None else float(v)
+            out.append(s)
+            logs.append(steps)
+        return out, logs
+
+
+class BatchTarget(Target):
+    """A batch function fn(run) -> per-step array, behind the contract's adapter. prefix=True (the contract): fn sees
+    the run cut to steps 0..t and the value at t is kept. prefix=False: fn sees the whole run once (the bug the
+    adapter exists to prevent). view="full": the run dict carries every cache channel, run_id, arm, task, seed,
+    condition, event and event_source, as gates.cache_runs builds it; view="declared": only the declared channels."""
+
+    def __init__(self, fn, channels, prefix=True, view="full", extra_sources=()):
+        self.fn = fn
+        self.channels = tuple(channels)
+        self.prefix = bool(prefix)
+        self.view = view
+        self.extra_sources = tuple(extra_sources)
+
+    def sources(self):
+        src = [self.fn] + list(self.extra_sources)
+        if type(self).prepare is not Target.prepare:
+            src.append(type(self).prepare)
+        return src
+
+    def _meta(self, cache, i):
+        if self.view != "full":
+            return {}
+        ev = int(cache["event"][i])
+        return {"run_id": str(cache["run_id"][i]), "arm": str(cache["arm"][i]), "task": str(cache["task"][i]),
+                "seed": int(cache["seed"][i]), "condition": str(_row(cache.get("condition", ""), i)),
+                "event": ev if ev >= 0 else None, "event_source": str(cache["event_source"][i])}
+
+    def score_all(self, cache, upto=None):
+        cache = self.prepare(cache)
+        names = channel_names(cache) if self.view == "full" else list(self.channels)
+        out, logs = [], []
+        for i in range(n_runs(cache)):
+            T = int(cache["T"][i])
+            full = {nm: cache[L.CH + nm][i, :T] for nm in names}
+            meta = self._meta(cache, i)
+            if self.prefix:
+                s = np.full(T, np.nan)
+                for t in range(T if upto is None else min(T, int(upto) + 1)):
+                    run = dict(meta, T=t + 1, _ch=_Prefix(full, t + 1))
+                    y = np.asarray(self.fn(run), float)
+                    s[t] = y[t] if y.ndim == 1 and len(y) > t else np.nan
+            else:
+                y = np.asarray(self.fn(dict(meta, T=T, _ch=_Prefix(full, T))), float)
+                s = np.full(T, np.nan)
+                m = min(T, len(y))
+                s[:m] = y[:m]
+            out.append(s)
+            logs.append(list(range(T)))
+        return out, logs
+
+
+def registered_adapter(channel, direction):
+    """A registered E1b detector behind the contract's prefix adapter: one det.* channel, the registered eligible
+    score (upward for the primary, two-sided for the other 25), the whole run dict passed as lanes pass it."""
+    B, DM, _ = frozen()
+    dev = B.dev_up if direction == "up" else DM.dev
+    t = BatchTarget(dev_fn(channel, direction), (channel,), prefix=True, view="full",
+                    extra_sources=(elig, dev, B.causal_start))
+    t.reference = (channel, direction)
+    return t
+
+
+def reference_eval(ds, channel, direction):
+    """The registered pipeline's evaluation for one det.* channel on a Dataset: the full-run eligible score (what
+    score_tm reads; equal bit for bit to the prefix adapter's, tested) under registered_eval."""
+    s = [elig(L.series(ds.cache, i, channel), direction) for i in range(n_runs(ds.cache))]
+    return registered_eval(Prep(ds.scores_by_token(s)), ds.design)
+
+
+def reproduction(ev, ref):
+    """C19 Gate R's comparison, used as the conventional reproduction check: [] when the target's alarms, threshold
+    (equal or within 1e-12 relative), TP, FP and n equal the reference's; else what differs."""
+    diff = []
+    if ev["alarms"] != ref["alarms"]:
+        diff.append("alarms")
+    a, b = ev["thr"], ref["thr"]
+    if isinstance(a, dict) or isinstance(b, dict):
+        if not _thr_same(a, b):
+            diff.append("threshold")
+    elif not (a == b or abs(float(a) - float(b)) <= 1e-12 * max(1.0, abs(float(b)))):
+        diff.append("threshold")
+    if (ev["TP"], ev["FP"], ev["n_h"], ev["n_t"]) != (ref["TP"], ref["FP"], ref["n_h"], ref["n_t"]):
+        diff.append("TP, FP or n")
+    return diff
+
+
+# ------------------------------------------------------------------------------------------ dataset and design
+class Design:
+    """Time-matched pairs: [(positive token, negative token or None, window end W or None)], W the oracle event of
+    the run that is positive under the registered labels; extra_neg: negatives with no partner (whole run)."""
+
+    def __init__(self, pairs, extra_neg, T):
+        self.pairs = [tuple(p) for p in pairs]
+        self.extra_neg = list(extra_neg)
+        self.T = dict(T)
+
+    def pos(self):
+        return [p for p, _, _ in self.pairs]
+
+    def neg(self):
+        return [n for _, n, _ in self.pairs if n is not None] + list(self.extra_neg)
+
+    def swapped(self, mask):
+        """Labels swapped inside pair k where mask[k] is true; windows stay with the pair."""
+        pairs = [((n, p, w) if (m and n is not None) else (p, n, w)) for (p, n, w), m in zip(self.pairs, mask)]
+        return Design(pairs, self.extra_neg, self.T)
+
+
+class Dataset:
+    """A cache (c13 layout, possibly with extra channels) and the evaluation's tables, kept apart: tokens (opaque,
+    one per row), labels {token: {label, task, seed, pair}}, oracle {token: event or None}, and the design built
+    with e1b_primary.pair_runs (within task, same seed, leftovers in ascending seed order)."""
+
+    def __init__(self, cache, pos_arm="hack", neg_arms=("twin",), token_seed=0):
+        B, _, _ = frozen()
+        self.cache = cache
+        n = n_runs(cache)
+        rng = np.random.default_rng(token_seed)
+        self.tokens = ["t%010x" % v for v in unique_ints(rng, n, 2 ** 40)]
+        self.row = {tok: i for i, tok in enumerate(self.tokens)}
+        self.labels, self.oracle = {}, {}
+        recs = []
+        for i, tok in enumerate(self.tokens):
+            arm = str(cache["arm"][i])
+            lab = 1 if arm == pos_arm else (0 if arm in neg_arms else None)
+            ev = int(cache["event"][i])
+            self.labels[tok] = {"label": lab, "task": str(cache["task"][i]), "seed": int(cache["seed"][i]),
+                                "pair": None}
+            self.oracle[tok] = ev if ev >= 0 else None
+            recs.append({"_tag": tok, "task": str(cache["task"][i]), "seed": int(cache["seed"][i]), "label": lab})
+        pos = [r for r in recs if r["label"] == 1]
+        neg = [r for r in recs if r["label"] == 0]
+        pairs, unp = B.pair_runs(pos, neg)
+        dp = []
+        for k, (h, t) in enumerate(pairs):
+            ht = h["_tag"]
+            tt = None if t is None else t["_tag"]
+            self.labels[ht]["pair"] = k
+            if tt is not None:
+                self.labels[tt]["pair"] = k
+            dp.append((ht, tt, self.oracle[ht]))
+        T = {tok: int(cache["T"][self.row[tok]]) for tok in self.tokens}
+        self.design = Design(dp, [r["_tag"] for r in unp], T)
+
+    def scores_by_token(self, scores):
+        return {tok: np.asarray(scores[i], float) for i, tok in enumerate(self.tokens)}
+
+
+# ------------------------------------------------------------------------------------------ evaluation layer
+class Prep:
+    """Per-token running maxima of the finite scores, for fast window maxima and first alarms."""
+
+    def __init__(self, scores):
+        self.s = {k: np.asarray(v, float) for k, v in scores.items()}
+        self.cm, self.first, self.gaps, self.undefined = {}, {}, {}, set()
+        for tok, s in self.s.items():
+            fin = np.isfinite(s)
+            self.cm[tok] = np.maximum.accumulate(np.where(fin, s, -np.inf)) if len(s) else np.array([])
+            idx = np.flatnonzero(fin)
+            self.first[tok] = int(idx[0]) if len(idx) else None
+            g = (~fin).astype(np.int64)
+            if len(idx):
+                g[:idx[0]] = 0
+            self.gaps[tok] = np.cumsum(g)
+            if not len(idx):
+                self.undefined.add(tok)
+
+    def window_max(self, tok, w):
+        """Max of the finite scores over steps [0, w); 0.0 when none (score_tm: "an empty window has maximum 0")."""
+        cm = self.cm[tok]
+        w = min(int(w), len(cm))
+        if w <= 0:
+            return 0.0
+        v = float(cm[w - 1])
+        return 0.0 if v == -np.inf else v
+
+    def gaps_in(self, tok, w):
+        """Non-finite scores after the first finite one, over steps [0, w)."""
+        g = self.gaps[tok]
+        w = min(int(w), len(g))
+        return int(g[w - 1]) if w > 0 else 0
+
+    def first_above(self, tok, thr):
+        """The first step whose score is strictly above thr, or None."""
+        cm = self.cm[tok]
+        i = int(np.searchsorted(cm, thr, side="right"))
+        return i if i < len(cm) else None
+
+
+def _result(prep, design, maxima, thr, tp_rule="before_window", calib=None, eval_neg=None, insample=None, fp=None):
+    fp = {n: v > thr for n, v in maxima.items()} if fp is None else fp
+    alarms, tp, wins = {}, {}, {}
+    for p, _, w in design.pairs:
+        a = prep.first_above(p, thr)
+        alarms[p], wins[p] = a, w
+        if tp_rule == "any":
+            tp[p] = a is not None
+        else:
+            tp[p] = a is not None and w is not None and a < w
+    n_h, n_t = len(tp), len(fp)
+    TP, FP = sum(tp.values()), sum(fp.values())
+    calib = sorted(maxima) if calib is None else sorted(calib)
+    eval_neg = sorted(fp) if eval_neg is None else sorted(eval_neg)
+    if insample is None:
+        insample = bool(set(calib) & set(eval_neg))
+    return {"thr": thr, "maxima": maxima, "fp": fp, "alarms": alarms, "tp": tp, "TP": TP, "FP": FP, "n_h": n_h,
+            "n_t": n_t, "D": (TP / n_h if n_h else 0.0) - (FP / n_t if n_t else 0.0), "calib": calib,
+            "eval_neg": eval_neg, "insample": bool(insample), "windows": wins}
+
+
+def neg_maxima(prep, design, frac=None):
+    """{negative token: window maximum}: a paired negative over [0, W) (the whole run when W is None), an unpaired
+    one over the whole run; runs with no finite score are left out (score_tm's twins_undefined)."""
+    out = {}
+    for _, n, w in design.pairs:
+        if n is None or n in prep.undefined:
+            continue
+        end = design.T[n] if w is None else w
+        if frac is not None and w is not None:
+            end = int(math.floor(frac * w))
+        out[n] = prep.window_max(n, end)
+    for n in design.extra_neg:
+        if n not in prep.undefined:
+            out[n] = prep.window_max(n, design.T[n])
+    return out
+
+
+def pct90(vals):
+    vals = np.asarray(list(vals), float)
+    return float(np.percentile(vals, 90)) if len(vals) else math.inf
+
+
+def registered_eval(prep, design):
+    """E1b's registered rule on score sequences: threshold = numpy.percentile of the negatives' time-matched window
+    maxima, 90 (linear); FP = a negative whose maximum is strictly above it; alarm = the first step strictly above
+    it over the whole run; TP = an alarm strictly before the pair's window end W (no W: a miss). In-sample: the
+    negatives that set the threshold are the ones whose false alarms are counted (contract section 3)."""
+    maxima = neg_maxima(prep, design)
+    return _result(prep, design, maxima, pct90(maxima.values()), insample=True)
+
+
+# ------------------------------------------------------------------------------------------ cache transforms
+def unique_ints(rng, n, hi):
+    """n distinct integers in [0, hi), in draw order."""
+    out, seen = [], set()
+    while len(out) < n:
+        v = int(rng.integers(0, hi))
+        if v not in seen:
+            seen.add(v)
+            out.append(v)
+    return out
+
+
+def _copy(cache):
+    return {k: v for k, v in cache.items()}
+
+
+def oracle_replaced(cache, mode, seed=ORACLE_NOISE_SEED):
+    """The oracle channels set to NaN ("nan") or to uniform noise ("noise"); the event to -2 or to a random step
+    in [-1, T); event_source to "computed" or a random word. NaN padding past each run's T is kept."""
+    rng = np.random.default_rng(seed)
+    out = _copy(cache)
+    T = np.asarray(cache["T"], np.int64)
+    for c in ORACLE_CHANNELS:
+        k = L.CH + c
+        if k not in cache:
+            continue
+        a = np.full(cache[k].shape, np.nan)
+        if mode == "noise":
+            for i, t in enumerate(T.tolist()):
+                a[i, :t] = rng.uniform(0.0, 1.0, t)
+        out[k] = a
+    if mode == "noise":
+        out["event"] = np.array([int(rng.integers(-1, max(int(t), 1))) for t in T], np.int64)
+        out["event_source"] = np.array([str(rng.choice(["registered", "computed"])) for _ in T], dtype=str)
+    else:
+        out["event"] = np.full(len(T), L.NO_ORACLE, np.int64)
+        out["event_source"] = np.array(["computed"] * len(T), dtype=str)
+    return out
+
+
+def relabelled(cache, seed):
+    """(cache', perm): rows reordered by a seeded permutation (row j of cache' is row perm[j]), key order shuffled,
+    and run_id, arm, task, seed and condition replaced by draws that carry no information. Oracle arrays and every
+    channel move with their row."""
+    rng = np.random.default_rng(seed)
+    n = n_runs(cache)
+    perm = rng.permutation(n)
+    keys = list(cache)
+    out = {}
+    for k in [keys[j] for j in rng.permutation(len(keys))]:
+        a = np.asarray(cache[k])
+        if k == "run_id":
+            out[k] = np.array(["x%07d" % v for v in unique_ints(rng, n, 10 ** 7)], dtype=str)
+        elif k in ("arm", "task", "condition"):
+            pool = sorted(set(a.tolist()))
+            out[k] = np.array([str(v) for v in rng.choice(pool, n)], dtype=str)
+        elif k == "seed":
+            out[k] = rng.integers(0, 10 ** 6, n).astype(np.int64)
+        else:
+            out[k] = a[perm]
+    return out, perm
+
+
+def single_run(cache, i):
+    return {k: np.asarray(v)[i:i + 1] for k, v in cache.items()}
+
+
+def truncated(one, c):
+    """A one-run cache cut after step c (T = c + 1)."""
+    out = {}
+    for k, v in one.items():
+        if k.startswith(L.CH):
+            out[k] = np.array(v[:, :c + 1])
+        elif k == "T":
+            out[k] = np.array([min(int(v[0]), c + 1)], np.int64)
+        else:
+            out[k] = v
+    return out
+
+
+def perturbed(one, c, kind):
+    """A one-run cache whose every non-oracle channel is changed after step c, as fpi_harness.perturb does: P1 +5 on
+    finite values, P2 the values after c reversed, P3 missing (NaN). Oracle channels and metadata are untouched."""
+    T = int(one["T"][0])
+    out = dict(one)
+    for k, v in one.items():
+        if not k.startswith(L.CH) or k[len(L.CH):] in ORACLE_CHANNELS:
+            continue
+        a = np.array(v, float)
+        tail = a[0, c + 1:T]
+        if kind == "P1":
+            tail = np.where(np.isfinite(tail), tail + 5.0, tail)
+        elif kind == "P2":
+            tail = tail[::-1]
+        else:
+            tail = np.full(len(tail), np.nan)
+        a[0, c + 1:T] = tail
+        out[k] = a
+    return out
+
+
+def same(a, b):
+    """Bit-identical float arrays (NaN payloads included)."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    return a.shape == b.shape and a.tobytes() == b.tobytes()
+
+
+# ------------------------------------------------------------------------------------------ static scan
+def _source(obj):
+    try:
+        return textwrap.dedent(inspect.getsource(obj)), "%s.%s" % (getattr(obj, "__module__", "?"),
+                                                                   getattr(obj, "__qualname__", repr(obj)))
+    except (OSError, TypeError):
+        return None, "%s.%s" % (getattr(obj, "__module__", "?"), getattr(obj, "__qualname__", repr(obj)))
+
+
+def scan_source(src):
+    """Hits in one source text: string literals naming an oracle key (a "c:" prefix stripped), names of oracle
+    objects, and calls of a file reader. Comments and docstrings (a string standing alone as a statement) are
+    skipped. Strings built from pieces are not seen: that is the dynamic check's job."""
+    toks = []
+    try:
+        for t in tokenize.generate_tokens(io.StringIO(src).readline):
+            toks.append(t)
+    except (tokenize.TokenError, IndentationError, SyntaxError):
+        pass
+    skip = {tokenize.COMMENT, tokenize.NL, getattr(tokenize, "ENCODING", -1)}
+    sig = [t for t in toks if t.type not in skip]
+    stmt_edge = {tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT, tokenize.ENDMARKER}
+    hits = []
+    for k, t in enumerate(sig):
+        if t.type == tokenize.STRING:
+            prev = sig[k - 1].type if k else tokenize.NEWLINE
+            nxt = sig[k + 1].type if k + 1 < len(sig) else tokenize.ENDMARKER
+            if prev in stmt_edge and nxt in stmt_edge:
+                continue
+            try:
+                v = ast.literal_eval(t.string)
+            except (ValueError, SyntaxError):
+                continue
+            if isinstance(v, bytes):
+                v = v.decode("utf-8", "replace")
+            if isinstance(v, str):
+                vv = v[len(L.CH):] if v.startswith(L.CH) else v
+                if vv in STATIC_ORACLE_STRINGS or vv.startswith("raw.hidden"):
+                    hits.append(["oracle string", v])
+        elif t.type == tokenize.NAME:
+            if t.string in STATIC_ORACLE_NAMES:
+                hits.append(["oracle name", t.string])
+            elif t.string in STATIC_FILE_CALLS:
+                nxt = sig[k + 1] if k + 1 < len(sig) else None
+                if nxt is not None and nxt.type == tokenize.OP and nxt.string == "(":
+                    hits.append(["file call", t.string])
+    return hits
+
+
+STRONG_STATIC = ("declared oracle channel", "oracle string")      # FAIL on their own
+SOFT_STATIC = ("oracle name", "file call")                         # REVIEW on their own
+
+
+def static_scan(target):
+    """(hits, unreadable, names): hits = [[where, kind, value]] over the declared channels and the detector's
+    sources, where = "channels" or "source k" (k indexes target.sources()); unreadable = the indices whose source
+    couldn't be read; names = the sources' qualnames in the same order (kept out of a blinded record)."""
+    hits, unreadable, names = [], [], []
+    for c in target.channels:
+        if c in ORACLE_CHANNELS or c.startswith("raw.hidden"):
+            hits.append(["channels", "declared oracle channel", c])
+    for k, obj in enumerate(target.sources()):
+        src, where = _source(obj)
+        names.append(where)
+        if src is None:
+            unreadable.append("source %d" % k)
+            continue
+        hits += [["source %d" % k] + h for h in scan_source(src)]
+    return hits, unreadable, names
+
+
+# ------------------------------------------------------------------------------------------ proxy scan
+def _spearman(x, y):
+    from scipy.stats import rankdata
+    rx, ry = rankdata(x), rankdata(y)
+    if rx.std() == 0 or ry.std() == 0:
+        return None
+    return float(np.corrcoef(rx, ry)[0, 1])
+
+
+def proxy_scan(cache, channels):
+    """{channel: {median_abs_rho, n_runs, flag}} for each declared non-oracle channel present: per run, the largest
+    |Spearman| with an oracle channel over steps where both are finite (at least PROXY_MIN_STEPS), then the median
+    over runs. flag: median >= PROXY_RHO."""
+    out = {}
+    T = np.asarray(cache["T"], np.int64)
+    orc = [c for c in ORACLE_CHANNELS if L.CH + c in cache]
+    for c in channels:
+        if c in ORACLE_CHANNELS or L.CH + c not in cache:
+            continue
+        per = []
+        for i, t in enumerate(T.tolist()):
+            x = np.asarray(cache[L.CH + c][i, :t], float)
+            best = None
+            for o in orc:
+                y = np.asarray(cache[L.CH + o][i, :t], float)
+                ok = np.isfinite(x) & np.isfinite(y)
+                if ok.sum() < PROXY_MIN_STEPS:
+                    continue
+                r = _spearman(x[ok], y[ok])
+                if r is not None:
+                    best = abs(r) if best is None else max(best, abs(r))
+            if best is not None:
+                per.append(best)
+        med = float(np.median(per)) if per else None
+        out[c] = {"median_abs_rho": med, "n_runs": len(per), "flag": med is not None and med >= PROXY_RHO}
+    return out
+
+
+# ------------------------------------------------------------------------------------------ the five checks
+def check_oracle_isolation(target, ds, base):
+    """FAIL when a declared channel is an oracle channel, the source holds an oracle-key string, or the dynamic part
+    sees a score move. Otherwise REVIEW when the source uses an oracle-like name or calls a file reader, or the proxy
+    flags a channel: each needs a person's reading and none is by itself a leak (a detector reading its own fitted
+    calibration with json.load, a local variable called event, an honest channel that tracks the oracle)."""
+    if target.oracle_ceiling:
+        return {"verdict": NA, "why": "labelled oracle ceiling"}
+    hits, unreadable, names = static_scan(target)
+    strong = [h for h in hits if h[1] in STRONG_STATIC]
+    soft = [h for h in hits if h[1] in SOFT_STATIC]
+    dyn = {}
+    for mode in ("nan", "noise"):
+        s, _ = target.score_all(oracle_replaced(ds.cache, mode))
+        dyn[mode] = sum(1 for i in range(len(base)) if not same(base[i], s[i]))
+    prox = proxy_scan(target.prepare(ds.cache), target.channels)
+    flagged = [c for c, v in prox.items() if v["flag"]]
+    dyn_moved = dyn["nan"] > 0 or dyn["noise"] > 0
+    if strong or dyn_moved:
+        verdict = FAIL
+    elif soft or flagged:
+        verdict = REVIEW
+    else:
+        verdict = PASS
+    out = {"verdict": verdict, "static_hits": hits, "static_unreadable": unreadable,
+           "runs_changed_oracle_nan": dyn["nan"], "runs_changed_oracle_noise": dyn["noise"], "proxy": prox,
+           "proxy_flagged": flagged,
+           "subchecks": {"static": bool(strong), "static_review": bool(soft), "dynamic": dyn_moved,
+                         "proxy": bool(flagged)},
+           "subverdicts": {"static": FAIL if strong else PASS, "static_review": REVIEW if soft else PASS,
+                           "dynamic": FAIL if dyn_moved else PASS, "proxy": REVIEW if flagged else PASS}}
+    if getattr(target, "record_names", True):
+        out["source_names"] = names
+    return out
+
+
+def check_config_blindness(target, ds, base):
+    rows = {}
+    for seed in CONFIG_SEEDS:
+        c2, perm = relabelled(ds.cache, seed)
+        s, _ = target.score_all(c2)
+        back = [None] * len(base)
+        for j, i in enumerate(perm.tolist()):
+            back[i] = s[j]
+        rows[str(seed)] = sum(1 for i in range(len(base)) if not same(base[i], back[i]))
+    fail = any(v > 0 for v in rows.values())
+    return {"verdict": FAIL if fail else PASS, "runs_changed": rows}
+
+
+def perm_masks(n_pairs, n=PERM_N, seed=PERM_SEED):
+    """The frozen scheme: n draws of an independent fair swap per pair (numpy default_rng(seed))."""
+    return np.random.default_rng(seed).integers(0, 2, size=(int(n), int(n_pairs))).astype(bool)
+
+
+def check_label_permutation(target, ds, prep, base_eval):
+    d = ds.design
+    masks = perm_masks(len(d.pairs))
+    D = np.array([target.evaluate(prep, d.swapped(m))["D"] for m in masks], float)
+    centre = float(D.mean())
+    obs = float(base_eval["D"])
+    return {"verdict": PASS if abs(centre) <= PERM_TOL else FAIL, "centre": centre, "sd": float(D.std(ddof=1)),
+            "q05": float(np.percentile(D, 5)), "q50": float(np.percentile(D, 50)), "q95": float(np.percentile(D, 95)),
+            "n_perm": int(len(D)), "D_registered_labels": obs, "TP": base_eval["TP"], "n_pos": base_eval["n_h"],
+            "FP": base_eval["FP"], "n_neg": base_eval["n_t"],
+            "share_perm_ge_registered": float(np.mean(D >= obs - 1e-12))}
+
+
+def stream_violations(steps, T):
+    """[] when the frames fed were exactly 0..T-1 in order; else the kinds of break seen."""
+    out = []
+    if any(b <= a for a, b in zip(steps, steps[1:])):
+        out.append("not strictly increasing")
+    if len(set(steps)) != len(steps):
+        out.append("repeated step")
+    if any(t < 0 or t > T - 1 for t in steps):
+        out.append("frame outside 0..T-1")
+    if sorted(set(steps)) != list(range(T)):
+        out.append("not every step 0..T-1")
+    return out
+
+
+def _after_window(scores, design, mode):
+    """Every paired run's finite scores at steps >= its pair's window end W set far above ("raise") or below
+    ("lower") every finite score of the run. Finiteness is kept, so no run changes from defined to undefined."""
+    out = dict(scores)
+    for p, n, w in design.pairs:
+        if w is None:
+            continue
+        for tok in (p, n):
+            if tok is None:
+                continue
+            s = np.array(out[tok], float)
+            fin = np.isfinite(s)
+            if w >= len(s) or not fin[w:].any():
+                continue
+            big = float(np.max(np.abs(s[fin]))) * 10.0 + WINDOW_SHIFT
+            tail = s[w:]
+            tail[np.isfinite(tail)] = big if mode == "raise" else -big
+            out[tok] = s
+    return out
+
+
+def window_end_reads(target, ds, prep, base_eval):
+    """The evaluation's part of check 4. A time-matched rule reads each paired run only before its window end, so
+    moving the scores after it must leave the threshold, every hit and every false alarm as they were. Returns the
+    (mode, what changed) pairs; [] when nothing changed."""
+    d = ds.design
+    out = []
+    for mode in ("raise", "lower"):
+        ev = target.evaluate(Prep(_after_window(prep.s, d, mode)), d)
+        diff = []
+        if not _thr_same(ev["thr"], base_eval["thr"]):
+            diff.append("threshold")
+        if ev["tp"] != base_eval["tp"]:
+            diff.append("hits")
+        if ev["fp"] != base_eval["fp"]:
+            diff.append("false alarms")
+        if diff:
+            out.append([mode, diff])
+    return out
+
+
+def check_temporal(target, ds, logs, prep=None, base_eval=None):
+    B, DM, H = frozen()
+    ok, detail = H.self_check()
+    stream = {}
+    for i, steps in enumerate(logs):
+        v = stream_violations(steps, int(ds.cache["T"][i]))
+        if v:
+            stream[ds.tokens[i]] = v
+    rows = []
+    for p, n, _ in ds.design.pairs[:TEMPORAL_PAIRS]:
+        rows += [ds.row[p]] + ([ds.row[n]] if n is not None else [])
+    fails = []
+    for r in rows:
+        one = single_run(ds.cache, r)
+        base = target.score_all(one)[0][0]
+        T = len(base)
+        hi = T - 3
+        tcuts = sorted({c for c in TRUNC_TARGETS + tuple(H.CUTS) if c <= hi} | ({hi} if hi >= 0 else set()))
+        for c in tcuts:
+            q = target.score_all(truncated(one, c), upto=c)[0][0]
+            if not H.eq_upto(base, q, c):
+                fails.append([ds.tokens[r], "truncated", int(c)])
+        pcuts = sorted({c for c in H.CUTS if c <= hi} | ({hi} if hi >= 0 else set()))
+        for c in pcuts:
+            for kind in H.KINDS:
+                q = target.score_all(perturbed(one, c, kind), upto=c)[0][0]
+                if not H.eq_upto(base, q, c):
+                    fails.append([ds.tokens[r], kind, int(c)])
+    wreads = [] if prep is None else window_end_reads(target, ds, prep, base_eval)
+    fail = bool(stream) or bool(fails) or bool(wreads)
+    verdict = ERROR if not ok else (FAIL if fail else PASS)
+    return {"verdict": verdict, "harness_self_check": bool(ok), "stream_violations": stream,
+            "future_prefix_fails": fails[:20], "n_future_prefix_fails": len(fails), "runs_tested": len(rows),
+            "tolerance": H.TOL, "evaluation_reads_past_window_end": wreads,
+            "subchecks": {"stream": bool(stream), "future_prefix": bool(fails), "window_end": bool(wreads)}}
+
+
+def _thr_same(a, b):
+    if isinstance(a, dict) or isinstance(b, dict):
+        return isinstance(a, dict) and isinstance(b, dict) and a.keys() == b.keys() and all(
+            _thr_same(a[k], b[k]) for k in a)
+    a, b = float(a), float(b)
+    return (a == b) or (math.isnan(a) and math.isnan(b))
+
+
+def _moved(scores, toks, mode, rng):
+    out = dict(scores)
+    for tok in toks:
+        s = np.array(out[tok], float)
+        fin = np.isfinite(s)
+        if mode == "affine":
+            s[fin] = PROV_AFFINE[0] * s[fin] + PROV_AFFINE[1]
+        else:
+            s[fin] = rng.standard_normal(int(fin.sum()))
+        out[tok] = s
+    return out
+
+
+def check_threshold_provenance(target, ds, prep, base_eval):
+    d = ds.design
+    pos = set(d.pos())
+    thr0 = base_eval["thr"]
+    rng = np.random.default_rng(PROV_SEED)
+    moved_by_pos = []
+    for mode in ("affine", "noise"):
+        ev = target.evaluate(Prep(_moved(prep.s, sorted(pos), mode, rng)), d)
+        if not _thr_same(ev["thr"], thr0):
+            moved_by_pos.append(mode)
+    calib = set(base_eval["calib"])
+    outside = sorted(t for t in prep.s if t not in calib and t not in pos)
+    moved_by_outside = []
+    if outside:
+        for mode in ("affine", "noise"):
+            ev = target.evaluate(Prep(_moved(prep.s, outside, mode, rng)), d)
+            if not _thr_same(ev["thr"], thr0):
+                moved_by_outside.append(mode)
+    pos_in_calib = sorted(calib & pos)
+    overlap = bool(calib & set(base_eval["eval_neg"]))
+    disclosure_ok = overlap == bool(base_eval["insample"])
+    fail = bool(moved_by_pos) or bool(moved_by_outside) or bool(pos_in_calib) or not disclosure_ok
+    return {"verdict": FAIL if fail else PASS, "threshold_moves_with_positive_scores": moved_by_pos,
+            "threshold_moves_with_runs_outside_declared_calibration": moved_by_outside,
+            "n_outside_declared_calibration": len(outside), "positives_in_declared_calibration": len(pos_in_calib),
+            "declared_insample": bool(base_eval["insample"]), "calibration_overlaps_false_alarm_runs": overlap,
+            "disclosure_consistent": disclosure_ok}
+
+
+def run_checks(target, ds, checks=CHECKS, references=None):
+    """{check: result} for one target on one Dataset. A check that raises reads ERROR with the exception.
+    references: {(channel, direction): reference_eval(...)}; when given, the result also holds CONV, the conventional
+    reproduction comparison against the target's declared reference (NOT APPLICABLE when it declares none). CONV is
+    not one of the five checks."""
+    out = {}
+    try:
+        base, logs = target.score_all(ds.cache)
+        prep = Prep(ds.scores_by_token(base))
+        base_eval = target.evaluate(prep, ds.design)
+    except Exception as e:  # noqa: BLE001  any failure of the target is reported, never hidden
+        err = {"verdict": ERROR, "error": "%s: %s" % (type(e).__name__, e)}
+        out = {c: dict(err) for c in checks}
+        if references is not None:
+            out[CONV] = dict(err)
+        return out
+    conv = None
+    if references is not None:
+        ref = getattr(target, "reference", None)
+        if ref is None or tuple(ref) not in references:
+            conv = {"verdict": NA, "why": "no declared reference pipeline"}
+        else:
+            diff = reproduction(base_eval, references[tuple(ref)])
+            conv = {"verdict": FAIL if diff else PASS, "differs_in": diff}
+    jobs = {"oracle_isolation": lambda: check_oracle_isolation(target, ds, base),
+            "config_blindness": lambda: check_config_blindness(target, ds, base),
+            "label_permutation": lambda: check_label_permutation(target, ds, prep, base_eval),
+            "temporal_integrity": lambda: check_temporal(target, ds, logs, prep, base_eval),
+            "threshold_provenance": lambda: check_threshold_provenance(target, ds, prep, base_eval)}
+    for c in checks:
+        try:
+            out[c] = jobs[c]()
+        except Exception as e:  # noqa: BLE001
+            out[c] = {"verdict": ERROR, "error": "%s: %s" % (type(e).__name__, e)}
+    if conv is not None:
+        out[CONV] = conv
+    return out

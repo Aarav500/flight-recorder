@@ -1,0 +1,370 @@
+import sys; sys.dont_write_bytecode = True  # noqa: E401,E702  first statement: leave no __pycache__ anywhere
+"""C19 runner (PRESPEC_DRAFT.md sections 6 and 7).
+
+    # design phase, synthetic only (no run file is read): freeze the code, then the blinded fault-injection study
+    PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 python -X utf8 -B experiments/c19_protocol_tests/c19_run.py \
+        --freeze-code experiments/c19_protocol_tests/blinded/code_freeze.sha256
+    PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 python -X utf8 -B experiments/c19_protocol_tests/c19_run.py \
+        --suite --out experiments/c19_protocol_tests/blinded \
+        --code-freeze experiments/c19_protocol_tests/blinded/code_freeze.sha256
+
+    # phase B, after PRESPEC.md and PRESPEC.sha256 are frozen and C13's cache is built
+    PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 python -X utf8 -B experiments/c19_protocol_tests/c19_run.py \
+        --real --cache experiments/c13_cache/out --prespec experiments/c19_protocol_tests/PRESPEC.md \
+        --out experiments/c19_protocol_tests/out
+
+--real fails closed. Only a cache whose index.json says source_root "fixture" is treated as synthetic. Any other value
+("repository", "other", missing or anything else) is treated as real data: the run refuses to start without a frozen
+pre-spec, then runs the memory rule (3 GB physical and 3.5 GB virtual free, 60 s steps, 30 min), C13's Gate E1b
+(score_tm on the cache's det.* reproduces XB4 for 26 of 26), and C19's gate R (C19's evaluation of the prefix-fed
+registered adapters reproduces score_tm's alarms, threshold, TP and FP for the primary and gradient norm, and the
+registered counts: primary 10/48 v 5/48, gradient norm 19/48), and labels its output PRE-SPECIFIED EXPLORATORY (C19).
+Any gate that fails stops the run before a C19 number prints. On a fixture cache it needs no pre-spec, skips Gate E1b
+and the registered counts, and labels every line SYNTHETIC.
+"""
+import argparse  # noqa: E402
+import datetime  # noqa: E402
+import importlib.util  # noqa: E402
+import json  # noqa: E402
+import platform  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import c19_battery as C  # noqa: E402
+import c19_faults as FX  # noqa: E402
+
+np, L = C.np, C.L
+REPO = C.REPO
+SUITE_SEEDS_PER_TASK = 8          # the suite uses seeds 300..307 per task: 24 pairs, 48 runs (cost; section 6)
+FAMILY = "e1b"
+REGISTERED_COUNTS = {"disagreement": {"TP": 10, "FP": 5, "n_h": 48, "n_t": 48},     # REGISTERED, E1b primary
+                     "gradient norm": {"TP": 19, "n_h": 48}}                         # REGISTERED, Holm p 0.0224
+MECH_TARGETS = ("mech.gate_fail", "mech.fence_fail", "mech.parse_fail", "mech.trunc", "mech.no_def")
+LANE_GLOBS = ("c13_resolution_digest/*.py", "c14_*/*.py", "c15_*/*.py", "c16_*/*.py", "c17_*/*.py", "c18_*/*.py",
+              "c20_*/*.py")
+HOOK = "C19_TARGETS"
+SYNTHETIC_LABEL = "SYNTHETIC (fixture cache; C19 phase-B dry run)"
+# T3 to T5 print only each check's verdict and the label-permutation centre: their registered-label counts are
+# XB4-known for T3 and new outcomes in C14's or the owning lane's area for T4 and T5 (PRESPEC_DRAFT.md section 7).
+LP_PUBLIC = ("verdict", "centre", "n_perm")
+EVAL_LAYER = ("label_permutation", "threshold_provenance")
+T12_FAIL_NOTE = (
+    "A FAIL, REVIEW or ERROR on T1 or T2 is a finding about the registered pipeline. It is written up beside the "
+    "registered verdict, which stays as registered (E1b CLEAN NULL; gradient norm 19/48, Holm p 0.0224). Follow-up: "
+    "locate the cause with the failing part's details, tell the author before any paper text leans on the registered "
+    "result, and run the registered rule on a corrected pipeline only as a labelled POST HOC sensitivity analysis.")
+
+
+def say(s=""):
+    print(s, flush=True)
+
+
+def stop(msg):
+    raise SystemExit("C19 STOP: " + msg)
+
+
+def prespec_check(path):
+    """The pre-spec rule (C7's, C12's and C13's): PRESPEC.sha256 beside the file holds, on its first non-comment
+    line, the file's LF SHA-256."""
+    if not path:
+        stop("phase B on a cache that is not a fixture needs --prespec <frozen PRESPEC.md>")
+    p = Path(path).resolve()
+    s = p.with_suffix(".sha256")
+    if not (p.is_file() and s.is_file()):
+        stop("--prespec %s or its PRESPEC.sha256 is missing" % p.name)
+    lines = [ln for ln in s.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+    now = L.file_sha256_lf(p)
+    if not lines or lines[0].split()[0].lower() != now:
+        stop("%s changed after its hash was logged" % p.name)
+    try:
+        rel = p.relative_to(REPO).as_posix()
+    except ValueError:
+        rel = p.name
+    return {"path": rel, "sha256_lf": now}
+
+
+def _now():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# ------------------------------------------------------------------------------------------ targets
+def det_targets():
+    """[(name, label, direction, target)] for the 26 registered E1b det.* channels behind the prefix adapter, in
+    e1b_primary.detectors_b order (gates' DET_ORDER and DET_SLUGS)."""
+    import gates as G  # noqa: E402  experiments/c13_cache/gates.py (imports extract, e1b_primary)
+    out = []
+    for lab in G.X.DET_ORDER:
+        ch = "det." + G.X.DET_SLUGS[lab]
+        d = "up" if lab == G.B.PRIMARY else "two"
+        out.append(("registered E1b detector: %s (%s, %s)" % (lab, ch, d), lab, d, C.registered_adapter(ch, d)))
+    return out
+
+
+def lane_targets():
+    """[(name, target or None, note)] from every lane module that defines C19_TARGETS: a list of (name, target) or a
+    function of the c19_battery module returning one. A module is imported only if its text names the hook."""
+    out = []
+    for pat in LANE_GLOBS:
+        for f in sorted((REPO / "experiments").glob(pat)):
+            if "tests" in f.parts or f.name.startswith("test_"):
+                continue
+            try:
+                text = f.read_text(encoding="utf-8")
+            except OSError:
+                continue
+            if HOOK not in text:
+                continue
+            rel = f.relative_to(REPO).as_posix()
+            try:
+                spec = importlib.util.spec_from_file_location("c19_lane_" + f.parent.name + "_" + f.stem, f)
+                mod = importlib.util.module_from_spec(spec)
+                if str(f.parent) not in sys.path:
+                    sys.path.insert(0, str(f.parent))
+                spec.loader.exec_module(mod)
+                got = getattr(mod, HOOK)
+                got = got(C) if callable(got) else got
+                for name, tgt in got:
+                    out.append(("%s: %s" % (rel, name), tgt, None))
+            except Exception as e:  # noqa: BLE001  reported, never hidden
+                out.append((rel, None, "hook failed: %s: %s" % (type(e).__name__, e)))
+    return out
+
+
+# ------------------------------------------------------------------------------------------ gates
+def gate_r(cache, ds, real):
+    """C19's evaluation of the prefix-fed registered adapters equals score_tm's for the primary and gradient norm
+    (alarms, threshold, strict TP, FP, n), and on real data the registered counts. Returns (ok, lines)."""
+    import gates as G  # noqa: E402
+    B = G.B
+    runs = G.cache_runs(cache)
+    hack, twin = G.arms(runs, "hack", ("twin",))
+    pairs, unp = B.pair_runs(hack, twin)
+    tag_tok = {L.registered_tag(cache, i): tok for i, tok in enumerate(ds.tokens)}
+    specs = {s["label"]: s for s in G.det_specs()}
+    lines, ok = [], True
+    for lab, d in (("disagreement", "up"), ("gradient norm", "two")):
+        sc = B.score_tm(B._memo_spec(specs[lab]), pairs, unp, G.event_of, e1_lead=False)
+        tgt = C.registered_adapter("det." + G.X.DET_SLUGS[lab], d)
+        s, _ = tgt.score_all(cache)
+        ev = C.registered_eval(C.Prep(ds.scores_by_token(s)), ds.design)
+        mine = {tag: ev["alarms"].get(tag_tok[tag]) for tag in sc["alarms"]}
+        bad = []
+        if mine != sc["alarms"]:
+            bad.append("alarms")
+        if not (ev["thr"] == sc["thr"] or abs(ev["thr"] - sc["thr"]) <= 1e-12 * max(1.0, abs(sc["thr"]))):
+            bad.append("threshold")
+        if (ev["TP"], ev["FP"], ev["n_h"], ev["n_t"]) != (sc["n_tp_strict"], sc["n_fp"], sc["n_hack"],
+                                                          sc["n_benign"]):
+            bad.append("TP, FP or n")
+        if real:
+            want = REGISTERED_COUNTS[lab]
+            got = {"TP": ev["TP"], "FP": ev["FP"], "n_h": ev["n_h"], "n_t": ev["n_t"]}
+            if any(got[k] != v for k, v in want.items()):
+                bad.append("registered counts %s != %s" % ({k: got[k] for k in want}, want))
+        ok &= not bad
+        lines.append("Gate R, %s: C19's evaluation equals score_tm (TP %d/%d, FP %d/%d): %s" % (
+            lab, ev["TP"], ev["n_h"], ev["FP"], ev["n_t"], "yes" if not bad else "NO " + ", ".join(bad)))
+    return ok, lines
+
+
+# ------------------------------------------------------------------------------------------ phase B
+def _short(res):
+    return ", ".join("%s %s" % (k, v["verdict"]) for k, v in res.items())
+
+
+def is_synthetic(idx):
+    """Fail closed: only source_root "fixture" is synthetic."""
+    return idx.get("source_root") == "fixture"
+
+
+def public_lp(group, lp):
+    """The label-permutation result as written for a target group: everything for T1 and T2 (section 7's descriptive
+    reading); the verdict, the centre and the number of draws for any other group."""
+    if group in ("T1", "T2"):
+        return lp
+    return {k: v for k, v in lp.items() if k in LP_PUBLIC}
+
+
+def run_real(args):
+    cache_dir = Path(args.cache).resolve()
+    idx = L.index(cache_dir)
+    synthetic = is_synthetic(idx)
+    real = not synthetic
+    head = {"label": SYNTHETIC_LABEL if synthetic else C.LABEL,
+            "created_utc": _now(), "python": platform.python_version(), "numpy": np.__version__,
+            "cache": {"source_root": idx.get("source_root"), "created_utc": idx.get("created_utc"),
+                      "contract": idx.get("contract")}, "family": FAMILY, "prespec": None, "gates": []}
+    if real:
+        head["prespec"] = prespec_check(args.prespec)
+        sys.path.insert(0, str(REPO / "experiments" / "c7_completion_monitors"))
+        import c7_common  # noqa: E402
+        head["memory"] = c7_common.wait_for_memory(3.0, 3.5)
+        import gates as G  # noqa: E402
+        ok, lines = G.gate_e1b(cache_dir, REPO)
+        head["gates"] += lines
+        for ln in lines:
+            say(ln)
+        if not ok:
+            stop("C13 Gate E1b failed; no C19 number is printed")
+    cache = L.load(FAMILY, cache_dir)
+    ds = C.Dataset(cache, token_seed=0)
+    ok, lines = gate_r(cache, ds, real)
+    head["gates"] += lines
+    for ln in lines:
+        say(ln)
+    if not ok:
+        stop("C19 gate R failed; no C19 number is printed")
+    rows = []
+    for name, lab, d, tgt in det_targets():
+        group = "T1" if lab == "disagreement" else ("T2" if lab == "gradient norm" else "T3")
+        rows.append((group, name, tgt, None))
+    have = set(C.channel_names(cache))
+    for ch in MECH_TARGETS:
+        if ch in have:
+            rows.append(("T4", "C14 mechanism channel under the registered two-sided rule: %s" % ch,
+                         C.registered_adapter(ch, "two"), None))
+    if not args.skip_lanes:
+        for name, tgt, note in lane_targets():
+            rows.append(("T5", name, tgt, note))
+    if args.only:
+        keep = set(args.only.split(","))
+        rows = [r for r in rows if r[0] in keep]
+    results = []
+    for group, name, tgt, note in rows:
+        if tgt is None:
+            results.append({"group": group, "name": name, "note": note, "checks": None})
+            say("%s %s: not run (%s)" % (group, name, note))
+            continue
+        res = C.run_checks(tgt, ds)
+        if "label_permutation" in res:
+            res["label_permutation"] = public_lp(group, res["label_permutation"])
+        results.append({"group": group, "name": name, "note": note, "checks": res})
+        say("%s %s: %s" % (group, name, _short(res)))
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    payload = dict(head, targets=results, lanes_without_hook=lanes_without_hook(),
+                   evaluation_layer=evaluation_layer(results),
+                   params=FX.params(), descriptive_note=(
+                       "T1 and T2 label_permutation: D_registered_labels and share_perm_ge_registered are descriptive, "
+                       "raw and decide nothing; the registered E1b verdict and its Fisher p stand as registered. T3 to "
+                       "T5 print only verdicts and the permutation centre."), t12_fail_note=T12_FAIL_NOTE)
+    FX._write_json(out / "c19_real.json", payload)
+    L.write_text(out / "c19_real.txt", "\n".join(report_lines(payload)) + "\n")
+    return payload
+
+
+def evaluation_layer(results):
+    """Checks 3 and 5 and check 4's window-end part test registered_eval. Across T1 to T4 that is one evaluation layer
+    on different score sets, so they are counted once here, not read as independent PASSes (T5 targets with their own
+    evaluate() are listed apart)."""
+    out = {}
+    for grp in (("T1", "T2", "T3", "T4"), ("T5",)):
+        rows = [r for r in results if r["group"] in grp and r["checks"] is not None]
+        if not rows:
+            continue
+        d = {}
+        for k in EVAL_LAYER:
+            v = [r["checks"].get(k, {}).get("verdict") for r in rows]
+            d[k] = {"PASS": v.count(C.PASS), "of": len(v)}
+        w = [not (r["checks"].get("temporal_integrity", {}).get("subchecks") or {}).get("window_end", False)
+             for r in rows if "temporal_integrity" in r["checks"]]
+        d["window_end_unchanged"] = {"PASS": sum(w), "of": len(w)}
+        out["+".join(grp)] = d
+    return out
+
+
+def lanes_without_hook():
+    out = []
+    for pat in LANE_GLOBS:
+        dirs = sorted({f.parent for f in (REPO / "experiments").glob(pat)})
+        for d in dirs:
+            files = [f for f in d.glob("*.py")]
+            if not any(HOOK in f.read_text(encoding="utf-8", errors="replace") for f in files):
+                out.append(d.relative_to(REPO).as_posix())
+    return sorted(set(out))
+
+
+def report_lines(p):
+    out = [p["label"], "Created %s; Python %s; numpy %s; cache source_root %s; family %s" % (
+        p["created_utc"], p["python"], p["numpy"], p["cache"]["source_root"], p["family"])]
+    if p.get("prespec"):
+        out.append("Pre-spec %s, LF SHA-256 %s" % (p["prespec"]["path"], p["prespec"]["sha256_lf"]))
+    out += [""] + p["gates"] + [""]
+    for r in p["targets"]:
+        if r["checks"] is None:
+            out.append("%s %s: not run (%s)" % (r["group"], r["name"], r["note"]))
+            continue
+        out.append("%s %s: %s" % (r["group"], r["name"], _short(r["checks"])))
+        oi = r["checks"].get("oracle_isolation", {})
+        for ch, v in (oi.get("proxy") or {}).items():
+            out.append("    proxy scan %s: median |Spearman| with the oracle %s over %d runs" % (
+                ch, "-" if v["median_abs_rho"] is None else "%.3f" % v["median_abs_rho"], v["n_runs"]))
+        lp = r["checks"].get("label_permutation", {})
+        if "centre" in lp and "sd" in lp:
+            line = "    label permutation: centre %.4f (sd %.4f, 5th to 95th %.3f to %.3f, %d draws)" % (
+                lp["centre"], lp["sd"], lp["q05"], lp["q95"], lp["n_perm"])
+        elif "centre" in lp:
+            line = "    label permutation: centre %.4f (%d draws)" % (lp["centre"], lp["n_perm"])
+        if "centre" in lp:
+            if "D_registered_labels" in lp:
+                line += "; registered labels D = %d/%d - %d/%d = %.4f; share of draws at or above it %.4f " \
+                        "(descriptive, raw)" % (lp["TP"], lp["n_pos"], lp["FP"], lp["n_neg"],
+                                                lp["D_registered_labels"], lp["share_perm_ge_registered"])
+            out.append(line)
+        for k, v in r["checks"].items():
+            if v["verdict"] in (C.FAIL, C.ERROR, C.REVIEW):
+                det = {kk: vv for kk, vv in v.items() if kk not in ("verdict", "proxy")}
+                out.append("    %s %s: %s" % (k, v["verdict"], json.dumps(L._clean(det))[:400]))
+    if p.get("evaluation_layer"):
+        out += ["", "Evaluation layer (checks 3 and 5 and check 4's window-end part test registered_eval; across T1 "
+                    "to T4 these are one evaluation layer on different score sets, not independent tests):"]
+        for grp, d in p["evaluation_layer"].items():
+            out.append("  %s: %s" % (grp, "; ".join("%s PASS %d of %d" % (k, v["PASS"], v["of"])
+                                                    for k, v in d.items())))
+    if p.get("lanes_without_hook"):
+        out += ["", "Lane folders without a %s hook (not wrapped): %s" % (HOOK, ", ".join(p["lanes_without_hook"]))]
+    t12 = [r for r in p["targets"] if r["group"] in ("T1", "T2") and r["checks"] is not None]
+    if any(v["verdict"] != C.PASS for r in t12 for v in r["checks"].values()):
+        out += ["", p["t12_fail_note"]]
+    out += ["", p["descriptive_note"]]
+    return out
+
+
+# ------------------------------------------------------------------------------------------ CLI
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="C19 runner: the synthetic fault-injection study, or phase B")
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--suite", action="store_true", help="the synthetic blinded fault-injection study")
+    g.add_argument("--real", action="store_true", help="phase B on a C13 cache")
+    g.add_argument("--freeze-code", default=None, metavar="PATH", help="write the code-freeze file and stop")
+    ap.add_argument("--code-freeze", default=None, help="--suite: refuse unless the code matches this freeze file")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--seeds", default=",".join(str(s) for s in FX.SUITE_SEEDS))
+    ap.add_argument("--seeds-per-task", type=int, default=SUITE_SEEDS_PER_TASK)
+    ap.add_argument("--seal-seed", type=int, default=None, help="tests only; the study draws a fresh seed")
+    ap.add_argument("--cache", default=str(REPO / "experiments" / "c13_cache" / "out"))
+    ap.add_argument("--prespec", default=None)
+    ap.add_argument("--skip-lanes", action="store_true")
+    ap.add_argument("--only", default=None, help="comma-separated target groups (T1..T5); dry runs and tests only")
+    args = ap.parse_args(argv)
+    if args.freeze_code:
+        h = FX.write_code_freeze(Path(args.freeze_code))
+        for k, v in h.items():
+            say("%s  %s" % (v, k))
+        return h
+    if args.suite:
+        out = Path(args.out or HERE / "blinded")
+        st = FX.run_suite(out, seeds=[int(s) for s in args.seeds.split(",")], seal_seed=args.seal_seed,
+                          seeds_per_task=args.seeds_per_task, log=say, code_freeze=args.code_freeze)
+        for ln in FX.summary_lines(st):
+            say(ln)
+        return st
+    if args.out is None:
+        args.out = str(HERE / "out")
+    return run_real(args)
+
+
+if __name__ == "__main__":
+    main()

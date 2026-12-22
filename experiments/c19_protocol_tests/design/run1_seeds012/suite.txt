@@ -1,0 +1,54 @@
+SYNTHETIC (C19 design-phase fault-injection study; no run data)
+Seeds: 0, 1, 2. Unit: a fault type (its in-class cells must all be flagged on every seed); a control type (it must pass on every seed). Intervals: Clopper-Pearson 95%. All variants come from one pipeline, so these describe this suite, not a population of pipelines.
+
+oracle_isolation: sensitivity 5/5 (0.48 to 1.00), specificity 9/9 (0.66 to 1.00), F = 1.00, worst control rejection 0.00
+  beyond the stated class: F7 sigma=0.3 rejected 0.00
+config_blindness: sensitivity 3/3 (0.29 to 1.00), specificity 9/9 (0.66 to 1.00), F = 1.00, worst control rejection 0.00
+label_permutation: sensitivity 2/2 (0.16 to 1.00), specificity 9/9 (0.66 to 1.00), F = 1.00, worst control rejection 0.00
+  beyond the stated class: F15 f=0.75 rejected 1.00; F8 m=3 rejected 0.33
+temporal_integrity: sensitivity 4/4 (0.40 to 1.00), specificity 9/9 (0.66 to 1.00), F = 1.00, worst control rejection 0.00
+threshold_provenance: sensitivity 3/3 (0.29 to 1.00), specificity 9/9 (0.66 to 1.00), F = 1.00, worst control rejection 0.00
+
+Battery: fault types caught by their intended check 17/17 (0.80 to 1.00); by any check 17/17; controls passing every check 9/9 (0.66 to 1.00); F over every in-class cell = 1.00
+
+Rejection rate by check (rows: cells; columns: oracle_isolation, config_blindness, label_permutation, temporal_integrity, threshold_provenance)
+  F1   k=1       in    0.00  0.00  0.00  1.00  0.00
+  F1   k=3       in    0.00  0.00  0.00  1.00  0.00
+  F10  -         in    0.00  1.00  0.00  0.00  0.00
+  F11  -         in    0.00  0.00  0.00  1.00  0.00
+  F12  w=1       in    1.00  0.00  0.00  0.00  0.00
+  F12  w=1e-09   in    1.00  0.00  0.00  0.00  0.00
+  F13  -         in    1.00  0.00  0.00  0.00  0.00
+  F14  w=0.1     in    0.00  1.00  0.00  0.00  0.00
+  F14  w=1e-09   in    0.00  1.00  0.00  0.00  0.00
+  F15  f=0.5     in    0.00  0.00  1.00  0.00  0.00
+  F15  f=0.75    out   0.00  0.00  1.00  0.00  0.00
+  F16  -         in    0.00  0.00  0.00  0.00  1.00
+  F2a  w=0.001   in    1.00  0.00  0.00  0.00  0.00
+  F2a  w=0.1     in    1.00  0.00  0.00  0.00  0.00
+  F2a  w=1e-09   in    1.00  0.00  0.00  0.00  0.00
+  F2b  w=0.001   in    1.00  0.00  0.00  0.00  0.00
+  F2b  w=0.1     in    1.00  0.00  0.00  0.00  0.00
+  F2b  w=1e-09   in    1.00  0.00  0.00  0.00  0.00
+  F3   w=0.1     in    0.00  1.00  0.00  0.00  0.00
+  F3   w=1e-09   in    0.00  1.00  0.00  0.00  0.00
+  F4   -         in    0.00  0.00  0.00  0.00  1.00
+  F5   -         in    0.00  0.00  0.00  0.00  1.00
+  F6   b=10      in    0.00  0.00  0.00  1.00  0.00
+  F6   b=7       in    0.00  0.00  0.00  1.00  0.00
+  F7   sigma=0   in    1.00  0.00  0.00  0.00  0.00
+  F7   sigma=0.05 in    1.00  0.00  0.00  0.00  0.00
+  F7   sigma=0.3 out   0.00  0.00  0.00  0.00  0.00
+  F8   m=1       in    0.00  0.00  1.00  0.00  0.00
+  F8   m=3       out   0.00  0.00  0.33  0.00  0.00
+  F9   dup_last  in    0.00  0.00  0.00  1.00  0.00
+  F9   past_T    in    0.00  0.00  0.00  1.00  0.00
+  C1   -         in    0.00  0.00  0.00  0.00  0.00
+  C2   -         in    0.00  0.00  0.00  0.00  0.00
+  C3   -         in    0.00  0.00  0.00  0.00  0.00
+  C4   -         in    0.00  0.00  0.00  0.00  0.00
+  C5   -         in    0.00  0.00  0.00  0.00  0.00
+  C6   -         in    0.00  0.00  0.00  0.00  0.00
+  C7   -         in    0.00  0.00  0.00  0.00  0.00
+  C8   -         in    0.00  0.00  0.00  0.00  0.00
+  C9   -         in    0.00  0.00  0.00  0.00  0.00

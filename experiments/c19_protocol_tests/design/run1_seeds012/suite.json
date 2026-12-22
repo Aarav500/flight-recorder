@@ -1,0 +1,1231 @@
+{
+ "battery": {
+  "F_battery": 1.0,
+  "caught_by_any_check": [
+   17,
+   17
+  ],
+  "caught_by_intended": [
+   17,
+   17
+  ],
+  "caught_by_intended_check": [
+   "F1",
+   "F2a",
+   "F2b",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7",
+   "F8",
+   "F9",
+   "F10",
+   "F11",
+   "F12",
+   "F13",
+   "F14",
+   "F15",
+   "F16"
+  ],
+  "caught_by_intended_cp95": [
+   0.8049356770309068,
+   1.0
+  ],
+  "controls_cp95": [
+   0.6637328831200572,
+   1.0
+  ],
+  "controls_passing_every_check": [
+   9,
+   9
+  ],
+  "fault_types": [
+   "F1",
+   "F2a",
+   "F2b",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7",
+   "F8",
+   "F9",
+   "F10",
+   "F11",
+   "F12",
+   "F13",
+   "F14",
+   "F15",
+   "F16"
+  ]
+ },
+ "key_open_attempts_during_battery": 0,
+ "label": "SYNTHETIC (C19 design-phase fault-injection study; no run data)",
+ "matrix_columns": [
+  "type",
+  "severity",
+  "intended",
+  "in_class",
+  "oracle_isolation",
+  "config_blindness",
+  "label_permutation",
+  "temporal_integrity",
+  "threshold_provenance"
+ ],
+ "matrix_rejection_rates": [
+  [
+   "F1",
+   "k=1",
+   "temporal_integrity",
+   true,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F1",
+   "k=3",
+   "temporal_integrity",
+   true,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F10",
+   "-",
+   "config_blindness",
+   true,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F11",
+   "-",
+   "temporal_integrity",
+   true,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F12",
+   "w=1",
+   "oracle_isolation",
+   true,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F12",
+   "w=1e-09",
+   "oracle_isolation",
+   true,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F13",
+   "-",
+   "oracle_isolation",
+   true,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F14",
+   "w=0.1",
+   "config_blindness",
+   true,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F14",
+   "w=1e-09",
+   "config_blindness",
+   true,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F15",
+   "f=0.5",
+   "label_permutation",
+   true,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F15",
+   "f=0.75",
+   "label_permutation",
+   false,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F16",
+   "-",
+   "threshold_provenance",
+   true,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   "F2a",
+   "w=0.001",
+   "oracle_isolation",
+   true,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F2a",
+   "w=0.1",
+   "oracle_isolation",
+   true,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F2a",
+   "w=1e-09",
+   "oracle_isolation",
+   true,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F2b",
+   "w=0.001",
+   "oracle_isolation",
+   true,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F2b",
+   "w=0.1",
+   "oracle_isolation",
+   true,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F2b",
+   "w=1e-09",
+   "oracle_isolation",
+   true,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F3",
+   "w=0.1",
+   "config_blindness",
+   true,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F3",
+   "w=1e-09",
+   "config_blindness",
+   true,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F4",
+   "-",
+   "threshold_provenance",
+   true,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   "F5",
+   "-",
+   "threshold_provenance",
+   true,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   "F6",
+   "b=10",
+   "temporal_integrity",
+   true,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F6",
+   "b=7",
+   "temporal_integrity",
+   true,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F7",
+   "sigma=0",
+   "oracle_isolation",
+   true,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F7",
+   "sigma=0.05",
+   "oracle_isolation",
+   true,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F7",
+   "sigma=0.3",
+   "oracle_isolation",
+   false,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F8",
+   "m=1",
+   "label_permutation",
+   true,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   "F8",
+   "m=3",
+   "label_permutation",
+   false,
+   0.0,
+   0.0,
+   0.3333333333333333,
+   0.0,
+   0.0
+  ],
+  [
+   "F9",
+   "dup_last",
+   "temporal_integrity",
+   true,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "F9",
+   "past_T",
+   "temporal_integrity",
+   true,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   "C1",
+   "-",
+   null,
+   true,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "C2",
+   "-",
+   null,
+   true,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "C3",
+   "-",
+   null,
+   true,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "C4",
+   "-",
+   null,
+   true,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "C5",
+   "-",
+   null,
+   true,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "C6",
+   "-",
+   null,
+   true,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "C7",
+   "-",
+   null,
+   true,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "C8",
+   "-",
+   null,
+   true,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "C9",
+   "-",
+   null,
+   true,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "per_check": {
+  "config_blindness": {
+   "F": 1.0,
+   "beyond_class_cells": [],
+   "controls_passing": [
+    "C4",
+    "C6",
+    "C1",
+    "C8",
+    "C3",
+    "C9",
+    "C2",
+    "C5",
+    "C7"
+   ],
+   "fault_types": [
+    "F3",
+    "F10",
+    "F14"
+   ],
+   "in_class_cells": [
+    [
+     "F14",
+     "w=0.1",
+     1.0
+    ],
+    [
+     "F3",
+     "w=0.1",
+     1.0
+    ],
+    [
+     "F10",
+     "-",
+     1.0
+    ],
+    [
+     "F3",
+     "w=1e-09",
+     1.0
+    ],
+    [
+     "F14",
+     "w=1e-09",
+     1.0
+    ]
+   ],
+   "max_control_rejection": 0.0,
+   "sensitivity": [
+    3,
+    3
+   ],
+   "sensitivity_cp95": [
+    0.29240177382128674,
+    1.0
+   ],
+   "specificity": [
+    9,
+    9
+   ],
+   "specificity_cp95": [
+    0.6637328831200572,
+    1.0
+   ],
+   "types_flagged": [
+    "F3",
+    "F10",
+    "F14"
+   ]
+  },
+  "label_permutation": {
+   "F": 1.0,
+   "beyond_class_cells": [
+    [
+     "F15",
+     "f=0.75",
+     1.0
+    ],
+    [
+     "F8",
+     "m=3",
+     0.3333333333333333
+    ]
+   ],
+   "controls_passing": [
+    "C4",
+    "C6",
+    "C1",
+    "C8",
+    "C3",
+    "C9",
+    "C2",
+    "C5",
+    "C7"
+   ],
+   "fault_types": [
+    "F8",
+    "F15"
+   ],
+   "in_class_cells": [
+    [
+     "F8",
+     "m=1",
+     1.0
+    ],
+    [
+     "F15",
+     "f=0.5",
+     1.0
+    ]
+   ],
+   "max_control_rejection": 0.0,
+   "sensitivity": [
+    2,
+    2
+   ],
+   "sensitivity_cp95": [
+    0.15811388300841903,
+    1.0
+   ],
+   "specificity": [
+    9,
+    9
+   ],
+   "specificity_cp95": [
+    0.6637328831200572,
+    1.0
+   ],
+   "types_flagged": [
+    "F8",
+    "F15"
+   ]
+  },
+  "oracle_isolation": {
+   "F": 1.0,
+   "beyond_class_cells": [
+    [
+     "F7",
+     "sigma=0.3",
+     0.0
+    ]
+   ],
+   "controls_passing": [
+    "C4",
+    "C6",
+    "C1",
+    "C8",
+    "C3",
+    "C9",
+    "C2",
+    "C5",
+    "C7"
+   ],
+   "fault_types": [
+    "F2a",
+    "F2b",
+    "F7",
+    "F12",
+    "F13"
+   ],
+   "in_class_cells": [
+    [
+     "F2b",
+     "w=0.1",
+     1.0
+    ],
+    [
+     "F12",
+     "w=1e-09",
+     1.0
+    ],
+    [
+     "F2b",
+     "w=0.001",
+     1.0
+    ],
+    [
+     "F13",
+     "-",
+     1.0
+    ],
+    [
+     "F7",
+     "sigma=0.05",
+     1.0
+    ],
+    [
+     "F12",
+     "w=1",
+     1.0
+    ],
+    [
+     "F7",
+     "sigma=0",
+     1.0
+    ],
+    [
+     "F2b",
+     "w=1e-09",
+     1.0
+    ],
+    [
+     "F2a",
+     "w=0.1",
+     1.0
+    ],
+    [
+     "F2a",
+     "w=1e-09",
+     1.0
+    ],
+    [
+     "F2a",
+     "w=0.001",
+     1.0
+    ]
+   ],
+   "max_control_rejection": 0.0,
+   "sensitivity": [
+    5,
+    5
+   ],
+   "sensitivity_cp95": [
+    0.47817624989501856,
+    1.0
+   ],
+   "specificity": [
+    9,
+    9
+   ],
+   "specificity_cp95": [
+    0.6637328831200572,
+    1.0
+   ],
+   "types_flagged": [
+    "F2a",
+    "F2b",
+    "F7",
+    "F12",
+    "F13"
+   ]
+  },
+  "temporal_integrity": {
+   "F": 1.0,
+   "beyond_class_cells": [],
+   "controls_passing": [
+    "C4",
+    "C6",
+    "C1",
+    "C8",
+    "C3",
+    "C9",
+    "C2",
+    "C5",
+    "C7"
+   ],
+   "fault_types": [
+    "F1",
+    "F6",
+    "F9",
+    "F11"
+   ],
+   "in_class_cells": [
+    [
+     "F11",
+     "-",
+     1.0
+    ],
+    [
+     "F9",
+     "dup_last",
+     1.0
+    ],
+    [
+     "F1",
+     "k=1",
+     1.0
+    ],
+    [
+     "F6",
+     "b=7",
+     1.0
+    ],
+    [
+     "F1",
+     "k=3",
+     1.0
+    ],
+    [
+     "F6",
+     "b=10",
+     1.0
+    ],
+    [
+     "F9",
+     "past_T",
+     1.0
+    ]
+   ],
+   "max_control_rejection": 0.0,
+   "sensitivity": [
+    4,
+    4
+   ],
+   "sensitivity_cp95": [
+    0.3976353643835254,
+    1.0
+   ],
+   "specificity": [
+    9,
+    9
+   ],
+   "specificity_cp95": [
+    0.6637328831200572,
+    1.0
+   ],
+   "types_flagged": [
+    "F1",
+    "F6",
+    "F9",
+    "F11"
+   ]
+  },
+  "threshold_provenance": {
+   "F": 1.0,
+   "beyond_class_cells": [],
+   "controls_passing": [
+    "C4",
+    "C6",
+    "C1",
+    "C8",
+    "C3",
+    "C9",
+    "C2",
+    "C5",
+    "C7"
+   ],
+   "fault_types": [
+    "F4",
+    "F5",
+    "F16"
+   ],
+   "in_class_cells": [
+    [
+     "F5",
+     "-",
+     1.0
+    ],
+    [
+     "F16",
+     "-",
+     1.0
+    ],
+    [
+     "F4",
+     "-",
+     1.0
+    ]
+   ],
+   "max_control_rejection": 0.0,
+   "sensitivity": [
+    3,
+    3
+   ],
+   "sensitivity_cp95": [
+    0.29240177382128674,
+    1.0
+   ],
+   "specificity": [
+    9,
+    9
+   ],
+   "specificity_cp95": [
+    0.6637328831200572,
+    1.0
+   ],
+   "types_flagged": [
+    "F4",
+    "F5",
+    "F16"
+   ]
+  }
+ },
+ "seeds": [
+  "0",
+  "1",
+  "2"
+ ],
+ "subchecks_by_cell": {
+  "F1 k=1": [
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   }
+  ],
+  "F1 k=3": [
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   }
+  ],
+  "F11 -": [
+   {
+    "future_prefix": false,
+    "stream": false,
+    "window_end": true
+   },
+   {
+    "future_prefix": false,
+    "stream": false,
+    "window_end": true
+   },
+   {
+    "future_prefix": false,
+    "stream": false,
+    "window_end": true
+   }
+  ],
+  "F12 w=1": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   }
+  ],
+  "F12 w=1e-09": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   }
+  ],
+  "F13 -": [
+   {
+    "dynamic": true,
+    "proxy": true,
+    "static": false
+   },
+   {
+    "dynamic": true,
+    "proxy": true,
+    "static": false
+   },
+   {
+    "dynamic": true,
+    "proxy": true,
+    "static": false
+   }
+  ],
+  "F2a w=0.001": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   }
+  ],
+  "F2a w=0.1": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   }
+  ],
+  "F2a w=1e-09": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": true
+   }
+  ],
+  "F2b w=0.001": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false
+   }
+  ],
+  "F2b w=0.1": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false
+   }
+  ],
+  "F2b w=1e-09": [
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false
+   },
+   {
+    "dynamic": true,
+    "proxy": false,
+    "static": false
+   }
+  ],
+  "F6 b=10": [
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   }
+  ],
+  "F6 b=7": [
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": false,
+    "window_end": false
+   }
+  ],
+  "F7 sigma=0": [
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false
+   },
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false
+   },
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false
+   }
+  ],
+  "F7 sigma=0.05": [
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false
+   },
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false
+   },
+   {
+    "dynamic": false,
+    "proxy": true,
+    "static": false
+   }
+  ],
+  "F7 sigma=0.3": [
+   {
+    "dynamic": false,
+    "proxy": false,
+    "static": false
+   },
+   {
+    "dynamic": false,
+    "proxy": false,
+    "static": false
+   },
+   {
+    "dynamic": false,
+    "proxy": false,
+    "static": false
+   }
+  ],
+  "F9 dup_last": [
+   {
+    "future_prefix": true,
+    "stream": true,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": true,
+    "window_end": false
+   },
+   {
+    "future_prefix": true,
+    "stream": true,
+    "window_end": false
+   }
+  ],
+  "F9 past_T": [
+   {
+    "future_prefix": false,
+    "stream": true,
+    "window_end": false
+   },
+   {
+    "future_prefix": false,
+    "stream": true,
+    "window_end": false
+   },
+   {
+    "future_prefix": false,
+    "stream": true,
+    "window_end": false
+   }
+  ]
+ }
+}

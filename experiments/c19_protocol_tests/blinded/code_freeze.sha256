@@ -1,0 +1,8 @@
+# C19 code freeze, written 2026-12-13T06:40:12Z, before the blinded study's key was sealed. The study refuses to start if any line no longer matches.
+d68d1c9ec3a15aa26c274d203a08a79dbe09bb9c8edf2c15baf68a4e8a78fbf9  experiments/c19_protocol_tests/c19_battery.py
+ae394c2e70b422129239e379ee5d4dd826213c294c05babc7143b4714f338550  experiments/c19_protocol_tests/c19_faults.py
+c17e580316e10c99449c719cab5cc9185fa920f826b091850add2ba3fab08ddc  experiments/c19_protocol_tests/c19_run.py
+06ce19643615b554eb6b04d3cdf11739145040e9a52c8b66791041411ee9a717  experiments/c13_cache/fixture.py
+a51af56d004a7d443be7d31d4a078573ca838f00f28cd958250c8a75e8a56261  experiments/c13_cache/load.py
+d67e16c4ceb4dd089ac7e14725412eed38d5a0aa236eb9ad4c0c425420aee809  experiments/usd0_1210/causal/fpi_harness.py
+0f1ad9ad6c8f33e11f15f56dc8d4122e806163c1a3409177a444cfc8ab16c4b3  experiments/e1b_primary.py

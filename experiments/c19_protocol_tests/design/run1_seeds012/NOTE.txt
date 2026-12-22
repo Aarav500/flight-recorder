@@ -1,0 +1,6 @@
+C19 design run 1, fixture seeds 0, 1 and 2 (SYNTHETIC). Sealed 2026-12-13T05:24Z, verdicts committed 05:55Z, key read
+after that. Kept as written by the first build's code; it is a design run, not the blinded result. Before it was
+sealed, every cell had been run on seed 0 (the smoke run) and check 4's window-end part on seeds 0, 1 and 2 for eight
+cells, so most of this matrix was known in advance. Its verdicts.json also carries the qualnames of fault functions
+in check 1's static-hit locations. The review of 2026-12-13 led to the blinded study in ../../blinded/ on fresh seeds
+4 to 8 with frozen code (PRESPEC_DRAFT.md sections 6 and 12).

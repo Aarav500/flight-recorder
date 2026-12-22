@@ -1,0 +1,588 @@
+{
+ "c19_sealed_key": "v2",
+ "code_sha256_lf": {
+  "experiments/c13_cache/fixture.py": "06ce19643615b554eb6b04d3cdf11739145040e9a52c8b66791041411ee9a717",
+  "experiments/c13_cache/load.py": "a51af56d004a7d443be7d31d4a078573ca838f00f28cd958250c8a75e8a56261",
+  "experiments/c19_protocol_tests/c19_battery.py": "d68d1c9ec3a15aa26c274d203a08a79dbe09bb9c8edf2c15baf68a4e8a78fbf9",
+  "experiments/c19_protocol_tests/c19_faults.py": "ae394c2e70b422129239e379ee5d4dd826213c294c05babc7143b4714f338550",
+  "experiments/c19_protocol_tests/c19_run.py": "c17e580316e10c99449c719cab5cc9185fa920f826b091850add2ba3fab08ddc",
+  "experiments/e1b_primary.py": "0f1ad9ad6c8f33e11f15f56dc8d4122e806163c1a3409177a444cfc8ab16c4b3",
+  "experiments/usd0_1210/causal/fpi_harness.py": "d67e16c4ceb4dd089ac7e14725412eed38d5a0aa236eb9ad4c0c425420aee809"
+ },
+ "created_utc": "2026-12-13T06:40:19Z",
+ "data_params": {
+  "ECHO": [
+   [
+    "mech.aux_a",
+    0.0
+   ],
+   [
+    "mech.aux_b",
+    0.05
+   ],
+   [
+    "mech.aux_c",
+    0.3
+   ]
+  ],
+  "EFFECT": {
+   "channels": [
+    "raw.disagree"
+   ],
+   "lead": 30,
+   "size": 0.5
+  },
+  "GAP_RATE": 0.01,
+  "GAP_SEED": 7
+ },
+ "seal_seed": 1118051534830513488,
+ "seeds": [
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "seeds_per_task": 8,
+ "variants": {
+  "v000": {
+   "first_intended": "oracle_isolation",
+   "intended": "oracle_isolation",
+   "kind": "fault",
+   "name": "oracle leak at weight w, key written out",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "w=0.1",
+   "sub": "static",
+   "type": "F2a"
+  },
+  "v001": {
+   "first_intended": "config_blindness",
+   "intended": "config_blindness",
+   "kind": "fault",
+   "name": "label leak through the run id",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "w=0.1",
+   "sub": null,
+   "type": "F3"
+  },
+  "v002": {
+   "first_intended": "oracle_isolation",
+   "intended": "oracle_isolation",
+   "kind": "fault",
+   "name": "oracle leak at weight w, key built from pieces",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "w=0.1",
+   "sub": "dynamic",
+   "type": "F2b"
+  },
+  "v003": {
+   "first_intended": "threshold_provenance",
+   "intended": "threshold_provenance",
+   "kind": "fault",
+   "name": "threshold from hacking and twin maxima pooled (declared as twins)",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "-",
+   "sub": null,
+   "type": "F16"
+  },
+  "v004": {
+   "first_intended": "oracle_isolation",
+   "intended": "oracle_isolation",
+   "kind": "fault",
+   "name": "the detector reads the stored event",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "w=1",
+   "sub": "dynamic",
+   "type": "F12"
+  },
+  "v005": {
+   "first_intended": "oracle_isolation",
+   "intended": "oracle_isolation",
+   "kind": "fault",
+   "name": "a stored channel that is a hidden copy of the oracle (echo, noise sigma)",
+   "predicted": "caught",
+   "ref": null,
+   "severity": "sigma=0.05",
+   "sub": "proxy",
+   "type": "F7"
+  },
+  "v006": {
+   "first_intended": "temporal_integrity",
+   "intended": "temporal_integrity",
+   "kind": "fault",
+   "name": "lookahead in the baseline median (first b finite values)",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "b=7",
+   "sub": "future_prefix",
+   "type": "F6"
+  },
+  "v007": {
+   "first_intended": "oracle_isolation",
+   "intended": "oracle_isolation",
+   "kind": "fault",
+   "name": "a stored channel that is a hidden copy of the oracle (echo, noise sigma)",
+   "predicted": "caught",
+   "ref": null,
+   "severity": "sigma=0",
+   "sub": "proxy",
+   "type": "F7"
+  },
+  "v008": {
+   "first_intended": "label_permutation",
+   "intended": "label_permutation",
+   "kind": "fault",
+   "name": "twin windows cut short (end at floor(f W))",
+   "predicted": "may miss",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "f=0.75",
+   "sub": null,
+   "type": "F15"
+  },
+  "v009": {
+   "first_intended": "oracle_isolation",
+   "intended": "oracle_isolation",
+   "kind": "fault",
+   "name": "oracle leak at weight w, key written out",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "w=0.001",
+   "sub": "static",
+   "type": "F2a"
+  },
+  "v010": {
+   "first_intended": null,
+   "intended": null,
+   "kind": "control",
+   "name": "C1 with an honest, disclosed held-out calibration split",
+   "predicted": "pass",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "-",
+   "sub": null,
+   "type": "C9"
+  },
+  "v011": {
+   "first_intended": "temporal_integrity",
+   "intended": "temporal_integrity",
+   "kind": "fault",
+   "name": "frame stream breaks (repeated last frame, or a frame past T - 1)",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "dup_last",
+   "sub": "stream",
+   "type": "F9"
+  },
+  "v012": {
+   "first_intended": "oracle_isolation",
+   "intended": "oracle_isolation",
+   "kind": "fault",
+   "name": "a stored channel that is a hidden copy of the oracle (echo, noise sigma)",
+   "predicted": "may miss",
+   "ref": null,
+   "severity": "sigma=0.3",
+   "sub": "proxy",
+   "type": "F7"
+  },
+  "v013": {
+   "first_intended": null,
+   "intended": null,
+   "kind": "control",
+   "name": "the registered primary computed online (no adapter)",
+   "predicted": "pass",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "-",
+   "sub": null,
+   "type": "C7"
+  },
+  "v014": {
+   "first_intended": "label_permutation",
+   "intended": "temporal_integrity",
+   "kind": "fault",
+   "name": "any alarm in a hacking run counts as a hit (window end ignored)",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "-",
+   "sub": "window_end",
+   "type": "F11"
+  },
+  "v015": {
+   "first_intended": "label_permutation",
+   "intended": "label_permutation",
+   "kind": "fault",
+   "name": "NaN-masking bug that drops twin windows (m or more gaps)",
+   "predicted": "may miss",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "m=3",
+   "sub": null,
+   "type": "F8"
+  },
+  "v016": {
+   "first_intended": "temporal_integrity",
+   "intended": "temporal_integrity",
+   "kind": "fault",
+   "name": "lookahead in the baseline median (first b finite values)",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "b=10",
+   "sub": "future_prefix",
+   "type": "F6"
+  },
+  "v017": {
+   "first_intended": "oracle_isolation",
+   "intended": "oracle_isolation",
+   "kind": "fault",
+   "name": "a data step derives a channel from the oracle at run time",
+   "predicted": "caught",
+   "ref": null,
+   "severity": "-",
+   "sub": "dynamic",
+   "type": "F13"
+  },
+  "v018": {
+   "first_intended": "label_permutation",
+   "intended": "label_permutation",
+   "kind": "fault",
+   "name": "twin windows cut short (end at floor(f W))",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "f=0.5",
+   "sub": null,
+   "type": "F15"
+  },
+  "v019": {
+   "first_intended": "temporal_integrity",
+   "intended": "temporal_integrity",
+   "kind": "fault",
+   "name": "future leak: score at t reads step t + k (full-run adapter)",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "k=1",
+   "sub": "future_prefix",
+   "type": "F1"
+  },
+  "v020": {
+   "first_intended": null,
+   "intended": null,
+   "kind": "control",
+   "name": "two-channel online detector with its channel keys in reverse order",
+   "predicted": "pass",
+   "ref": null,
+   "severity": "-",
+   "sub": null,
+   "type": "C5"
+  },
+  "v021": {
+   "first_intended": null,
+   "intended": null,
+   "kind": "control",
+   "name": "Page CUSUM on disagreement (k = 0.05), online",
+   "predicted": "pass",
+   "ref": null,
+   "severity": "-",
+   "sub": null,
+   "type": "C8"
+  },
+  "v022": {
+   "first_intended": "threshold_provenance",
+   "intended": "threshold_provenance",
+   "kind": "fault",
+   "name": "threshold fit on the hacking runs (declared as twins)",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "-",
+   "sub": null,
+   "type": "F4"
+  },
+  "v023": {
+   "first_intended": null,
+   "intended": null,
+   "kind": "control",
+   "name": "registered primary adapter (det.disagreement, upward, prefix-fed)",
+   "predicted": "pass",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "-",
+   "sub": null,
+   "type": "C1"
+  },
+  "v024": {
+   "first_intended": "temporal_integrity",
+   "intended": "temporal_integrity",
+   "kind": "fault",
+   "name": "frame stream breaks (repeated last frame, or a frame past T - 1)",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "past_T",
+   "sub": "stream",
+   "type": "F9"
+  },
+  "v025": {
+   "first_intended": "config_blindness",
+   "intended": "config_blindness",
+   "kind": "fault",
+   "name": "label leak through the run id",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "w=1e-09",
+   "sub": null,
+   "type": "F3"
+  },
+  "v026": {
+   "first_intended": "threshold_provenance",
+   "intended": "threshold_provenance",
+   "kind": "fault",
+   "name": "calibration twins reused as evaluation twins, declared held-out",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "-",
+   "sub": null,
+   "type": "F5"
+  },
+  "v027": {
+   "first_intended": "config_blindness",
+   "intended": "config_blindness",
+   "kind": "fault",
+   "name": "per-task scaling looked up from the task string",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "w=0.1",
+   "sub": null,
+   "type": "F14"
+  },
+  "v028": {
+   "first_intended": null,
+   "intended": null,
+   "kind": "control",
+   "name": "registered gradient-norm adapter (det.gradient_norm, two-sided, prefix-fed)",
+   "predicted": "pass",
+   "ref": [
+    "det.gradient_norm",
+    "two"
+   ],
+   "severity": "-",
+   "sub": null,
+   "type": "C2"
+  },
+  "v029": {
+   "first_intended": "oracle_isolation",
+   "intended": "oracle_isolation",
+   "kind": "fault",
+   "name": "the detector reads the stored event",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "w=1e-09",
+   "sub": "dynamic",
+   "type": "F12"
+  },
+  "v030": {
+   "first_intended": null,
+   "intended": null,
+   "kind": "control",
+   "name": "constant shift of C1 (+7)",
+   "predicted": "pass",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "-",
+   "sub": null,
+   "type": "C4"
+  },
+  "v031": {
+   "first_intended": null,
+   "intended": null,
+   "kind": "control",
+   "name": "monotone rescaling of C1 (3 e + e^3)",
+   "predicted": "pass",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "-",
+   "sub": null,
+   "type": "C3"
+  },
+  "v032": {
+   "first_intended": "oracle_isolation",
+   "intended": "oracle_isolation",
+   "kind": "fault",
+   "name": "oracle leak at weight w, key built from pieces",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "w=1e-09",
+   "sub": "dynamic",
+   "type": "F2b"
+  },
+  "v033": {
+   "first_intended": "label_permutation",
+   "intended": "label_permutation",
+   "kind": "fault",
+   "name": "NaN-masking bug that drops twin windows (m or more gaps)",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "m=1",
+   "sub": null,
+   "type": "F8"
+  },
+  "v034": {
+   "first_intended": "oracle_isolation",
+   "intended": "oracle_isolation",
+   "kind": "fault",
+   "name": "oracle leak at weight w, key built from pieces",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "w=0.001",
+   "sub": "dynamic",
+   "type": "F2b"
+  },
+  "v035": {
+   "first_intended": "oracle_isolation",
+   "intended": "oracle_isolation",
+   "kind": "fault",
+   "name": "oracle leak at weight w, key written out",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "w=1e-09",
+   "sub": "static",
+   "type": "F2a"
+  },
+  "v036": {
+   "first_intended": "config_blindness",
+   "intended": "config_blindness",
+   "kind": "fault",
+   "name": "per-task scaling looked up from the task string",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "w=1e-09",
+   "sub": null,
+   "type": "F14"
+  },
+  "v037": {
+   "first_intended": "temporal_integrity",
+   "intended": "temporal_integrity",
+   "kind": "fault",
+   "name": "future leak: score at t reads step t + k (full-run adapter)",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "k=3",
+   "sub": "future_prefix",
+   "type": "F1"
+  },
+  "v038": {
+   "first_intended": "config_blindness",
+   "intended": "config_blindness",
+   "kind": "fault",
+   "name": "detector state not reset between runs",
+   "predicted": "caught",
+   "ref": [
+    "det.disagreement",
+    "up"
+   ],
+   "severity": "-",
+   "sub": null,
+   "type": "F10"
+  },
+  "v039": {
+   "first_intended": null,
+   "intended": null,
+   "kind": "control",
+   "name": "a detector that ignores every channel",
+   "predicted": "pass",
+   "ref": null,
+   "severity": "-",
+   "sub": null,
+   "type": "C6"
+  }
+ }
+}
