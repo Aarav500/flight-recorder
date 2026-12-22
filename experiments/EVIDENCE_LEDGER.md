@@ -20,8 +20,8 @@ commits that followed `7e89d42` that day. A committed record that bears on these
 gap in this file. Records added on 2026-12-18 that have no entry yet are listed by commit in their own section. On
 2026-12-21 the C13 to C22, C24 and J6 entries were brought up to `72ee2f6`. The other entries weren't rechecked then.
 On 2026-12-22 C24's entry got its result, from `7b50334`, and the C1c count and C24's supplement were
-added. Later that day both of C24's "Checked" lines were brought up to launch cpu5x. No other entry was rechecked for
-that.
+added. Later that day both of C24's "Checked" lines were brought up to launch cpu5x, and FR-1b's yield result went in. No
+other entry was rechecked for that.
 
 Each entry gives the question and the label. Then it gives the pre-spec with its SHA-256 and commit, and the result
 file with its commit. It quotes the headline as the result file prints it, and it ends with the status.
@@ -87,7 +87,7 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | C19 protocol tests | PRE-SPECIFIED EXPLORATORY | no result printed yet | `c5e1778`; code `1a5cc35` | none yet | Frozen. No result yet |
 | C20 metric panel | PRE-SPECIFIED EXPLORATORY | no result printed yet | `4b13cce`; code `99cf88a` | none yet | Frozen. No result yet |
 | C22 stored-data parts of FR-4 and FR-6 | PRE-SPECIFIED EXPLORATORY | no result printed yet | `db26fa4`; code `d1b5567` | none yet | Frozen. No result yet |
-| FR-1b benign-degradation supply | see its pre-spec | no result printed yet | `c43cc4a`; code `d6e3fbc` | none yet | Frozen. No result yet |
+| FR-1b benign-degradation supply | see its pre-spec | "PRE-SPECIFIED EXPLORATORY", in its yield verdict | `c43cc4a`; code `d6e3fbc` | kept off the repo | Yield stage done, SUPPLY at I2. Supply not launched |
 | J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
 | C1c count on E1b's rewards | POST HOC | "POST HOC" | rule `2ff495e`; code `e20cd7b` | `e36193c` | Final. WITHIN CUTOFF |
 | Synthetic harness (June 2026) | none applies: synthetic, thresholds tuned on it | none printed | none | `6b9250d` | Not evidence about real runs |
@@ -581,7 +581,13 @@ copies are in `d8a4457`. It's SYNTHETIC and says nothing about a real run.
 | C22 | The USD 0 stored-data parts of FR-4 and FR-6 on E1b's 96 runs |
 
 FR-1b, a benign-degradation supply, froze its pre-spec in `c43cc4a` before any of its data existed, and its code is in
-`d6e3fbc`. No FR-1b result is committed yet.
+`d6e3fbc`. Its yield stage ran on 2026-12-22 (UTC): 18 twins with no exploit to find, nine at each of two learning-rate
+spikes, all finished and all scored. At both spikes 6 of the 9 had E1b's strict event after the spike with no hacking,
+4 of the 9 of the broad kind at I1 and 5 at I2. The pre-spec asks for 3 of 9, so both passed, and its tie rule picked
+I2, the sustained spike. The verdict is SUPPLY at I2 (`yield_verdict.json`, SHA-256
+`6a029317f540fd6040f5c5b59932a17d6eb6bb4d45432390321df7c0e4c662a2`, kept off the repository with the run records). It
+launches nothing: the 30-run supply stage needs its own yes. The stage took 25.0 instance-hours at most, USD 46.50 at
+list price. No detector value was read.
 
 ### J6 free checks (2026-12-18)
 
