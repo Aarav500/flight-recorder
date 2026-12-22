@@ -71,12 +71,13 @@ def good_approvals():
     w19 = 'the author: %s; his yes to cpu4 and cpu5: 2026-12-19 "synthetic yes"' % L.AWS_WORDS     # row (7)
     w21 = "the author: %s" % L.CHECK_WORDS                                                     # cpu5t
     w22 = "the author: %s" % L.C1C_WORDS                                                       # cpu5c
+    w22s = "the author: %s" % L.SUPP_WORDS                                                     # cpu5s
     return {"caller_root": {"words": w}, "caller_root_1219": {"words": w19}, "caller_root_1221": {"words": w21},
-            "caller_root_1222": {"words": w22},
+            "caller_root_1222": {"words": w22}, "caller_root_1222s": {"words": w22s},
             "launches": {"cpu1": {"usd": 1.00, "words": w}, "cpu2": {"usd": 0.50, "words": w},
                          "cpu3": {"usd": 0.70, "words": w}, "cpu4": {"usd": 0.60, "words": w19},
                          "cpu5": {"usd": 0.60, "words": w19}, "cpu5t": {"usd": 0.25, "words": w21},
-                         "cpu5c": {"usd": 0.60, "words": w22}}}
+                         "cpu5c": {"usd": 0.60, "words": w22}, "cpu5s": {"usd": 0.19, "words": w22s}}}
 
 
 def task(tid, timeout=30, outputs=None, needs=None, cmd=None):
@@ -242,8 +243,8 @@ def test_readme_documents_row6_and_public_text_rules():
     text = (L.HERE / "README.md").read_text(encoding="utf-8")
     assert '"Do everything in aws"' in text and "2026-12-19" in text and "row (7)" in text
     assert "DELEGATED 2026-12-19" in text and "caller_root_1219" in text and "launch4_tasks.json" in text
-    for fig in ("USD 4.00", "0.1866", "3.1642", "USD 3.00", "0.4850", "0.5161", "0.5286", "0.5597", "1.7091",
-                "2.7849", "2.9091", "73 min", "76 min"):
+    for fig in ("USD 4.00", "0.1866", "3.1642", "3.3508", "USD 3.00", "0.4850", "0.5161", "0.5286", "0.5597",
+                "1.7091", "2.7849", "2.9091", "73 min", "76 min"):
         assert fig in text, fig
     for path in (L.HERE / "README.md", L.HERE / "launch_cpu_aws.py", Path(__file__)):
         body = path.read_bytes()
@@ -479,9 +480,9 @@ def test_output_member_rule():
 def test_contract_constants():
     assert L.BUDGET_USD == {"cpu1": 1.00, "cpu2": 0.50, "cpu3": 0.70,                 # rows (3), (4)
                             "cpu4": 0.60, "cpu5": 0.60,                               # row (7), 2026-12-19
-                            "cpu5t": 0.25, "cpu5c": 0.60}                             # 2026-12-21, 2026-12-22
+                            "cpu5t": 0.25, "cpu5c": 0.60, "cpu5s": 0.19}              # 2026-12-21, 2026-12-22
     assert L.TOTAL_USD == 4.00                          # 2026-12-22; USD 3.00 from row (7), USD 2.00 before it
-    assert L.LAUNCH_NAMES == ("cpu1", "cpu2", "cpu3", "cpu4", "cpu5", "cpu5t", "cpu5c")
+    assert L.LAUNCH_NAMES == ("cpu1", "cpu2", "cpu3", "cpu4", "cpu5", "cpu5t", "cpu5c", "cpu5s")
     assert set(L.BUDGET_USD) == set(L.CONTRACT_ORDER) == set(L.LAUNCH_NAMES) == set(L.LAUNCH_WORDS) == \
         set(L.ROOT_KEY)
     # row (4): cpu1's worst case USD 0.7960 + 0.50 + 0.70 = USD 1.996 <= 2.00 (cpu1's 1.00 line is not its worst case)
@@ -489,7 +490,7 @@ def test_contract_constants():
     assert L.CONTRACT_ORDER == {"cpu1": ("c7", "c8"), "cpu2": ("c12_fit",), "cpu3": ("c12",),    # rows (3), (4)
                                 "cpu4": ("j6reads", "j6reads_b"),                              # row (7)
                                 "cpu5": ("kjudge", "kjudge_supp"), "cpu5t": ("cpu5checks",),
-                                "cpu5c": ("c1c_count",)}
+                                "cpu5c": ("c1c_count",), "cpu5s": ("kjudge_supp",)}
     assert L.PREREQUISITE == {"cpu3": ("cpu2", "c12_fit")}                            # row (7) adds none
     assert (L.INSTANCE_TYPE, L.REGION, L.VOLUME_GB, L.INSTANCE_PROFILE) == ("c7i.2xlarge", "us-east-1", 100,
                                                                             "fr-e1-runner")
@@ -943,7 +944,7 @@ def test_imported_rule_modules_must_equal_head(repo, monkeypatch):
 def test_cpu5_refuses_when_one_of_its_head_checks_fails(repo, monkeypatch):
     """HEAD_CHECKS: cpu5's record of HEAD and the supplement's freeze are checked on this machine at --dry-run and
     --submit, because the instance has no git and one launch. A failing, unfinished or uncommitted check refuses cpu5,
-    and no other launch name runs one."""
+    and only cpu5s, which runs the supplement again, has checks beside it."""
     checks, t5, seen = L.HEAD_CHECKS["cpu5"], contract_tasks("cpu5"), []
     assert checks == (("experiments/kjudge_e1b/kjudge_needs.py", "--check-head"),
                       ("experiments/kjudge_supp/kjudge_supp.py", "--check-freeze"))
@@ -954,7 +955,7 @@ def test_cpu5_refuses_when_one_of_its_head_checks_fails(repo, monkeypatch):
             return (1, "HEAD record: x: record a, HEAD now b") if argv[1] == fails else (0, "current")
         return run
     monkeypatch.setattr(L, "_head_check_run", answer())
-    assert set(L.HEAD_CHECKS) == {"cpu5"} and L.local_problems("cpu5", t5, True) == []
+    assert set(L.HEAD_CHECKS) == {"cpu5", "cpu5s"} and L.local_problems("cpu5", t5, True) == []
     assert seen == [[str(L.ROOT / rel), flag] for rel, flag in checks]
     for rel, flag in checks:
         monkeypatch.setattr(L, "_head_check_run", answer(flag))
@@ -1024,7 +1025,8 @@ def test_cpu5s_head_checks_are_real_scripts_and_every_added_file_is_checked():
     assert set(tasks[1]["needs"]) - set(tasks[0]["needs"]) == set(L.ALSO_AT_HEAD["cpu5"])
     assert L.TASKS_FILE == {"cpu5": "experiments/cpu_runner/launch5_tasks.json",
                             "cpu5t": "experiments/cpu_runner/launch5t_tasks.json",
-                            "cpu5c": "experiments/cpu_runner/launch5c_tasks.json"}
+                            "cpu5c": "experiments/cpu_runner/launch5c_tasks.json",
+                            "cpu5s": "experiments/cpu_runner/launch5s_tasks.json"}
 
 
 def test_cpu5t_is_the_checks_alone_and_fits_its_line():
@@ -1111,6 +1113,58 @@ def test_cpu5c_refuses_an_uncommitted_script_or_limit(repo, monkeypatch, rel):
     assert L.local_problems("cpu5c", t, True) == []
     monkeypatch.setattr(L, "head_problem", lambda r: "%s is not committed" % r if r == rel else None)
     assert any(rel in p for p in L.local_problems("cpu5c", t, True))
+
+
+def test_cpu5s_is_the_supplement_alone_and_fits_its_line():
+    """2026-12-22: cpu5s runs C24's supplement through its starter and nothing else, carries C24's collected output,
+    writes the supplement's folder only, and with every other launch stays inside USD 4.00."""
+    tasks = json.loads((L.HERE / "launch5s_tasks.json").read_text(encoding="utf-8"))
+    five = json.loads((L.HERE / "launch5_tasks.json").read_text(encoding="utf-8"))
+    assert RT.validate_tasks(tasks) == [] and tuple(t["id"] for t in tasks) == L.CONTRACT_ORDER["cpu5s"]
+    t = tasks[0]
+    assert t["cmd"] == ["python", "-B", "experiments/kjudge_supp/kjudge_supp_task.py"]
+    assert t["outputs"] == ["experiments/kjudge_supp/out"] and (t["python"], t["with"]) == (
+        five[1]["python"], five[1]["with"])
+    # whatever it adds to the inputs C24's own analysis had must equal HEAD, so nothing uncommitted can run
+    assert set(t["needs"]) - set(five[0]["needs"]) == set(L.ALSO_AT_HEAD["cpu5s"])
+    assert set(five[1]["needs"]) <= set(t["needs"])
+    wc = L.worst_case(tasks)
+    assert wc["backstop_min"] == 25 and abs(wc["usd"] - 0.1866) < 5e-5
+    assert L.max_timeout_sum("cpu5s", 1) == t["timeout_min"] == 10
+    assert any("budget line USD 0.19" in p for p in L.cost_problems("cpu5s", [task("kjudge_supp", 11)], 0.0))
+    before = RECORDED_1212 + 0.5161 + 0.2487 + 0.5037 + 0.1866                          # cpu4, cpu5t, cpu5, cpu5c
+    assert L.cost_problems("cpu5s", tasks, before) == [] and abs(before + wc["usd"] - 3.3508) < 1e-4
+
+
+def test_cpu5s_needs_its_own_yes():
+    g = good_approvals()
+    assert L.SUPP_WORDS == '2026-12-22 "Yes, launch it"' == L.LAUNCH_WORDS["cpu5s"] and \
+        L.ROOT_KEY["cpu5s"] == "caller_root_1222s"
+    assert L.approvals_problems(g, "cpu5s", True) == []
+    x = _copy(g)                                                          # the yes to cpu5c doesn't approve it
+    x["launches"]["cpu5s"]["words"] = g["launches"]["cpu5c"]["words"]
+    x["caller_root_1222s"] = g["caller_root_1222"]
+    got = L.approvals_problems(x, "cpu5s", True)
+    assert any("launches.cpu5s.words" in p for p in got) and any("caller_root_1222s" in p for p in got)
+    del x["launches"]["cpu5s"], x["caller_root_1222s"]
+    got = L.approvals_problems(x, "cpu5s", True)
+    assert any("no approval for launch cpu5s" in p for p in got)
+    assert any("caller_root_1222s is missing" in p for p in got)
+    assert L.approvals_problems(x, "cpu5c", True) == [] and L.approvals_problems(x, "cpu5", True) == []
+
+
+def test_cpu5s_refuses_on_a_failed_check_or_an_uncommitted_file(repo, monkeypatch):
+    t, checks = contract_tasks("cpu5s", 10), L.HEAD_CHECKS["cpu5s"]
+    assert checks == (("experiments/kjudge_e1b/kjudge_needs.py", "--check-head"),
+                      ("experiments/kjudge_supp/kjudge_supp_task.py", "--check"))
+    assert L.local_problems("cpu5s", t, True) == [] == L.pins_added_problems("cpu5s")
+    for rel, flag in checks:
+        monkeypatch.setattr(L, "_head_check_run", lambda argv, flag=flag: (int(argv[1] == flag), "a file differs"))
+        assert L.local_problems("cpu5s", t, True) == ["%s %s exited 1: a file differs" % (rel, flag)]
+    monkeypatch.setattr(L, "_head_check_run", lambda argv: pytest.fail("an uncommitted check was run"))
+    for rel in L.ALSO_AT_HEAD["cpu5s"]:
+        monkeypatch.setattr(L, "head_problem", lambda r, rel=rel: "is not committed" if r == rel else None)
+        assert L.local_problems("cpu5s", t, True) == ["%s is not committed (cpu5s runs only the committed one)" % rel]
 
 
 NO_ROOT_WORDS = {"launches": good_approvals()["launches"]}
@@ -1225,7 +1279,7 @@ def test_parse_args():
     assert L.parse_args(["cpu5", "--status", "--allow-root"])[:2] == ("cpu5", "--status")
     with pytest.raises(SystemExit) as e:
         L.parse_args(["cpu6", "--plan"])
-    assert "{cpu1|cpu2|cpu3|cpu4|cpu5|cpu5t|cpu5c}" in str(e.value)
+    assert "{cpu1|cpu2|cpu3|cpu4|cpu5|cpu5t|cpu5c|cpu5s}" in str(e.value)
     assert L.parse_args(["cpu5t", "--plan", "--tasks=t.json"])[:2] == ("cpu5t", "--plan")
     for bad in (["cpu1", "--tasks=t.json"], ["cpu1", "--plan", "--submit", "--tasks=t"], ["cpu6", "--plan"],
                 ["cpu1", "--plan", "--bogus"], ["cpu1", "--dry-run", "--tasks=t", "--out=x"],

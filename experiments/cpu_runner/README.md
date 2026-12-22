@@ -31,6 +31,8 @@ the assistant on the author's instruction; he has not read the final text and ca
   `experiments/kjudge_supp/`.
 * `launch5t_tasks.json` and `cpu5_checks.py`: launch cpu5t and the script it runs (section "cpu5t").
 * `launch5c_tasks.json`: launch cpu5c, the C1c count (section "cpu5c").
+* `launch5s_tasks.json`: launch cpu5s, C24's supplement again (section "cpu5s"). It holds
+  `kjudge_supp_task.task_entry()` in `experiments/kjudge_supp/`.
 * `tests/`: CPU tests with tiny synthetic fixtures. No AWS call, no process start, no network.
 * `approvals.json`: the main session's: it writes and commits it (shape below). The launcher reads every launch's
   line from it at HEAD, cpu3's, cpu4's and cpu5's included.
@@ -39,7 +41,8 @@ the assistant on the author's instruction; he has not read the final text and ca
 
 Launch names are `cpu1` (c7 then c8; worst case at most USD 1.00), `cpu2` (c12_fit; at most USD 0.50), `cpu3`
 (c12; at most USD 0.70), `cpu4` (j6reads then j6reads_b; at most USD 0.60), `cpu5` (kjudge then kjudge_supp; at most
-USD 0.60), `cpu5t` (cpu5checks; at most USD 0.25) and `cpu5c` (c1c_count; at most USD 0.60).
+USD 0.60), `cpu5t` (cpu5checks; at most USD 0.25), `cpu5c` (c1c_count; at most USD 0.60) and `cpu5s` (kjudge_supp; at
+most USD 0.19).
 Contract section 7 row (3), 2026-12-12: N1's prep and the C11 SFT rebuild ran locally and are not runner tasks, so
 cpu1 runs c7 then c8. Row (4), 2026-12-12, replaces row (3)'s cpu2 line: C12 runs in two passes so that P4's fix
 path stays open (a definition bug found in the E1 fit is fixed before the E1b check runs). cpu2 runs task c12_fit,
@@ -137,8 +140,8 @@ Every AWS call goes through one gate that allows, per mode, only the kinds liste
 `--submit`: those plus the two uploads and one RunInstances). The caller is checked before the first call: access
 keys in the environment are refused, the account must be the bucket's, and the root user needs `--allow-root`.
 `--allow-root` counts only when `approvals.json` at HEAD holds the launch name's root line (FR-1's rule):
-`caller_root` for cpu1 to cpu3, `caller_root_1219` for cpu4 and cpu5, `caller_root_1221` for cpu5t and
-`caller_root_1222` for cpu5c. `--submit`,
+`caller_root` for cpu1 to cpu3, `caller_root_1219` for cpu4 and cpu5, `caller_root_1221` for cpu5t,
+`caller_root_1222` for cpu5c and `caller_root_1222s` for cpu5s. `--submit`,
 `--status` and `--collect` refuse at once without it; `--dry-run` goes on, keeps a root caller refused, and lists the
 missing words among what `--submit` would refuse; `--plan` makes no AWS call and only lists them.
 
@@ -150,6 +153,16 @@ cpu5c runs `experiments/c1c_count/c1c_count_rev2c.py` once, on E1b's 96 main run
 the count" (2026-12-22), to "Can I raise the limit for small AWS analysis runs from USD 3 to USD 4, to run that count
 once for at most USD 0.60?". So the total for every CPU launch goes from USD 3.00 to USD 4.00. The script and the file
 with the limits must equal HEAD, and the task list must be `launch5c_tasks.json` as committed.
+
+### cpu5s, 2026-12-22: C24's supplement again
+
+In cpu5, C24's own analysis finished and its supplement stopped at a bug in its memory check, before it read a judge
+file (`experiments/kjudge_supp/DEVIATIONS.md`). A name launches once, so the supplement gets a launch of its own. The
+script and its plan are unchanged. `kjudge_supp_task.py` starts the script with a working memory probe, and refuses
+unless C24's output folder holds exactly the five files cpu5 wrote. The author's yes was "Yes, launch it"
+(2026-12-22), to "Launch the C24 supplement once on AWS, worst case USD 0.19?". Before the launch, this machine runs
+`kjudge_needs.py --check-head` and `kjudge_supp_task.py --check`, and the supplement's files and C24's five files must
+equal HEAD.
 
 ## Task list (contract section 4)
 
@@ -284,6 +297,7 @@ for a launch of two tasks (cpu4, and cpu5 since 2026-12-21) and 76 min for one t
   0.25 line. The total for every CPU launch is then 1.7091 + 0.5161 + 0.2487 + 0.5037 = USD 2.9776.
 * cpu5c (2026-12-22) asks for 10 min: backstop 10 + 13 + 2 = 25 min, budget check (30 min) USD 0.1866, under its USD
   0.60 line. The total for every CPU launch is then USD 3.1642, within the USD 4.00 the author set that day.
+* cpu5s (2026-12-22) asks for 10 min too: USD 0.1866, under its USD 0.19 line. The total is then USD 3.3508.
 
 Recorded launches plus a new one must stay at or under USD 4.00 (USD 2.00 until row (7), USD 3.00 until
 2026-12-22), and each launch name
@@ -312,6 +326,7 @@ The pinned prices are AWS's list prices read with `pricing get-products` on 2026
      "caller_root_1219": {"words": "<what was approved> 2026-12-19 \"Do everything in aws\" <...> <yes>"},
      "caller_root_1221": {"words": "<what was approved> 2026-12-21 \"Run on AWS\" <...>"},
      "caller_root_1222": {"words": "<what was approved> 2026-12-22 \"yes, raise it to USD 4 and run the count\""},
+     "caller_root_1222s": {"words": "<what was approved> 2026-12-22 \"Yes, launch it\" <...>"},
      "launches": {
        "cpu1": {"usd": 1.00, "words": "<what was approved> 2026-12-12 \"Use the AWS instance, go ahead\""},
        "cpu2": {"usd": 0.50, "words": "<what was approved> 2026-12-12 \"Use the AWS instance, go ahead\""},
@@ -320,23 +335,25 @@ The pinned prices are AWS's list prices read with `pricing get-products` on 2026
        "cpu5": {"usd": 0.60, "words": "<what was approved> 2026-12-19 \"Do everything in aws\" <...> <yes>"},
        "cpu5t": {"usd": 0.25, "words": "<what was approved> 2026-12-21 \"Run on AWS\" <...>"},
        "cpu5c": {"usd": 0.60,
-                 "words": "<what was approved> 2026-12-22 \"yes, raise it to USD 4 and run the count\""}}}
+                 "words": "<what was approved> 2026-12-22 \"yes, raise it to USD 4 and run the count\""},
+       "cpu5s": {"usd": 0.19, "words": "<what was approved> 2026-12-22 \"Yes, launch it\" <...>"}}}
 
 Each `words` cell must hold a YYYY-MM-DD date, the author's words in quotes, nothing like "not yet" or "pending"
 (FR-1's rule, which refuses the word "not" anywhere in the cell), and the exact text of its round:
 `2026-12-12 "Use the AWS instance, go ahead"` for cpu1, cpu2, cpu3 and `caller_root`; `2026-12-19 "Do everything in
 aws"` for cpu4, cpu5 and `caller_root_1219`; `2026-12-21 "Run on AWS"`, which is itself his yes, for cpu5t and
-`caller_root_1221`; and `2026-12-22 "yes, raise it to USD 4 and run the count"`, also his yes, for cpu5c and
-`caller_root_1222` (`LAUNCH_WORDS`). A 2026-12-19 cell must also hold `<yes>`: the
+`caller_root_1221`; `2026-12-22 "yes, raise it to USD 4 and run the count"`, also his yes, for cpu5c and
+`caller_root_1222`; and `2026-12-22 "Yes, launch it"`, his yes too, for cpu5s and `caller_root_1222s`
+(`LAUNCH_WORDS`). A 2026-12-19 cell must also hold `<yes>`: the
 author's yes to the launch as `YYYY-MM-DD "<his own words>"`, straight quotes, dated 2026-12-19 or later, other
 than "Do everything in aws" itself (`YES_SINCE`; DELEGATED 2026-12-19: that sentence is his instruction, not the
 yes naming both launches and their worst case that the main session needs first). `usd` must equal the launch's
 budget line (so a cpu2 line still at row (3)'s USD 0.95, or a cpu4 line at anything but USD 0.60, is refused).
 `--allow-root` needs the launch name's root line in every mode that calls AWS: `caller_root` for cpu1 to cpu3,
-`caller_root_1219` for cpu4 and cpu5, `caller_root_1221` for cpu5t, `caller_root_1222` for cpu5c
-(`ROOT_KEY`; DELEGATED 2026-12-19: a line of its own, so the 12-12 line, given for at most USD 2 in total, stays as
-it was written and keeps serving cpu1 to cpu3).
-`launch_cpu_aws.py` and `run_tasks.py` must also equal their committed versions at HEAD, so the public repository
+`caller_root_1219` for cpu4 and cpu5, `caller_root_1221` for cpu5t, `caller_root_1222` for cpu5c,
+`caller_root_1222s` for cpu5s (`ROOT_KEY`; DELEGATED 2026-12-19: a line of its own, so the 12-12 line, given for at
+most USD 2 in total, stays as it was written and keeps serving cpu1 to cpu3).
+`launch_cpu_aws.py` and `run_tasks.py` must also equal their committed versions at HEAD, so the repository
 holds the runner that ran, and so must the modules the launcher imports its safety rules from:
 `experiments/fr1_lrspike/launch_fr1_aws.py` (caller and approval rules, bucket, account, instance profile,
 ClientToken), `experiments/fr1_lrspike/fr1_job.py` (the uv version and its wheel's SHA-256) and

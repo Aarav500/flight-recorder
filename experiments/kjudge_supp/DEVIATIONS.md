@@ -54,3 +54,13 @@ reader of revisions, versions and token ids had never met a real one. So metadat
 and J3's file, and the reader of E1b's own judge facts on one run file. The keys the supplement reads in gates.json
 and channels.json were checked too. The check printed only "ok" or an exception type. All were ok, and no value was
 shown.
+
+## 2. The rerun: launch cpu5s (2026-12-22 UTC)
+
+**Approval.** The author's yes was "Yes, launch it" (2026-12-22), to "Launch the C24 supplement once on AWS, worst
+case USD 0.19?". The launch is cpu5s on the CPU runner, with this supplement as its only task.
+
+**What was known by then.** Section 1 was committed and pushed in 361e71b before any C24 result was opened. After
+that, and before this launch, C24's own output was opened, rechecked, committed in 7b50334 and reported. So its K1 and
+K2 results were known when the supplement ran, though they weren't when its plan, script and starter were fixed.
+Nothing in the supplement changed in between.
