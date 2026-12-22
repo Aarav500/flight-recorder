@@ -1,0 +1,21 @@
+{
+ "schema": "j6.first8_approvals/1",
+ "scoring": {
+  "usd": 5.0,
+  "question": "Can I add that scoring step to J6, about USD 2.30 and at most USD 5 on top of the USD 926?",
+  "words": "2026-12-22 \"yes, add the scoring step to J6\"",
+  "note": "USD 5.00 at most for this step: every launch of it that starts an instance, together."
+ },
+ "caller_root": {
+  "words": "",
+  "note": "Needed only with --allow-root: the author's yes to launching this job from the account's root login."
+ },
+ "downloads": {
+  "words": "",
+  "note": "Needed: the author's yes to this model and E1b's packages, to the AWS machine only.",
+  "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "bytes": 999586347,
+  "packages": "experiments/e1b_uv.lock"
+ }
+}
