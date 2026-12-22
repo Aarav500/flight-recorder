@@ -4,7 +4,8 @@ off. ASCII only. Built to the CPU runner contract of 2026-12-12 (cpu_runner_cont
 gitignored), which binds the shapes; its section 7 rows are cited below by number, and row (7) is the one dated
 2026-12-19 (cpu4, cpu5 and the USD 3.00 total). cpu5t, 2026-12-21, checks cpu5's code and timing before cpu5 runs.
 cpu5c, 2026-12-22, counts a rounding case in E1b's logs (C1c) and comes with a total of USD 4.00. cpu5s, 2026-12-22,
-runs C24's supplement again after it stopped at a bug in cpu5.
+runs C24's supplement again after it stopped at a bug in cpu5. cpu5x, 2026-12-22, checks that supplement's numbers and
+C24's G4 values with programs of their own.
 
 WHAT
   A task list (contract section 4) names, per task, a `python -B <script>` command, its Python (3.12.15 or 3.13.14,
@@ -21,9 +22,9 @@ WHAT
   ClientToken rule, the caller checks (keys in the environment, root, foreign account) and the approval-cell rule
   (a YYYY-MM-DD date and the author's quoted words).
 
-MODES (launch name cpu1, cpu2, cpu3, cpu4, cpu5, cpu5t, cpu5c or cpu5s; contract order, section 7 rows (3), (4) and
-(7): cpu1 = c7, c8; cpu2 = c12_fit; cpu3 = c12; cpu4 = j6reads, j6reads_b; cpu5 = kjudge, kjudge_supp; cpu5t =
-cpu5checks; cpu5c = c1c_count; and cpu5s = kjudge_supp)
+MODES (launch name cpu1, cpu2, cpu3, cpu4, cpu5, cpu5t, cpu5c, cpu5s or cpu5x; contract order, section 7 rows (3),
+(4) and (7): cpu1 = c7, c8; cpu2 = c12_fit; cpu3 = c12; cpu4 = j6reads, j6reads_b; cpu5 = kjudge, kjudge_supp; cpu5t =
+cpu5checks; cpu5c = c1c_count; cpu5s = kjudge_supp; and cpu5x = kjudge_crosscheck)
     python -B experiments/cpu_runner/launch_cpu_aws.py cpu1 --plan --tasks=<file> [--out=<dir>] [--show-userdata]
         local only: validates the task list, builds the bundle into --out (default: the system temp folder, never
         inside the repository), prints its size, file count, the task list and the worst-case cost, and writes the
@@ -53,9 +54,9 @@ REFUSALS (--submit refuses; --plan and --dry-run print "--submit would REFUSE")
     SHA-256 does not start with the contract's prefix;
   * task ids not in the contract's order for the launch name;
   * a worst case above the launch's budget line (cpu1 USD 1.00, cpu2 USD 0.50, cpu3 USD 0.70, cpu4 USD 0.60, cpu5
-    USD 0.60, cpu5t USD 0.25, cpu5c USD 0.60, cpu5s USD 0.19), or recorded launches plus this one above USD 4.00 in
-    total (USD 2.00 until row (7), 2026-12-19, and USD 3.00 until 2026-12-22), or a second launch of the same name,
-    unless every earlier launch of that name failed at setup (SETUP-ONLY RELAUNCH below);
+    USD 0.60, cpu5t USD 0.25, cpu5c USD 0.60, cpu5s and cpu5x USD 0.19), or recorded launches plus this one
+    above USD 4.00 in total (USD 2.00 until row (7), 2026-12-19, and USD 3.00 until 2026-12-22), or a second launch
+    of the same name, unless every earlier launch of that name failed at setup (SETUP-ONLY RELAUNCH below);
   * cpu3 before cpu2's fit pass is collected (contract section 7 row (4); PREREQUISITE below): exactly one cpu2 launch
     record, its collect.json showing task c12_fit done with rc 0 and its outputs written with no conflict, and every
     declared output of c12_fit listed in its collected.sha256 and on disk with those bytes. That the E1 rows were
@@ -70,17 +71,20 @@ REFUSALS (--submit refuses; --plan and --dry-run print "--submit would REFUSE")
        "caller_root_1219": {"words": "<...> 2026-12-19 \\"Do everything in aws\\" <...> YYYY-MM-DD \\"<yes>\\""}}
     where <yes> is the author's own yes to the launch, dated 2026-12-19 or later (the root line of the launch name
     whenever --allow-root is given); cpu5t needs 2026-12-21 "Run on AWS" in its cell and in caller_root_1221,
-    cpu5c needs C1C_WORDS below in its cell and in caller_root_1222, and cpu5s needs SUPP_WORDS below in its cell
-    and in caller_root_1222s;
+    cpu5c needs C1C_WORDS below in its cell and in caller_root_1222, cpu5s needs SUPP_WORDS below in its cell
+    and in caller_root_1222s, and cpu5x needs CROSS_WORDS below in its cell and in caller_root_1222x;
     launch_cpu_aws.py, run_tasks.py, or a module the launcher takes its rules from
     (IMPORTED_PATHS: launch_fr1_aws.py, fr1_job.py, e1b_registry.py) not equal to HEAD;
-  * for a launch in HEAD_CHECKS (cpu5, cpu5s), a check script not equal to HEAD, a file that its pins-added rows name
+  * for a launch in HEAD_CHECKS (cpu5, cpu5s, cpu5x), a check script not equal to HEAD, a file that its
+    pins-added rows name
     (PINS_ADDED) differing from its row, a file in ALSO_AT_HEAD not equal to HEAD (cpu5: the second task's plan and
-    script; cpu5c: the count's script and limits; cpu5s: the supplement's files and C24's collected output), a task
+    script; cpu5c: the count's script and limits; cpu5s: the supplement's files and C24's collected output;
+    cpu5x: the check's files, the supplement's plan and output, and two of C24's), a task
     list other than the committed one (TASKS_FILE), or one of its checks failing: cpu5's
     kjudge_needs.py --check-head, which fails when the HEAD record its bundle carries is stale or an input is missing,
     and kjudge_supp.py --check-freeze, which fails when the second task would refuse its own plan. cpu5s runs the
-    first one too, and kjudge_supp_task.py --check, which adds that C24's output is the five files cpu5 collected;
+    first one too, and kjudge_supp_task.py --check, which adds that C24's output is the five files cpu5
+    collected. cpu5x runs the first one;
   * a root caller without --allow-root (every mode that calls AWS); --allow-root without the root line's words at
     HEAD (FR-1's rule: --submit, --status and --collect refuse at once; --dry-run keeps root refused and lists it);
     keys in the environment; a foreign account;
@@ -140,7 +144,7 @@ UV_VERSION = F.J.UV_VERSION                    # the uv every GPU job pins; the 
 UV_SHA256 = F.J.UV_WHEEL_SHA256                # PyPI's SHA-256 of that uv's manylinux x86_64 wheel (pip's pin)
 
 # ---- contract section 1
-LAUNCH_NAMES = ("cpu1", "cpu2", "cpu3", "cpu4", "cpu5", "cpu5t", "cpu5c", "cpu5s")
+LAUNCH_NAMES = ("cpu1", "cpu2", "cpu3", "cpu4", "cpu5", "cpu5t", "cpu5c", "cpu5s", "cpu5x")
 # Each "DELEGATED" mark in this file means: DELEGATED 2026-12-12: chosen by the assistant on the author's
 # instruction; he has not read the final text and can veto it. Each "DELEGATED 2026-12-19" mark means the same for
 # his instruction of 2026-12-19, "Do everything in aws".
@@ -170,13 +174,18 @@ LAUNCH_NAMES = ("cpu1", "cpu2", "cpu3", "cpu4", "cpu5", "cpu5t", "cpu5c", "cpu5s
 # 2026-12-22: cpu5s, one task (kjudge_supp, started by kjudge_supp_task.py): C24's supplement, which stopped at a bug
 # in cpu5 (experiments/kjudge_supp/DEVIATIONS.md). The author's yes: "Yes, launch it", to "Launch the C24 supplement
 # once on AWS, worst case USD 0.19?". 10 min is USD 0.1866, so with every launch above the total is USD 3.3508.
+# 2026-12-22: cpu5x, one task (kjudge_crosscheck): the supplement's numbers and C24's three G4 values, counted
+# again by programs written from the plans' text (experiments/kjudge_crosscheck/README.md). The author's yes:
+# "yes, run the judge check once on AWS", to "Can I run that judge check once on AWS, for at most USD 0.19?".
+# 10 min is USD 0.1866, so with every launch above the total is USD 3.5373.
 # cpu1, cpu2, cpu3 and their rules are unchanged; neither new name has a prerequisite, and the setup-only relaunch
 # rule below applies to every name, the new ones included.
 CONTRACT_ORDER = {"cpu1": ("c7", "c8"), "cpu2": ("c12_fit",), "cpu3": ("c12",),
                   "cpu4": ("j6reads", "j6reads_b"), "cpu5": ("kjudge", "kjudge_supp"),
-                  "cpu5t": ("cpu5checks",), "cpu5c": ("c1c_count",), "cpu5s": ("kjudge_supp",)}
+                  "cpu5t": ("cpu5checks",), "cpu5c": ("c1c_count",), "cpu5s": ("kjudge_supp",),
+                  "cpu5x": ("kjudge_crosscheck",)}
 BUDGET_USD = {"cpu1": 1.00, "cpu2": 0.50, "cpu3": 0.70,      # worst case per launch, at most
-              "cpu4": 0.60, "cpu5": 0.60, "cpu5t": 0.25, "cpu5c": 0.60, "cpu5s": 0.19}
+              "cpu4": 0.60, "cpu5": 0.60, "cpu5t": 0.25, "cpu5c": 0.60, "cpu5s": 0.19, "cpu5x": 0.19}
 # Row (4)'s order, checked by local_problems (DELEGATED, added 2026-12-12 after review): cpu3 needs cpu2's task
 # c12_fit collected, done (rc 0) and installed, so the full build cannot be submitted before the fit pass's rows
 # exist here. cpu4 and cpu5 read none of each other's outputs and have no entry.
@@ -226,19 +235,23 @@ IMPORTED_PATHS = ("experiments/fr1_lrspike/launch_fr1_aws.py", "experiments/fr1_
 HEAD_CHECKS = {"cpu5": (("experiments/kjudge_e1b/kjudge_needs.py", "--check-head"),
                         ("experiments/kjudge_supp/kjudge_supp.py", "--check-freeze")),
                "cpu5s": (("experiments/kjudge_e1b/kjudge_needs.py", "--check-head"),
-                         ("experiments/kjudge_supp/kjudge_supp_task.py", "--check"))}
+                         ("experiments/kjudge_supp/kjudge_supp_task.py", "--check")),
+               "cpu5x": (("experiments/kjudge_e1b/kjudge_needs.py", "--check-head"),)}
 # Per launch name, the committed task list that --tasks must equal, so a stale or edited list can't use up the launch.
 TASKS_FILE = {"cpu5": "experiments/cpu_runner/launch5_tasks.json",
               "cpu5t": "experiments/cpu_runner/launch5t_tasks.json",
               "cpu5c": "experiments/cpu_runner/launch5c_tasks.json",
-              "cpu5s": "experiments/cpu_runner/launch5s_tasks.json"}
+              "cpu5s": "experiments/cpu_runner/launch5s_tasks.json",
+              "cpu5x": "experiments/cpu_runner/launch5x_tasks.json"}
 # The file whose rows "ADD <path> <LF SHA-256> ..." pin that launch's added code, the check script included. The rows
 # are compared here with this file's own code, so the check script does not vouch for itself.
-PINS_ADDED = {"cpu5": "experiments/kjudge_e1b/DEVIATIONS.md", "cpu5s": "experiments/kjudge_e1b/DEVIATIONS.md"}
+PINS_ADDED = {n: "experiments/kjudge_e1b/DEVIATIONS.md" for n in ("cpu5", "cpu5s", "cpu5x")}
 _ADD_ROW = re.compile(r"^ADD (\S+) ([0-9a-f]{64}) ", re.M)
 # Files of that launch no row above names, which must equal HEAD too: the supplement's frozen plan and its script, so
 # neither can run before it is committed. For cpu5c, the count's script and the file that fixes its limits. For cpu5s,
-# the supplement's files, its starter included, and the five output files of C24 that it reads.
+# the supplement's files, its starter included, and the five output files of C24 that it reads. For cpu5x, every
+# input that cpu5's first task didn't have: the check's four files, the supplement's plan and output, and the two of
+# C24's files that it checks. cpu5x's --check-head covers the rest.
 ALSO_AT_HEAD = {"cpu5": ("experiments/kjudge_supp/PRESPEC.md", "experiments/kjudge_supp/PRESPEC.sha256",
                          "experiments/kjudge_supp/kjudge_supp.py"),
                 "cpu5t": ("experiments/cpu_runner/cpu5_checks.py",),
@@ -247,21 +260,28 @@ ALSO_AT_HEAD = {"cpu5": ("experiments/kjudge_supp/PRESPEC.md", "experiments/kjud
                 "cpu5s": ("experiments/kjudge_supp/PRESPEC.md", "experiments/kjudge_supp/PRESPEC.sha256",
                           "experiments/kjudge_supp/kjudge_supp.py", "experiments/kjudge_supp/kjudge_supp_task.py") +
                 tuple("experiments/kjudge_e1b/out/" + n for n in (
-                    "channels.json", "gates.json", "inputs.json", "report.txt", "secondary.json"))}
+                    "channels.json", "gates.json", "inputs.json", "report.txt", "secondary.json")),
+                "cpu5x": tuple("experiments/kjudge_crosscheck/" + n for n in (
+                    "blind2.py", "g4_count.py", "compare.py", "crosscheck_task.py")) +
+                tuple("experiments/kjudge_supp/" + n for n in (
+                    "PRESPEC.md", "out/supp.json", "out/supp_report.txt")) +
+                ("experiments/kjudge_e1b/out/gates.json", "experiments/kjudge_e1b/out/channels.json")}
 AUTHOR_WORDS = '2026-12-12 "Use the AWS instance, go ahead"'    # 12-12 rows: cpu1, cpu2, cpu3, caller_root
 AWS_WORDS = '2026-12-19 "Do everything in aws"'                  # row (7): cpu4, cpu5, caller_root_1219
 CHECK_WORDS = '2026-12-21 "Run on AWS"'                          # cpu5t, caller_root_1221: his yes to that launch
 C1C_WORDS = '2026-12-22 "yes, raise it to USD 4 and run the count"'   # cpu5c, caller_root_1222: his yes to it
 SUPP_WORDS = '2026-12-22 "Yes, launch it"'                       # cpu5s, caller_root_1222s: his yes to that launch
+CROSS_WORDS = '2026-12-22 "yes, run the judge check once on AWS"'   # cpu5x, caller_root_1222x: his yes to it
 # Per launch name, the author's words its approval cell must hold (LAUNCH_WORDS) and the approvals.json line whose
 # words --allow-root needs (ROOT_KEY). DELEGATED 2026-12-19: cpu4 and cpu5 get a root line of their own,
 # caller_root_1219, so the 12-12 caller_root line, given for at most USD 2 in total, stays as it was written and keeps
 # serving cpu1, cpu2 and cpu3.
 LAUNCH_WORDS = {"cpu1": AUTHOR_WORDS, "cpu2": AUTHOR_WORDS, "cpu3": AUTHOR_WORDS, "cpu4": AWS_WORDS,
-                "cpu5": AWS_WORDS, "cpu5t": CHECK_WORDS, "cpu5c": C1C_WORDS, "cpu5s": SUPP_WORDS}
+                "cpu5": AWS_WORDS, "cpu5t": CHECK_WORDS, "cpu5c": C1C_WORDS, "cpu5s": SUPP_WORDS,
+                "cpu5x": CROSS_WORDS}
 ROOT_KEY = {"cpu1": "caller_root", "cpu2": "caller_root", "cpu3": "caller_root", "cpu4": "caller_root_1219",
             "cpu5": "caller_root_1219", "cpu5t": "caller_root_1221", "cpu5c": "caller_root_1222",
-            "cpu5s": "caller_root_1222s"}
+            "cpu5s": "caller_root_1222s", "cpu5x": "caller_root_1222x"}
 # DELEGATED 2026-12-19: "Do everything in aws" is the instruction, not a yes to a launch and its worst case, which
 # the main session still needs before it runs --dry-run, --submit, --status or --collect. So a cpu4 or cpu5 cell,
 # and its root line, must also quote that yes: one more `YYYY-MM-DD "<words>"`, dated YES_SINCE[name] or later,
@@ -670,8 +690,8 @@ def caller_problem(ident, allow_root):
     if why and "root user" in why:
         key = ROOT_KEY.get(_STATE.get("name"))
         line = ("\"%s\"" % key) if key else ("\"caller_root\" (cpu1 to cpu3), \"caller_root_1219\" (cpu4, cpu5), "
-                                             "\"caller_root_1221\" (cpu5t), \"caller_root_1222\" (cpu5c) or "
-                                             "\"caller_root_1222s\" (cpu5s)")
+                                             "\"caller_root_1221\" (cpu5t), \"caller_root_1222\" (cpu5c), "
+                                             "\"caller_root_1222s\" (cpu5s) or \"caller_root_1222x\" (cpu5x)")
         return ("the caller is the account root user; pass --allow-root with the author's words under %s in %s at "
                 "HEAD" % (line, APPROVALS_PATH))
     return why

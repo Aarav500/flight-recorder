@@ -14,6 +14,9 @@
  "caller_root_1222s": {
   "words": "The AWS CLI root login runs the CPU runner (--dry-run, --submit, --status, --collect) for launch cpu5s, within USD 4 in total worst case for every CPU launch: 2026-12-22 \"Yes, launch it\" to \"Launch the C24 supplement once on AWS, worst case USD 0.19?\""
  },
+ "caller_root_1222x": {
+  "words": "The AWS CLI root login runs the CPU runner (--dry-run, --submit, --status, --collect) for launch cpu5x, within USD 4 in total worst case for every CPU launch: 2026-12-22 \"yes, run the judge check once on AWS\" to \"Can I run that judge check once on AWS, for at most USD 0.19?\""
+ },
  "launches": {
   "cpu1": {
    "usd": 1.0,
@@ -46,6 +49,10 @@
   "cpu5s": {
    "usd": 0.19,
    "words": "Launch cpu5s (kjudge_supp: C24's supplement, started by kjudge_supp_task.py after it stopped at a bug in cpu5) once on one on-demand c7i.2xlarge in us-east-1, worst case at most USD 0.19 within USD 4 for every CPU launch: 2026-12-22 \"Yes, launch it\" to \"Launch the C24 supplement once on AWS, worst case USD 0.19?\""
+  },
+  "cpu5x": {
+   "usd": 0.19,
+   "words": "Launch cpu5x (kjudge_crosscheck: C24's supplement and its three G4 values counted again by separate programs and compared) once on one on-demand c7i.2xlarge in us-east-1, worst case at most USD 0.19 within USD 4 for every CPU launch: 2026-12-22 \"yes, run the judge check once on AWS\" to \"Can I run that judge check once on AWS, for at most USD 0.19?\""
   }
  }
 }
