@@ -1,0 +1,31 @@
+C19 blinded study (blinded/), code at seal. Written 2026-12-18 by the C19 lane.
+
+The three .txt files here are byte copies of C19's modules as they stood when the blinded study's key was sealed on
+2026-12-13. ".txt" is added so nothing hashes or imports them by accident. Each one's LF SHA-256 equals its line in
+blinded/code_freeze.sha256:
+
+  c19_battery.py.txt  d68d1c9ec3a15aa26c274d203a08a79dbe09bb9c8edf2c15baf68a4e8a78fbf9
+  c19_faults.py.txt   ae394c2e70b422129239e379ee5d4dd826213c294c05babc7143b4714f338550
+  c19_run.py.txt      c17e580316e10c99449c719cab5cc9185fa920f826b091850add2ba3fab08ddc
+
+The other files in the freeze, and which versions can be recovered:
+
+  experiments/c13_cache/fixture.py
+    at seal          06ce19643615b554eb6b04d3cdf11739145040e9a52c8b66791041411ee9a717  (not recoverable: never committed,
+                                                                                        and no copy was kept)
+    at the run's end db3a2301ed4fd2960110bee9c112155962f5ed0262047b33dfac8e9093cb3dbd  (verdicts.json records it)
+    on 2026-12-18    47fdc2b47d26eea6fa9b7ded9b6330e51851eed058e0c7a34ed739dfec96b093
+  experiments/c13_cache/load.py
+    at seal          a51af56d004a7d443be7d31d4a078573ca838f00f28cd958250c8a75e8a56261  (not recoverable, as above)
+    at the run's end 3ffdf131c8659aea18b8a2de38a23de56866cff683c6823f0b220f93ebaf1ea6  (verdicts.json records it)
+    on 2026-12-18    4ed006aef3c3a88496f59ceff2f3fdfbf673b53a47cd6826f1797baa9788eeed
+  experiments/usd0_1210/causal/fpi_harness.py
+    d67e16c4ceb4dd089ac7e14725412eed38d5a0aa236eb9ad4c0c425420aee809 at seal and on 2026-12-18. Not tracked by git.
+  experiments/e1b_primary.py
+    0f1ad9ad6c8f33e11f15f56dc8d4122e806163c1a3409177a444cfc8ab16c4b3 at seal and on 2026-12-18. Tracked; its last
+    commit is 07fc6a5.
+
+The study process imported fixture.py and load.py at about 06:40Z on 2026-12-13, so it ran the versions whose hashes
+are in the key. Another workflow rewrote both files after the last cache was built (PRESPEC.md section 6). A
+rerun with the edited fixture.py reproduced C5, C7 and C8 on all five seeds bit for bit. The cache lane's files are
+outside C19's lane, so C19 can't keep copies of their seal versions now.
