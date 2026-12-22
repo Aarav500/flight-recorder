@@ -1,0 +1,11 @@
+{
+ "launches": {
+  "c19b3": {
+   "usd": 1.62,
+   "words": "Launch C19's third blinded run once on one on-demand c7i.2xlarge in us-east-1, worst case at most USD 1.62: 2026-12-22 \"Start it on aws\"; 2026-12-22 \"Yes, launch it\" to \"Can I commit and push those files to the private Flight Recorder repo, then launch C19's blinded test on AWS once, for at most USD 1.62?\""
+  }
+ },
+ "caller_root": {
+  "words": "The AWS CLI root login, which every earlier CPU launch used, runs this one launch (--dry-run, --submit, --status, --collect): 2026-12-22 \"Start it on aws\"; 2026-12-22 \"Yes, launch it\" to \"Can I commit and push those files to the private Flight Recorder repo, then launch C19's blinded test on AWS once, for at most USD 1.62?\""
+ }
+}

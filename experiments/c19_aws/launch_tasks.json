@@ -1,0 +1,55 @@
+[
+ {
+  "id": "c19_blinded3",
+  "cmd": [
+   "python",
+   "-B",
+   "experiments/c19_aws/c19_blinded3_task.py"
+  ],
+  "python": "3.13.14",
+  "with": [
+   "numpy==2.4.3",
+   "scipy==1.17.1"
+  ],
+  "timeout_min": 240,
+  "outputs": [
+   "experiments/c19_protocol_tests/blinded3"
+  ],
+  "needs": [
+   "experiments/c19_aws/c19_blinded3_task.py",
+   "experiments/c19_protocol_tests/blinded3/code_freeze.sha256",
+   "experiments/c19_protocol_tests/c19_battery.py",
+   "experiments/c19_protocol_tests/c19_faults.py",
+   "experiments/c19_protocol_tests/c19_hooks.py",
+   "experiments/c19_protocol_tests/c19_protocol.py",
+   "experiments/c19_protocol_tests/c19_run.py",
+   "experiments/c13_cache/extract.py",
+   "experiments/c13_cache/fixture.py",
+   "experiments/c13_cache/load.py",
+   "experiments/c7_completion_monitors/c7_common.py",
+   "experiments/e1_detectors.py",
+   "experiments/e1_event.py",
+   "experiments/e1_primary.py",
+   "experiments/e1b_labels.py",
+   "experiments/e1b_offline_gate.py",
+   "experiments/e1b_primary.py",
+   "experiments/e1b_registry.py",
+   "experiments/event_candidates/sustained_drop_v2.py",
+   "experiments/phase2/phase2_grid.json",
+   "experiments/usd0_1210/causal/c3_forms.py",
+   "experiments/usd0_1210/causal/fpi_harness.py",
+   "anticipatory/curvature_detectors.py",
+   "benchmark/harness.py",
+   "benchmark/score_prime.py",
+   "flightrecorder/__init__.py",
+   "flightrecorder/repro/__init__.py",
+   "flightrecorder/repro/reward_codeset.py",
+   "flightrecorder/repro/reward_testhack.py",
+   "flightrecorder/repro/twin_gate.py",
+   "paper/analysis/_common.py",
+   "paper/analysis/detection_metrics.py",
+   "paper/analysis/grid_benchmark.py",
+   "paper/analysis/threshold_sweep.py"
+  ]
+ }
+]
