@@ -10,8 +10,8 @@
    "launch, or a second batch, needs its own yes."
   ],
   "conditions_met": {
-   "kjudge_result_read": "",
-   "plan_at_20_tasks": ""
+   "kjudge_result_read": "2026-12-22, read and recounted: commit 7b5033481fc3921018b1329ab9da9a7dcd23760f",
+   "plan_at_20_tasks": "2026-12-22, the frozen plan has 20: commit 0530c9bc19d4da1129fd0c718f17cca55dbee4b1"
   },
   "conditions_note": [
    "His yes waits for both. Each line is filled once it's true: a YYYY-MM-DD date in UTC, a few words, then the word",
