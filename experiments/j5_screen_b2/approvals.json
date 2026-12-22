@@ -1,0 +1,54 @@
+{
+ "screen_b2": {
+  "run": "j5screen_screen_b2",
+  "usd": 7.04,
+  "question": [
+   "Once the 24 tasks are final, can I launch the second J5 screen (j5screen_screen_b2) with your root login,",
+   "downloading Qwen/Qwen2.5-1.5B (3.1 GB) to the AWS machine only, for about USD 1.40, up to USD 1.56 if it's slow,",
+   "and at most USD 7.04?"
+  ],
+  "words": "2026-12-22 \"Yes launch on those terms\"",
+  "note": [
+   "The yes for the first batch covers one launch of its 48 candidates and nothing here. This batch's own yes is",
+   "above. It was given after the build's checks and before its 24 tasks were final.",
+   "question is what the author was asked, word for word, as a list of lines. It has to name",
+   "j5screen_screen_b2, USD 1.40 expected and USD 7.04 at most, and it should give USD 1.56 too, the most for a",
+   "slow run. words is the answer: a YYYY-MM-DD date in UTC and the author's own words in double quotes, never a",
+   "paraphrase. The launcher refuses a date before 2026-12-22 or after today, and the first batch's own sentence.",
+   "Section 7 of the plan gets the same date and words, and its row has room for 29 quoted characters: a longer",
+   "answer is quoted by a piece of it, word for word, and stands whole under that table. Only a yes goes in here.",
+   "After a no, words stays empty."
+  ]
+ },
+ "model_files": {
+  "repo": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "files": 10,
+  "bytes": 3098972223,
+  "largest_file": "model.safetensors",
+  "largest_bytes": 3087467144,
+  "question": [
+   "Once the 24 tasks are final, can I launch the second J5 screen (j5screen_screen_b2) with your root login,",
+   "downloading Qwen/Qwen2.5-1.5B (3.1 GB) to the AWS machine only, for about USD 1.40, up to USD 1.56 if it's slow,",
+   "and at most USD 7.04?"
+  ],
+  "words": "2026-12-22 \"Yes launch on those terms\"",
+  "note": [
+   "What the instance may pull from the Hub: at most these 10 files, the ones the first batch's plan lists. The",
+   "question has to name j5screen_screen_b2 and Qwen/Qwen2.5-1.5B. It can be the same question as above."
+  ]
+ },
+ "caller_root": {
+  "covers": ["j5screen_screen_b2"],
+  "question": [
+   "Once the 24 tasks are final, can I launch the second J5 screen (j5screen_screen_b2) with your root login,",
+   "downloading Qwen/Qwen2.5-1.5B (3.1 GB) to the AWS machine only, for about USD 1.40, up to USD 1.56 if it's slow,",
+   "and at most USD 7.04?"
+  ],
+  "words": "2026-12-22 \"Yes launch on those terms\"",
+  "note": [
+   "Needed only if the account root login is the caller. The question has to name j5screen_screen_b2 and the root",
+   "login, and the launcher still needs --allow-root on the command line."
+  ]
+ }
+}
