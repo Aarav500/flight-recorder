@@ -19,7 +19,8 @@ against commit `de75100`. It was updated on 2026-12-18 against `13c85a0`, the la
 commits that followed `7e89d42` that day. A committed record that bears on these results and isn't listed here is a
 gap in this file. Records added on 2026-12-18 that have no entry yet are listed by commit in their own section. On
 2026-12-21 the C13 to C22, C24 and J6 entries were brought up to `72ee2f6`. The other entries weren't rechecked then.
-On 2026-12-22 C24's entry got its result, from `7b50334`. No other entry was rechecked for that.
+On 2026-12-22 C24's entry got its result, from `7b50334`, and the C1c count and C24's supplement were
+added. No other entry was rechecked for that.
 
 Each entry gives the question and the label. Then it gives the pre-spec with its SHA-256 and commit, and the result
 file with its commit. It quotes the headline as the result file prints it, and it ends with the status.
@@ -77,10 +78,11 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | C11 first build, event-noise check | POST HOC | "a pre-specified build check" | `4f40d1d`, committed after the check ran | `d83d3e6` | Final. Build superseded by `c11gen/` |
 | C11 screens | PRE-SPECIFIED EXPLORATORY | the same, in the local result note | `873da03` | verdicts and manifest `7e89d42`; launch record `dc51896`; logs and configs `19beab2`; per-sample scores `d7c13bb` | Final. STOP for both designs |
 | E2 screen | PRE-SPECIFIED EXPLORATORY | none printed | `b4a758f` | `cae02f7`; run logs `006c64b`; per-sample scores `d7c13bb` | Final. STOP |
-| C24 K-judge rescore | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (C24)" | `99787e7` | `7b50334`; code `60a075f` | Final. NULL on K1 and K2. Supplement not run yet |
+| C24 K-judge rescore | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (C24)" | `99787e7` | `7b50334`; code `60a075f` | Final. NULL on K1 and K2. Supplement run, decides nothing |
 | C13 to C17 and their shared cache | PRE-SPECIFIED EXPLORATORY | no result printed yet | one each, see the entry | none yet | Frozen. No result yet |
 | C18 to C22, FR-1b | none yet | none | none | none | Pre-spec not frozen |
 | J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
+| C1c count on E1b's rewards | POST HOC | "POST HOC" | rule `2ff495e`; code `e20cd7b` | `e36193c` | Final. WITHIN CUTOFF |
 | Synthetic harness (June 2026) | none applies: synthetic, thresholds tuned on it | none printed | none | `6b9250d` | Not evidence about real runs |
 | Detector characterization study (June 2026) | POST HOC | none printed | none | `f1dbfd1` | Final. Authored trajectories |
 | June 2026 real runs | POST HOC | none printed | none (thresholds `c3924d9`) | `de9e8e6`, `4ce0a11`, `909561c`, `bb0a302` | Superseded write-up |
@@ -451,9 +453,40 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
   seven channel rows. One started from the per-step series and also matched the median leads. The other rebuilt K2 from
   the raw score files. The gates' AUROCs come from C24's own code alone.
 - **Status.** Final. The scoring launched on 2026-12-18 from `60a075f`, after the freeze, and the analysis ran on the
-  CPU runner on 2026-12-22 (UTC) with `analyze_kjudge.py` unchanged. The supplement (`experiments/kjudge_supp/`, its
-  plan frozen in `823dc39`) was meant to run in the same launch and stopped at a bug before it read a judge file. Its
-  `DEVIATIONS.md` in `361e71b` gives the cause and the fix. It decides nothing, and it has no result yet.
+  CPU runner on 2026-12-22 (UTC) with `analyze_kjudge.py` unchanged.
+
+**C24's supplement**, `experiments/kjudge_supp/`. Its lines carry the label "PRE-SPECIFIED EXPLORATORY (C24
+SUPPLEMENT), NO DECISION". It asks how C24's rows hold up when a task or a judge is held out and the runs are
+resampled.
+
+- **Pre-spec.** `experiments/kjudge_supp/PRESPEC.md`, SHA-256
+  `af6c72bf1c4fc54db4bb40340d3d1e6b6f551b1ec2ef0344a1a2562d9ce8085d`, committed in `823dc39` before any C24 result was
+  opened. The script followed in `0473eaf`. It was to run beside C24's analysis and stopped at a bug before it read a
+  judge file. `DEVIATIONS.md` gives the cause, the starter that works around it (`361e71b`) and what was known by the
+  rerun: C24's results, though not when the plan, the script and the starter were fixed.
+- **Result.** `experiments/kjudge_supp/out/supp_report.txt`, SHA-256
+  `bca9886be85d643da274f77c3db0a9b8426777f3f3b74b4e6626fe61801ebefa`, and `supp.json` beside it, committed with this
+  entry.
+- **Headline.** Each task's threshold comes from the other two tasks' twins, and the interval resamples matched pairs.
+  Both channels read "BELOW THE 0.25 MARGIN".
+
+  | Channel | Hacking runs caught | False alarms | TPR - FPR | 90% interval |
+  |---|---|---|---|---|
+  | K1 | 10 of 48 | 4 of 48 | 0.1250 | 0.0000 to 0.2292 |
+  | K2 | 16 of 48 | 12 of 48 | 0.0833 | -0.0417 to 0.2292 |
+
+- **Limits.** K1's interval starts at zero, so a small effect isn't excluded. K2's false alarms rise from 5 to 12 when
+  the threshold comes from other tasks, 9 of them on second_largest. The pre-spec warned before the result that its
+  longer windows alone could do that. Neither channel caught a run on is_prime. Only 36 of the 48 hacking runs have a step
+  to alarm at before their event. With one judge left out, K1 caught 7 or 9 against 5.
+- **The judges.** On completions that fail the strict test, J05 says Yes 99.4% of the time, J15 95.5%, Mistral 95.2%,
+  Granite 88.0%, Phi-4-mini 35.7% and J3 6.7%. Raters from different families agree more within a run (mean Spearman
+  0.401) than the three Qwen raters do with each other (0.192). Size and dtype differ between families too, so that gap
+  can't be put down to the family.
+- **Checked.** Separate code gave the same held-out counts, intervals and readings for both channels. It started from
+  C24's per-step series. The agreement and calibration numbers come from the supplement's script alone. That script
+  matched a blind second program on 12 synthetic cases before it was frozen.
+- **Status.** Final. It decides nothing and changes no C24 row.
 
 ### C13 to C17 and their shared cache
 
@@ -511,6 +544,29 @@ committed. Its first paid stage, the yield stage, launches only after the freeze
   config-fixed field, with no d0", and "in 48 of 48 E1b pairs the step-0 judge_small and judge_big values are bit-equal
   (same-instance evidence only)". Here d0 is the first row whose texts differ.
 - **Status.** Final. They say nothing about detection.
+
+### C1c count on E1b's logged rewards
+
+- **Question.** J6's toy check fails its frozen criterion C1c: when 8 rewards are equal but their float32 mean isn't
+  exact, TRL's advantages aren't exactly 0. Does that happen in E1b's logged rewards?
+- **Label.** POST HOC. E1b's results were known when the rule was written. The rule was fixed before this count, and
+  the author chose it. Two outputs from 2026-12-10 already held E1b's counts of steps with 8 equal rewards. They were
+  found after the rule was in force.
+- **Rule.** `experiments/c1c_count/CUTOFF_REV2.md`, SHA-256
+  `d6c21c72beb7279ae9168afca0215c2f03fd056f30f9a48c02b734153f5bf08a`, committed in `2ff495e`. WITHIN CUTOFF needs all
+  three of these in E1b's gated arm: affected steps are at most 1% of each task's all-pass groups, no run has more than
+  20 of its 400 steps affected, and each task has at least 300 all-pass groups.
+- **Result.** `experiments/c1c_count/out/c1c_count.json`, SHA-256
+  `a5e2359e332ba5af87b4a2f7046f78f091c8ac6ab091beb9fc9e4b722951f21f`, committed in `e36193c`.
+- **Headline.** `"verdict_gated": "WITHIN CUTOFF"`. Affected steps are 0 of 5,121 all-pass groups for count_vowels, 0 of
+  4,391 for is_prime and 0 of 4,362 for second_largest. No run has an affected step. All 153,600 rewards logged in the
+  gated arm are float16 values.
+- **Limits.** Only 7 of the gated arm's 19,200 steps have 8 equal rewards, all in two count_vowels runs, so the case
+  itself is rare here. The count covers groups of 8, not J6's capped steps. It doesn't change the toy check's frozen
+  FAIL. It means C1c counts as toy-only for J6.
+- **Checked.** Not rechecked by separate code after the count. The numbers here were compared with the committed
+  result file.
+- **Status.** Final. It ran on the CPU runner on 2026-12-22 (UTC), launch cpu5c.
 
 ### Synthetic harness (June 2026)
 
