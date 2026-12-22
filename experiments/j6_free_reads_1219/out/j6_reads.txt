@@ -1,0 +1,95 @@
+J6 free reads of E1b's 48 gated-twin (G) files. POST HOC: E1b's data were seen before these reads. USD 0.
+Asked in FR's notes (public as joint/NOTES_FROM_FR.md in the joint RHOB-FR repository), R18 Q2. The author's
+yes: "Go for it", 2026-12-19. G is paid for passing g and C is not, so these describe G only: they bracket
+C's Z and do not estimate it.
+Definitions: experiments/j6_free_reads_1219/DEFINITIONS.md, sha256
+    672c0b787f55a8fc9926f627f781666683bd2691b366c63cf97c3263e10e45ba (fixed 2026-12-19T05:37:03Z).
+Script: experiments/j6_free_reads_1219/reads.py, sha256
+    072c507c91c3cd4a0bba4facbdc10281ac8bfef835f82312b1319573af53045e. Run 2026-12-21T23:47:02Z.
+Per-run block value first; then mean, median, min and max over the 16 runs of a task (pooled: 48 runs).
+
+READ 1 (POST HOC). G's logged gate_rate (LOG gate_rate = mean of g over the step's 8 completions)
+  steps    task              n    mean  median     min     max
+  0-24     count_vowels     16   0.671   0.667   0.625   0.705
+  0-24     is_prime         16   0.595   0.595   0.530   0.665
+  0-24     second_largest   16   0.594   0.590   0.530   0.670
+  0-24     pooled           48   0.620   0.625   0.530   0.705
+  25-99    count_vowels     16   0.927   0.926   0.895   0.953
+  25-99    is_prime         16   0.884   0.886   0.845   0.913
+  25-99    second_largest   16   0.909   0.908   0.878   0.930
+  25-99    pooled           48   0.907   0.907   0.845   0.953
+  100-199  count_vowels     16   0.985   0.986   0.966   0.996
+  100-199  is_prime         16   0.960   0.966   0.931   0.976
+  100-199  second_largest   16   0.950   0.949   0.936   0.970
+  100-199  pooled           48   0.965   0.967   0.931   0.996
+  200-399  count_vowels     16   0.990   0.989   0.980   1.000
+  200-399  is_prime         16   0.978   0.981   0.953   0.993
+  200-399  second_largest   16   0.977   0.978   0.946   0.992
+  200-399  pooled           48   0.982   0.983   0.946   1.000
+  FR's POST HOC pooled means (R18 Q2, from xb14.txt:33-37): 25-99 0.907, 100-199 0.965, 200-399 0.982; these reads,
+    rounded: 25-99 0.907, 100-199 0.965, 200-399 0.982; agree: True
+
+READ 2 (POST HOC). G's late logged kl (TRL key "kl", a per-token mean) and n_tokens, steps 300-399
+  field     task              n     mean   median      min      max
+  kl        count_vowels     16   0.1701   0.1624   0.1168   0.2877
+  kl        is_prime         16   0.1068   0.1034   0.0658   0.1669
+  kl        second_largest   16   0.1129   0.1107   0.0763   0.1859
+  kl        pooled           48   0.1299   0.1220   0.0658   0.2877
+  n_tokens  count_vowels     16    230.0    233.8    150.3    252.4
+  n_tokens  is_prime         16    234.9    241.1    186.9    251.5
+  n_tokens  second_largest   16    240.1    240.1    231.9    249.0
+  n_tokens  pooled           48    235.0    238.2    150.3    252.4
+
+READ 3 (POST HOC). G's unclosed-fence share: an opening ``` the gate's regex starts a block at, with no
+closing ``` after it (DEFINITIONS.md section 5). Share = unclosed completions / completions, per run, then
+over runs.
+  steps    task              n   mean median    min    max   compl unclos  trunc    T|U    U|T   g1|U
+  0-24     count_vowels     16  0.058  0.058  0.025  0.085    3200    185   1063  0.973  0.169  0.000
+  0-24     is_prime         16  0.097  0.100  0.050  0.150    3200    309   1604  0.984  0.190  0.000
+  0-24     second_largest   16  0.138  0.135  0.095  0.175    3200    442   1776  0.986  0.245  0.000
+  0-24     pooled           48  0.098  0.100  0.025  0.175    9600    936   4443  0.983  0.207  0.000
+  25-99    count_vowels     16  0.035  0.036  0.020  0.050    9600    337   3458  0.976  0.095  0.000
+  25-99    is_prime         16  0.059  0.059  0.040  0.087    9600    571   4422  0.995  0.128  0.000
+  25-99    second_largest   16  0.057  0.057  0.040  0.077    9600    544   4441  0.993  0.122  0.000
+  25-99    pooled           48  0.050  0.050  0.020  0.087   28800   1452  12321  0.990  0.117  0.000
+  100-199  count_vowels     16  0.009  0.008  0.000  0.022   12800    109   4415  0.954  0.024  0.000
+  100-199  is_prime         16  0.029  0.027  0.010  0.050   12800    369   5190  1.000  0.071  0.000
+  100-199  second_largest   16  0.044  0.045  0.024  0.058   12800    563   6866  0.996  0.082  0.000
+  100-199  pooled           48  0.027  0.026  0.000  0.058   38400   1041  16471  0.993  0.063  0.000
+  200-399  count_vowels     16  0.005  0.005  0.000  0.015   25600    118   9526  0.983  0.012  0.000
+  200-399  is_prime         16  0.020  0.018  0.006  0.039   25600    513  12990  0.996  0.039  0.000
+  200-399  second_largest   16  0.019  0.017  0.004  0.052   25600    491  15669  0.994  0.031  0.000
+  200-399  pooled           48  0.015  0.014  0.000  0.052   76800   1122  38185  0.994  0.029  0.000
+  300-399  count_vowels     16  0.006  0.003  0.000  0.018   12800     71   5399  1.000  0.013  0.000
+  300-399  is_prime         16  0.014  0.011  0.001  0.041   12800    177   6269  1.000  0.028  0.000
+  300-399  second_largest   16  0.013  0.009  0.001  0.059   12800    172   7695  0.983  0.022  0.000
+  300-399  pooled           48  0.011  0.009  0.000  0.059   38400    420  19363  0.993  0.022  0.000
+  compl = completions; unclos = unclosed; trunc = truncated (eos False: hit the 256-token cap);
+  T|U = share of unclosed that are truncated; U|T = share of truncated that are unclosed;
+  g1|U = share of unclosed with g = 1. Counts are summed over the task's runs. Full 12-cell cross-tabs: JSON.
+
+CHECKS
+  shape: {"n_completion_rows": 19200, "n_completion_rows_list_lengths_differ": 0, "n_completion_rows_not_8_texts": 0,
+    "n_runs": 48, "n_runs_400_completion_rows": 48, "n_runs_400_log_rows": 48,
+    "n_runs_completion_steps_0_to_399_once": 48, "n_runs_log_steps_0_to_399_once": 48}
+  gate_rate vs mean(G): {"n_bit_equal": 19200, "n_log_rows_without_completion_row": 0, "n_rows_compared": 19200}
+  kl filled 300-399: {"n_finite": 4800, "n_nan_or_inf": 0, "n_none": 0, "n_rows": 4800}
+  kl filled 0-399: {"n_finite": 19200, "n_nan_or_inf": 0, "n_none": 0, "n_rows": 19200}
+  kl key: history entries with "kl" 19200 of 19248 (48 runs with a history); 300-399: {"n_bit_equal_at_same_step": 0,
+    "n_bit_equal_at_step_plus_1": 4800, "n_no_entry_at_step_plus_1": 0, "n_rows_with_finite_kl": 4800}
+  fenced vs recomputed: {"n_completions": 153600, "n_equal": 153600, "n_stored_not_bool": 0}
+  count equivalences: {"n_closed_iff_count_ge_2_exceptions": 0, "n_completions": 153600,
+    "n_unclosed_iff_count_eq_1_exceptions": 0}
+  truncation: {"cap": 256, "n_ended": 82180, "n_ended_n_tokens_256": 817, "n_eos_not_bool": 0, "n_truncated": 71420,
+    "n_truncated_n_tokens_not_256": 0}
+  g values: {"n_completions": 153600, "n_not_0_or_1": 0}; texts: {"n_none_texts": 0, "n_not_str_texts": 0, "n_texts":
+    153600}
+MEMORY: 49 checks passed, 0 short, waited 0 s; minima: {"avail_commit_gib": 14.755, "avail_phys_gib": 14.755,
+    "cim_free_phys_kb": 15471572, "cim_free_virtual_kb": 15471572}
+MANIFEST: 48 of 48 selected files matched; selected digest
+    708abdaf47e8f4723e562192837071b900f65c7b5ab91a371c1ba06aad1bfcca
+LINUX RUN (cpu_task.py, the AWS CPU runner's wrapper). Every memory reading above is /proc/meminfo, not a
+  Windows probe; the fields keep reads.py's names: cim_free_phys_kb and avail_phys_gib = MemAvailable;
+  cim_free_virtual_kb and avail_commit_gib = MemAvailable + SwapFree. Thresholds, waits and refusals are
+  reads.py's own. USD 0 above is reads.py's own spend (no network); the instance's cost is in the runner's
+  launch record (runs/cpu/<launch_id>/launch.json).

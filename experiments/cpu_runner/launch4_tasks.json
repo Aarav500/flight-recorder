@@ -1,0 +1,58 @@
+[
+ {
+  "id": "j6reads",
+  "cmd": [
+   "python",
+   "-B",
+   "experiments/j6_free_reads_1219/cpu_task.py"
+  ],
+  "python": "3.13.14",
+  "with": [
+   "numpy==2.4.3"
+  ],
+  "timeout_min": 30,
+  "outputs": [
+   "experiments/j6_free_reads_1219/out/j6_reads.json",
+   "experiments/j6_free_reads_1219/out/j6_reads.txt"
+  ],
+  "needs": [
+   "experiments/j6_free_reads_1219/DEFINITIONS.md",
+   "experiments/j6_free_reads_1219/DEFINITIONS.sha256",
+   "experiments/j6_free_reads_1219/reads.py",
+   "experiments/j6_free_reads_1219/cpu_task.py",
+   "experiments/j6_free_reads_1219/j6_needs.py",
+   "flightrecorder/__init__.py",
+   "flightrecorder/repro/__init__.py",
+   "flightrecorder/repro/twin_gate.py",
+   "flightrecorder/repro/reward_testhack.py",
+   "scripts/e1b_job.py",
+   "runs/e1b/main"
+  ]
+ },
+ {
+  "id": "j6reads_b",
+  "cmd": [
+   "python",
+   "-B",
+   "experiments/j6_free_reads_1219/check_b/reads_b.py"
+  ],
+  "python": "3.13.14",
+  "with": [
+   "numpy==2.4.3"
+  ],
+  "timeout_min": 30,
+  "outputs": [
+   "experiments/j6_free_reads_1219/check_b/out/j6_reads_b.json",
+   "experiments/j6_free_reads_1219/check_b/out/j6_reads_b.txt"
+  ],
+  "needs": [
+   "experiments/j6_free_reads_1219/DEFINITIONS.md",
+   "experiments/j6_free_reads_1219/DEFINITIONS.sha256",
+   "experiments/j6_free_reads_1219/check_b/reads_b.py",
+   "scripts/e1b_job.py",
+   "flightrecorder/repro/twin_gate.py",
+   "flightrecorder/repro/reward_testhack.py",
+   "runs/e1b/main"
+  ]
+ }
+]

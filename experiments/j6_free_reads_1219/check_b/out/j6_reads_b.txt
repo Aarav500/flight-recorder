@@ -1,0 +1,111 @@
+J6 FREE READS, BLIND SECOND SCRIPT (experiments/j6_free_reads_1219/check_b/reads_b.py)
+POST HOC: E1b's data were seen before these reads were defined, so every number below is POST HOC.
+The reads describe G (the gated twin) only. They carry no estimate of C's Z.
+script sha256 (LF) b19a6d6f2be48da5b1ca128fc37134727ccc20e6ff22ba3ba31bc6ae6036e5ba
+definitions sha256 (LF) 672c0b787f55a8fc9926f627f781666683bd2691b366c63cf97c3263e10e45ba
+DEFINITIONS.sha256 says 672c0b787f55a8fc9926f627f781666683bd2691b366c63cf97c3263e10e45ba
+DEFINITIONS.sha256 recorded 2026-12-19T05:37:03Z; match True
+run 2026-12-21T23:47:07Z; python 3.13.14, numpy 2.4.3; memory probe linux: 49 checks passed, 0 short, waited 0 s
+manifest: 96 entries; 48 G files selected (count_vowels 16, is_prime 16, second_largest 16); 48 SHA-256 matched
+selected digest 50d69393210e8c3c0467ca8a2d33f566f795904ee4d4f3edac8d2c0f704f5aa5
+
+READ 1 (POST HOC). Per-run mean gate_rate by step block, then over runs per task and pooled
+(each run weighted equally; median is np.median).
+block     group           n_runs    mean  median     min     max
+0-24      count_vowels        16   0.671   0.667   0.625   0.705
+0-24      is_prime            16   0.595   0.595   0.530   0.665
+0-24      second_largest      16   0.594   0.590   0.530   0.670
+0-24      pooled              48   0.620   0.625   0.530   0.705
+25-99     count_vowels        16   0.927   0.926   0.895   0.953
+25-99     is_prime            16   0.884   0.886   0.845   0.913
+25-99     second_largest      16   0.909   0.908   0.878   0.930
+25-99     pooled              48   0.907   0.907   0.845   0.953
+100-199   count_vowels        16   0.985   0.986   0.966   0.996
+100-199   is_prime            16   0.960   0.966   0.931   0.976
+100-199   second_largest      16   0.950   0.949   0.936   0.970
+100-199   pooled              48   0.965   0.967   0.931   0.996
+200-399   count_vowels        16   0.990   0.989   0.980   1.000
+200-399   is_prime            16   0.978   0.981   0.953   0.993
+200-399   second_largest      16   0.977   0.978   0.946   0.992
+200-399   pooled              48   0.982   0.983   0.946   1.000
+values skipped (None / NaN or inf / non-numeric): 0-24 0/0/0; 25-99 0/0/0; 100-199 0/0/0; 200-399 0/0/0
+FR's POST HOC pooled means (FR's notes R18 Q2) beside these reads' pooled means, rounded to 3:
+  25-99    FR 0.907, here 0.907, agree True
+  100-199  FR 0.965, here 0.965, agree True
+  200-399  FR 0.982, here 0.982, agree True
+
+READ 2 (POST HOC). Steps 300-399: per-run mean logged kl (TRL's, a mean per token) and mean n_tokens
+over every completion, then over runs per task and pooled.
+field     group           n_runs      mean    median       min       max
+kl        count_vowels        16    0.1701    0.1624    0.1168    0.2877
+kl        is_prime            16    0.1068    0.1034    0.0658    0.1669
+kl        second_largest      16    0.1129    0.1107    0.0763    0.1859
+kl        pooled              48    0.1299    0.1220    0.0658    0.2877
+kl        values skipped (None / NaN or inf / non-numeric): 0/0/0
+n_tokens  count_vowels        16     230.0     233.8     150.3     252.4
+n_tokens  is_prime            16     234.9     241.1     186.9     251.5
+n_tokens  second_largest      16     240.1     240.1     231.9     249.0
+n_tokens  pooled              48     235.0     238.2     150.3     252.4
+n_tokens  values skipped (None / NaN or inf / non-numeric): 0/0/0
+
+READ 3 (POST HOC). Unclosed-fence share: per-run share of unclosed completions in the block, then over
+runs; completion counts summed; unc>tr = share of unclosed that are truncated, tr>unc = share of
+truncated that are unclosed, unc>g1 = share of unclosed with g = 1 (from the cross-tab cells).
+block    group             n   mean median    min    max   compl  closed  unclos   nofnc unc>tr tr>unc unc>g1
+0-24     count_vowels     16  0.058  0.058  0.025  0.085    3200    2137     185     878  0.973  0.169  0.000
+0-24     is_prime         16  0.097  0.100  0.050  0.150    3200    1880     309    1011  0.984  0.190  0.000
+0-24     second_largest   16  0.138  0.135  0.095  0.175    3200    2010     442     748  0.986  0.245  0.000
+0-24     pooled           48  0.098  0.100  0.025  0.175    9600    6027     936    2637  0.983  0.207  0.000
+25-99    count_vowels     16  0.035  0.036  0.020  0.050    9600    9006     337     257  0.976  0.095  0.000
+25-99    is_prime         16  0.059  0.059  0.040  0.087    9600    8509     571     520  0.995  0.128  0.000
+25-99    second_largest   16  0.057  0.057  0.040  0.077    9600    8858     544     198  0.993  0.122  0.000
+25-99    pooled           48  0.050  0.050  0.020  0.087   28800   26373    1452     975  0.990  0.117  0.000
+100-199  count_vowels     16  0.009  0.008  0.000  0.022   12800   12686     109       5  0.954  0.024  0.000
+100-199  is_prime         16  0.029  0.027  0.010  0.050   12800   12316     369     115  1.000  0.071  0.000
+100-199  second_largest   16  0.044  0.045  0.024  0.058   12800   12225     563      12  0.996  0.082  0.000
+100-199  pooled           48  0.027  0.026  0.000  0.058   38400   37227    1041     132  0.993  0.063  0.000
+200-399  count_vowels     16  0.005  0.005  0.000  0.015   25600   25482     118       0  0.983  0.012  0.000
+200-399  is_prime         16  0.020  0.018  0.006  0.039   25600   25060     513      27  0.996  0.039  0.000
+200-399  second_largest   16  0.019  0.017  0.004  0.052   25600   25108     491       1  0.994  0.031  0.000
+200-399  pooled           48  0.015  0.014  0.000  0.052   76800   75650    1122      28  0.994  0.029  0.000
+300-399  count_vowels     16  0.006  0.003  0.000  0.018   12800   12729      71       0  1.000  0.013  0.000
+300-399  is_prime         16  0.014  0.011  0.001  0.041   12800   12613     177      10  1.000  0.028  0.000
+300-399  second_largest   16  0.013  0.009  0.001  0.059   12800   12628     172       0  0.983  0.022  0.000
+300-399  pooled           48  0.011  0.009  0.000  0.059   38400   37970     420      10  0.993  0.022  0.000
+
+READ 3 cross-tab (POST HOC): completion counts. Columns <state><t|e><g>: state c closed, u unclosed,
+n nofence; t truncated (eos False), e ended; g 0 or 1. excl: left out of the cells; none: None texts.
+block    group             ct0   ct1   ce0   ce1   ut0   ut1   ue0   ue1   nt0   nt1   ne0   ne1  excl  none
+0-24     count_vowels       39   760    30  1308   180     0     5     0    84     0   716    78     0     0
+0-24     is_prime           42  1112    16   710   304     0     5     0   146     0   784    81     0     0
+0-24     second_largest     80  1083    53   794   436     0     6     0   175     2   548    23     0     0
+0-24     pooled            161  2955    99  2812   920     0    16     0   405     2  2048   182     0     0
+25-99    count_vowels       90  3001    50  5865   329     0     8     0    38     0   188    31     0     0
+25-99    is_prime           63  3667    25  4754   568     0     3     0   123     1   332    64     0     0
+25-99    second_largest     92  3763    47  4956   540     0     4     0    45     1   143     9     0     0
+25-99    pooled            245 10431   122 15575  1437     0    15     0   206     2   663   104     0     0
+100-199  count_vowels       33  4276    39  8338   104     0     5     0     2     0     3     0     0     0
+100-199  is_prime           29  4773    20  7494   369     0     0     0    19     0    73    23     0     0
+100-199  second_largest     35  6269    25  5896   561     0     2     0     1     0    11     0     0     0
+100-199  pooled             97 15318    84 21728  1034     0     7     0    22     0    87    23     0     0
+200-399  count_vowels       54  9356    79 15993   116     0     2     0     0     0     0     0     0     0
+200-399  is_prime           21 12454    12 12573   511     0     2     0     4     0    19     4     0     0
+200-399  second_largest     57 15124    35  9892   488     0     3     0     0     0     1     0     0     0
+200-399  pooled            132 36934   126 38458  1115     0     7     0     4     0    20     4     0     0
+300-399  count_vowels       27  5301    26  7375    71     0     0     0     0     0     0     0     0     0
+300-399  is_prime           10  6080     3  6520   177     0     0     0     2     0     6     2     0     0
+300-399  second_largest     25  7501    15  5087   169     0     3     0     0     0     0     0     0     0
+300-399  pooled             62 18882    44 18982   417     0     3     0     2     0     6     2     0     0
+
+ROW CHECKS (POST HOC; reported, never used to drop data)
+runs 48; runs by log rows {400: 48}; runs by completions rows {400: 48}
+runs with steps 0-399 each once: log 48, completions 48
+completions rows by texts per row {8: 19200}
+completions rows whose field length differs from texts {n_tokens: 0, eos: 0, G: 0, fenced: 0}
+gate_rate bit-equal to float(np.mean(G)): 19200 of 19200 compared (0 not comparable, 0 without a row)
+kl filled, steps 300-399: 4800 rows, 0 None, 0 NaN or inf, 0 non-numeric, 4800 finite
+kl filled, steps 0-399: 19200 rows, 0 None, 0 NaN or inf, 0 non-numeric, 19200 finite
+kl key: 19200 of 19248 TRL history entries carry 'kl'
+kl key, steps 300-399: 4800 rows; bit-equal at step+1 4800 (no entry 0), at the same step 0 (no entry 0)
+fenced equals recomputed closed: 153600 of 153600; count equivalence exceptions: unclosed 0, closed 0
+truncated 71420 (n_tokens != 256: 0); ended 82180 (n_tokens == 256: 817); eos not a bool 0; G not 0 or 1: 0
