@@ -1,0 +1,19 @@
+{
+ "fr6": {
+  "usd": 120.0,
+  "words": "2026-12-18 \"Do all of these\"",
+  "note": "The author's reply to: Does 'do all of these' count as your per-stage yes for the paid items as listed (powered replication up to USD 1,950 worst case plus about USD 87 of riders, FR-6 lean-30 up to USD 279, the probe rider and the 13.5 MB wheels download), or should I ask each one when it's built? (FR-6 lean-30 up to USD 279). This cell is the stage line over every FR-6 launch: the smoke, 6 controls and 30 S-task runs (block 5, with block 6's P-a riding on it)."
+ },
+ "caller_root": {
+  "words": "",
+  "note": "Empty until the author answers one question that names the root login (the only AWS profile here), the missing AWS budget alert and D15 (the 01-30 no-launch default) for this stage."
+ },
+ "neutrality_override": {
+  "words": "",
+  "note": "Empty unless the author, shown d0, d1 and d2 and the rider health from a failed or missing neutrality verdict, says in dated, quoted words to launch FR-6's controls and S-task runs with riders anyway."
+ },
+ "smoke_rerun": {
+  "words": "",
+  "note": "Empty unless the smoke was lost, ended with a return code other than 0, left no result file or failed its gate, and the author, shown which of these happened and the new worst case of USD 280.63 over every FR-6 launch, says in dated, quoted words to run it once more (seed 1298, PRESPEC.md section 6)."
+ }
+}
