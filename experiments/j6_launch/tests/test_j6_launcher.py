@@ -732,7 +732,8 @@ def test_a_recorded_change_after_the_pilot_and_none_after_a_main_run(world):
     hashes to the present one. Once a main run has launched, nothing changes any more, recorded or not."""
     w, dev = world.at("gate"), L.FOLDER + "/DEVIATIONS.md"
     w.decide("seal_ended", None, "2026-12-29 the forecast's hash is in the joint repository")
-    top, a = w.blob(dev).decode(), hashes(w)
+    top = "".join(x + "\n" for x in w.blob(dev).decode().split("\n")[:-1] if not L.DEVIATION.fullmatch(x))
+    a = hashes(w)                       # top is the file without the real study's own lines
     b = new_setting(w, a, "e")
     line = "%s %s %s 2026-12-29 another cap\n"
     rows = {n: line % (n, a[n], b[n]) for n in a}
