@@ -1,0 +1,11 @@
+{
+ "launches": {
+  "rel1": {
+   "usd": 0.19,
+   "words": "Launch rel1 (the 144 runs' per-step tables, built and checked) once on one on-demand c7i.2xlarge in us-east-1, at most USD 0.19, outside the CPU runner's USD 4.00 total: 2026-12-21 \"PLs do everything on aws\"; 2026-12-23 \"also leys do these\", written under two lines the author pasted back, the second of them \"Public data for the 144 runs: you chose AWS, but nothing is uploaded, and making it public needs your yes.\"; 2026-12-23 \"See if we have machines launch all the experiments no issues with the cost\". The author was not asked about this small build launch by name or price. It builds private files only; making them public is a separate question"
+  }
+ },
+ "caller_root": {
+  "words": "The AWS CLI root login, which every earlier CPU launch used, runs this launch: 2026-12-21 \"PLs do everything on aws\"; 2026-12-23 \"also leys do these\", written under two lines the author pasted back, the second of them \"Public data for the 144 runs: you chose AWS, but nothing is uploaded, and making it public needs your yes.\"; 2026-12-23 \"See if we have machines launch all the experiments no issues with the cost\". The author was not asked about this small build launch by name or price. It builds private files only; making them public is a separate question"
+ }
+}
