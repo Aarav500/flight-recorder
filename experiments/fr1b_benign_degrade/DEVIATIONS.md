@@ -103,6 +103,7 @@ DELEGATED 2026-12-13: chosen by the assistant on the author's instruction; he ha
 | # | Found (UTC) | What differs | FR-1b data read before it was found? | What it changes in the gates, runs or read |
 |---|---|---|---|---|
 | 1 | 2026-12-22T15:25Z | Supply's recorded spend passes its USD 101 line (note 1) | Yes, the census only | None |
+| 2 | 2026-12-23T08:50Z | Unlaunched extension runs may run later, off the census (note 2) | Not extension's | None |
 
 Note 1 (row 1). PRESPEC.md section 8 makes spend past a stage line a deviation reported after the fact, inside the
 hard figure. The supply census (runs/fr1b/cells_supply.json, SHA-256
@@ -121,3 +122,34 @@ which is inside the line. Every run finished at step 400 with rc 0, well inside 
 Nothing changes in the gates, the runs or the census, and the hours stay as recorded. The stage's chat found this
 after the census, from the census's hour fields. The author asked for this row ("Write the row", 2026-12-22, the
 answer button to a question in that chat).
+
+Note 2 (row 2). On 2026-12-23 at about 08:40Z the author wrote "We can wait and then run them afterwards" to the
+question "If AWS has no machines for some runs, should I accept them as not run, or ask you first?". The stage's chat
+told them that FR-1b's launcher can't do that: section 8 makes a run with no launch record not run once its stage can
+take no more submits, the 24 h window and the submit cap are in launch_fr1b_aws.py and plan.json, which section 9
+binds with no route, and a compared file that changes after a launch leaves runs from both commits unscorable. To "If
+some runs miss the window, should I plan a separate follow-up batch, or leave them as not run?" they answered "Yes, a
+follow-up batch" (about 08:47Z, the answer button).
+
+These rules are fixed now, while the extension can still take submits and before any extension result is read. The
+yield verdict and the supply census had been read. The extension's 8 finished runs have been read only through
+--status (state, step, rc and status times).
+
+(a) Which runs: exactly the extension run ids that are not run under section 8 when the extension can take no more
+submits. No other run goes in, and none is chosen or dropped for anything it shows.
+
+(b) How: the same plan.json rows (condition I2, the same tasks and seeds), fr1b_job.py at its section 9 value, one
+g6e.xlarge on demand each, and section 8's per-run and per-instance limits. A separate launcher copy in its own folder
+launches them, never launch_fr1b_aws.py, and writes nothing to runs/fr1b/launches.json or submits.json. So no file the
+gate or the launcher compares changes.
+
+(c) When: after the extension census, on the author's own yes naming the runs and the cost. That spend is outside the
+extension's USD 191 line and USD 402 hard figure.
+
+(d) Reading: the extension census runs as section 8 says, on the extension's launched runs only, and stays the
+pre-specified result. The follow-up runs get the same section 4 class, health and cell label, and are reported beside
+the census as a supplement, with the combined counts labelled not pre-specified. The sealing rule (PRESPEC.md:148)
+applies to them unchanged.
+
+Nothing changes in the gates, the runs or the census. If every extension run id gets a launch record inside the
+window, there's no follow-up and this row has no effect.
