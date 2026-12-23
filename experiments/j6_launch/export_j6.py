@@ -109,7 +109,7 @@ def same_number(a, b):
 
 def recount(run, row):
     """FR's own count of a C run against the reader's row, at every step."""
-    s, own = row["steps"], P.count(run["draws"])
+    s, own = row["steps"], P.count(run["draws"], run["stage"])
     for t, (n, passes, capped) in enumerate(own):
         log = run["log"][t]
         if (s["n_draws"][t], s["n_pass"][t], s["capped"][t]) != (n, passes, capped):

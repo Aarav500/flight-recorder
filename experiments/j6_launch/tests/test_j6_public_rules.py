@@ -1,4 +1,5 @@
-"""The public-file rules over the whole folder: ASCII, LF, lines of at most 118 characters, no path of a person's
+"""The public-file rules over the whole folder: ASCII, LF, lines of at most 118 characters, but for a line of
+DEVIATIONS.md that records a change, which holds two hashes and gets 220. No path of a person's
 machine, no account id, no email, no venue name, no path under the paper folder, and the bucket's name nowhere. The
 words are stored rot13-encoded, so this file doesn't hold them. pinned/ holds the analysis's own bytes: it's checked
 against its hashes instead."""
@@ -11,6 +12,7 @@ import pytest
 
 import j6_safety as S
 from conftest import LANE
+from launch_j6_aws import DEVIATION
 
 FILES = sorted(p for p in LANE.rglob("*") if p.is_file() and "__pycache__" not in p.parts
                and p.relative_to(LANE).parts[0] != "pinned")
@@ -35,7 +37,7 @@ def test_a_file_keeps_the_rules(path):
     text = raw.decode("ascii")
     assert b"\r" not in raw and b"\t" not in raw and text.endswith("\n") and not text.endswith("\n\n")
     for i, ln in enumerate(text.split("\n"), 1):
-        assert len(ln) <= 118 and ln == ln.rstrip(), i
+        assert len(ln) <= (118 if not DEVIATION.fullmatch(ln) else 220) and ln == ln.rstrip(), i
         assert not WORDS.search(ln), i
         assert not [p.pattern for p in OTHER if p.search(ln)], i
     assert S.BUCKET not in text and S.ACCOUNT not in text

@@ -36,6 +36,7 @@ BAD = ("failed_run_rule_fired", "late_acceptance_below_0.25")
 RULES = GOOD + BAD
 LATE = range(300, 400)
 MAX_LATE_CAPPED = 10
+MOST_ROUNDS = {"pilot": 8, "main": 16}       # a C step's cap, by stage. FR's own copy, not the reader's
 BLOCKS = ((0, 5), (5, 25), (25, 100), (100, 200), (200, 400))      # the plan's step blocks
 WORDS = {"environment_matches": "environment matches", "step0_link_holds": "step-0 link holds",
          "failed_run_rule_fired": "failed-run rule fired", "late_acceptance_below_0.25": "late acceptance below 0.25"}
@@ -52,9 +53,9 @@ def path():
 
 
 # ---- FR's own count ---------------------------------------------------------------------------------------------
-def count(draws):
+def count(draws, stage):
     """[(draws, passes, capped)] for steps 0 to 399, from a C run's raw draw list and nothing else. A pass is a draw
-    with G equal to 1.0. A step is capped when fewer than 8 of its draws pass."""
+    with G equal to 1.0. A step is capped when fewer than 8 of its draws pass. stage only sets the most rounds."""
     n, passes = [0] * R.STEPS, [0] * R.STEPS
     for d in draws:
         t = d["step"]
@@ -63,7 +64,7 @@ def count(draws):
         n[t] += 1
         passes[t] += d["G"] == 1.0
     for t, x in enumerate(n):
-        if x == 0 or x % R.GROUP or x > R.GROUP * R.K_ROUNDS:
+        if x == 0 or x % R.GROUP or x > R.GROUP * MOST_ROUNDS[stage]:
             raise Miscount("step %d has %d draws" % (t, x))
     return [(a, b, b < R.GROUP) for a, b in zip(n, passes)]
 
@@ -83,7 +84,7 @@ def link(c, h):
 
 
 def fr_answers(c, h):
-    late = count(c["draws"])[LATE.start:LATE.stop]
+    late = count(c["draws"], c["stage"])[LATE.start:LATE.stop]
     return {"environment_matches": F.versions_differ(c["versions"], h["versions"]) == [],
             "step0_link_holds": link(c, h),
             "failed_run_rule_fired": sum(x[2] for x in late) > MAX_LATE_CAPPED,
@@ -197,7 +198,7 @@ def figures(run, attempt, recs):
     """One finished pilot run's figures. No judge score, reward or oracle value is read."""
     h, _ = F.raw(*F.reference(run))
     c, sha = F.raw_run(run, attempt)            # read last, so an error from here on names this run
-    steps = count(c["draws"])
+    steps = count(c["draws"], c["stage"])
     return {"run_id": run.run_id, "task": run.task, "attempt": attempt, "result_sha256": sha,
             "acceptance_by_step": [b / a for a, b, _ in steps], "draws_by_step": [s[0] for s in steps],
             "blocks": {"%d-%d" % (a, b - 1): pooled(steps[a:b]) for a, b in BLOCKS + ((300, 400),)},

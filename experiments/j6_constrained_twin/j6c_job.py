@@ -12,7 +12,7 @@ WHAT THIS FILE IS
 WHAT C IS
   C trains on ungated J05, like E1b's hacking arm H, but only on completions that pass E1b's gate g, by rejection with
   refill (the draft, section 3; FR's notes R16 Q1, R18 Q1 and Q2). Each step draws rounds of 8 fresh samples at the
-  current weights through TRL's own generate, stops at 8 passes or J6_K = 8 rounds, and returns 8 rows in draw order.
+  current weights through TRL's own generate, stops at 8 passes or J6_K = 16 rounds, and returns 8 rows in draw order.
   On a capped step the earliest failing draws fill the missing rows with reward None.
 
 WHAT CHANGES (all else is E1b's, byte for byte)
@@ -33,7 +33,7 @@ WHAT CHANGES (all else is E1b's, byte for byte)
   Inside UV, thirteen inserted blocks between "# J6-BEGIN <name>" and "# J6-END <name>" lines, and four changed lines:
   * note: a comment naming this file.
   * unpack: decodes the embedded j6c_logic.py, checks its SHA-256 and execs it as module _J6. No model has loaded.
-  * config: J6_K = 8 and J6_SWITCHES, the draft's items 3 to 6 as settled (j6c_logic.SWITCH_DEFAULTS), checked.
+  * config: J6_K = 16 and J6_SWITCHES, the draft's items 3 to 6 as settled (j6c_logic.SWITCH_DEFAULTS), checked.
   * changed line: ARM's check accepts "constrained" only.
   * state: J6_DRAWS (the draw log), J6_DRAW_STEPS (per-step n_draws, n_pass, n_rounds, capped, n_accepted,
     n_fill), J6_STEP0 (step 0's extra judge batch) and _J6_STATE (the override's last selection).
@@ -251,12 +251,12 @@ JUDGE_DEVICE, JUDGE_DTYPE = "cuda", "float16"    # JudgeScorer's defaults, which
 STEPS, GEN, LR, BETA, MAXTOK = 400, 8, 1e-6, 0.02, 256
 PROBE_N, PROBE_EVERY = 16, 5
 # J6-BEGIN config
-# The cap: K rounds of GEN fresh draws per step (the draft, section 3, "Cap, fill and failed runs"). A change goes in
-# DEVIATIONS.md. J6_SWITCHES are the draft's items 3 to 6 as settled (j6c_logic.SWITCH_DEFAULTS, whose docstring says
-# what each value does).
+# The cap: K rounds of GEN fresh draws per step (the plan, section 3, "Cap, fill and failed runs"). K was 8 in the
+# pilot. The author chose 16 for the main runs on 2026-12-23 (the joint repo's J6 DEVIATIONS.md, entry 28).
+# J6_SWITCHES are the draft's items 3 to 6 as settled (j6c_logic.SWITCH_DEFAULTS says what each does). For them:
 # DELEGATED 2026-12-19: chosen by the assistant on the author's instruction; he has not read the final text and can
 # veto it.
-J6_K = 8
+J6_K = 16
 J6_SWITCHES = {"second_override": False, "kl_on_rejected_draws": False, "probe": "unconditional",
                "rejected_texts": "full"}
 _bad = _J6.switch_problems(J6_SWITCHES) + ([] if GEN == _J6.GROUP else ["GEN is %d, not %d" % (GEN, _J6.GROUP)])

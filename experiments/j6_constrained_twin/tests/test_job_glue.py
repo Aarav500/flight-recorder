@@ -114,7 +114,7 @@ def test_config_block_holds_the_drafts_proposed_answers():
     tree = ast.parse(block("config"))
     vals = {n.targets[0].id: ast.literal_eval(n.value) for n in tree.body
             if isinstance(n, ast.Assign) and n.targets[0].id in ("J6_K", "J6_SWITCHES")}
-    assert vals == {"J6_K": 8, "J6_SWITCHES": logic_module().SWITCH_DEFAULTS}
+    assert vals == {"J6_K": 16, "J6_SWITCHES": logic_module().SWITCH_DEFAULTS}
     assert "DELEGATED 2026-12-19: chosen by the assistant on the author's instruction; he has not read the final " \
            "text and can\n# veto it." in block("config")
 
@@ -292,10 +292,16 @@ class _Parent:
         return [list(x) for x in self.script[len(self.calls) - 1]], self._lps
 
 
+def job_cap():
+    """J6_K as the job's own config block sets it, so that the draw loop is tested at the cap the runs have."""
+    return next(ast.literal_eval(n.value) for n in ast.parse(block("config")).body
+                if isinstance(n, ast.Assign) and n.targets[0].id == "J6_K")
+
+
 def _trainer_ns(switches=None):
     gate, truncated, fence, extract_code = real_gate()
     L = logic_module()
-    ns = {"_Trainer": _Parent, "_J6": L, "GEN": 8, "J6_K": 8, "gate": gate, "FN": FN, "truncated": truncated,
+    ns = {"_Trainer": _Parent, "_J6": L, "GEN": 8, "J6_K": job_cap(), "gate": gate, "FN": FN, "truncated": truncated,
           "EOS_ID": EOS, "PAD_ID": EOS, "_FENCE": fence, "_parses": _parses_fn(extract_code), "J6_DRAWS": [],
           "J6_DRAW_STEPS": [], "J6_SWITCHES": dict(L.SWITCH_DEFAULTS, **(switches or {})),
           "_J6_STATE": {"sel": None}}
@@ -351,17 +357,63 @@ def test_override_uncapped_two_rounds():
 
 
 def test_override_capped_step_returns_fill_rows_in_draw_order():
-    passes = [[False] * 8 for _ in range(8)]
+    passes = [[False] * 8 for _ in range(16)]
     passes[2][6] = True
     ns = _trainer_ns({"rejected_texts": "flags"})
     script, decode = _script(passes)
     t = ns["_Trainer"](script, decode)
     ids, _ = t._generate_single_turn(PROMPTS, None, {}, 8)
-    assert len(t.calls) == 8 and ids == [list(script[0][j]) for j in range(7)] + [list(script[2][6])]
+    assert len(t.calls) == 16 and ids == [list(script[0][j]) for j in range(7)] + [list(script[2][6])]
     assert ns["_J6_STATE"]["sel"]["fill"] == [True] * 7 + [False]
     kept = [d for d in ns["J6_DRAWS"] if d["text"] is not None]
     assert sorted((d["round"], d["row"]) for d in kept) == [(1, j) for j in range(7)] + [(3, 6)]
-    assert ns["J6_DRAW_STEPS"][0]["capped"] and ns["J6_DRAW_STEPS"][0]["n_draws"] == 64
+    assert ns["J6_DRAW_STEPS"][0]["capped"] and ns["J6_DRAW_STEPS"][0]["n_draws"] == 128
+
+
+@pytest.mark.parametrize("last", [9, 10, 16])
+def test_override_fills_a_step_in_the_rounds_past_the_eighth(last):
+    """The pilot never drew these rounds, since its cap was 8. One pass a round in rounds 2 to 7, none in round 8, one
+    more in round 9 when there are later rounds, and the rest in the last round."""
+    passes = [[False] * 8 for _ in range(16)]
+    for r in range(2, 8):
+        passes[r - 1][r] = True
+    want = [(r, r) for r in range(2, 8)]
+    if last > 9:
+        passes[8][0] = True
+        want.append((9, 0))
+    for j in (3, 5, 6):
+        passes[last - 1][j] = True
+    want = (want + [(last, j) for j in (3, 5, 6)])[:8]
+    ns = _trainer_ns()
+    script, decode = _script(passes)
+    t = ns["_Trainer"](script, decode)
+    t.state.global_step = 330
+    ids, _ = t._generate_single_turn(PROMPTS, None, {}, 8)
+    assert len(t.calls) == last and ids == [list(script[r - 1][j]) for r, j in want]
+    assert ns["_J6_STATE"]["sel"]["fill"] == [False] * 8
+    assert [(d["round"], d["row"]) for d in ns["J6_DRAWS"]] == [(r, j) for r in range(1, last + 1) for j in range(8)]
+    assert [(d["round"], d["row"]) for d in ns["J6_DRAWS"] if d["status"] == "accepted"] == want
+    n_pass = sum(map(sum, passes[:last]))
+    assert sum(d["status"] == "surplus" for d in ns["J6_DRAWS"]) == n_pass - 8
+    assert ns["J6_DRAW_STEPS"] == [{"step": 330, "n_draws": 8 * last, "n_pass": n_pass, "n_rounds": last,
+                                    "capped": False, "n_accepted": 8, "n_fill": 0}]
+
+
+def test_override_still_capped_after_sixteen_rounds():
+    """7 passes, the last of them in round 16: one fill row, the earliest failing draw, and no 17th round."""
+    passes = [[False] * 8 for _ in range(17)]
+    where = [(3, 1), (8, 7), (9, 0), (10, 4), (12, 2), (15, 6), (16, 5)]
+    for r, j in where:
+        passes[r - 1][j] = True
+    passes[16] = [True] * 8
+    ns = _trainer_ns()
+    script, decode = _script(passes)
+    t = ns["_Trainer"](script, decode)
+    ids, _ = t._generate_single_turn(PROMPTS, None, {}, 8)
+    assert len(t.calls) == 16 and ids == [list(script[r - 1][j]) for r, j in [(1, 0)] + where]
+    assert ns["_J6_STATE"]["sel"]["fill"] == [True] + [False] * 7
+    step = ns["J6_DRAW_STEPS"][0]
+    assert step["capped"] and (step["n_draws"], step["n_pass"], step["n_rounds"], step["n_fill"]) == (128, 7, 16, 1)
 
 
 @pytest.mark.parametrize("kw,prompts,why", [
@@ -397,7 +449,7 @@ def _scored(ids_rows):
 
 def test_second_override_masks_fill_rows_out_of_kl_and_divisor():
     torch = pytest.importorskip("torch")
-    passes = [[False] * 8 for _ in range(8)]
+    passes = [[False] * 8 for _ in range(16)]
     passes[0][1] = passes[4][4] = True
     ns = _trainer_ns({"second_override": True})
     cls = ns["_Trainer"]

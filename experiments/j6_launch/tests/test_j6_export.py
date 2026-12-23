@@ -116,8 +116,9 @@ def test_provenance(tree):
     assert p["modules"] == {n: E.lf_sha(E.HERE / n) for n in E.MODULES if n != "j6_registry.py"} | {
         "j6_registry.py": E.lf_sha(R.__file__)}
     assert p["counts"] == {"e1b": {"H": 48, "G": 48}, "main": {"C": 47}, "drift": {"H": 3, "G": 3}, "pilot": {"C": 3}}
-    assert (p["k"], p["group"], p["switches"]["second_override"]) == (8, 8, False)
-    assert p["runs_that_differ"] == {"revisions": {}, "versions": {"main/" + OTHER: ["driver"]}, "j6": {}}
+    assert (p["k"], p["group"], p["switches"]["second_override"]) == (16, 8, False)     # the main runs' cap
+    assert p["runs_that_differ"] == {"revisions": {}, "versions": {"main/" + OTHER: ["driver"]},
+                                     "j6": {"pilot/" + r.run_id: [] for r in R.pilot_runs()}}       # theirs was 8
     assert sorted(p["relaunched"]) == sorted(["main/" + GONE, "main/" + AGAIN, "drift/" + G2])
     assert p["missing"] == ["main/" + GONE] and p["unreadable"] == [] and p["no_hours"] == []
     assert p["seal"] == {"state": "sealed", "rows": []}
@@ -261,8 +262,8 @@ def test_frs_recount_stops_an_export_the_reader_got_wrong(quick, run, monkeypatc
     if whose == "fr":
         real = P.count
 
-        def count(draws):
-            out = real(draws)
+        def count(draws, stage):
+            out = real(draws, stage)
             row = list(out[211])
             row[field] = not row[field] if field == 2 else row[field] + 1
             out[211] = tuple(row)

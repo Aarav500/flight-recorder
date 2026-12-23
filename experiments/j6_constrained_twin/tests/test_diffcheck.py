@@ -45,10 +45,10 @@ def _planted(old, new):
      "occurs 0 times"),
     ("# J6-END unpack\n", "", "opens inside unpack"),
     ("# J6-BEGIN note\n", "# J6-BEGIN other\n", "doesn't close other"),
-    ("J6_K = 8\n", "J6_K = 8" + " " * 3 + "\n", "whitespace"),
-    ("J6_K = 8\n", "J6_K = 8  # " + "x" * 120 + "\n", "longer than 118"),
-    ("J6_K = 8\n", "J6_K = 8  # caf\u00e9\n", "ASCII"),
-    ("J6_K = 8\n", "J6_K = 8\r\n", "CR"),
+    ("J6_K = 16\n", "J6_K = 16" + " " * 3 + "\n", "whitespace"),
+    ("J6_K = 16\n", "J6_K = 16  # " + "x" * 120 + "\n", "longer than 118"),
+    ("J6_K = 16\n", "J6_K = 16  # caf\u00e9\n", "ASCII"),
+    ("J6_K = 16\n", "J6_K = 16\r\n", "CR"),
     ("# J6-END partial\ntrainer.train()\n", "# J6-END partial\ntry:\n    trainer.train()\nfinally:\n    pass\n",
      "byte for byte"),
     ("    json.dump(out, f)\n# J6-BEGIN done\n", "    json.dump(out, f, default=str)\n# J6-BEGIN done\n",
@@ -73,9 +73,9 @@ def test_refuses_a_copy_without_one_of_the_save_blocks(name):
 
 def test_block_contents_are_free_but_listed():
     """Inside a block the content is C's own, so a change there passes the check, and it shows as a hunk."""
-    changed = COPY.replace("J6_K = 8\n", "J6_K = 16\n")
+    changed = COPY.replace("J6_K = 16\n", "J6_K = 24\n")
     assert D.problems(changed, ORIG) == []
-    assert any("J6_K = 16" in ln for h in D.hunks(ORIG, changed) for ln in h["added"])
+    assert any("J6_K = 24" in ln for h in D.hunks(ORIG, changed) for ln in h["added"])
 
 
 def test_refuses_a_wrong_original():
@@ -110,5 +110,5 @@ def test_cli_reads_a_crlf_checkout_as_lf(tmp_path, monkeypatch):
     monkeypatch.setattr(D, "ROOT", tmp_path)
     monkeypatch.setattr(D, "_git_blob", lambda commit, path: ORIG.encode("ascii"))
     assert D.main(["--headers"]) == 0
-    (lane / "j6c_job.py").write_bytes(COPY.replace("J6_K = 8\n", "J6_K = 8\r").encode("ascii"))
+    (lane / "j6c_job.py").write_bytes(COPY.replace("J6_K = 16\n", "J6_K = 16\r").encode("ascii"))
     assert D.main(["--headers"]) == 1

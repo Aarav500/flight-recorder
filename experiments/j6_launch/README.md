@@ -126,6 +126,11 @@ file is in `partial/`. Look at it, then write a `failure_seen` row.
 So a line added after the first launch ends in the one word `sealed`, and the launcher refuses any other. The reason
 goes in `runs/j6/SEALED/deviations.md`, and into `DEVIATIONS.md` once the seal has ended.
 
+**A new setting between the pilot and the 48.** The pins are otherwise the same at every launch. Only three may differ
+from a pilot launch's: `j6c_job.py`, `j6_reduce.py` and `JOB_PINS.md`, each with its own line in `DEVIATIONS.md` that
+leads from the pilot's hash to the present one. A main run's template hash may then differ from the pilot's in the
+same way. Among the 48 nothing may change, recorded or not.
+
 ## Choices (D)
 
 - **One C run an instance.** A dead machine loses one run at most, and a run that ends frees its reserved money. On
@@ -151,8 +156,9 @@ goes in `runs/j6/SEALED/deviations.md`, and into `DEVIATIONS.md` once the seal h
   log has to say it powered off. An instance with final hours that turns up alive blocks every launch.
 - **A final status that never arrived.** If the instance's own manifest lists the result file and its hash holds, the
   run counts as finished, because an instance lists that name only after its job has ended well.
-- **K stays 8.** If the author picks K = 16 after the pilot, that's a new job, a new reader, a new review and new
-  pins. Nothing here switches it.
+- **K is 8 for the pilot and 16 for the 48.** The author chose 16 on 2026-12-23, once the pilot's pass rates
+  had been read. The pilot was baked from 93bbec1. The 48 are baked from the commit that JOB_PINS.md names, and the
+  pinned reader takes 8 for a pilot file and 16 for a main one.
 - **No `--audit` mode.** What launched is in `launches.json`, in `submits.json`, whose entries are chained by SHA-256,
   and in S3, where each instance leaves its own log. To hold those against AWS's own record, within 90 days and in
   each region: `aws cloudtrail lookup-events --region us-east-1 --lookup-attributes

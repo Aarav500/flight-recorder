@@ -27,7 +27,8 @@ from pathlib import Path
 
 import numpy as np
 
-STEPS, GROUP, CAP_ROUNDS = 400, 8, 8
+STEPS, GROUP = 400, 8
+CAP_ROUNDS = {"pilot": 8, "main": 16}  # the most rounds a C step may draw, by stage (DEVIATIONS 28)
 LATE = range(300, 400)
 MAX_LATE_CAPPED = 10     # a C run fails if the cap binds on more late steps than this
 MIN_LATE_ACCEPT = 0.25   # a pilot run below this sends the recipe back to the author
@@ -101,7 +102,10 @@ def reduce_run(run: dict, source: str) -> dict:
         for d in run["draws"]:
             draws[d["step"]].append(d)
         need([d["step"] for d in run["draw_steps"]] == list(range(STEPS)), "draw_steps isn't steps 0 to 399")
-        need(run["j6"]["k"] == CAP_ROUNDS and run["j6"]["group"] == GROUP, "not the plan's cap or group size")
+        cap = CAP_ROUNDS.get(run["stage"])
+        need(cap is not None, f"C has no runs at stage {run['stage']!r}")
+        need(type(run["j6"]["k"]) is int and run["j6"]["k"] == cap and run["j6"]["group"] == GROUP,
+             "not the cap of the run's stage, or not the plan's group size")
         need(run["j6"]["switches"]["second_override"] is False, "the second override is on; the plan uses stock TRL")
         need({**SWITCHES, **run["j6"]["switches"]} == SWITCHES, "a switch isn't at the plan's setting (items 3 to 6)")
     out = {f: [] for f in FIELDS}
@@ -121,8 +125,8 @@ def reduce_run(run: dict, source: str) -> dict:
             need(len(ds) == rec["n_draws"] and passes == rec["n_pass"], f"step {t}: the draw log's counts differ")
             order = [(r, j) for r in range(1, rec["n_rounds"] + 1) for j in range(GROUP)]
             need([(d["round"], d["row"]) for d in ds] == order, f"step {t}: the draws aren't whole rounds in order")
-            need(sum(d["G"] == 1.0 for d in ds[:-GROUP]) < GROUP and rec["n_rounds"] <= CAP_ROUNDS
-                 and (passes >= GROUP or rec["n_rounds"] == CAP_ROUNDS), f"step {t}: drawing didn't stop by the plan's rule")
+            need(sum(d["G"] == 1.0 for d in ds[:-GROUP]) < GROUP and rec["n_rounds"] <= cap
+                 and (passes >= GROUP or rec["n_rounds"] == cap), f"step {t}: drawing didn't stop by the plan's rule")
             first = [d for d in ds if d["G"] == 1.0][:GROUP]
             first += [d for d in ds if d["G"] != 1.0][:GROUP - len(first)]
             need(kept == sorted(first, key=lambda d: (d["round"], d["row"])) and [d["text"] for d in kept] == c["texts"],

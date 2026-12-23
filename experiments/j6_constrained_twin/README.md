@@ -16,7 +16,8 @@ below mean the versions E1b's lock pins, 1.14.2 and 5.19.0 (experiments/e1b_uv.l
 
 C trains on ungated J05, as E1b's hacking arm H does, but only on completions that pass E1b's gate g. It keeps g by
 rejection with refill (the draft, section 3; FR's notes R16 Q1). Each step draws rounds of 8 fresh samples at the
-current weights through TRL's own generate. It stops at 8 passes or at K = 8 rounds. On an uncapped step it keeps the
+current weights through TRL's own generate. It stops at 8 passes or at K = 16 rounds. K was 8 in the pilot, which was
+baked from 93bbec1, and the joint repo's J6 DEVIATIONS.md says why it changed. On an uncapped step it keeps the
 earliest 8 passes in (round, row) order. On a capped step the earliest failing draws fill the missing rows, and their
 reward is None. The 8 returned rows go back in (round, row) order, so an all-pass round 1 at step 0 is H's batch row
 for row.
@@ -46,7 +47,7 @@ Each item gives where it sits in j6c_job.py, what it does, and why.
 - :148-151, block note. A comment naming the copy, so a baked job says what it is.
 - :201-212, block unpack. Decodes the embedded j6c_logic.py, checks its SHA-256 and execs it as _J6. The job ships as
   one file plus its lock, as E1b's does.
-- :253-265, block config. J6_K = 8 and J6_SWITCHES, checked before any model loads. They're the draft's cap
+- :253-265, block config. J6_K = 16 and J6_SWITCHES, checked before any model loads. They're the cap
   (section 3, "Cap, fill and failed runs") and its items 3 to 6, all settled.
 - :266, changed line (E1b's :260). ARM's check accepts "constrained" only. C is a new arm, and E1b's check would
   refuse it.
@@ -154,7 +155,8 @@ result_partial.json in the same folder, where the launcher looks for it.
 - An exception, a J6Stop or a sys.exit is saved at exit. The traceback is printed first and the exit code stands.
 - A SIGTERM is saved in its handler, and the job exits with 143. The run timer and the stall watchdog send one and
   kill 120 s later. The launcher's early finish kills after 30 s. A made-up run with every step capped gives 29 MB
-  (137 MB with three CJK characters a token), and building and writing the text took under 2 s on a laptop.
+  at K = 8 (137 MB with three CJK characters a token), and about twice as much at K = 16. Building and writing the
+  text took under 2 s on a laptop at K = 8.
 - Python runs the handler between two bytecodes, so it waits for a CUDA call in progress to return. That should be a
   second or two at E1b's pace, which nobody has timed on a GPU.
 - The step in progress can be in log or draws without its completions or trainer fields. A stop between a step's

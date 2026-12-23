@@ -53,8 +53,11 @@ MODULES = ("j6_registry.py", "j6_safety.py", "launch_j6_aws.py", "j6_read.py", "
 PINNED = ("launch_order.jsonl", "j6_reduce.py")
 JOB_DIR = "experiments/j6_constrained_twin"
 JOB_FILES = ("j6c_job.py", "j6c_logic.py", "diffcheck.py")
+# The cells of pins.json that may differ from a pilot launch's, and the file whose lines in DEVIATIONS.md carry each
+AFTER_PILOT = {"job.j6c_job.py": "j6c_job.py", "j6_reduce.py": "j6_reduce.py", "plan.job_pins": "JOB_PINS.md"}
 CONDITIONS = ("c24_read", "toy_check_verified", "c1c_rule_applied", "plan_frozen", "build_reviewed")
 COMMANDS = ("pilot", "main", "relaunch")
+DEVIATION = re.compile(r"(\S+) ([0-9a-f]{64}) ([0-9a-f]{64}) (\d{4}-\d{2}-\d{2}) (\S.*)")
 EARLY_H = 1.0                   # hours from launch in which no run can finish: 400 steps, after 7.2 GB of models
 UV_LOCK = "experiments/e1b_uv.lock"
 
@@ -191,10 +194,31 @@ def pin_cells(data):
     return out
 
 
+# new
+def deviation_lines(rev):
+    """The lines of DEVIATIONS.md at a commit, and {file: [(old, new)]} of those that record a change."""
+    b = S.blob(rev, FOLDER + "/DEVIATIONS.md") or b""
+    lines, chain = [ln.strip() for ln in b.decode("utf-8", "replace").splitlines() if ln.strip()], {}
+    for ln in lines:
+        m = DEVIATION.fullmatch(ln)
+        if m and S._has_date(m.group(4)):
+            chain.setdefault(m.group(1), []).append(m.group(2, 3))
+    return lines, chain
+
+
+# new
+def recorded(head, name, old, new):
+    """DEVIATIONS.md at HEAD leads from old to new for this file, with every line of it on that one path."""
+    at, steps = old, deviation_lines(head)[1].get(name, [])
+    for a, b in steps:
+        at = b if a == at else "broken"
+    return bool(steps) and at == new
+
+
 # new: row 2
 def pin_problems(head, entries):
     """(cells, why): every cell of pins.json at HEAD is filled, is the hash of the file it names, and is what it was
-    at each earlier launch."""
+    at each earlier launch. One of AFTER_PILOT's may differ from a pilot launch's if DEVIATIONS.md records that."""
     try:
         now = pin_cells(S.blob(head, FOLDER + "/pins.json") or b"")
     except ValueError:
@@ -220,7 +244,8 @@ def pin_problems(head, entries):
             out.append("the pins.json of submits.json entry %d can't be read back" % i)
             continue
         out += ["pins.json: the cell %s has changed since an earlier launch" % k for k in now
-                if then[k] and then[k] != now[k]]
+                if then[k] and then[k] != now[k] and not (e.get("stage") == "pilot" and k in AFTER_PILOT
+                                                          and recorded(head, AFTER_PILOT[k], then[k], now[k]))]
     return now, sorted(set(out), key=out.index)
 
 
@@ -259,15 +284,10 @@ def bound_problems(text, pins, head, first=None):
     something changed after the pilot is sealed and that file is public."""
     out = ["neither the plan nor JOB_PINS.md holds the hash of %s" % k for k, v in (pins or {}).items()
            if not k.startswith("plan.") and v and v not in text]
-
-    def lines(rev):
-        b = S.blob(rev, FOLDER + "/DEVIATIONS.md") or b""
-        return [ln.strip() for ln in b.decode("utf-8", "replace").splitlines() if ln.strip()]
-    chain, then = {}, lines(first) if first else None
-    for ln in lines(head):
-        m = re.fullmatch(r"(\S+) ([0-9a-f]{64}) ([0-9a-f]{64}) (\d{4}-\d{2}-\d{2}) (\S.*)", ln)
-        if m and S._has_date(m.group(4)):
-            chain.setdefault(m.group(1), []).append(m.group(2, 3))
+    lines, chain = deviation_lines(head)
+    then = deviation_lines(first)[0] if first else None
+    for ln in lines:
+        m = DEVIATION.fullmatch(ln)
         if then is not None and ln not in then and not (m and m.group(5) == "sealed") and not seal_over():
             out.append("DEVIATIONS.md has a line added since the first launch that gives another reason than the one "
                        "word sealed. The reason goes in %s/deviations.md" % LABEL)
@@ -602,14 +622,16 @@ def bake_run(run, attempt, commit, out):
 
 
 # new
-def bake_problems(run, attempt, prov, recs):
+def bake_problems(run, attempt, prov, recs, head):
     """The bake has the hashes of every earlier launch of the same job, a rerun has E1b's own job.py, and a relaunch
-    has its first attempt's."""
+    has its first attempt's. A main run's template may differ from the pilot's if DEVIATIONS.md records that."""
     out, c = [], run.arm == "constrained"
     for r in recs:
         if (r["arm"] == "constrained") == c:
             out += ["%s: its %s isn't that of an earlier launch" % (run.run_id, k) for k in BAKE_KEYS
-                    if r[k] != prov.get(k)]
+                    if r[k] != prov.get(k)
+                    and not (k == "template_sha256" and (r["stage"], run.stage) == ("pilot", "main")
+                             and recorded(head, "j6c_job.py", r[k], prov.get(k)))]
         if attempt == 2 and (r["stage"], r["run_id"], r["attempt"]) == (run.stage, run.run_id, 1) \
                 and r["job_sha256"] != prov["job_sha256"]:
             out.append("%s: its job.py isn't its first attempt's" % run.run_id)
@@ -733,7 +755,7 @@ def check_local(L, args, submit, out, why):
             continue
         try:
             baked[run, a] = bake_run(run, a, commits[run, a], out)
-            why.no(10, *bake_problems(run, a, baked[run, a][1], recs))
+            why.no(10, *bake_problems(run, a, baked[run, a][1], recs, head))
         except Exception as e:                  # one failure of a job is enough: its other runs fail the same way
             failed.add(run.arm == "constrained")
             why.no(10, "%s doesn't bake: %s: %s" % (run.run_id, type(e).__name__, str(e)[-600:]))

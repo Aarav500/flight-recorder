@@ -8,6 +8,7 @@ import pytest
 
 import j6_read as F
 import j6_registry as R
+import pilot_report as P
 import synth_j6 as S
 from synth_j6 import run, study  # noqa: F401  fixtures
 
@@ -30,7 +31,8 @@ def test_reducer_is_the_pinned_copy_and_stays_out_of_the_way():
     red = F.reducer()
     assert red.SHA256 == F.pins()["j6_reduce.py"] and red is F.reducer()
     assert "j6_reduce_pinned" not in sys.modules and str(F.LANE / "pinned") not in sys.path
-    assert (red.STEPS, red.GROUP, red.CAP_ROUNDS) == (R.STEPS, R.GROUP, R.K_ROUNDS)
+    assert (red.STEPS, red.GROUP, red.CAP_ROUNDS) == (R.STEPS, R.GROUP, {"pilot": 8, "main": 16})
+    assert P.MOST_ROUNDS == red.CAP_ROUNDS                              # two copies, one plan
     assert (red.MAX_LATE_CAPPED, red.MIN_LATE_ACCEPT, red.LATE) == (10, 0.25, range(300, 400))
 
 

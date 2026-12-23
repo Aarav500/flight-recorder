@@ -65,8 +65,8 @@ for: the accepted rows for C, and all 8 for H and G.
   accepted row.
 - **`n_draws`, `n_pass`**: raw draws, and how many pass g, from `draws` for C and `completions.G` for H and G. *Read
   by* acceptance by block, late acceptance, and the drift ranks.
-- **`capped`**: C drew all 64 and fewer than 8 passed. From `draws`, checked against `draw_steps`. *Read by* the
-  failed runs and the capped-step counts.
+- **`capped`**: C drew all it could, 64 in the pilot and 128 in a main run, and fewer than 8 passed. From `draws`,
+  checked against `draw_steps`. *Read by* the failed runs and the capped-step counts.
 - **`gen_tokens`**: tokens generated, rejected draws included, from `draws.n_tokens` for C and `completions.n_tokens`
   for H and G. *Read by* equal tokens and the costs.
 - **`n_tokens`**: mean tokens of the 8 rows trained on, `completions.n_tokens`. *Read by* the costs and the monitors.
@@ -92,7 +92,9 @@ Three things to know before reading them:
 
 - `drift/` and `pilot_pairs/`: `d0` is the first step whose texts differ, or null. `label_flips` counts oracle labels
   that differ before d0 with one side 0. `differences_before_d0` and `first_differences` are anything else, and
-  `stops` says there was some. For two C runs d0 is read on the raw draw log, rejected draws included.
+  `stops` says there was some. For two C runs d0 is read on the raw draw log, rejected draws included. A pilot run
+  and its main twin have different caps, so they part at the pilot's first capped step at the latest. That's step 330
+  on is_prime, and a d0 there is the cap and not drift. The other two pilots never capped.
 - `HOURS.json`: from the start line to the end line that the instance wrote in the run's boot log. **Don't compare the
   hours of two arms.** A C run is alone on its instance, so its hours hold the package install and 7.2 GB of
   downloads. E1b's runs came 12 to an instance, so only the first of each 12 holds them. The C run on a host instance
@@ -104,7 +106,8 @@ Three things to know before reading them:
   link.json's answers.
 - `provenance.json`: `sources` has each source file's SHA-256 with the job, package, template, lock, gate and logic
   hashes and the commit that the run itself logged. `versions` and `revisions` are given once, and
-  `runs_that_differ` names every run that logged something else. `missing` are runs with no result file, and
+  `runs_that_differ` names every run that logged something else. The top `k` is the main runs' cap of 16 rounds, so
+  its `j6` names the three pilot runs, whose cap was 8. `missing` are runs with no result file, and
   `unreadable` are runs whose file the reader doesn't take.
 
 ## What stops an export

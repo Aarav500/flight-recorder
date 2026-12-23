@@ -98,17 +98,17 @@ veto it.
 3. Nothing here runs TRL's real plumbing. The glue tests run the template's own lines with stand-ins that follow FR's
    reading of TRL 1.14.2. The first real test is on an instance. A CPU smoke of the real GRPOTrainer would need the
    installs FR's notes R18 Q3 list, a download needing the author's yes, and FR doesn't propose it.
-4. In H the judges' first call comes after one generate. In C it comes after up to 8 rounds of generate on the same
+4. In H the judges' first call comes after one generate. In C it comes after up to 16 rounds of generate on the same
    GPU. Deterministic kernels shouldn't care, but nobody has checked that judge scores don't depend on what ran
    before them. The step-0 link would show it as a mismatch.
 5. TRL writes a warning holding a fill row's prompt and text to stderr on each capped step (FR's notes R18 Q1). So
    stderr gives away the capped-step count, which the draft's item 16 seals. The launcher has to keep stderr sealed.
 6. Result files grow. The draw log holds about 6,650 to 8,570 texts a run at step-0 acceptance (the draft), on top of
    E1b's 3,200 in completions. Under rejected_texts "full" that's (3,200 + 6,650) / 3,200 = 3.1 to
-   (3,200 + 8,570) / 3,200 = 3.7 times E1b's text volume. If every step caps, a run makes 400 x 64 = 25,600 draws, and
-   (3,200 + 25,600) / 3,200 = 9 times.
+   (3,200 + 8,570) / 3,200 = 3.7 times E1b's text volume. If every step caps at K = 16, a run makes
+   400 x 128 = 51,200 draws, and (3,200 + 51,200) / 3,200 = 17 times.
 7. Settled for now: item 5 keeps the probe unconditional. With probe "reject", a capped probe step would generate
-   8 x 16 = 128 completions, against 16, and nobody has costed that. It would also change the device RNG stream after
+   16 x 16 = 256 completions, against 16, and nobody has costed that. It would also change the device RNG stream after
    step 5, so a "reject" run couldn't be compared draw for draw with an "unconditional" one.
 8. Under the second override a fill row's mask is all zero, so TRL's per-row clip metrics divide 0 by 0 for it. TRL
    takes nanmin and nanmax over those rows (grpo_trainer.py:3325-3328, :3351-3354), so the logged values skip it.

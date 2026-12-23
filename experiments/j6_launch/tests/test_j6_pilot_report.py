@@ -92,7 +92,7 @@ def test_a_good_pilot(pilot, run):  # noqa: F811
     ("one accepted a step", {t: S.FULL_ROUNDS[1] for t in LATE}, True, True)])
 def test_both_counts_at_the_edges(pilot, run, name, forced, fired, low):  # noqa: F811
     remake(forced)
-    late = P.count(json.loads(R.result_path("pilot", ONE.run_id).read_bytes())["draws"])[300:]
+    late = P.count(json.loads(R.result_path("pilot", ONE.run_id).read_bytes())["draws"], "pilot")[300:]
     draws, passes = sum(x[0] for x in late), sum(x[1] for x in late)
     assert (sum(x[2] for x in late) > 10, passes / draws < 0.25) == (fired, low)
     assert 4 * passes - draws == {"a quarter": 0, "one round more": -8, "one pass more": 4, "one pass less": -4}.get(
@@ -175,11 +175,24 @@ def test_two_counts_that_both_stop_do_not_agree(pilot, run):  # noqa: F811
     ([(-1, 8)], "a draw of step -1"), ([(True, 8)], "a draw of step True")])
 def test_count_refuses_a_list_that_is_not_a_whole_run(draws, why):
     with pytest.raises(P.Miscount, match=why):
-        P.count([{"step": t, "G": 1.0} for t, n in draws for _ in range(n)])
+        P.count([{"step": t, "G": 1.0} for t, n in draws for _ in range(n)], "pilot")
+
+
+def test_count_takes_each_stages_own_cap():
+    """A main step may hold 16 rounds and a pilot step 8, and a stage without a cap has no count."""
+    draws = {n: [{"step": t, "G": 0.0} for t in range(400) for _ in range(n if t == 9 else 8)]
+             for n in (64, 72, 128, 136)}
+    assert P.count(draws[64], "pilot")[9] == (64, 0, True) and P.count(draws[128], "main")[9] == (128, 0, True)
+    for n, stage in ((72, "pilot"), (128, "pilot"), (136, "main")):
+        with pytest.raises(P.Miscount, match="step 9 has %d" % n):
+            P.count(draws[n], stage)
+    with pytest.raises(KeyError):
+        P.count(draws[64], "drift")
 
 
 def test_count_reads_only_the_draw_list():
-    got = P.count([{"step": t, "G": float(i % 2)} for t in range(400) for i in range(8 if t else 64)])
+    got = P.count([{"step": t, "G": float(i % 2)} for t in range(400) for i in range(8 if t else 64)],
+                  "pilot")
     assert got[0] == (64, 32, False) and got[1:] == [(8, 4, True)] * 399
 
 

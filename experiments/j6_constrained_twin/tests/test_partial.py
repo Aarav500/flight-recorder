@@ -281,7 +281,7 @@ class Run:
         assert [r["step"] for r in p["log"]] == [c["step"] for c in p["completions"]] == list(range(steps))
         assert [d["step"] for d in p["draw_steps"]] == list(range(draws_steps or steps))
         assert sum(d["n_draws"] for d in p["draw_steps"]) == len(p["draws"])
-        assert p["j6"]["k"] == 8 and p["versions"]["python"]
+        assert p["j6"]["k"] == 16 and p["versions"]["python"]
         assert self.out == "".join("STEP %d\n" % i for i in range(steps)), "stdout holds the step lines only"
         return p
 

@@ -54,7 +54,7 @@ EOS = 151643
 VERSIONS = {"python": "3.12.15", "packages": {"numpy": "2.5.3", "torch": "2.11.0", "trl": "1.14.2"},
             "torch_cuda": "12.8", "gpu_name": "made-up GPU", "driver": "1.2.3"}
 LOGIC = Path(j6c_job.__file__).with_name("j6c_logic.py").read_bytes()
-FULL_ROUNDS = {n: [[j < n for j in range(8)]] + [[False] * 8] * 7 for n in range(8)}     # n passes in 64 draws
+FULL_ROUNDS = {n: [[j < n for j in range(8)]] + [[False] * 8] * 15 for n in range(8)}    # n passes, then no more
 gate = functools.lru_cache(maxsize=None)(twin_gate.gate)
 
 
@@ -189,6 +189,8 @@ def make(arm, task, seed, path, stage="main", salt="a", z=0.6, split=None, force
           "J6_LOGIC_SHA256": hashlib.sha256(LOGIC).hexdigest(), "JOB_FILE_SHA256": job_sha(rid),
           **{k: k[:1].lower() * 64 for k in ("PACKAGE_SHA256", "TEMPLATE_SHA256", "LOCK_SHA256", "GATE_SHA256")}}
     exec(_code(which, "consts"), ns)
+    if stage == "pilot":
+        ns["J6_K"] = 8                                         # as the pilot's job had it, from 93bbec1
     exec(_code(which, "logging"), ns)
     ns["_parses"] = _cached(ns["_parses"])
     ns["EOS_ID"] = ns["PAD_ID"] = EOS

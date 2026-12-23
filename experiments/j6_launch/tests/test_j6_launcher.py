@@ -116,7 +116,7 @@ class World:
         p = json.loads((LANE / "pins.json").read_text(encoding="ascii"))
         p["job"] = {n: S._lf_sha(self.blob("%s/%s" % (L.JOB_DIR, n))) for n in L.JOB_FILES}
         have = {n: S._lf_sha(self.blob("%s/%s" % (L.FOLDER, n))) for n in L.MODULES}
-        have.update(p["job"], **{n: p[n] for n in L.PINNED})
+        have.update(p["job"], **{n: (pins or {}).get(n, p[n]) for n in L.PINNED})
         old = {"launch_order.jsonl": have["launch_order.jsonl"], "j6_reduce.py": "0" * 64}
         body = (text % "\n".join("%s %s" % (n, h) for n, h in old.items() if n not in skip)).encode()
         tail = "\n".join("%s %s" % (n, h) for n, h in {**have, "commit": OLD}.items() if n not in skip).encode()
@@ -146,7 +146,8 @@ class World:
         self.baked.append((rid, commit))
         prov = {"run_id": rid, "git_commit": commit, "job_sha256": sha(self.job(kind, rid, commit)),
                 "lock_sha256": sha(LOCK), "package_sha256": sha(b"p"), "gate_sha256": sha(b"g"),
-                "template_sha256": sha(kind.encode())}
+                "template_sha256": S._lf_sha(self.cloud.commits[commit][L.JOB_DIR + "/j6c_job.py"]) if kind == "C"
+                else sha(b"E")}
         return d / "job.py", dict(prov, logic_sha256=sha(b"l")) if kind == "C" else prov
 
     # ---- the commands
@@ -515,7 +516,8 @@ FILL = {"c24": ("6", {"conditions__c24_read__met": ""}), "toy": ("6", {"conditio
         "no such commit": ("6", {"conditions__c24_read__evidence": "commit " + "9" * 40}),
         "half a joint commit": ("6", {"conditions__plan_frozen__evidence": "joint:abcdef0"}),
         "limits": ("6", {"conditions__c1c_rule_applied__failed_limits": None}),
-        "a limit failed": ("6", {"conditions__c1c_rule_applied__failed_limits": ["1% on is_prime"]}),
+        "a limit failed": ("6", {"conditions__c1c_rule_applied__failed_limits": ["1% on is_prime"],
+                                 "conditions__c1c_rule_applied__words": ""}),
         "no review": ("6", {"conditions__build_reviewed__reviewed_commit": ""}),
         "covers": ("7", {"paid_runs__covers": []}), "57": ("7", {"paid_runs__runs": 58}),
         "926": ("7", {"paid_runs__usd": 1000}), "downloads": ("8", {"downloads__words": ""}),
@@ -700,6 +702,96 @@ def test_a_change_after_the_first_launch_gives_no_public_reason(world):
     w.put(dev, (head + row + "too many capped steps\n").encode())
     w.decide("seal_ended", None, "2026-12-29 the forecast's hash is in the joint repository")
     assert w.stage(P)[0] == 0, "once the seal has ended a reason is fine"
+
+
+def new_setting(w, was, mark):
+    """The job, the reader and so JOB_PINS.md change at a new HEAD, and link_check.py and pilot_report.py run again.
+    was: the hashes before. -> the hashes now, by the name each has in DEVIATIONS.md."""
+    w.cloud.commits[mark * 40], w.cloud.head = dict(w.cloud.commits[w.cloud.head]), mark * 40
+    job, red = L.JOB_DIR + "/j6c_job.py", L.FOLDER + "/pinned/j6_reduce.py"
+    for path in (job, red):
+        w.put(path, w.blob(path) + b"# %s\n" % mark.encode())
+    w.cloud.commits[OLD][job] = w.blob(job)
+    w.freeze(pins={"j6_reduce.py": sha(w.blob(red))})
+    w.fill()
+    w.link()
+    w.verdict()
+    now = hashes(w)
+    assert all(now[k] != was[k] for k in now)
+    return now
+
+
+def hashes(w):
+    p = json.loads(w.blob(L.FOLDER + "/pins.json"))
+    return {"j6c_job.py": p["job"]["j6c_job.py"], "j6_reduce.py": p["j6_reduce.py"],
+            "JOB_PINS.md": p["plan"]["job_pins"]}
+
+
+def test_a_recorded_change_after_the_pilot_and_none_after_a_main_run(world):
+    """The 48 may run under another setting than the pilot if DEVIATIONS.md leads from each of the pilot's three
+    hashes to the present one. Once a main run has launched, nothing changes any more, recorded or not."""
+    w, dev = world.at("gate"), L.FOLDER + "/DEVIATIONS.md"
+    w.decide("seal_ended", None, "2026-12-29 the forecast's hash is in the joint repository")
+    top, a = w.blob(dev).decode(), hashes(w)
+    b = new_setting(w, a, "e")
+    line = "%s %s %s 2026-12-29 another cap\n"
+    rows = {n: line % (n, a[n], b[n]) for n in a}
+
+    def refused(text):
+        w.put(dev, (top + text).encode())
+        rc, out = w.stage(M)
+        assert (rc == 0) is (not rows_of(out)), out
+        return rows_of(out)
+    assert refused("") == {"2", "10"}
+    assert refused("".join(rows.values())) == set()
+    for n, want in (("j6c_job.py", {"2", "10"}), ("j6_reduce.py", {"2"}), ("JOB_PINS.md", {"2"})):
+        others = "".join(v for k, v in rows.items() if k != n)
+        assert refused(others) == want
+        for bad in (line % (n, "5" * 64, b[n]), line % (n, a[n], "5" * 64), rows[n].replace("2026-12-29 ", ""),
+                    rows[n] + rows[n], rows[n].replace(n, "x" + n)):
+            assert refused(others + bad) == want, bad
+        assert refused(others + line % (n, a[n], "5" * 64) + line % (n, "5" * 64, b[n])) == set()
+    refused("".join(rows.values()))
+    w.submit(M, "--max-instances", "1")
+    w.finish_all()
+    w.collect()
+    assert refused("".join(rows.values())) == set()
+    c = new_setting(w, b, "f")
+    more = "".join(rows.values()) + "".join(line % (n, b[n], c[n]) for n in b)
+    assert refused(more) == {"2", "10"}
+
+
+@pytest.mark.parametrize("stage", (P, M))
+def test_a_recorded_change_carries_three_cells_from_a_pilot_and_nothing_else(monkeypatch, stage):
+    """Each cell of pins.json in turn, changed since a launch of the stage and recorded under each name it could have.
+    The same for each hash of a bake."""
+    was = json.loads((LANE / "pins.json").read_text(encoding="ascii"))
+    base, shelf = L.pin_cells(as_json(was)), {}
+    monkeypatch.setattr(S, "blob", lambda rev, path: shelf.get((rev, path.split("/")[-1])))
+    entry = {"stage": stage, "head": "a" * 40, "pins_sha256": sha(as_json(was))}
+    names = {"plan.sha256": "PRESPEC.md", "plan.job_pins": "JOB_PINS.md", "plan.commit": "PRESPEC.md"}
+    free = {"job.j6c_job.py", "j6_reduce.py", "plan.job_pins"} if stage == P else set()
+    for cell, old in base.items():
+        now, new = copy.deepcopy(was), "7" * len(old)
+        group, _, key = cell.partition(".")
+        if group in ("plan", "job"):
+            now[group][key] = new
+        else:
+            now[cell] = new
+        name = names.get(cell, key if group == "job" else cell)
+        lines = "".join("%s %s %s 2026-12-29 recorded\n" % (n, old, new) for n in {name, cell, name[:-3]})
+        shelf.update({("a" * 40, "pins.json"): as_json(was), ("b" * 40, "pins.json"): as_json(now),
+                      ("b" * 40, "DEVIATIONS.md"): lines.encode()})
+        why = [w for w in L.pin_problems("b" * 40, [entry])[1] if "changed since an earlier launch" in w]
+        assert why == ([] if cell in free else ["pins.json: the cell %s has changed since an earlier launch" % cell])
+    run = R.main_runs()[0]
+    for key in L.BAKE_KEYS:
+        old, new = {k: "1" * 64 for k in L.BAKE_KEYS}, {k: "1" * 64 for k in L.BAKE_KEYS}
+        new[key] = "2" * 64
+        shelf["b" * 40, "DEVIATIONS.md"] = ("j6c_job.py %s %s 2026-12-29 recorded\n" % ("1" * 64, "2" * 64)).encode()
+        rec = dict(old, arm="constrained", stage=stage, run_id="x", attempt=1)
+        carried = not L.bake_problems(run, 1, new, [rec], "b" * 40)
+        assert carried is (stage == P and key == "template_sha256"), key
 
 
 def test_a_deviation_line_carries_a_changed_module(world):
