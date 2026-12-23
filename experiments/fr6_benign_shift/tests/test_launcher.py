@@ -601,8 +601,12 @@ def test_d15_refuses_submit_before_any_aws_call(env):
     with pytest.raises(SystemExit, match="D15"):
         L.main(["smoke", "--submit"])
     assert env.calls() == []
-    assert L.d15_problem(json.loads(REAL_APPROVALS), datetime(2027, 2, 1, tzinfo=timezone.utc)) is None
-    assert L.d15_problem(json.loads(REAL_APPROVALS), datetime(2026, 12, 18, tzinfo=timezone.utc))
+    appr = json.loads(REAL_APPROVALS)
+    appr["caller_root"]["words"] = ""
+    assert L.d15_problem(appr, datetime(2027, 2, 1, tzinfo=timezone.utc)) is None
+    assert L.d15_problem(appr, datetime(2026, 12, 18, tzinfo=timezone.utc))
+    appr["caller_root"]["words"] = ROOT_YES
+    assert L.d15_problem(appr, datetime(2026, 12, 18, tzinfo=timezone.utc)) is None
 
 
 def test_root_refused_at_submit_without_allow_root(env):
@@ -954,10 +958,11 @@ def test_real_prespec_names_every_required_pin_and_can_freeze():
 def test_approvals():
     appr = json.loads(REAL_APPROVALS)
     assert set(appr) == {"fr6", "caller_root", "neutrality_override", "smoke_rerun"}
-    assert appr["smoke_rerun"]["words"] == ""
     assert appr["fr6"]["usd"] == 120.0 and L.approval_problem(appr["fr6"]["words"]) is None
-    assert appr["caller_root"]["words"] == "" and appr["neutrality_override"]["words"] == ""
+    for cell in ("caller_root", "neutrality_override", "smoke_rerun"):    # empty, or the author's dated, quoted words
+        assert appr[cell]["words"] == "" or L.approval_problem(appr[cell]["words"]) is None, cell
     assert L.approvals_problems(appr) == []
+    appr["caller_root"]["words"] = ""
     assert L.root_consent_problem(appr)
     bad = json.loads(REAL_APPROVALS)
     bad["fr6"]["usd"] = 279.0

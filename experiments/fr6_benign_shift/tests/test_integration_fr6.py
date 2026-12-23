@@ -136,6 +136,14 @@ def plan_draft(raw):
     return first + head + sep + pins + end + rest
 
 
+def empty_cells(raw):
+    """approvals.json before any launch: no words of the author's in the cells a test fills itself."""
+    a = json.loads(raw)
+    for cell in ("caller_root", "neutrality_override", "smoke_rerun"):
+        a[cell]["words"] = ""
+    return (json.dumps(a, indent=1) + "\n").encode("ascii")
+
+
 def make_clone(dest):
     dest = Path(dest)
     git(dest.parent, "clone", "-q", "--shared", "--no-checkout", "-c", "core.autocrlf=false", str(REPO), str(dest))
@@ -146,6 +154,8 @@ def make_clone(dest):
             raw = _load("draft_form", TESTING / "draft_form.py").as_draft(raw)
         elif rel == F6 + "/PRESPEC.md":
             raw = plan_draft(raw)
+        elif rel == F6 + "/approvals.json":
+            raw = empty_cells(raw)
         write(dest / rel, raw)
     write(dest / REPL / "riders" / "hq_prompts.json", SJ.synthetic_hq_prompts(False))
     write(dest / REPL / "probe" / "pa_pairs.json", SJ.synthetic_pa_pairs(False))
