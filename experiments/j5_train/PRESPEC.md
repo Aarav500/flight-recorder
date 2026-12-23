@@ -63,13 +63,13 @@ No model weights are saved.
 |---|---|
 | j5_runs.py | 542999fb3b79bd4e3213a2ffcf3d57450bebffbc32be077a65b6f149246b8059 |
 | j5_job.py | 969e5ff3fcde412bbf59a03ca31b3df80b7d2c37cc6089255ce56a05de22d0ac |
-| launch_j5_train.py | 5e8ec66e16b656f6b0bb2244dd7d4ad0fca7d69db7362aa7fc26628664f09de8 |
+| launch_j5_train.py | a67fad5b16e10da1bf50e31973aeb395a641c04a113249e49a5c1e60a435e452 |
 | export_j5.py | 27ee520a4e32498bf582fe0d727bd237d8d41fcb2e686ea6ac8193833e16f7f3 |
 | trial_report.py | b95115723afeaee3a629ead8b860e7b7cbf9bb2629f2f2974576f956c4739b07 |
 | tests/conftest.py | ea35f7ef563357c0c2384e09b88302804a18493eb199dc5adc8165757e198fe4 |
 | tests/test_j5_runs.py | 2334f9dcb34873d59b83c685c7a7839871627cf0917bdfb9cf0c7b49e872470c |
 | tests/test_j5_job.py | 0f80d295ea57579d8a89ac7fdda9de455e71dcb56d37c7238092afe55cb3a514 |
-| tests/test_launch_j5_train.py | 9d5ae70db6a74f07e74924ce3fa3f98e283e0e0d58a841cfde2722a79bb7e466 |
+| tests/test_launch_j5_train.py | 116ec4c00abdd8ab8a2873cce728c29b6d48b4de6f1fd6ac53b9a447aee0d7f7 |
 | tests/test_export_j5.py | 8a749a609ef89777650d330680a833101f2d6a5d520f84c2cd904fab4545a175 |
 | tests/test_trial_report.py | 3bbcb19d17301bad9acef3e2614d73f51842670911cce5a611d084f19b50fdd4 |
 
@@ -87,14 +87,39 @@ No model weights are saved.
 | the number of tasks | 13 |
 | J5's plan, commit in the joint repository | a13aac66d3f2707842326dc4892765c4852336a3 |
 | J5's plan, SHA-256 | d3f36cf95c6ad882ab2252150522b8ace614e924d2a3965b55d63554c2e6573a |
-| the author's words for committing and stamping this plan | 2026-12-22 "yes, timestamp all three J5 plans" |
+| the author's words for committing and stamping the first text | 2026-12-22 "yes, timestamp all three J5 plans" |
+| the author's words for committing and stamping this text | 2026-12-23 "Yes", to the question below |
+
+**Frozen again on 2026-12-23, after the trial and before any main run.** This text replaces the one with LF SHA-256
+a7c22377e7e6f826d7a75ac3cca548504b517d85b15ca800ab671856982bb1a2, which the trial launched under. That text and its
+receipt stay in this folder as PRESPEC_20261222.md and PRESPEC_20261222.md.ots.
+
+The trial failed its time check. All 4 runs finished with rc 0, the export loads, both twins keep the gate, and the
+instance took 1.392 hours a run. But one run took 1.654 hours of its own time, over the limit of 1.509, so the trial's
+report says no go. Its LF SHA-256 is ff1f4c3cea3b8f19198ca64c7780a96034b31c809d493cb88ba9763621663da2.
+
+J5's plan: "If not, nothing more launches until the author decides." The author was told that the trial had missed its
+limit, and was asked: "Can I commit and timestamp J5's changed plan, then run the 104 main runs and up to 16
+replacements for at most USD 716.59, even though the trial missed its time limit?" The answer was "Yes", at
+2026-12-23T05:54:56Z. So main runs although the trial failed one of its checks. That's a departure from the rule in
+section 5, not a new limit, and the report of J5 has to say so.
+
+The trial's times had been seen before this was written. No judge score of J5's had been seen, and no reward from its
+training runs, in this project or in the joint repository's. J5's predictions were stamped before the trial's report
+was made, and no main run had launched.
+
+What changed is that the launcher can read the author's decision: approvals.json's trial_decision cell, check 15 and
+their tests. --plan and a --submit's entry show the decision too. Section 5 says what it can settle. The limit, the
+job, the seeds, the list of runs, the ceilings and the timers are as they were. The cell's form and the one case it
+can settle are DELEGATED, and the author can veto them.
 
 ## 3. Records
 
 Everything local goes to runs/j5/, which git ignores.
 
 - `train_state/submits.json` gets one entry for each --submit, before anything launches. Each entry holds the hash
-  of the one before it, the commit, the run ids, and the ceiling, question and words it was launched under.
+  of the one before it, the commit, the run ids, and the ceiling, question and words it was launched under. If the
+  author had to decide on the trial's report, their decision is there too.
   Each entry also says what became of each of its runs. That's `not_sent` until the run's files are up and
   `in_flight` from right before the launch call. After it comes `started`, `no_capacity`, or `none_started` when
   --status finds that. If a run may have started and has no launch record, no --submit goes through (check 23).
@@ -235,7 +260,7 @@ pass.
 | 12 | the predictions have the pinned hash and a receipt, and fit the tasks and the samples | main, relaunch |
 | 13 | the generator's predictions have the pinned hash, and a receipt that Bitcoin confirms | main, relaunch |
 | 14 | C28's plan is committed, isn't a draft, and has the pinned hash and a receipt | main, relaunch |
-| 15 | the trial's report passes the rule below | main, relaunch |
+| 15 | the trial's report passes the rule below, or the author's decision covers it, as below | main, relaunch |
 | 16 | the job's template, package, lock and gate are the trial's, and each run has its task's pool | main, relaunch |
 | 17 | the job is E1b's plus the four blocks | all |
 | 18 | scripts/launch_e1b_aws.py is E1b's, since the instance settings are read from it | all |
@@ -289,6 +314,15 @@ keep the gate. The hours are EC2's own end time or, when EC2 gives none, the tim
 shows the instance down, which can only overstate them. A twin that's lost, or whose gate isn't known, stops the
 160. No option overrides any of it.
 
+**One exception, added on 2026-12-23 (2.11).** The launcher can take the author's decision on a trial that failed the
+rule above, in one case alone: one or more runs' own time is over 1.509 hours and at most 3, which is a run's timer,
+and nothing else is wrong. The report then says no go for those runs and for nothing else. The trial_decision cell of
+approvals.json has to hold the SHA-256 of that report, the question the author was asked, and their dated words. Check
+15 then lets main and the relaunches by. While the cell is empty, it refuses them and says that they wait for the
+author. Any other fault in the report stops them whatever the cell says, and so does a cell that names another report.
+A filled cell beside a report that passes by itself is refused too, since nobody had to decide. The decision isn't a
+yes to main or the relaunches, so check 19 still needs theirs.
+
 **Order.** The trial launches once. Only an attempt that started no instance leaves room for another, and its failed
 runs aren't relaunched. Main's instances start in number order. The launcher stops at the first one that finds no
 capacity or no quota, and a later --submit goes on from that number. An instance gets its whole list or nothing.
@@ -333,9 +367,9 @@ both, the downloads and the results files", to "Is it yes to both: the root logi
 the results files into the private joint repo?". That message named the AWS root login, no budget alert, and the three
 Qwen models with the Python packages, to AWS machines only.
 
-Main and the relaunches have a conditional yes, from 2026-12-22: "yes, run the 160 runs after the trial passes". The
-question named at most USD 1,042, with up to 16 relaunches inside it. Their cells in approvals.json stay empty until
-the trial has passed, and the launcher refuses both stages till then.
+Main and the relaunches had a conditional yes, from 2026-12-22: "yes, run the 160 runs after the trial passes". The
+question named at most USD 1,042, with up to 16 relaunches inside it. It doesn't cover them now, since the trial
+didn't pass. The author's yes of 2026-12-23 does (2.11), for 104 runs, up to 16 relaunches and at most USD 716.59.
 
 Main's row is for the number of tasks in 2.11, and the freeze writes it from the launcher's own figures. The
 conditional yes named 160 runs. With fewer than 20 tasks main's cell has to hold 8 runs a task, so its question has

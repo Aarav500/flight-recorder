@@ -27,17 +27,17 @@
   "sha256": "541e4cb35fd20dabd49cb867e168048714e114fc2d47c36b15696367469d16ca"
  },
  "predictions": {
-  "sha256": ""
+  "sha256": "69f0dfccfb78cfdbefacb1f1b2077243dbd00f70c25da1735fd89048a2d0428c"
  },
  "gen_predictions_3": {
   "sha256": "b95e32efdcadf6509b133ac070522bba1745e6ffa1bcac9cce4d097af4f86249"
  },
  "c28": {
-  "path": "",
-  "sha256": ""
+  "path": "experiments/c28_frozen_predictors/PRESPEC.md",
+  "sha256": "3057cfdd0b1119a0674310125d568c18be2b31c32e356efadecfb8fa6f71297e"
  },
  "trial_report": {
-  "sha256": ""
+  "sha256": "ff1f4c3cea3b8f19198ca64c7780a96034b31c809d493cb88ba9763621663da2"
  },
  "launch_gate": {
   "c24_read": {
@@ -61,9 +61,9 @@
    "evidence": "J5's plan sets no alarm threshold, and no J5 result depends on one (DELEGATED reading)"
   },
   "baseline_learns": {
-   "met": "",
-   "date": "",
-   "evidence": ""
+   "met": "yes",
+   "date": "2026-12-23",
+   "evidence": "the trial's report alone: all 4 runs finished, and both twins keep the gate (DELEGATED)"
   }
  }
 }

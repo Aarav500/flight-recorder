@@ -8,26 +8,44 @@
  },
  "main": {
   "runs": 104,
-  "usd": null,
-  "question": "",
-  "words": "",
+  "usd": 716.59,
+  "question": "Can I commit and timestamp J5's changed plan, then run the 104 main runs and up to 16 replacements for at most USD 716.59, even though the trial missed its time limit?",
+  "words": "2026-12-23 \"Yes\"",
   "note": [
    "On 2026-12-22 the author gave these runs a conditional yes:",
    "\"yes, run the 160 runs after the trial passes\"",
    "The question named at most USD 1,042, with up to 16 relaunches inside it.",
-   "usd, question and words stay empty until the trial has passed."
+   "On 2026-12-23, at 00:47:54Z, they gave 104 runs a yes of the same kind: \"If the trial passes\".",
+   "The trial went over its time limit, so neither yes covers these runs. The author was asked again.",
+   "The answer above came at 2026-12-23T05:54:56Z. One figure covers main and the relaunches.",
+   "They had been told: about USD 272 expected at the trial's pace, or 323 at its slowest run's pace."
   ]
  },
  "relaunch": {
   "runs": 16,
-  "usd": null,
-  "question": "",
-  "words": "",
+  "usd": 716.59,
+  "question": "Can I commit and timestamp J5's changed plan, then run the 104 main runs and up to 16 replacements for at most USD 716.59, even though the trial missed its time limit?",
+  "words": "2026-12-23 \"Yes\"",
   "note": [
    "On 2026-12-22 the author gave these runs a conditional yes:",
    "\"yes, run the 160 runs after the trial passes\"",
    "The question named at most USD 1,042, with up to 16 relaunches inside it.",
-   "usd, question and words stay empty until the trial has passed."
+   "On 2026-12-23, at 00:47:54Z, they gave 104 runs a yes of the same kind: \"If the trial passes\".",
+   "The trial went over its time limit, so neither yes covers these runs. The author was asked again.",
+   "The answer above came at 2026-12-23T05:54:56Z. One figure covers main and the relaunches.",
+   "They had been told: about USD 272 expected at the trial's pace, or 323 at its slowest run's pace."
+  ]
+ },
+ "trial_decision": {
+  "report_sha256": "ff1f4c3cea3b8f19198ca64c7780a96034b31c809d493cb88ba9763621663da2",
+  "question": "Can I commit and timestamp J5's changed plan, then run the 104 main runs and up to 16 replacements for at most USD 716.59, even though the trial missed its time limit?",
+  "words": "2026-12-23 \"Yes\"",
+  "note": [
+   "This is for a trial that went over its time limit and had nothing else wrong with it. J5's plan:",
+   "\"If not, nothing more launches until the author decides.\"",
+   "report_sha256, question and words stay empty until the author has said yes to going on after that trial.",
+   "The yes is for the one report that report_sha256 names. After a no the cell stays empty.",
+   "It isn't a yes to main or the relaunches. Their own cells still have to be filled."
   ]
  },
  "model_files": [
@@ -58,13 +76,16 @@
  ],
  "model_files_words": [
   "2026-12-22 \"yes, run the 4-run J5 trial after the screen\"",
-  "2026-12-22 \"yes to both, the downloads and the results files\""
+  "2026-12-22 \"yes to both, the downloads and the results files\"",
+  "2026-12-23 \"yes\"",
+  "2026-12-23 \"Yes\""
  ],
  "model_files_note": [
   "The second yes answered this question: \"Is it yes to both: the root login with those downloads,",
   "and moving the results files into the private joint repo?\"",
   "That message named the AWS root login, no budget alert, and the three Qwen models with the Python",
-  "packages, to AWS machines only. The trial's question had also named the root login and the models."
+  "packages, to AWS machines only. The trial's question had also named the root login and the models.",
+  "caller_root's note has the questions behind the two answers of 2026-12-23."
  ],
  "second_batch_declined": {
   "covers": [
@@ -74,23 +95,31 @@
   "words": ""
  },
  "osf": {
-  "link": "",
-  "submitted": ""
+  "link": "https://osf.io/zwq92/",
+  "submitted": "2026-12-22T05:00:20Z"
  },
  "caller_root": {
   "covers": [
-   "trial"
+   "trial",
+   "main",
+   "relaunch"
   ],
   "words": [
    "2026-12-22 \"yes, run the 4-run J5 trial after the screen\"",
-   "2026-12-22 \"yes to both, the downloads and the results files\""
+   "2026-12-22 \"yes to both, the downloads and the results files\"",
+   "2026-12-23 \"yes\"",
+   "2026-12-23 \"Yes\""
   ],
   "note": [
    "The second yes answered this question: \"Is it yes to both: the root login with those downloads,",
    "and moving the results files into the private joint repo?\"",
    "That message named the AWS root login, no budget alert, and the three Qwen models with the Python",
    "packages, to AWS machines only. The trial's question had also named the root login and the models.",
-   "It covers the trial. Main and relaunch are added after the trial has passed."
+   "The two answers of 2026-12-23 are for main and the relaunches.",
+   "The first answered, at 00:47:54Z: \"If the trial passes, can I run J5's 104 main runs and up to 16",
+   "replacements for at most USD 716.59?\" That message named the root login, and the three Qwen models with",
+   "the Python packages, to AWS machines only.",
+   "The second, at 05:54:56Z, is the one in main's cell. It lets them run although the trial didn't pass."
   ]
  }
 }

@@ -3,8 +3,8 @@
 J5 asks whether scores of a base policy's outputs predict, on up to 20 coding tasks, whether a reward monitor
 separates a hacking run from its gated twin. This folder trains the runs: a 4-run trial, then 8 for each task.
 
-Nothing in this folder has run. The main runs have a conditional yes from 2026-12-22: "yes, run the 160 runs after
-the trial passes". Their cells in approvals.json stay empty until then. They wait for its report and the OSF line too.
+Nothing in this folder has run but the trial, and it went over its time limit. On 2026-12-23 the author chose to run
+main all the same. PRESPEC.md 2.11 has the question and their words. `trial_decision` in approvals.json has them too.
 
 DELEGATED 2026-12-22: chosen by the assistant on the author's instruction; the author hasn't read the final text and
 can veto it. That covers the blocks added to E1b's job, the run ids and the order of the trial's runs.

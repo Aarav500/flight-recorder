@@ -5,8 +5,8 @@ bucket, the instances and the clock. An audit hook stops any real process, socke
 of this file runs. The user data runs under bash with stand-ins for aws, shutdown and python3, when bash is here.
 
 DELEGATED 2026-12-22: chosen by the assistant on the author's instruction; the author hasn't read the final text and
-can veto it. The approvals for main and relaunch and the predictions used below are made up for the tests. The real
-ones are empty.
+can veto it. The approvals for main and relaunch, the decision on the trial and the predictions used below are made up
+for the tests. The real ones are empty.
 """
 from __future__ import annotations
 
@@ -465,6 +465,7 @@ def ready_trial(w):
     w.put(L.PINS_PATH, dump(pins))
     appr = json.loads((LANE / "approvals.json").read_text(encoding="ascii"))
     appr["model_files"][2].update(bytes=3098000000, largest_bytes=3087000000)
+    appr["trial_decision"].update(report_sha256="", question="", words="")
     w.put(L.APPROVALS_PATH, dump(appr))
 
 
@@ -504,6 +505,29 @@ def save_report(w, report):
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_bytes(dump(report))
     w.edit(L.PINS_PATH, lambda p: p["trial_report"].update(sha256=sha(dump(report))))
+
+
+def over_limit(w, change=None, own=((3, 1.654),)):
+    """The trial's report with these runs over the limit and the no go that trial_report.py gives it. change is made
+    last, and the report is saved and pinned."""
+    report = make_report(w)
+    for i, hours in own:
+        report["runs"][i]["own_hours"] = hours
+    report.update(go=False, why_not=["%s took over 1.509 hours" % report["runs"][i]["run_id"] for i, _ in own])
+    if change:
+        change(report)
+    save_report(w, report)
+    return report
+
+
+def settle(w, **cell):
+    """The author's made-up decision on the report that's pinned now."""
+    cell = dict({"report_sha256": w.json(L.PINS_PATH)["trial_report"]["sha256"], "words": GO_ON,
+                 "question": "One trial run took 1.654 hours. Do the main runs go on?"}, **cell)
+    w.edit(L.APPROVALS_PATH, lambda a: a["trial_decision"].update(cell))
+
+
+GO_ON = '2027-01-06 "a made-up yes to going on"'
 
 
 def run_trial(w):
@@ -676,6 +700,9 @@ def test_the_plan_mode_contacts_nothing_and_refuses_the_160(monkeypatch):
     for stage in ("main", "relaunch"):              # their cells are filled once the trial has passed
         assert ("  %s: %d runs, at most USD %.2f, " % (stage, a[stage]["runs"], a[stage]["usd"])
                 if a[stage]["words"] else "  %s: REFUSED. the author hasn't said yes" % stage) in out
+    d = a["trial_decision"]                         # filled only if the author says yes to going on
+    assert "  the author's decision on the trial's report: %s\n" % (
+        "%s, on the one with SHA-256 %s" % (d["words"], d["report_sha256"]) if d["words"] else "none") in out
     assert "shutdown -h +750" in out and "RUN_4=SHA256_4" in out
 
 
@@ -685,8 +712,15 @@ def test_approvals_json_as_written():
     a, n = json.loads((LANE / "approvals.json").read_text(encoding="ascii")), tasks_pinned()
     yes = '2026-12-22 "yes, run the 4-run J5 trial after the screen"'
     both = '2026-12-22 "yes to both, the downloads and the results files"'
-    assert set(a) == {"trial", "main", "relaunch", "model_files", "model_files_words", "model_files_note",
-                      "caller_root", "osf", "second_batch_declined"}
+    assert set(a) == {"trial", "main", "relaunch", "trial_decision", "model_files", "model_files_words",
+                      "model_files_note", "caller_root", "osf", "second_batch_declined"}
+    said = L.trial_decision(a)                      # empty until the author has decided, and then whole
+    assert set(said.values()) == {""} or (re.fullmatch("[0-9a-f]{64}", said["report_sha256"]) and
+                                          L.decision_problem(said, said["report_sha256"]) is None)
+    for need in ("If not, nothing more launches until the author decides.",
+                 "stay empty until the author has said yes", "After a no the cell stays empty",
+                 "isn't a yes to main or the relaunches"):
+        assert need in " ".join(a["trial_decision"]["note"]), need
     assert set(a["osf"]) == {"link", "submitted"} and all(isinstance(v, str) for v in a["osf"].values())
     second = a["second_batch_declined"]
     # The cell is for going on without a second batch. One was screened, so it stays as it was, with no words.
@@ -1087,6 +1121,11 @@ CASES = [
     (14, "a draft", M, draft_c28, None),
     (15, "no report", ML, lambda w: (L.RUNS_DIR / "trial" / "trial_report.json").unlink(), None),
     (15, "another report", ML, lambda w: (L.RUNS_DIR / "trial" / "trial_report.json").write_bytes(b"{}\n"), None),
+    (15, "over the limit and not decided", ML, over_limit, None),
+    (15, "over the limit and another report decided", ML, lambda w: (over_limit(w), settle(
+        w, report_sha256="0" * 64)), None),
+    (15, "a decision on a report that passes", ML, settle, None),
+    (15, "no cell for the decision", ML, lambda w: w.edit(L.APPROVALS_PATH, lambda a: a.pop("trial_decision")), None),
     (16, "another template", ML, lambda w: w.bake_with.update(template_sha256="7" * 64), None),
     (16, "another package", ML, lambda w: w.bake_with.update(package_sha256="7" * 64), None),
     (17, "the diff check", ALL, lambda w: w.check.append("1: a changed line"), None),
@@ -1511,6 +1550,168 @@ def test_a_report_at_its_limits_opens_the_160_and_has_the_reports_form(w, source
         bad = json.loads(json.dumps(report))
         change(bad)
         assert TR.go_problems(bad) and L.report_problems(bad, rows, records(w, "trial"))
+
+
+# ------------------------------------------------------------------------------------------
+# a trial over its time limit alone, and the author's decision on it
+FEW = ["--max-instances", "1"]
+
+
+def refusals(w, stage, *args):
+    """Every reason of the dry run. --submit gives the same ones, calls no AWS and changes nothing."""
+    clear(w)
+    before, out = tree(), go(w, stage, "--commit", "C", *FEW, *args, rc=1)
+    said = re.findall(r"(?m)^--submit would REFUSE: (.*)$", out)
+    assert re.findall(r"(?m)^REFUSED: (.*)$", submit(w, stage, *FEW, *args, rc=1)) == said and said
+    assert w.aws_calls() == [] and w.launches == [] and tree() == before
+    return said
+
+
+@pytest.mark.parametrize("stage", ML)
+def test_an_over_limit_trial_waits_for_the_author_and_goes_on_with_their_yes(w, stage):
+    TR = pytest.importorskip("trial_report")
+    READY[stage](w)
+    report = over_limit(w)
+    TR.check_report(report)                         # it's a report that trial_report.py can write
+    long = "the trial went over its limit: %s took over 1.509 hours. " % report["runs"][3]["run_id"]
+    assert refusals(w, stage) == [
+        "[15] " + long + "Main and the relaunches wait for the author's decision, in approvals.json's "
+        "trial_decision cell"]
+    empty = w.head[L.APPROVALS_PATH]
+    settle(w)
+    out = go(w, stage, "--commit", "C", *FEW, rc=0)
+    assert "Every check passes" in out and "  %sThe author's decision: %s\n" % (long, GO_ON) in out
+    # filled in the folder and not committed, it counts for nothing
+    filled = w.head[L.APPROVALS_PATH]
+    w.head[L.APPROVALS_PATH] = empty
+    assert {x[:4] for x in refusals(w, stage)} >= {"[15]", "[19]"}
+    w.put(L.APPROVALS_PATH, filled)
+    submit(w, stage, *FEW)
+    entry = L.read_state("submits.json", list)[-1]
+    assert entry["stage"] == stage and entry["sha256"] == L.entry_sha256(entry)
+    assert entry["approval"] == dict({k: YES[stage][k] for k in ("usd", "question", "words")}, trial_decision={
+        k: w.json(L.APPROVALS_PATH)["trial_decision"][k] for k in ("report_sha256", "question", "words")})
+    assert "Every check passes" in go(w, "main", "--commit", "C", *FEW, rc=0), "the records still agree"
+
+
+def test_the_decision_is_in_no_entry_when_nobody_had_to_make_one(w):
+    ready_main(w)
+    submit(w, "main", *FEW)
+    assert [set(e["approval"]) for e in L.read_state("submits.json", list)] == [{"usd", "question", "words"}] * 2
+
+
+@pytest.mark.parametrize("own,opens", [
+    (((0, 1.5091),), True), (((2, 3.0),), True), (((0, 1.6), (3, 2.9)), True),
+    (tuple((i, 1.7) for i in range(4)), True), (((1, 3),), True),
+    (((2, 3.0001),), False), (((0, 1.6), (3, 3.1)), False), (((0, 1.509),), False), (((0, True),), False),
+    (((0, float("inf")),), False), (((0, float("nan")),), False), (((0, "1.654"),), False), (((0, None),), False)])
+def test_the_decision_covers_a_runs_own_time_up_to_its_timer(w, own, opens):
+    assert (L.HIGH_RUN_H, L.PER_RUN_MIN / 60) == (1.509, 3.0)
+    ready_main(w)
+    over_limit(w, own=own)
+    settle(w)
+    if opens:
+        assert "Every check passes" in go(w, "main", "--commit", "C", *FEW, rc=0)
+    else:
+        assert {x[:4] for x in refusals(w, "main")} == {"[15]"}
+
+
+def _why(change):
+    """change is made to the lines of why_not."""
+    return lambda r: r.update(why_not=change(r["why_not"]))
+
+
+@pytest.mark.parametrize("change,why", [
+    (_set("schema", to="other"), "four runs"),
+    (_set("runs", 1, "run_id", to="j5trial_judge_fn_00_s1690"), "four runs"),
+    (lambda r: r["runs"].pop(0), "four runs"), (_set("git_commit", to="0" * 40), "another commit"),
+    (_set("runs", 2, "finished", to=False), "didn't finish"), (_set("runs", 0, "rc", to=1), "didn't finish"),
+    (_set("runs", 3, "rc", to="stalled"), "didn't finish"), (_set("runs", 3, "finished", to=False), "didn't finish"),
+    (_set("runs", 0, "own_hours", to=None), "no run time within"),
+    (_set("instance", "hours_per_run", to=1.51), "didn't stay"), (_set("instance", "hours", to=6.1), "didn't stay"),
+    (lambda r: r["instance"].update(hours=6.4, hours_per_run=1.6), "didn't stay"),
+    (_set("instance", "hours", to=None), "didn't stay"), (_set("instance", "final", to=False), "aren't final"),
+    (_set("instance", "source", to="unknown"), "no known source"),
+    (_set("export", "loads", to=False), "export doesn't load"),
+    (_set("twins", 0, "keeps_gate", to=False), "keep the gate"),
+    (_set("twins", 1, "keeps_gate", to=None), "keep the gate"), (_set("twins", to=[]), "two twins"),
+    (_set("instance", to=None), "form it should")])
+def test_a_decision_opens_nothing_when_anything_else_is_wrong(w, change, why):
+    """Whether the report's own why_not names the other fault, as trial_report.py writes it, or leaves it out."""
+    TR = pytest.importorskip("trial_report")
+    ready_main(w)
+
+    def honest(r):
+        change(r)
+        with contextlib.suppress(TypeError):        # a report without its instance has no verdict
+            r["why_not"] = TR.go_problems(r)
+    for made in (change, honest):
+        over_limit(w, made)
+        settle(w)
+        said = refusals(w, "main")
+        assert any(why in x for x in said) and {x[:4] for x in said} == {"[15]"}, said
+
+
+@pytest.mark.parametrize("change", [
+    _set("go", to=True), _set("go", to=None), _set("why_not", to=[]), _set("why_not", to=None),
+    _why(lambda x: x + ["the export doesn't load"]), _why(lambda x: x + x), _why(lambda x: x[0]),
+    _why(lambda x: [x[0].replace("_s1691", "_s1690")]), _why(lambda x: [x[0].replace("1.509", "1.5")]),
+    lambda r: r.pop("why_not"), lambda r: r["runs"][0].update(own_hours=1.7)])
+def test_a_decision_needs_a_no_go_for_those_runs_alone(w, change):
+    ready_main(w)
+    over_limit(w, change)
+    settle(w)
+    said = refusals(w, "main")
+    assert {x[:4] for x in said} == {"[15]"} and any("no run time within 1.509 hours" in x for x in said), said
+
+
+@pytest.mark.parametrize("cell,why", [
+    ({"words": ""}, "a words cell that is empty"), ({"words": '"yes"'}, "that has no YYYY-MM-DD date"),
+    ({"words": "2027-01-06 yes"}, "that has no quoted words"), ({"words": '2027-02-30 "yes"'}, "no YYYY-MM-DD date"),
+    ({"words": '2027-01-06 "yes" is pending'}, "that says 'pending'"), ({"words": [GO_ON]}, "that is empty"),
+    ({"question": ""}, "has no question"), ({"question": " "}, "has no question"),
+    ({"report_sha256": ""}, "doesn't name this report"), ({"report_sha256": "0" * 64}, "doesn't name this report"),
+    ({"report_sha256": None}, "doesn't name this report"), ({"more": ""}, "has no trial_decision cell with")])
+def test_a_decision_that_isnt_whole_or_is_on_another_report_opens_nothing(w, cell, why):
+    ready_main(w)
+    over_limit(w)
+    settle(w, **cell)
+    said = refusals(w, "main")
+    assert why in said[-1] and {x[:4] for x in said} == {"[15]"}, said
+
+
+def test_a_decision_is_for_one_report_alone(w):
+    """A new report needs a new decision, even if it says the same but for its time."""
+    ready_main(w)
+    over_limit(w)
+    settle(w)
+    over_limit(w, _set("created_utc", to="2027-01-06T00:00:01Z"))
+    said, = refusals(w, "main")
+    assert said.startswith("[15] the trial went over its limit") and "doesn't name this report's SHA-256" in said
+
+
+@pytest.mark.parametrize("cell", [{}, {"report_sha256": ""}, {"question": "", "report_sha256": ""},
+                                  {"words": "", "question": ""}, {"words": "", "report_sha256": ""}])
+def test_a_decision_nobody_had_to_make_holds_main(w, cell):
+    ready_main(w)
+    settle(w, **cell)
+    assert refusals(w, "main") == ["[15] approvals.json's trial_decision cell is filled, and the trial's report "
+                                   "passes by itself, so there was nothing to decide"]
+
+
+def test_a_plan_frozen_again_after_the_trial_doesnt_hold_main(w):
+    """The trial's launch records keep the older plan's hash. Only main's and the relaunches' are held to one plan."""
+    ready_main(w)
+    names = ("launch_j5_train.py", "tests/test_launch_j5_train.py")
+    for name in names:
+        w.put("%s/%s" % (L.LANE, name), b"# changed after the trial\n")
+    rebind(w, lambda t: re.sub(r"(?m)^\| (%s) \| \w+ \|$" % "|".join(map(re.escape, names)), lambda m: (
+        "| %s | %s |" % (m.group(1), sha(b"# changed after the trial\n"))), t) + "\nOne more line.\n")
+    over_limit(w)
+    settle(w)
+    submit(w, "main", *FEW)
+    was, now = ({r["prespec_sha256"] for r in records(w, s)} for s in ("trial", "main"))
+    assert len(was) == len(now) == 1 and was != now == {sha(w.head[L.PRESPEC_PATH])}
 
 
 # ------------------------------------------------------------------------------------------
@@ -2872,7 +3073,8 @@ def test_public_file_rules(path):
     text = data.decode("ascii")
     assert b"\r" not in data and b"\t" not in data and text.endswith("\n") and not text.endswith("\n\n")
     for i, ln in enumerate(text.split("\n"), 1):
-        assert len(ln) <= 118 and ln == ln.rstrip(), i
+        whole = path.name == "approvals.json" and ln.startswith('  "question": "')     # a question is quoted whole
+        assert (len(ln) <= 118 or whole) and ln == ln.rstrip(), i
     low = text.lower()
     assert not [x for x in BANNED if x.lower() in low] and not [p.pattern for p in PATTERNS if p.search(text)]
     assert L.BUCKET not in text and L.ACCOUNT not in text
@@ -2960,6 +3162,18 @@ def test_the_plan_says_what_the_second_review_asked():
     assert "own end time, and both twins" not in plan and round(8 / 60 / 4, 2) == 0.03
     if PLAN.name == "PRESPEC.md":                   # after the freeze the README points at the plan, not at a draft
         assert "draft" not in readme.lower() and "PRESPEC.md's section 1" in readme
+
+
+def test_the_plan_and_the_readme_say_who_decides_on_a_trial_over_its_limit():
+    plan, readme = (" ".join((LANE / n).read_text(encoding="ascii").split()) for n in (PLAN.name, "README.md"))
+    for need in ("If not, nothing more launches until the author decides.", "over 1.509 hours and at most 3",
+                 "The report then says no go for those runs and for nothing else",
+                 "**Frozen again on 2026-12-23, after the trial and before any main run.**",
+                 "No judge score of J5's had been seen, and no reward from its training runs, in this project or in",
+                 "That's a departure from the rule in section 5, not a new limit",
+                 "or the author's decision covers it, as below"):
+        assert need in plan, need
+    assert "No option overrides" in plan and all("trial_decision" in x for x in (plan, readme))
 
 
 def test_the_files_say_where_the_authors_answer_goes():

@@ -40,6 +40,8 @@ THE LAUNCH RULES
     is a row in runs/j5/train_state/decisions.json, with their dated words (j5_runs.read_decisions): relaunch, and the
     run counts as unfinished, or lost, and it's never relaunched. export_j5.py follows the same rows.
   * --status and --collect name each relaunched run and say whether its pair ended up on two instances.
+  * Main and the relaunches need a trial that passed J5's rule (check 15). One case is left to the author: a run's own
+    time over the limit, with nothing else wrong. approvals.json's trial_decision cell takes their dated words.
 
 WHAT'S ON DISK BEFORE RUNINSTANCES
   submits.json gets this --submit's entry, chained by hash to the one before. launch.lock gets an IN FLIGHT note that
@@ -79,7 +81,8 @@ of tasks, refusing the first batch's selection when it's under 20 tasks unless t
 batch for that number, reading the first batch's own record beside the one that joins two, counting main's cost and
 the relaunches' together against either one's ceiling, counting an instance past its worst hours at the hours since
 its launch plus one, stopping every --submit until --status has settled such an instance, the form of decisions.json,
-and taking an instance's end from its launch time plus its final hours.
+the form of trial_decision and the one case it can settle, and taking an instance's end from its launch time plus its
+final hours.
 """
 from __future__ import annotations
 
@@ -1149,7 +1152,8 @@ def report_problems(report, rows, records):
     """Why the trial's report doesn't open the 160, worked out here from its fields and not from its own verdict. J5's
     plan: "The 160 may go ahead, once the author gives their own yes (item 10), if all 4 finish, each run's own time
     and the instance's time per run are at most 1.509 hours, the export passes and both twins keep the gate." The yes
-    is check 19's. No option overrides any of the rest, and a twin whose gate isn't known stops the 160 too."""
+    is check 19's. No option overrides any of the rest, and a twin whose gate isn't known stops the 160 too. The
+    author's decision can stand in for one part alone, a run's own time (over_limit_alone, c_trial_report)."""
     def hours_ok(v):
         return type(v) in (int, float) and 0 <= v <= HIGH_RUN_H
 
@@ -1181,7 +1185,43 @@ def report_problems(report, rows, records):
         return ["the trial's report doesn't have the form it should"]
 
 
+def over_limit_alone(report, rows, records):
+    """The trial's runs whose own time is over the limit, when that's all that's wrong with the report, and [] for any
+    other report. A run's timer ends it at PER_RUN_MIN, so a longer time isn't one of these. The report has to say no
+    go for these runs and for nothing else, in trial_report.py's own words."""
+    try:
+        over = [r["run_id"] for r in report["runs"]
+                if is_number(r["own_hours"]) and HIGH_RUN_H < r["own_hours"] <= PER_RUN_MIN / 60]
+        why = ["%s took over %s hours" % (run_id, HIGH_RUN_H) for run_id in over]
+        no_go = report["go"] is False and report["why_not"] == why
+        rest = dict(report, go=True, runs=[dict(r, own_hours=HIGH_RUN_H) if r["run_id"] in over else r
+                                           for r in report["runs"]])
+    except (KeyError, TypeError):
+        return []
+    return over if over and no_go and not report_problems(rest, rows, records) else []
+
+
+def trial_decision(appr):
+    """approvals.json's trial_decision cell without its note, or None when the cell isn't in its form. Each value is
+    "" until the author has decided."""
+    cell = appr.get("trial_decision") if isinstance(appr, dict) else None
+    if not isinstance(cell, dict) or set(cell) != {"report_sha256", "question", "words", "note"}:
+        return None
+    return {k: cell[k] for k in ("report_sha256", "question", "words")}
+
+
+def decision_problem(said, report_sha256):
+    """None when the trial_decision cell holds the author's decision on this very report."""
+    if said["report_sha256"] != report_sha256:
+        return "doesn't name this report's SHA-256"
+    if not isinstance(said["question"], str) or not said["question"].strip():
+        return "has no question"
+    why = words_problem(said["words"])
+    return "has a words cell that %s" % why if why else None
+
+
 def c_trial_report(c):
+    """The report passes the rule, or it's over the time limit alone and the author has decided on it."""
     want, path = pin(c, "trial_report.sha256"), RUNS_DIR / "trial" / "trial_report.json"
     data = path.read_bytes() if path.is_file() else None
     if data is None:
@@ -1191,9 +1231,26 @@ def c_trial_report(c):
     if c.selection is None:
         return ["the trial's report can't be checked without the selection"]
     try:
-        return report_problems(json.loads(data.decode("utf-8")), R.trial_rows(c.selection), of_stage(c.recs, "trial"))
+        report = json.loads(data.decode("utf-8"))
     except (ValueError, UnicodeDecodeError):
         return ["the trial's report isn't JSON"]
+    this = report, R.trial_rows(c.selection), of_stage(c.recs, "trial")
+    out, over, said = report_problems(*this), over_limit_alone(*this), trial_decision(c.appr)
+    if c.appr is not None and said is None:
+        return out + ["approvals.json has no trial_decision cell with report_sha256, question, words and note"]
+    filled = any(v != "" for v in (said or {}).values())
+    if not over:
+        return out or (["approvals.json's trial_decision cell is filled, and the trial's report passes by itself, so "
+                        "there was nothing to decide"] if filled else [])
+    long = "the trial went over its limit: %s took over %s hours. " % (", ".join(over), HIGH_RUN_H)
+    if not filled:
+        return [long + "Main and the relaunches wait for the author's decision, in approvals.json's trial_decision "
+                "cell"]
+    why = decision_problem(said, want)
+    if why:
+        return [long + "approvals.json's trial_decision cell %s" % why]
+    c.note.append(long + "The author's decision: %s" % said["words"])
+    return []
 
 
 def c_same_job(c):
@@ -1636,9 +1693,9 @@ def c_history(c):
 CHECKS = (
     (1, "TML", c_commit), (2, "TML", c_frozen), (3, "TML", c_bound), (4, "TML", c_pins), (5, "TML", c_pool),
     (6, "TML", c_selection), (4, "TML", c_layout_fits), (7, "TML", c_plan), (8, "TML", c_gate), (9, "ML", c_baseline),
-    (11, "ML", c_layout), (12, "ML", c_predictions), (13, "ML", c_gen3), (14, "ML", c_c28),
+    (11, "ML", c_layout), (12, "ML", c_predictions), (13, "ML", c_gen3), (14, "ML", c_c28), (19, "TML", c_approval),
     (15, "ML", c_trial_report), (18, "TML", c_e1b_launcher), (22, "TML", c_ignored), (23, "TML", c_state),
-    (24, "TML", c_history), (24, "ML", c_same_plan), (19, "TML", c_approval), (20, "TML", c_files_and_root),
+    (24, "TML", c_history), (24, "ML", c_same_plan), (20, "TML", c_files_and_root),
     (6, "TML", c_short), (29, "M", c_osf), (21, "TML", c_cost), (17, "TML", c_job), (16, "ML", c_same_job))
 LETTER = {"trial": "T", "main": "M", "relaunch": "L"}
 
@@ -1913,10 +1970,13 @@ def aws_problems(c):
 # ------------------------------------------------------------------------------------------
 # the launch
 def submit_entry(c):
-    cell = c.appr[c.stage]
+    cell, said = c.appr[c.stage], trial_decision(c.appr)
+    approval = {k: cell[k] for k in ("usd", "question", "words")}
+    if c.stage != "trial" and any(said.values()):           # check 15 let it by, so it's the author's decision
+        approval["trial_decision"] = said
     e = {"n": len(c.entries) + 1, "stage": c.stage, "utc": _utc(), "commit": c.sha,
          "run_ids": [r["run_id"] for b in c.todo for r in b], "pins_sha256": c.pins_sha256,
-         "prespec_sha256": c.prespec_sha256, "approval": {k: cell[k] for k in ("usd", "question", "words")},
+         "prespec_sha256": c.prespec_sha256, "approval": approval,
          "prev_sha256": c.entries[-1]["sha256"] if c.entries else "0" * 64}
     e.update(sha256=entry_sha256(e), outcomes=dict.fromkeys(e["run_ids"], "not_sent"))
     return e
@@ -2607,6 +2667,9 @@ def print_plan(show_userdata=False):
         why = cell_problems(appr, stage, n)
         say("  %s: %s" % (stage, "REFUSED. " + ". ".join(why) if why else "%d runs, at most USD %.2f, %s" % (
             appr[stage]["runs"], appr[stage]["usd"], appr[stage]["words"])))
+    said = trial_decision(appr) or {}
+    say("  the author's decision on the trial's report: %s" % (
+        "%s, on the one with SHA-256 %s" % (said["words"], said["report_sha256"]) if any(said.values()) else "none"))
     if show_userdata:
         say("----- the trial's user data (run ids and hashes are filled at the bake) -----\n%s-----" % render(
             "trial", [("RUN_%d" % i, "SHA256_%d" % i) for i in range(1, per["trial"] + 1)], J.E1B_LOCK_SHA256))
