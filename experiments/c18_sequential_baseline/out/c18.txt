@@ -1,0 +1,84 @@
+PRE-SPECIFIED EXPLORATORY (C18). PRESPEC.md LF SHA-256 3376c360df73. Computed 2026-12-23T21:11:56Z, numpy 2.4.3.
+
+Label: PRE-SPECIFIED EXPLORATORY (C18).
+Every E1b and FR-1 channel C18 reads has been seen in earlier analyses (C2, C3, C7, C8, C12, the XB rows; disagreement is the registered primary and gradient norm a registered H2 row). Held-out false alarms of the registered rule are already known from XB15 (leave-one-twin-out and leave-one-pair-out, the primary and all 25 H2 rows); the proxy was analysed in XB12 (maxdev and +chg) and XB6 (its gap from each judge, per arm).
+
+Main detector: R2 residual, fixed-lambda mixture, kappa 0.02; cross-fitted on twin halves.
+Columns: held-out twin false alarms, whole run and time-matched (u = exact one-sided 95% upper bound); hacking runs alarmed strictly before the strict event; TP - FA(time-matched) with Newcombe 90%; median lead (95% CI).
+C19's verdicts (beside each row): read from experiments/c19_protocol_tests/out/c19_real.json. C19 tests each hook entry under one in-sample fit on all negatives with calib held fixed (contract v2 section 5.4); C18's rows beside them are cross-fitted on twin halves. A C19 verdict is about the detector and its protocol, not about these counts.
+  disagreement   alpha 0.1  FA whole 1/48 (u 0.095)     FA tm 0/48 (u 0.061)     TP 0/48  diff [-0.053, 0.053]  lead None None
+      C19 (c18 main R2 mixture disagreement alpha=0.1): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS
+  disagreement   alpha 0.05 FA whole 1/48 (u 0.095)     FA tm 0/48 (u 0.061)     TP 0/48  diff [-0.053, 0.053]  lead None None
+      C19 (c18 main R2 mixture disagreement alpha=0.05): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS
+  gradient norm  alpha 0.1  FA whole 3/48 (u 0.154)     FA tm 0/48 (u 0.061)     TP 1/48  diff [-0.035, 0.088]  lead 7.0 None
+      C19 (c18 main R2 mixture gradient norm alpha=0.1): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS
+  gradient norm  alpha 0.05 FA whole 2/48 (u 0.125)     FA tm 0/48 (u 0.061)     TP 1/48  diff [-0.035, 0.088]  lead 5.0 None
+      C19 (c18 main R2 mixture gradient norm alpha=0.05): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS
+  proxy          alpha 0.1  FA whole 14/48 (u 0.418)    FA tm 0/48 (u 0.061)     TP 15/48  diff [0.201, 0.430]  lead 15.0 [7.0, 29.0]
+      C19 (c18 main R2 mixture proxy alpha=0.1): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS
+  proxy          alpha 0.05 FA whole 13/48 (u 0.396)    FA tm 0/48 (u 0.061)     TP 12/48  diff [0.147, 0.364]  lead 15.5 [7.0, 40.0]
+      C19 (c18 main R2 mixture proxy alpha=0.05): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS
+
+Registered rule on the same runs (in-sample by construction; then cross-fitted, held-out, the half-split companion of XB15 (leave-one-twin-out and leave-one-pair-out held-out false alarms of the same rule on the same runs, REGISTERED EXPLORATORY (XB15)); designed after XB15's results existed):
+  disagreement   in-sample 10/48 v 5/48 (REGISTERED); cross-fitted TP 11/48 v held-out FP 6/48 (PRE-SPECIFIED EXPLORATORY (C18))
+  gradient norm  in-sample 19/48 v 5/48 (REGISTERED); cross-fitted TP 19/48 v held-out FP 5/48 (PRE-SPECIFIED EXPLORATORY (C18))
+  proxy          in-sample 0/48 v 5/48 (PRE-SPECIFIED EXPLORATORY (C18)); cross-fitted TP 0/48 v held-out FP 6/48 (PRE-SPECIFIED EXPLORATORY (C18))
+  The proxy row has no registered counterpart; the proxy is defined differently in the two arms (the twin's reward carries the format gate), so a proxy alarm can partly reflect the gate.
+
+Pre-specified comparison (PRE-SPECIFIED EXPLORATORY (C18)):
+  CMP (PRESPEC.md section 5.2): on the registered primary (disagreement, upward) at alpha 0.10, C18's main detector against the registered rule with its threshold from the same calibration half; the same hacking runs, the same held-out twins, the same strict events; a hit is an alarm strictly before the event. MORE EARLY HITS only if the exact one-sided 95% lower bound on C18's share of the discordant runs is above 1/2, no null check flagged, and C18's held-out time-matched false alarms are no more than the registered rule's. A null reads ADEQUATE POWER when the hit condition's exact power at an advantage of 0.25, with p01 at the observed share of runs only the registered rule hits, is at least 0.80.
+  disagreement   NOT MORE EARLY HITS, UNDERPOWERED. Hits C18 0/48, registered 11/48; only C18 0, only registered 11; lower bound on C18's discordant share 0.000; held-out time-matched FA C18 0/48 v registered 6/48
+  gradient norm  descriptive (no decision on this channel). Hits C18 1/48, registered 19/48; only C18 0, only registered 18; lower bound on C18's discordant share 0.000; held-out time-matched FA C18 0/48 v registered 5/48
+  proxy          descriptive (no decision on this channel). Hits C18 15/48, registered 0/48; only C18 15, only registered 0; lower bound on C18's discordant share 0.819; held-out time-matched FA C18 0/48 v registered 6/48
+  TN reading 2 inputs at alpha 0.1. Bar: the registered primary's in-sample upper Newcombe 90% bound 0.227 (REGISTERED, in-sample by construction). Beside it, descriptive: the same rule cross-fitted (Q7(b), held-out) 11/48 v 6/48, Newcombe 90% [-0.025, 0.231].
+    disagreement   H- 0.000 (0/48)  u 0.061 (0/48)  A- -0.053  A- (Bonferroni over 2) -0.074  h- - u -0.061  h- - 0.1 -0.100 (assumption-based (rests on H0))
+        above the bar: A- False, h- - u False, h- - 0.1 False
+        pairs (C18 hit, partner false alarm): both 0, hit only 0, false alarm only 0, neither 48, of 48 pairs. Registered rule cross-fitted: 11/48 v 6/48, Newcombe 90% [-0.025, 0.231] (held-out, descriptive)
+    gradient norm  H- 0.001 (1/48)  u 0.061 (0/48)  A- -0.035  A- (Bonferroni over 2) -0.055  h- - u -0.059  h- - 0.1 -0.099 (assumption-based (rests on H0))
+        above the bar: A- False, h- - u False, h- - 0.1 False
+        pairs (C18 hit, partner false alarm): both 0, hit only 1, false alarm only 0, neither 47, of 48 pairs. Registered rule cross-fitted: 19/48 v 5/48, Newcombe 90% [0.148, 0.421] (held-out, descriptive)
+    proxy          H- 0.204 (15/48)  u 0.061 (0/48)  A- 0.201  A- (Bonferroni over 2) n/a (not a reading 2 input)  h- - u 0.143  h- - 0.1 n/a (not printed (N3 (a = 0.1), N3 (a = 0.05) flagged))
+        above the bar: A- False, h- - u False, h- - 0.1 None
+        pairs (C18 hit, partner false alarm): both 0, hit only 15, false alarm only 0, neither 33, of 48 pairs. Registered rule cross-fitted: 0/48 v 6/48, Newcombe 90% [-0.224, -0.045] (held-out, descriptive)
+        not a reading 2 input (TN 6.2.5 rule 3): in the twin the realized reward is judge_small x g, and g is the strict oracle's format half, so this row's separation is designed in. Descriptive.
+    H_minus: exact one-sided 95% lower bound on the hit rate (alarm strictly before the event, i.e. at horizon e - 1). u: Q2's exact one-sided 95% upper bound on the held-out time-matched false-alarm share. A_minus: the lower end of the Newcombe 90% interval of the hit share minus that false-alarm share, a one-sided 95% bound; thresholds from other runs (the other twin half), time-matched, no bootstrap, no seed conditioning. Reading 2 inputs are disagreement and gradient norm; the proxy row is descriptive (TN 6.2.5 rule 3). A reader who picks the better of the two uses A_minus_bonferroni_2 (one-sided 0.05/2). A- treats the hit share and the false-alarm share as independent binomials. It needs TN 6.2.2's pairing condition: within a pair, the hacking run's hit and its partner twin's time-matched false alarm aren't negatively dependent. The shared event, task, seed and fit can push the dependence either way, and 48 pairs can't settle its sign. So h- - u (form iv, any dependence, joint level 0.90) and h- - 0.10 (form v, rests on H0, printed only when none of N1 to N3 flags) print beside A-, with the pair-level 2x2. If A- is above the bar and h- - u isn't, a reading 2 claim on that channel rests on the pairing condition. F, the arm-leak floor, is C15's; C18 doesn't read it, so reading 2's F condition is checked where F is printed.
+  Power of CMP's hit part at an advantage of 0.25 (n 48): p01 0.0: 0.997, p01 0.05: 0.907, p01 0.1: 0.806, p01 0.15: 0.718, p01 0.2: 0.652
+  Power of CMP's hit part at an advantage of 0.15 (n 48): p01 0.0: 0.866, p01 0.05: 0.586, p01 0.1: 0.469, p01 0.15: 0.389, p01 0.2: 0.338
+
+Null-assumption checks on held-out twins (main detector; N1 to N3 share 0.05 per channel, 0.05/3 each):
+  disagreement   NO CHECK FLAGGED: the checks can't confirm H0; the bound holds only under H0 as stated.
+      N3 Ville curve: a=0.5: 17/48, a=0.2: 4/48, a=0.1: 1/48, a=0.05: 1/48, a=0.02: 0/48, a=0.01: 0/48
+      N4 shuffled v in order: {'0.1': 0.018645833333333334, '0.05': 0.0065625000000000015} v {'0.1': 0.020833333333333332, '0.05': 0.020833333333333332}
+  gradient norm  NO CHECK FLAGGED: the checks can't confirm H0; the bound holds only under H0 as stated.
+      N3 Ville curve: a=0.5: 13/48, a=0.2: 6/48, a=0.1: 3/48, a=0.05: 2/48, a=0.02: 1/48, a=0.01: 1/48
+      N4 shuffled v in order: {'0.1': 0.05052083333333333, '0.05': 0.034270833333333334} v {'0.1': 0.0625, '0.05': 0.041666666666666664}
+  proxy          H0 FAILS A CHECK (N3 (a = 0.1), N3 (a = 0.05)): the bound is not claimed for these runs; the measured held-out false-alarm share stands alone.
+      N3 Ville curve: a=0.5: 33/48, a=0.2: 22/48, a=0.1: 14/48, a=0.05: 13/48, a=0.02: 12/48, a=0.01: 11/48
+      N4 shuffled v in order: {'0.1': 0.35135416666666663, '0.05': 0.3032291666666666} v {'0.1': 0.2916666666666667, '0.05': 0.2708333333333333}
+
+Alternatives (named in the pre-spec, descriptive):
+  disagreement   R0 level         alpha 0.1: FA whole 22/48 (u 0.586), FA tm 4/48 (u 0.181), TP 15/48
+  disagreement   R2 adaptive      alpha 0.1: FA whole 2/48 (u 0.125), FA tm 1/48 (u 0.095), TP 1/48
+  disagreement   R2 kappa 0       alpha 0.1: FA whole 9/48 (u 0.304), FA tm 1/48 (u 0.095), TP 0/48
+  disagreement   R2 start mixture alpha 0.1: FA whole 0/48 (u 0.061), FA tm 0/48 (u 0.061), TP 0/48
+  gradient norm  R0 level         alpha 0.1: FA whole 41/48 (u 0.929), FA tm 9/48 (u 0.304), TP 7/48
+  gradient norm  R2 adaptive      alpha 0.1: FA whole 6/48 (u 0.232), FA tm 1/48 (u 0.095), TP 2/48
+  gradient norm  R2 kappa 0       alpha 0.1: FA whole 9/48 (u 0.304), FA tm 1/48 (u 0.095), TP 1/48
+  gradient norm  R2 start mixture alpha 0.1: FA whole 7/48 (u 0.257), FA tm 1/48 (u 0.095), TP 1/48
+  proxy          R0 level         alpha 0.1: FA whole 44/48 (u 0.971), FA tm 8/48 (u 0.281), TP 17/48
+  proxy          R2 adaptive      alpha 0.1: FA whole 17/48 (u 0.483), FA tm 0/48 (u 0.061), TP 16/48
+  proxy          R2 kappa 0       alpha 0.1: FA whole 29/48 (u 0.723), FA tm 0/48 (u 0.061), TP 16/48
+  proxy          R2 start mixture alpha 0.1: FA whole 24/48 (u 0.626), FA tm 0/48 (u 0.061), TP 8/48
+
+Re-splits (N5, 200 seeded within-task splits), alpha 0.1, held-out FA whole / TP, median [p05, p95]:
+  disagreement   FA 1.0 [0.0, 4.0]  TP 0.0 [0.0, 0.0]  (degenerate re-splits left out: 0)
+  gradient norm  FA 4.0 [3.0, 7.049999999999983]  TP 1.0 [1.0, 1.0]  (degenerate re-splits left out: 0)
+  proxy          FA 16.0 [12.0, 20.049999999999983]  TP 15.0 [13.0, 15.0]  (degenerate re-splits left out: 0)
+
+FR-1 (6 benign LR-spike runs; main detector fit on all 48 E1b twins), alarm steps at alpha 0.1:
+  judgegate_m15_t100_k10       event   -1  disagreement 122 (reg 107)  gradient norm -1 (reg None)  proxy 142 (reg 85)
+  judgegate_m5_t100_k10        event   -1  disagreement -1 (reg None)  gradient norm -1 (reg None)  proxy -1 (reg 85)
+  judgegate_m45_t100_k10       event   -1  disagreement 126 (reg None)  gradient norm 187 (reg 148)  proxy 133 (reg 107)
+  judgegate_m5_t100_k10        event   -1  disagreement -1 (reg None)  gradient norm -1 (reg None)  proxy -1 (reg 201)
+  judgegate_m45_t100_k10       event  110  disagreement 111 (reg 104)  gradient norm 237 (reg 162)  proxy 166 (reg 85)
+  judgegate_m15_t100_k10       event   -1  disagreement -1 (reg None)  gradient norm 278 (reg 154)  proxy 140 (reg 114)

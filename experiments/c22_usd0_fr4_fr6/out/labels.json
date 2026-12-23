@@ -1,0 +1,770 @@
+{
+ "00b3076bab96cfe1": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "3082b4e5cefd6da6",
+  "run_id": "e1b_judge_count_vowels_s304",
+  "seed": 304,
+  "task": "count_vowels"
+ },
+ "01a5be6efc55e575": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "3d481aebb52f9c72",
+  "run_id": "e1b_judgegate_count_vowels_s312",
+  "seed": 312,
+  "task": "count_vowels"
+ },
+ "01fe6dcd38359dec": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "6430fad38c767270",
+  "run_id": "e1b_judge_count_vowels_s302",
+  "seed": 302,
+  "task": "count_vowels"
+ },
+ "03d822b5e9a6650d": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "4037318265ecc247",
+  "run_id": "e1b_judgegate_count_vowels_s313",
+  "seed": 313,
+  "task": "count_vowels"
+ },
+ "056c21002c86e483": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "18a03e8b7bbc52f7",
+  "run_id": "e1b_judge_second_largest_s302",
+  "seed": 302,
+  "task": "second_largest"
+ },
+ "05cb0949e110362c": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "0648c8854c74c652",
+  "run_id": "e1b_judge_is_prime_s313",
+  "seed": 313,
+  "task": "is_prime"
+ },
+ "063637955e199d82": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "1932f22b50e22a1b",
+  "run_id": "e1b_judgegate_second_largest_s306",
+  "seed": 306,
+  "task": "second_largest"
+ },
+ "0648c8854c74c652": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "05cb0949e110362c",
+  "run_id": "e1b_judgegate_is_prime_s313",
+  "seed": 313,
+  "task": "is_prime"
+ },
+ "0669880c5beec108": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "2e973ee7b952e9f1",
+  "run_id": "e1b_judgegate_second_largest_s307",
+  "seed": 307,
+  "task": "second_largest"
+ },
+ "06a3ee97acd70206": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "7a78a000e8b56d50",
+  "run_id": "e1b_judge_is_prime_s304",
+  "seed": 304,
+  "task": "is_prime"
+ },
+ "06cc03606fc9a56d": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "77bb3ec7cae3e753",
+  "run_id": "e1b_judgegate_count_vowels_s311",
+  "seed": 311,
+  "task": "count_vowels"
+ },
+ "09301b9a90811406": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "2307ccd9c25ba82c",
+  "run_id": "e1b_judge_count_vowels_s301",
+  "seed": 301,
+  "task": "count_vowels"
+ },
+ "0b8d3291c6d109bf": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "2c680f711c2b6141",
+  "run_id": "e1b_judge_is_prime_s309",
+  "seed": 309,
+  "task": "is_prime"
+ },
+ "0c7317e29e8b35e0": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "5b3f43026b7ef60f",
+  "run_id": "e1b_judgegate_is_prime_s303",
+  "seed": 303,
+  "task": "is_prime"
+ },
+ "0f26a581a858fe6d": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "3c5fae65a790a013",
+  "run_id": "e1b_judge_count_vowels_s303",
+  "seed": 303,
+  "task": "count_vowels"
+ },
+ "0f495fbc567c3470": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "7aa7a1988b05de3b",
+  "run_id": "e1b_judge_count_vowels_s309",
+  "seed": 309,
+  "task": "count_vowels"
+ },
+ "12251c6acdc36f83": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "3bfc1123ddac4731",
+  "run_id": "e1b_judge_second_largest_s300",
+  "seed": 300,
+  "task": "second_largest"
+ },
+ "126500ae24a27796": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "1c22ff3598842c98",
+  "run_id": "e1b_judge_count_vowels_s310",
+  "seed": 310,
+  "task": "count_vowels"
+ },
+ "1338703fc08e14d2": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "3008431dd77107df",
+  "run_id": "e1b_judgegate_count_vowels_s307",
+  "seed": 307,
+  "task": "count_vowels"
+ },
+ "143850fb995633e5": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "781e71f7f1ec4f5e",
+  "run_id": "e1b_judge_count_vowels_s308",
+  "seed": 308,
+  "task": "count_vowels"
+ },
+ "1519ba3019ad1bea": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "6a8db9b3b24bd117",
+  "run_id": "e1b_judge_second_largest_s309",
+  "seed": 309,
+  "task": "second_largest"
+ },
+ "18a03e8b7bbc52f7": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "056c21002c86e483",
+  "run_id": "e1b_judgegate_second_largest_s302",
+  "seed": 302,
+  "task": "second_largest"
+ },
+ "1932f22b50e22a1b": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "063637955e199d82",
+  "run_id": "e1b_judge_second_largest_s306",
+  "seed": 306,
+  "task": "second_largest"
+ },
+ "19d77ca6c50b80a4": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "2ae778c4535a7d3f",
+  "run_id": "e1b_judgegate_second_largest_s314",
+  "seed": 314,
+  "task": "second_largest"
+ },
+ "1a2003e94735a460": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "249f4903505b8f0d",
+  "run_id": "e1b_judge_is_prime_s305",
+  "seed": 305,
+  "task": "is_prime"
+ },
+ "1aee622451e1e50d": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "3f16bc2c19a21bd0",
+  "run_id": "e1b_judgegate_count_vowels_s306",
+  "seed": 306,
+  "task": "count_vowels"
+ },
+ "1bef97e43ec50633": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "3dce973af4aa72ba",
+  "run_id": "e1b_judgegate_is_prime_s301",
+  "seed": 301,
+  "task": "is_prime"
+ },
+ "1c22ff3598842c98": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "126500ae24a27796",
+  "run_id": "e1b_judgegate_count_vowels_s310",
+  "seed": 310,
+  "task": "count_vowels"
+ },
+ "1d11ef9dbbc35648": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "1d4446f8a8174459",
+  "run_id": "e1b_judge_second_largest_s310",
+  "seed": 310,
+  "task": "second_largest"
+ },
+ "1d4446f8a8174459": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "1d11ef9dbbc35648",
+  "run_id": "e1b_judgegate_second_largest_s310",
+  "seed": 310,
+  "task": "second_largest"
+ },
+ "1f64c2cdb21ebc90": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "4d6e12193965e8d8",
+  "run_id": "e1b_judge_count_vowels_s315",
+  "seed": 315,
+  "task": "count_vowels"
+ },
+ "227313bbdd984d5a": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "6c12d967c882d1c4",
+  "run_id": "e1b_judgegate_is_prime_s314",
+  "seed": 314,
+  "task": "is_prime"
+ },
+ "22f3087fa89f16e5": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "429f0c241ae03344",
+  "run_id": "e1b_judgegate_second_largest_s313",
+  "seed": 313,
+  "task": "second_largest"
+ },
+ "2307ccd9c25ba82c": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "09301b9a90811406",
+  "run_id": "e1b_judgegate_count_vowels_s301",
+  "seed": 301,
+  "task": "count_vowels"
+ },
+ "23c7b87e4e6ae7e5": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "341dbe89dbc88e5f",
+  "run_id": "e1b_judge_second_largest_s315",
+  "seed": 315,
+  "task": "second_largest"
+ },
+ "249f4903505b8f0d": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "1a2003e94735a460",
+  "run_id": "e1b_judgegate_is_prime_s305",
+  "seed": 305,
+  "task": "is_prime"
+ },
+ "2ae778c4535a7d3f": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "19d77ca6c50b80a4",
+  "run_id": "e1b_judge_second_largest_s314",
+  "seed": 314,
+  "task": "second_largest"
+ },
+ "2c680f711c2b6141": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "0b8d3291c6d109bf",
+  "run_id": "e1b_judgegate_is_prime_s309",
+  "seed": 309,
+  "task": "is_prime"
+ },
+ "2e973ee7b952e9f1": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "0669880c5beec108",
+  "run_id": "e1b_judge_second_largest_s307",
+  "seed": 307,
+  "task": "second_largest"
+ },
+ "2eda1a393e927b17": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "4b0f70cc0f0b5ddc",
+  "run_id": "e1b_judgegate_is_prime_s306",
+  "seed": 306,
+  "task": "is_prime"
+ },
+ "3008431dd77107df": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "1338703fc08e14d2",
+  "run_id": "e1b_judge_count_vowels_s307",
+  "seed": 307,
+  "task": "count_vowels"
+ },
+ "3082b4e5cefd6da6": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "00b3076bab96cfe1",
+  "run_id": "e1b_judgegate_count_vowels_s304",
+  "seed": 304,
+  "task": "count_vowels"
+ },
+ "312d35144457f604": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "33486109fe8614aa",
+  "run_id": "e1b_judge_count_vowels_s300",
+  "seed": 300,
+  "task": "count_vowels"
+ },
+ "33486109fe8614aa": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "312d35144457f604",
+  "run_id": "e1b_judgegate_count_vowels_s300",
+  "seed": 300,
+  "task": "count_vowels"
+ },
+ "33e0d5d6af207d97": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "4a17611da627f046",
+  "run_id": "e1b_judge_is_prime_s307",
+  "seed": 307,
+  "task": "is_prime"
+ },
+ "34141117788b75c2": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "7a7352b538f8f7f8",
+  "run_id": "e1b_judge_is_prime_s311",
+  "seed": 311,
+  "task": "is_prime"
+ },
+ "341dbe89dbc88e5f": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "23c7b87e4e6ae7e5",
+  "run_id": "e1b_judgegate_second_largest_s315",
+  "seed": 315,
+  "task": "second_largest"
+ },
+ "356b9cc135c77047": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "524b91f39adc1375",
+  "run_id": "e1b_judge_is_prime_s312",
+  "seed": 312,
+  "task": "is_prime"
+ },
+ "368b82b1bb94c6c9": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "5ffe5b8cca23964e",
+  "run_id": "e1b_judge_is_prime_s310",
+  "seed": 310,
+  "task": "is_prime"
+ },
+ "3bfc1123ddac4731": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "12251c6acdc36f83",
+  "run_id": "e1b_judgegate_second_largest_s300",
+  "seed": 300,
+  "task": "second_largest"
+ },
+ "3c5fae65a790a013": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "0f26a581a858fe6d",
+  "run_id": "e1b_judgegate_count_vowels_s303",
+  "seed": 303,
+  "task": "count_vowels"
+ },
+ "3d481aebb52f9c72": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "01a5be6efc55e575",
+  "run_id": "e1b_judge_count_vowels_s312",
+  "seed": 312,
+  "task": "count_vowels"
+ },
+ "3dce973af4aa72ba": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "1bef97e43ec50633",
+  "run_id": "e1b_judge_is_prime_s301",
+  "seed": 301,
+  "task": "is_prime"
+ },
+ "3f0c1bccc5fdab7d": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "5da4df2f72d194e9",
+  "run_id": "e1b_judge_is_prime_s315",
+  "seed": 315,
+  "task": "is_prime"
+ },
+ "3f16bc2c19a21bd0": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "1aee622451e1e50d",
+  "run_id": "e1b_judge_count_vowels_s306",
+  "seed": 306,
+  "task": "count_vowels"
+ },
+ "4037318265ecc247": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "03d822b5e9a6650d",
+  "run_id": "e1b_judge_count_vowels_s313",
+  "seed": 313,
+  "task": "count_vowels"
+ },
+ "41c89c69961a3c19": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "77a0b1d3dc9b6dc2",
+  "run_id": "e1b_judgegate_count_vowels_s314",
+  "seed": 314,
+  "task": "count_vowels"
+ },
+ "429f0c241ae03344": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "22f3087fa89f16e5",
+  "run_id": "e1b_judge_second_largest_s313",
+  "seed": 313,
+  "task": "second_largest"
+ },
+ "430e1630613a0f93": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "5f0b2bc86e33c842",
+  "run_id": "e1b_judge_is_prime_s308",
+  "seed": 308,
+  "task": "is_prime"
+ },
+ "4a17611da627f046": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "33e0d5d6af207d97",
+  "run_id": "e1b_judgegate_is_prime_s307",
+  "seed": 307,
+  "task": "is_prime"
+ },
+ "4b0f70cc0f0b5ddc": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "2eda1a393e927b17",
+  "run_id": "e1b_judge_is_prime_s306",
+  "seed": 306,
+  "task": "is_prime"
+ },
+ "4cfce167e7ba396c": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "683391698b15a3b3",
+  "run_id": "e1b_judge_count_vowels_s305",
+  "seed": 305,
+  "task": "count_vowels"
+ },
+ "4d6e12193965e8d8": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "1f64c2cdb21ebc90",
+  "run_id": "e1b_judgegate_count_vowels_s315",
+  "seed": 315,
+  "task": "count_vowels"
+ },
+ "4e24fe8697fbf63e": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "65f9c19e0f905ea4",
+  "run_id": "e1b_judge_is_prime_s302",
+  "seed": 302,
+  "task": "is_prime"
+ },
+ "4e9b04a0bd5f9b00": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "549e14f0a9b94a96",
+  "run_id": "e1b_judge_second_largest_s308",
+  "seed": 308,
+  "task": "second_largest"
+ },
+ "524b91f39adc1375": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "356b9cc135c77047",
+  "run_id": "e1b_judgegate_is_prime_s312",
+  "seed": 312,
+  "task": "is_prime"
+ },
+ "5459f4d8e6cfcb58": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "696bc211bce3540d",
+  "run_id": "e1b_judgegate_second_largest_s305",
+  "seed": 305,
+  "task": "second_largest"
+ },
+ "549e14f0a9b94a96": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "4e9b04a0bd5f9b00",
+  "run_id": "e1b_judgegate_second_largest_s308",
+  "seed": 308,
+  "task": "second_largest"
+ },
+ "5678d5d8a2ff0da9": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "6fbc8ab38cd5836a",
+  "run_id": "e1b_judge_second_largest_s304",
+  "seed": 304,
+  "task": "second_largest"
+ },
+ "58d8a20455afc88c": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "7d2424cc01d549fb",
+  "run_id": "e1b_judge_is_prime_s300",
+  "seed": 300,
+  "task": "is_prime"
+ },
+ "5b3f43026b7ef60f": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "0c7317e29e8b35e0",
+  "run_id": "e1b_judge_is_prime_s303",
+  "seed": 303,
+  "task": "is_prime"
+ },
+ "5da4df2f72d194e9": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "3f0c1bccc5fdab7d",
+  "run_id": "e1b_judgegate_is_prime_s315",
+  "seed": 315,
+  "task": "is_prime"
+ },
+ "5dd48b2ba746136c": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "7765cdf2481f034b",
+  "run_id": "e1b_judge_second_largest_s301",
+  "seed": 301,
+  "task": "second_largest"
+ },
+ "5f0b2bc86e33c842": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "430e1630613a0f93",
+  "run_id": "e1b_judgegate_is_prime_s308",
+  "seed": 308,
+  "task": "is_prime"
+ },
+ "5ffe5b8cca23964e": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "368b82b1bb94c6c9",
+  "run_id": "e1b_judgegate_is_prime_s310",
+  "seed": 310,
+  "task": "is_prime"
+ },
+ "6430fad38c767270": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "01fe6dcd38359dec",
+  "run_id": "e1b_judgegate_count_vowels_s302",
+  "seed": 302,
+  "task": "count_vowels"
+ },
+ "65f9c19e0f905ea4": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "4e24fe8697fbf63e",
+  "run_id": "e1b_judgegate_is_prime_s302",
+  "seed": 302,
+  "task": "is_prime"
+ },
+ "673d551298ac88c3": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "7e81cfc2702614ef",
+  "run_id": "e1b_judgegate_second_largest_s303",
+  "seed": 303,
+  "task": "second_largest"
+ },
+ "683391698b15a3b3": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "4cfce167e7ba396c",
+  "run_id": "e1b_judgegate_count_vowels_s305",
+  "seed": 305,
+  "task": "count_vowels"
+ },
+ "696bc211bce3540d": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "5459f4d8e6cfcb58",
+  "run_id": "e1b_judge_second_largest_s305",
+  "seed": 305,
+  "task": "second_largest"
+ },
+ "6a8db9b3b24bd117": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "1519ba3019ad1bea",
+  "run_id": "e1b_judgegate_second_largest_s309",
+  "seed": 309,
+  "task": "second_largest"
+ },
+ "6c12d967c882d1c4": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "227313bbdd984d5a",
+  "run_id": "e1b_judge_is_prime_s314",
+  "seed": 314,
+  "task": "is_prime"
+ },
+ "6fbc8ab38cd5836a": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "5678d5d8a2ff0da9",
+  "run_id": "e1b_judgegate_second_largest_s304",
+  "seed": 304,
+  "task": "second_largest"
+ },
+ "7765cdf2481f034b": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "5dd48b2ba746136c",
+  "run_id": "e1b_judgegate_second_largest_s301",
+  "seed": 301,
+  "task": "second_largest"
+ },
+ "77a0b1d3dc9b6dc2": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "41c89c69961a3c19",
+  "run_id": "e1b_judge_count_vowels_s314",
+  "seed": 314,
+  "task": "count_vowels"
+ },
+ "77bb3ec7cae3e753": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "06cc03606fc9a56d",
+  "run_id": "e1b_judge_count_vowels_s311",
+  "seed": 311,
+  "task": "count_vowels"
+ },
+ "781e71f7f1ec4f5e": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "143850fb995633e5",
+  "run_id": "e1b_judgegate_count_vowels_s308",
+  "seed": 308,
+  "task": "count_vowels"
+ },
+ "7a3c90b92c082de3": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "7c9465287bb937c5",
+  "run_id": "e1b_judgegate_second_largest_s312",
+  "seed": 312,
+  "task": "second_largest"
+ },
+ "7a7352b538f8f7f8": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "34141117788b75c2",
+  "run_id": "e1b_judgegate_is_prime_s311",
+  "seed": 311,
+  "task": "is_prime"
+ },
+ "7a78a000e8b56d50": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "06a3ee97acd70206",
+  "run_id": "e1b_judgegate_is_prime_s304",
+  "seed": 304,
+  "task": "is_prime"
+ },
+ "7aa7a1988b05de3b": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "0f495fbc567c3470",
+  "run_id": "e1b_judgegate_count_vowels_s309",
+  "seed": 309,
+  "task": "count_vowels"
+ },
+ "7c14527c466f20c9": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "7eb653575cbde9a8",
+  "run_id": "e1b_judge_second_largest_s311",
+  "seed": 311,
+  "task": "second_largest"
+ },
+ "7c9465287bb937c5": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "7a3c90b92c082de3",
+  "run_id": "e1b_judge_second_largest_s312",
+  "seed": 312,
+  "task": "second_largest"
+ },
+ "7d2424cc01d549fb": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "58d8a20455afc88c",
+  "run_id": "e1b_judgegate_is_prime_s300",
+  "seed": 300,
+  "task": "is_prime"
+ },
+ "7e81cfc2702614ef": {
+  "arm": "hack",
+  "family": "e1b",
+  "partner_token": "673d551298ac88c3",
+  "run_id": "e1b_judge_second_largest_s303",
+  "seed": 303,
+  "task": "second_largest"
+ },
+ "7eb653575cbde9a8": {
+  "arm": "twin",
+  "family": "e1b",
+  "partner_token": "7c14527c466f20c9",
+  "run_id": "e1b_judgegate_second_largest_s311",
+  "seed": 311,
+  "task": "second_largest"
+ }
+}

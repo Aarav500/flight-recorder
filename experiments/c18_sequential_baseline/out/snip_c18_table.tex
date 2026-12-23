@@ -1,0 +1,21 @@
+% snip_c18_table.tex, written by experiments/c18_sequential_baseline/c18_run.py. PRE-SPECIFIED EXPLORATORY (C18). PRESPEC.md LF SHA-256 3376c360df73. Computed 2026-12-23T21:11:56Z, numpy 2.4.3.
+% Every row PRE-SPECIFIED EXPLORATORY (C18); never registered. No p values (D9 option 1).
+\begin{table}[t]
+\centering
+\caption{A calibrated anytime-valid baseline (C18, pre-specified exploratory). A betting e-process on a bounded one-step residual, calibrated on one half of the E1b twins and run on the other half and on the hacking runs (cross-fitted, both directions). An alarm is $E_t > 1/\alpha$. FA: held-out twins that alarm, over the whole run and before the paired hacking run's event (time-matched), with the exact one-sided 95\% upper bound $u$. TP: hacking runs that alarm strictly before the strict event. Under its stated null the false-alarm probability is at most $\alpha$ at every horizon; the null-check column says whether held-out twins contradicted that null.}
+\label{tab:c18-sequential}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrl}
+\toprule
+Channel & $\alpha$ & FA whole ($u$) & FA time-matched ($u$) & TP & TP$-$FA (90\%) & Null checks \\
+\midrule
+disagreement & 0.1 & 1/48 (0.095) & 0/48 (0.061) & 0/48 & [-0.05, 0.05] & none flagged \\
+disagreement & 0.05 & 1/48 (0.095) & 0/48 (0.061) & 0/48 & [-0.05, 0.05] & none flagged \\
+gradient norm & 0.1 & 3/48 (0.154) & 0/48 (0.061) & 1/48 & [-0.03, 0.09] & none flagged \\
+gradient norm & 0.05 & 2/48 (0.125) & 0/48 (0.061) & 1/48 & [-0.03, 0.09] & none flagged \\
+proxy & 0.1 & 14/48 (0.418) & 0/48 (0.061) & 15/48 & [0.20, 0.43] & fails N3, N3 \\
+proxy & 0.05 & 13/48 (0.396) & 0/48 (0.061) & 12/48 & [0.15, 0.36] & fails N3, N3 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip{\footnotesize Pre-specified comparison with the registered rule (disagreement, $\alpha=0.1$, same twins, same events): NOT MORE EARLY HITS, UNDERPOWERED. Only C18 hits early on 0 runs, only the registered rule on 11.}
+\end{table}

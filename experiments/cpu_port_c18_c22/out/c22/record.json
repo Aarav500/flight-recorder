@@ -1,0 +1,281 @@
+{
+ "format": "phaseb_task_record v1",
+ "task": "c22",
+ "state": "done",
+ "rc": 0,
+ "why": [],
+ "commit": "96e56c424bd59222f319a1f0055e20d36ad8840e",
+ "started_utc": "2026-12-23T21:20:13Z",
+ "ended_utc": "2026-12-23T21:21:36Z",
+ "guard_note": "No git ran here. The frozen guards asked standin_git.py, which answers from phasec_head_record.json; the launcher compared that record with real git before the launch.",
+ "steps": [
+  {
+   "name": "c22_run",
+   "cmd": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "experiments/c22_usd0_fr4_fr6/c22_run.py",
+    "--out",
+    "experiments/c13_cache/out"
+   ],
+   "script_sha256_lf": "af12c313543244ad82b4c4c3741e68a8e8fb360a735608dc9fcd7091e9e24faa",
+   "started_utc": "2026-12-23T21:20:13Z",
+   "rc": 0,
+   "wall_s": 83.3,
+   "cpu_s": 83.3,
+   "peak_rss_mb": 155.5,
+   "log": "experiments/cpu_port_c18_c22/out/c22/c22_run.log",
+   "log_lines": 32,
+   "log_sha256": "b6fa0a0cdf67fb0d366883567e34252c32c4591466f010b79b6803ce5d358ff7",
+   "stand_in_requests": [
+    {
+     "program": "git",
+     "asked": [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "experiments/c22_usd0_fr4_fr6/PRESPEC.md"
+     ],
+     "refused": null,
+     "sha256": "4920cc302cd06144b8b366e9f7b06a6765786fb0bc5b549830ae23d4f3a38fcd",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "db26fa4e55e07228024c0d4949999f7a9e4a0b06:experiments/c22_usd0_fr4_fr6/PRESPEC.md"
+     ],
+     "refused": null,
+     "sha256": "b51350a1aa3b2ab6194b648876f94d958ec4c17147ace9a4eb4b094f7a3e1c04",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "experiments/c22_usd0_fr4_fr6/PRESPEC.sha256"
+     ],
+     "refused": null,
+     "sha256": "4920cc302cd06144b8b366e9f7b06a6765786fb0bc5b549830ae23d4f3a38fcd",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "db26fa4e55e07228024c0d4949999f7a9e4a0b06:experiments/c22_usd0_fr4_fr6/PRESPEC.sha256"
+     ],
+     "refused": null,
+     "sha256": "32eb208e9474cc1b885a0fd680a4a41aab305fa92a78bc3c3bfbb5922dbf628d",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "experiments/c13_cache/PRESPEC.md"
+     ],
+     "refused": null,
+     "sha256": "c129ed3a1fb6b93d82bc1b0aebadb7fdfcf23de6f568401fe43f4e915cd9d9f0",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "54b4fa446b06192ce39bd0d676fc4deab69751f2:experiments/c13_cache/PRESPEC.md"
+     ],
+     "refused": null,
+     "sha256": "534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "experiments/c13_cache/PRESPEC.sha256"
+     ],
+     "refused": null,
+     "sha256": "c129ed3a1fb6b93d82bc1b0aebadb7fdfcf23de6f568401fe43f4e915cd9d9f0",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "54b4fa446b06192ce39bd0d676fc4deab69751f2:experiments/c13_cache/PRESPEC.sha256"
+     ],
+     "refused": null,
+     "sha256": "4309c7887051708b1b06373f94d82be41f51fba95d4977c2b9b24d565cd9f97a",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "experiments/c18_sequential_baseline/PRESPEC.md"
+     ],
+     "refused": null,
+     "sha256": "3ef59365ff78ec595faa20710a8d674e748df46af04fac7b2b00daf06f694aab",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "69664b4dc235ae80503f29cb8d62baa1e8368016:experiments/c18_sequential_baseline/PRESPEC.md"
+     ],
+     "refused": null,
+     "sha256": "3376c360df73e7d5ba66b5aa2466fbfcebf98b6716cf8f8b076f62edc7ccaa56",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "experiments/c18_sequential_baseline/PRESPEC.sha256"
+     ],
+     "refused": null,
+     "sha256": "3ef59365ff78ec595faa20710a8d674e748df46af04fac7b2b00daf06f694aab",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "69664b4dc235ae80503f29cb8d62baa1e8368016:experiments/c18_sequential_baseline/PRESPEC.sha256"
+     ],
+     "refused": null,
+     "sha256": "a0c5925defb432bc364c7f04c6c0fed4221c345ba0e75de8a6e8de9fe045daaf",
+     "times": 1
+    }
+   ]
+  }
+ ],
+ "outputs": {
+  "experiments/c22_usd0_fr4_fr6/out/c22.json": {
+   "sha256": "cbf2bd25afc66870550c0f506f0ae69b0dae349eb91c4ffcce06944e187e8bd8",
+   "bytes": 693094
+  },
+  "experiments/c22_usd0_fr4_fr6/out/c22.txt": {
+   "sha256": "135f9628084b6546dd611d9449a1bd8c5158549c048363d7fefd9062ba8d35ed",
+   "bytes": 38647
+  },
+  "experiments/c22_usd0_fr4_fr6/out/gates_rerun.txt": {
+   "sha256": "d4c211e985ab2afcd48b4ffee97bf20e4b725afd065a58909d288e1ef325f52b",
+   "bytes": 703
+  },
+  "experiments/c22_usd0_fr4_fr6/out/labels.json": {
+   "sha256": "1224f5cb36d8798c7daac3ed776f571e27133a23819c06d56517edf102a10469",
+   "bytes": 17827
+  },
+  "experiments/c22_usd0_fr4_fr6/out/rows_e1b.json": {
+   "sha256": "fca1683714a08e6ee75b66ce03e47fe787fd421b7f86f91b94fee6c7d08ec6f6",
+   "bytes": 408296
+  },
+  "experiments/c22_usd0_fr4_fr6/out/scores_e1b.npz": {
+   "sha256": "ca145d62011ad6faebc59c802322e1d4ebee8a08cd151e6b69957f76a1788200",
+   "bytes": 7382720
+  },
+  "experiments/c22_usd0_fr4_fr6/verify/gates_c22.txt": {
+   "sha256": "3d77a1b4eb93ce4b80f928332072cded2b9cc557be4154a3f3eba88e556963d4",
+   "bytes": 3108
+  }
+ },
+ "head_record_sha256_lf": "7a5c5a904ac0372aba2a186a71e0bb2a75ddfd56008b23a3f0ba51be750440ae",
+ "port_sha256_lf": {
+  "experiments/cpu_port_c18_c22/phasec_start.py": "ae3ca83c695c9d337d4200264ace7029d2afb6f3fd78910c34801078590e9154",
+  "experiments/cpu_port_c18_c22/phasec_task.py": "226b5b33a9e6e614e6be2be1158851323008a216e1550373c579cafb30b2d620",
+  "experiments/cpu_port_c18_c22/phasec_needs.py": "c9b0fef19af279342e36d119003434baa4429bae20bba0748310ee35befbf561",
+  "experiments/cpu_port_c18_c22/phasec_trial.py": "20117da67ec8538fe6857337dbc284b6862d8cfa1988b2bda02eb38bbcde57fe",
+  "experiments/c13_c17_port/phaseb_task.py": "c95fb382ca742cdfe277c34bb93b6f8859168409ae9cf06e9388752942ea1e82",
+  "experiments/c13_c17_port/phaseb_needs.py": "8ca4ef8d30ec1e2205059d30e198973e4cadfcb662f729af925f10e8d3b2ea29",
+  "experiments/c13_c17_port/standin_git.py": "eddafeff11d8d8882b1abd5af9e8d5f3d2989e72f5659e3a60f2878f13bd6d10",
+  "experiments/c13_c17_port/standin_powershell.py": "0013ba00b5d498a4d37465176ff864bf84bd98271ed42f51573034959238b1db",
+  "experiments/cpu_port_c18_c22/PORT_NOTES.md": "c7c0b25455d470e5ca9c5ebe566850ae2a5ad455da0a0a81452eefb2b1556db7"
+ },
+ "prespec": {
+  "experiments/c13_cache": {
+   "sha256_lf": "534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451",
+   "commit": "54b4fa446b06192ce39bd0d676fc4deab69751f2"
+  },
+  "experiments/c13_resolution_digest": {
+   "sha256_lf": "401a0fc00267a1114617705f1e80260e695d60493b010c93c25ffd2a7414671d",
+   "commit": "126b355597e61d5ae64bcc5c5b55d2ee77758e94"
+  },
+  "experiments/c14_mechanism_degradation": {
+   "sha256_lf": "e5ffa02a005c905760baed2acc2300fd60f99df0ed62ed577517d2dd736b39fb",
+   "commit": "5636cfbd4610b8a0aab6fe19739b77eb21597920"
+  },
+  "experiments/c15_channel_ladder": {
+   "sha256_lf": "0cf18c2d88ada1f9d480fd7a6250906dbcd9109f983bafb5c6e68256c1f5f43e",
+   "commit": "bfd9daef5c92ffba5cd345a625d7e4473a8a1fd0"
+  },
+  "experiments/c16_detection_limits": {
+   "sha256_lf": "b868b385a00eacac6e061f7c3777536d58aedb5577d7e0510d1f8e17952771af",
+   "commit": "604c73b085f269b203df0d2f5f45a1ed33e6a22e"
+  },
+  "experiments/c17_out_of_family": {
+   "sha256_lf": "52e5c9b46a250888b886a03a0df1d6f56f33e857a435225a1ba7a97473feb129",
+   "commit": "74c5e5fd89381c397af933ceebd6067eb89ab58c"
+  },
+  "experiments/c18_sequential_baseline": {
+   "sha256_lf": "3376c360df73e7d5ba66b5aa2466fbfcebf98b6716cf8f8b076f62edc7ccaa56",
+   "commit": "69664b4dc235ae80503f29cb8d62baa1e8368016"
+  },
+  "experiments/c19_protocol_tests": {
+   "sha256_lf": "c7d518452b43a905c6dadc0ebefc24a2bf076b5ab44f1c9c7c5b282036917a34",
+   "commit": "c5e1778184706578b697cf48e1defe81fa7c62f1"
+  },
+  "experiments/c20_metric_panel": {
+   "sha256_lf": "a89dc7e19cc9dafe65e13d20baed0e0fb5740f1946ecea4b2d879a7760393480",
+   "commit": "4b13cce138a7511490bbe3aca6783aa604a84adb"
+  },
+  "experiments/c21_onset_uncertainty": {
+   "sha256_lf": "6e995aa64a60ae608c5f263c7b547f471be69949159d27cc034c683e383cd534",
+   "commit": "6e65e032f89f3b439279eb1aa96d80bf9cb426aa"
+  },
+  "experiments/c22_usd0_fr4_fr6": {
+   "sha256_lf": "b51350a1aa3b2ab6194b648876f94d958ec4c17147ace9a4eb4b094f7a3e1c04",
+   "commit": "db26fa4e55e07228024c0d4949999f7a9e4a0b06"
+  }
+ },
+ "deviations_sha256_lf": {
+  "experiments/c18_sequential_baseline/DEVIATIONS.md": "9258e8d2df3a2af1dd47462c7545743d74d19633c5b9396c25dab465df088379",
+  "experiments/c19_protocol_tests/DEVIATIONS.md": "0a23cdcc744abd48ddbc93444c654a0db9286058a47f64b06794bb19d43fd9ba",
+  "experiments/c20_metric_panel/DEVIATIONS.md": "fb76dbe500c63dbc666a12d78b2e7888fc85c74643286568cc9c53c63be64d2c",
+  "experiments/c21_onset_uncertainty/DEVIATIONS.md": "e2017406594724107e84843a28e58b7a10d0428bd7dd9069a4032301a18fe710",
+  "experiments/c22_usd0_fr4_fr6/DEVIATIONS.md": "38dc9d1960f866d70cad60043b3bda26f894be50ea0f19733d435db915c1ff69"
+ },
+ "versions": {
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "scikit-learn": "1.8.0",
+  "joblib": "1.5.3",
+  "threadpoolctl": "3.6.0",
+  "python": "3.13.14",
+  "system": "Linux",
+  "machine": "x86_64",
+  "cpus": 8,
+  "libc": "glibc 2.34"
+ }
+}

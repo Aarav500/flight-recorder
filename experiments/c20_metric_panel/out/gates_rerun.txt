@@ -1,0 +1,36 @@
+C20 gates (PRESPEC section 9), in order; the first FAIL stops
+  G0 PRESPEC.md at its fixed path: LF SHA-256 equals line 1 of PRESPEC.sha256 (FIXROUND rule 4a)               ok  PRESPEC.md LF SHA-256 a89dc7e19cc9dafe65e13d20baed0e0fb5740f1946ecea4b2d879a7760393480; PRESPEC.sha256 line 1 a89dc7e19cc9dafe65e13d20baed0e0fb5740f1946ecea4b2d879a7760393480
+  G0b PRESPEC.md and PRESPEC.sha256 are committed as they stand (read-only git log and show on the two paths; FIXROUND rule 4b) ok  {"PRESPEC.md": "4b13cce138a7511490bbe3aca6783aa604a84adb", "PRESPEC.sha256": "4b13cce138a7511490bbe3aca6783aa604a84adb"}
+  G0c no draft marker, and the code hash table pins c20_common.py, c20_hook.py and c20_run.py as they stand, each in its one hash row (FIXROUND rule 4c; the shared hash-row rule) ok  draft markers none; table lists ['c20_common.py', 'c20_hook.py', 'c20_run.py']; listed more than once none; odd rows (a code file or a hash on a line the table parser doesn't read as its one row) none; unfilled none; changed since the freeze none
+  G0d index.json's prespec equals the cache's frozen, committed pre-spec (FIXROUND rules 1 and 4d)             ok  cache pre-spec 534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451, committed in 54b4fa446b06192ce39bd0d676fc4deab69751f2; index.json prespec equals it: True
+  G0e the cache is experiments/c13_cache/out and its gates.txt ends ALL PASS, tied by load.check_record to this index.json, MANIFEST.sha256 and every npz (cache pre-spec section 3) ok  last line 'ALL PASS'; its index.json, MANIFEST.sha256 and 12 npz lines equal the files now
+  G0f the C20-CONSTANTS line in PRESPEC.md equals the constants in c20_common.py                               ok  equal
+  G1 memory rule (3 GB physical, 3.5 GB virtual free)                                                          ok  {"free_physical_gb": 14.67, "free_virtual_gb": 14.67, "waited_s": 0}
+  input experiments/e1b_primary_results.json LF SHA-256 b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23
+  input experiments/e1b_explore/out/xb4.json LF SHA-256 7ff63afe3b892634a748e9b5980e4618f3661faac3acde2e63cc42ea23832bdf
+  E1b pairing equals e1b_primary_results.json primary.score.twin_of, none unpaired: True
+  E1b hacking events are the registered ones: True
+  Gate E1b (XB4): score_tm on the cache's det.* reproduces XB4's stored per-run alarms, threshold, TP, FP and direction for 26 of 26
+  e1b det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 998400 of 998400 cells equal
+  G2 C13 Gate E1b (XB4 and every det.* cell), rerun                                                            ok  
+  input experiments/usd0_1210/causal/out/c3_rescore.json LF SHA-256 e97776fff71b6cec9f6775d08df4f199801f15e045e626f1aaf34bba33fb76c7
+  E1 pairing: each hacking run with the benign run of the same task and seed: True
+  E1 hacking events are labelled copied (copied from e1b_design/power/e1_inputs.json, not registered): True
+  Gate E1 (C3 PROPOSED): score_tm on the cache's e1 det.* (C3's PROPOSED forms; full run, two-sided, causal start) reproduces C3's stored PROPOSED rescore (per-run alarms, benign maxima, threshold, TP and FP) for 26 of 26
+  e1 det.* whole-series check: every cell equals C3's PROPOSED form recomputed from the cache's raw.*: 499200 of 499200 cells equal
+  G3 C13 Gate E1 (C3 PROPOSED and every det.* cell), rerun                                                     ok  
+  G4 E1b hacking runs with a strict event equal 46/48 (REGISTERED, e1b_primary_report.txt:15)                  ok  46/48
+  G5 E1: the primary under E1b's rule (benign in the twin's place) gives 8/24 v 3/24 (REGISTERED, e1b_preregistration.md:80) ok  8/24 v 3/24
+  G6 E1 thresholds (relative 1e-12), hacking alarms, TP, FP and direction equal c12_fit.json fit_E1.rows, 26 of 26 (PRE-SPECIFIED EXPLORATORY (C12), Q1) ok  26 of 26
+  G7 e1b consistency (same code path, not a reproduction): C20's hacking first alarms, twin window maxima and matched-window false alarms equal score_tm's, for the 26 registered detectors and the 2 reward-trend rows ok  28 of 28
+  G7 e1 consistency (same code path, not a reproduction): C20's hacking first alarms, twin window maxima and matched-window false alarms equal score_tm's, for the 26 registered detectors and the 2 reward-trend rows ok  28 of 28
+  G8a xb11.json was written by the xb11_abahana_model.py on disk (its code_sha256 equals the file's LF SHA-256) ok  0f1b36578038fa6c
+  G8b xb11.json's events equal e1b_primary_results.json primary.score.events and the cache's registered events (48 hacking tags) ok  48 tags
+  G8c score_tm on the stored main series reproduces xb11.json's threshold (relative 1e-12), alarms, TP and FP, 7/48 v 5/48 (REGISTERED EXPLORATORY (XB11)) ok  7/48 v 5/48, thr 0.230913
+  G8d XB11's own label rebuilt from the stored series gives each fold's n_test_rows and n_test_pos             ok  {"count_vowels": [7456, 193], "is_prime": [6640, 216], "second_largest": [7484, 369]}
+  memory before the run-file pass: {"free_physical_gb": 14.65, "free_virtual_gb": 14.65, "waited_s": 0}
+  G9a every run file read equals its line in the cache's index.json (LF SHA-256)                               ok  150 files
+  G9b each run file's logged adv_std equals the cache's raw.adv_std (relative 1e-12, NaN in the same places)   ok  largest relative difference 0.00e+00
+  G9c np.std of each step's 8 stored rewards equals the logged adv_std where rewards are stored (relative 1e-12) ok  largest relative difference 0.00e+00
+  C14 mechanistic onset: used: experiments/c14_mechanism_degradation/out/c14.json (headline fence date), 150 runs
+ALL PASS

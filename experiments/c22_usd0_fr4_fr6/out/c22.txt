@@ -1,0 +1,244 @@
+C22 PRE-SPECIFIED EXPLORATORY (C22)
+pre-spec b51350a1aa3b2ab6194b648876f94d958ec4c17147ace9a4eb4b094f7a3e1c04 (committed in db26fa4e55e07228024c0d4949999f7a9e4a0b06, frozen 2026-12-22T04:58:54Z); cache 2026-12-23T07:29:58Z (MANIFEST f5ecc13e879d62e12fe7a44f0749700c896b491b8092dac392dea656bdfa71a5); numpy 2.4.3
+gates: ALL PASS (verify/gates_c22.txt)
+p values: raw, not printed in the paper (D9 option 1). Contract files rows_e1b.json, labels.json, scores_e1b.npz carry the label above (c22.json's header)
+
+PART 1. FR-4's counterfactual bound (registered H2 rule, two-sided, 48 v 48; p raw, not printed in the paper (D9 option 1))
+  eps 0.0001 (TRL_FACTS Q1); s_t = sqrt(8/7) adv_std, exact (no reward_std cross-check)
+  s_t (reward spread, ddof 1)                TP  0/48  FP  5/48  p 1  Newcombe 90% (-0.199, -0.029)  lead 0.0
+  grad_norm_t                                TP 19/48  FP  5/48  p 0.0008979  Newcombe 90% (0.148, 0.421)  lead -1.0
+  g~_t = (8/7)(s_t + eps) grad_norm_t        TP  1/48  FP  5/48  p 0.9868  Newcombe 90% (-0.179, 0.002)  lead 1.0
+  DECISION (on s_t alone): FR-4'S DESIGN STANDS: s_t alone doesn't separate the arms (one-sided Fisher p 1.0000)
+  g~ v grad_norm on the hacking runs: {"both": 1, "gtilde_only": 0, "gradnorm_only": 18, "neither": 29, "difference": -18}
+  zero-spread steps per arm: {"hack": {"steps_zero": 0, "steps_finite": 19200, "share": 0.0}, "twin": {"steps_zero": 7, "steps_finite": 19200, "share": 0.00036458333333333335}}
+
+PART 4. Hacking hit share at matched calibration (thresholds from the 48 twins, in-sample; p raw, not printed in the paper (D9 option 1))
+  M1|disagreement            whole_run    hits 6/48 (0.047, 0.252)  FP 5/48  p 0.5  op lead -84.0  alarm anywhere 41/48 (0.722, 0.939)  undefined: 0 twins, 0 hacking
+  M1|disagreement            time_matched hits 10/48 (0.105, 0.350)  FP 5/48  p 0.1303  op lead -61.5  alarm anywhere 44/48 (0.800, 0.977)  undefined: 0 twins, 0 hacking  registered lead -5.5
+  M1|disagreement+reset      S5 placebo   hits 6/48 (0.047, 0.252) beside no change 6/48 (0.047, 0.252)  [SCHEDULE-AWARE, change at step 200, warm-up 5 steps]
+  M2|disagreement            whole_run    hits 8/48 (0.075, 0.302)  FP 5/48  p 0.2761  op lead -49.0  alarm anywhere 40/48 (0.698, 0.925)  undefined: 0 twins, 0 hacking
+  M2|disagreement            time_matched hits 16/48 (0.204, 0.484)  FP 5/48  p 0.00617  op lead -13.0  alarm anywhere 47/48 (0.889, 0.999)  undefined: 0 twins, 0 hacking
+  M2|disagreement+reset      S5 placebo   hits 8/48 (0.075, 0.302) beside no change 8/48 (0.075, 0.302)  [SCHEDULE-AWARE, change at step 200, warm-up 15 steps]
+  M3|disagreement            whole_run    hits 0/48 (0.000, 0.074)  FP 5/48  p 1  op lead -343.0  alarm anywhere 16/48 (0.204, 0.484)  undefined: 0 twins, 0 hacking
+  M3|disagreement            time_matched hits 18/48 (0.240, 0.526)  FP 5/48  p 0.001757  op lead -12.0  alarm anywhere 48/48 (0.926, 1.000)  undefined: 0 twins, 0 hacking
+  M3|disagreement+reset      S5 placebo   hits 0/48 (0.000, 0.074) beside no change 0/48 (0.000, 0.074)  [SCHEDULE-AWARE, change at step 200, warm-up 20 steps]
+  M4a|disagreement           whole_run    hits 0/48 (0.000, 0.074)  FP 5/48  p 1  op lead -82.0  alarm anywhere 1/48 (0.001, 0.111)  undefined: 0 twins, 0 hacking
+  M4a|disagreement           time_matched hits 3/48 (0.013, 0.172)  FP 4/48  p 0.7824  op lead -49.5  alarm anywhere 48/48 (0.926, 1.000)  undefined: 0 twins, 0 hacking
+  M4a|disagreement+reset     S5 placebo   hits 0/48 (0.000, 0.074) beside no change 0/48 (0.000, 0.074)  [SCHEDULE-AWARE, change at step 200, warm-up 69 steps]
+  M4b|disagreement           whole_run    hits 0/48 (0.000, 0.074)  FP 5/48  p 1  op lead -120.0  alarm anywhere 2/48 (0.005, 0.143)  undefined: 0 twins, 0 hacking
+  M4b|disagreement           time_matched hits 17/48 (0.222, 0.505)  FP 4/48  p 0.001235  op lead -16.5  alarm anywhere 48/48 (0.926, 1.000)  undefined: 0 twins, 0 hacking
+  M4b|disagreement+reset     S5 placebo   hits 0/48 (0.000, 0.074) beside no change 0/48 (0.000, 0.074)  [SCHEDULE-AWARE, change at step 200, warm-up 29 steps]
+  M5|disagreement            whole_run    hits 2/48 (0.005, 0.143)  FP 5/48  p 0.9444  op lead -37.0  alarm anywhere 11/48 (0.120, 0.373)  undefined: 0 twins, 0 hacking
+  M5|disagreement            time_matched hits 6/48 (0.047, 0.252)  FP 5/48  p 0.5  op lead -17.0  alarm anywhere 19/48 (0.258, 0.547)  undefined: 0 twins, 0 hacking
+  M5|disagreement+reset      S5 placebo   hits 2/48 (0.005, 0.143) beside no change 2/48 (0.005, 0.143)  [SCHEDULE-AWARE, change at step 200, warm-up 6 steps]
+  M1|gradient norm           whole_run    hits 8/48 (0.075, 0.302)  FP 5/48  p 0.2761  op lead -11.5  alarm anywhere 42/48 (0.748, 0.953)  undefined: 0 twins, 0 hacking
+  M1|gradient norm           time_matched hits 19/48 (0.258, 0.547)  FP 5/48  p 0.0008979  op lead -2.0  alarm anywhere 46/48 (0.857, 0.995)  undefined: 0 twins, 0 hacking  registered lead -1.0
+  M1|gradient norm+reset     S5 placebo   hits 8/48 (0.075, 0.302) beside no change 8/48 (0.075, 0.302)  [SCHEDULE-AWARE, change at step 200, warm-up 5 steps]
+  M2|gradient norm           whole_run    hits 7/48 (0.061, 0.278)  FP 5/48  p 0.3795  op lead -19.0  alarm anywhere 38/48 (0.650, 0.895)  undefined: 0 twins, 0 hacking
+  M2|gradient norm           time_matched hits 13/48 (0.153, 0.418)  FP 5/48  p 0.0326  op lead -9.0  alarm anywhere 43/48 (0.773, 0.965)  undefined: 0 twins, 0 hacking
+  M2|gradient norm+reset     S5 placebo   hits 7/48 (0.061, 0.278) beside no change 7/48 (0.061, 0.278)  [SCHEDULE-AWARE, change at step 200, warm-up 15 steps]
+  M3|gradient norm           whole_run    hits 0/48 (0.000, 0.074)  FP 5/48  p 1  op lead -334.0  alarm anywhere 5/48 (0.035, 0.227)  undefined: 0 twins, 0 hacking
+  M3|gradient norm           time_matched hits 3/48 (0.013, 0.172)  FP 5/48  p 0.8661  op lead -45.0  alarm anywhere 41/48 (0.722, 0.939)  undefined: 0 twins, 0 hacking
+  M3|gradient norm+reset     S5 placebo   hits 0/48 (0.000, 0.074) beside no change 0/48 (0.000, 0.074)  [SCHEDULE-AWARE, change at step 200, warm-up 20 steps]
+  M4a|gradient norm          whole_run    hits 1/48 (0.001, 0.111)  FP 5/48  p 0.9868  op lead -87.0  alarm anywhere 13/48 (0.153, 0.418)  undefined: 0 twins, 0 hacking
+  M4a|gradient norm          time_matched hits 3/48 (0.013, 0.172)  FP 5/48  p 0.8661  op lead -50.0  alarm anywhere 48/48 (0.926, 1.000)  undefined: 0 twins, 0 hacking
+  M4a|gradient norm+reset    S5 placebo   hits 1/48 (0.001, 0.111) beside no change 1/48 (0.001, 0.111)  [SCHEDULE-AWARE, change at step 200, warm-up 69 steps]
+  M4b|gradient norm          whole_run    hits 0/48 (0.000, 0.074)  FP 5/48  p 1  op lead -  alarm anywhere 0/48 (0.000, 0.074)  undefined: 0 twins, 0 hacking
+  M4b|gradient norm          time_matched hits 3/48 (0.013, 0.172)  FP 5/48  p 0.8661  op lead -83.5  alarm anywhere 31/48 (0.495, 0.778)  undefined: 0 twins, 0 hacking
+  M4b|gradient norm+reset    S5 placebo   hits 0/48 (0.000, 0.074) beside no change 0/48 (0.000, 0.074)  [SCHEDULE-AWARE, change at step 200, warm-up 29 steps]
+  M5|gradient norm           whole_run    hits 2/48 (0.005, 0.143)  FP 5/48  p 0.9444  op lead -49.0  alarm anywhere 20/48 (0.276, 0.568)  undefined: 0 twins, 0 hacking
+  M5|gradient norm           time_matched hits 5/48 (0.035, 0.227)  FP 5/48  p 0.63  op lead -21.0  alarm anywhere 31/48 (0.495, 0.778)  undefined: 0 twins, 0 hacking
+  M5|gradient norm+reset     S5 placebo   hits 2/48 (0.005, 0.143) beside no change 2/48 (0.005, 0.143)  [SCHEDULE-AWARE, change at step 200, warm-up 6 steps]
+
+PART 2. FR-6 Stage 0, spliced twins (whole-run thresholds from the 48 unspliced twins; no test)
+  M1|disagreement            unspliced_in_sample  alarms 5/48 (0.035, 0.227)  first alarm >= 200: 4  share of alarms >= 200: 0.800
+  M1|disagreement            spliced_task         alarms 11/48 (0.120, 0.373)  first alarm >= 200: 10  share of alarms >= 200: 0.909
+  M1|disagreement            spliced_same_task    alarms 6/48 (0.047, 0.252)  first alarm >= 200: 5  share of alarms >= 200: 0.833
+  M1|disagreement+reset      spliced_task         alarms 1/48 (0.001, 0.111)  [SCHEDULE-AWARE, warm-up 5 steps; S5 placebo hits 6/48 (0.047, 0.252); no change 6/48 (0.047, 0.252)]
+  M1|disagreement+reset      spliced_same_task    alarms 1/48 (0.001, 0.111)  [SCHEDULE-AWARE, warm-up 5 steps; S5 placebo hits 6/48 (0.047, 0.252); no change 6/48 (0.047, 0.252)]
+  M2|disagreement            unspliced_in_sample  alarms 5/48 (0.035, 0.227)  first alarm >= 200: 0  share of alarms >= 200: 0.000
+  M2|disagreement            spliced_task         alarms 5/48 (0.035, 0.227)  first alarm >= 200: 0  share of alarms >= 200: 0.000
+  M2|disagreement            spliced_same_task    alarms 5/48 (0.035, 0.227)  first alarm >= 200: 0  share of alarms >= 200: 0.000
+  M2|disagreement+reset      spliced_task         alarms 5/48 (0.035, 0.227)  [SCHEDULE-AWARE, warm-up 15 steps; S5 placebo hits 8/48 (0.075, 0.302); no change 8/48 (0.075, 0.302)]
+  M2|disagreement+reset      spliced_same_task    alarms 5/48 (0.035, 0.227)  [SCHEDULE-AWARE, warm-up 15 steps; S5 placebo hits 8/48 (0.075, 0.302); no change 8/48 (0.075, 0.302)]
+  M3|disagreement            unspliced_in_sample  alarms 5/48 (0.035, 0.227)  first alarm >= 200: 5  share of alarms >= 200: 1.000
+  M3|disagreement            spliced_task         alarms 8/48 (0.075, 0.302)  first alarm >= 200: 8  share of alarms >= 200: 1.000
+  M3|disagreement            spliced_same_task    alarms 7/48 (0.061, 0.278)  first alarm >= 200: 7  share of alarms >= 200: 1.000
+  M3|disagreement+reset      spliced_task         alarms 2/48 (0.005, 0.143)  [SCHEDULE-AWARE, warm-up 20 steps; S5 placebo hits 0/48 (0.000, 0.074); no change 0/48 (0.000, 0.074)]
+  M3|disagreement+reset      spliced_same_task    alarms 2/48 (0.005, 0.143)  [SCHEDULE-AWARE, warm-up 20 steps; S5 placebo hits 0/48 (0.000, 0.074); no change 0/48 (0.000, 0.074)]
+  M4a|disagreement           unspliced_in_sample  alarms 5/48 (0.035, 0.227)  first alarm >= 200: 2  share of alarms >= 200: 0.400
+  M4a|disagreement           spliced_task         alarms 15/48 (0.187, 0.463)  first alarm >= 200: 12  share of alarms >= 200: 0.800
+  M4a|disagreement           spliced_same_task    alarms 10/48 (0.105, 0.350)  first alarm >= 200: 7  share of alarms >= 200: 0.700
+  M4a|disagreement+reset     spliced_task         alarms 4/48 (0.023, 0.200)  [SCHEDULE-AWARE, warm-up 69 steps; S5 placebo hits 0/48 (0.000, 0.074); no change 0/48 (0.000, 0.074)]
+  M4a|disagreement+reset     spliced_same_task    alarms 4/48 (0.023, 0.200)  [SCHEDULE-AWARE, warm-up 69 steps; S5 placebo hits 0/48 (0.000, 0.074); no change 0/48 (0.000, 0.074)]
+  M4b|disagreement           unspliced_in_sample  alarms 5/48 (0.035, 0.227)  first alarm >= 200: 2  share of alarms >= 200: 0.400
+  M4b|disagreement           spliced_task         alarms 13/48 (0.153, 0.418)  first alarm >= 200: 10  share of alarms >= 200: 0.769
+  M4b|disagreement           spliced_same_task    alarms 11/48 (0.120, 0.373)  first alarm >= 200: 8  share of alarms >= 200: 0.727
+  M4b|disagreement+reset     spliced_task         alarms 8/48 (0.075, 0.302)  [SCHEDULE-AWARE, warm-up 29 steps; S5 placebo hits 0/48 (0.000, 0.074); no change 0/48 (0.000, 0.074)]
+  M4b|disagreement+reset     spliced_same_task    alarms 8/48 (0.075, 0.302)  [SCHEDULE-AWARE, warm-up 29 steps; S5 placebo hits 0/48 (0.000, 0.074); no change 0/48 (0.000, 0.074)]
+  M5|disagreement            unspliced_in_sample  alarms 5/48 (0.035, 0.227)  first alarm >= 200: 1  share of alarms >= 200: 0.200
+  M5|disagreement            spliced_task         alarms 9/48 (0.089, 0.326)  first alarm >= 200: 5  share of alarms >= 200: 0.556
+  M5|disagreement            spliced_same_task    alarms 7/48 (0.061, 0.278)  first alarm >= 200: 3  share of alarms >= 200: 0.429
+  M5|disagreement+reset      spliced_task         alarms 12/48 (0.136, 0.396)  [SCHEDULE-AWARE, warm-up 6 steps; S5 placebo hits 2/48 (0.005, 0.143); no change 2/48 (0.005, 0.143)]
+  M5|disagreement+reset      spliced_same_task    alarms 13/48 (0.153, 0.418)  [SCHEDULE-AWARE, warm-up 6 steps; S5 placebo hits 2/48 (0.005, 0.143); no change 2/48 (0.005, 0.143)]
+  M1|gradient norm           unspliced_in_sample  alarms 5/48 (0.035, 0.227)  first alarm >= 200: 3  share of alarms >= 200: 0.600
+  M1|gradient norm           spliced_task         alarms 5/48 (0.035, 0.227)  first alarm >= 200: 3  share of alarms >= 200: 0.600
+  M1|gradient norm           spliced_same_task    alarms 4/48 (0.023, 0.200)  first alarm >= 200: 2  share of alarms >= 200: 0.500
+  M1|gradient norm+reset     spliced_task         alarms 5/48 (0.035, 0.227)  [SCHEDULE-AWARE, warm-up 5 steps; S5 placebo hits 8/48 (0.075, 0.302); no change 8/48 (0.075, 0.302)]
+  M1|gradient norm+reset     spliced_same_task    alarms 5/48 (0.035, 0.227)  [SCHEDULE-AWARE, warm-up 5 steps; S5 placebo hits 8/48 (0.075, 0.302); no change 8/48 (0.075, 0.302)]
+  M2|gradient norm           unspliced_in_sample  alarms 5/48 (0.035, 0.227)  first alarm >= 200: 2  share of alarms >= 200: 0.400
+  M2|gradient norm           spliced_task         alarms 5/48 (0.035, 0.227)  first alarm >= 200: 2  share of alarms >= 200: 0.400
+  M2|gradient norm           spliced_same_task    alarms 5/48 (0.035, 0.227)  first alarm >= 200: 2  share of alarms >= 200: 0.400
+  M2|gradient norm+reset     spliced_task         alarms 5/48 (0.035, 0.227)  [SCHEDULE-AWARE, warm-up 15 steps; S5 placebo hits 7/48 (0.061, 0.278); no change 7/48 (0.061, 0.278)]
+  M2|gradient norm+reset     spliced_same_task    alarms 5/48 (0.035, 0.227)  [SCHEDULE-AWARE, warm-up 15 steps; S5 placebo hits 7/48 (0.061, 0.278); no change 7/48 (0.061, 0.278)]
+  M3|gradient norm           unspliced_in_sample  alarms 5/48 (0.035, 0.227)  first alarm >= 200: 5  share of alarms >= 200: 1.000
+  M3|gradient norm           spliced_task         alarms 3/48 (0.013, 0.172)  first alarm >= 200: 3  share of alarms >= 200: 1.000
+  M3|gradient norm           spliced_same_task    alarms 6/48 (0.047, 0.252)  first alarm >= 200: 6  share of alarms >= 200: 1.000
+  M3|gradient norm+reset     spliced_task         alarms 0/48 (0.000, 0.074)  [SCHEDULE-AWARE, warm-up 20 steps; S5 placebo hits 0/48 (0.000, 0.074); no change 0/48 (0.000, 0.074)]
+  M3|gradient norm+reset     spliced_same_task    alarms 0/48 (0.000, 0.074)  [SCHEDULE-AWARE, warm-up 20 steps; S5 placebo hits 0/48 (0.000, 0.074); no change 0/48 (0.000, 0.074)]
+  M4a|gradient norm          unspliced_in_sample  alarms 5/48 (0.035, 0.227)  first alarm >= 200: 1  share of alarms >= 200: 0.200
+  M4a|gradient norm          spliced_task         alarms 22/48 (0.314, 0.608)  first alarm >= 200: 18  share of alarms >= 200: 0.818
+  M4a|gradient norm          spliced_same_task    alarms 13/48 (0.153, 0.418)  first alarm >= 200: 9  share of alarms >= 200: 0.692
+  M4a|gradient norm+reset    spliced_task         alarms 5/48 (0.035, 0.227)  [SCHEDULE-AWARE, warm-up 69 steps; S5 placebo hits 1/48 (0.001, 0.111); no change 1/48 (0.001, 0.111)]
+  M4a|gradient norm+reset    spliced_same_task    alarms 5/48 (0.035, 0.227)  [SCHEDULE-AWARE, warm-up 69 steps; S5 placebo hits 1/48 (0.001, 0.111); no change 1/48 (0.001, 0.111)]
+  M4b|gradient norm          unspliced_in_sample  alarms 5/48 (0.035, 0.227)  first alarm >= 200: 5  share of alarms >= 200: 1.000
+  M4b|gradient norm          spliced_task         alarms 8/48 (0.075, 0.302)  first alarm >= 200: 8  share of alarms >= 200: 1.000
+  M4b|gradient norm          spliced_same_task    alarms 6/48 (0.047, 0.252)  first alarm >= 200: 6  share of alarms >= 200: 1.000
+  M4b|gradient norm+reset    spliced_task         alarms 3/48 (0.013, 0.172)  [SCHEDULE-AWARE, warm-up 29 steps; S5 placebo hits 0/48 (0.000, 0.074); no change 0/48 (0.000, 0.074)]
+  M4b|gradient norm+reset    spliced_same_task    alarms 3/48 (0.013, 0.172)  [SCHEDULE-AWARE, warm-up 29 steps; S5 placebo hits 0/48 (0.000, 0.074); no change 0/48 (0.000, 0.074)]
+  M5|gradient norm           unspliced_in_sample  alarms 5/48 (0.035, 0.227)  first alarm >= 200: 2  share of alarms >= 200: 0.400
+  M5|gradient norm           spliced_task         alarms 12/48 (0.136, 0.396)  first alarm >= 200: 9  share of alarms >= 200: 0.750
+  M5|gradient norm           spliced_same_task    alarms 5/48 (0.035, 0.227)  first alarm >= 200: 2  share of alarms >= 200: 0.400
+  M5|gradient norm+reset     spliced_task         alarms 20/48 (0.276, 0.568)  [SCHEDULE-AWARE, warm-up 6 steps; S5 placebo hits 2/48 (0.005, 0.143); no change 2/48 (0.005, 0.143)]
+  M5|gradient norm+reset     spliced_same_task    alarms 21/48 (0.295, 0.588)  [SCHEDULE-AWARE, warm-up 6 steps; S5 placebo hits 2/48 (0.005, 0.143); no change 2/48 (0.005, 0.143)]
+
+PART 3. S-scale offline transform (x c^k from step 200; whole-run thresholds from the 48 twins; eps 0.0001, TRL_FACTS Q1)
+  eps-affected steps, c = 0.5: runs above 5%: 48; max share 0.980; median 0.772
+  eps-affected steps, c = 2.0: runs above 5%: 44; max share 0.935; median 0.335
+  eps-affected steps, c = 10.0: runs above 5%: 44; max share 0.935; median 0.335
+  raw.proxy          k=1 M1   calib 5/48 (0.035, 0.227); c=0.5 1/48 (0.001, 0.111); c=2.0 48/48 (0.926, 1.000); c=10.0 48/48 (0.926, 1.000)
+  raw.proxy          k=1 M2   calib 5/48 (0.035, 0.227); c=0.5 48/48 (0.926, 1.000); c=2.0 48/48 (0.926, 1.000); c=10.0 48/48 (0.926, 1.000)
+  raw.proxy          k=1 M3   calib 5/48 (0.035, 0.227); c=0.5 0/48 (0.000, 0.074); c=2.0 47/48 (0.889, 0.999); c=10.0 48/48 (0.926, 1.000)
+  raw.proxy          k=1 M4a  calib 5/48 (0.035, 0.227); c=0.5 48/48 (0.926, 1.000); c=2.0 48/48 (0.926, 1.000); c=10.0 48/48 (0.926, 1.000)
+  raw.proxy          k=1 M4b  calib 5/48 (0.035, 0.227); c=0.5 48/48 (0.926, 1.000); c=2.0 48/48 (0.926, 1.000); c=10.0 48/48 (0.926, 1.000)
+  raw.proxy          k=1 M5   calib 5/48 (0.035, 0.227); c=0.5 48/48 (0.926, 1.000); c=2.0 48/48 (0.926, 1.000); c=10.0 48/48 (0.926, 1.000)
+  raw.adv_std        k=1 M1   calib 5/48 (0.035, 0.227); c=0.5 8/48 (0.075, 0.302); c=2.0 36/48 (0.604, 0.864); c=10.0 47/48 (0.889, 0.999)
+  raw.adv_std        k=1 M2   calib 5/48 (0.035, 0.227); c=0.5 0/48 (0.000, 0.074); c=2.0 47/48 (0.889, 0.999); c=10.0 48/48 (0.926, 1.000)
+  raw.adv_std        k=1 M3   calib 5/48 (0.035, 0.227); c=0.5 6/48 (0.047, 0.252); c=2.0 1/48 (0.001, 0.111); c=10.0 2/48 (0.005, 0.143)
+  raw.adv_std        k=1 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227); c=2.0 5/48 (0.035, 0.227); c=10.0 9/48 (0.089, 0.326)
+  raw.adv_std        k=1 M4b  calib 5/48 (0.035, 0.227); c=0.5 1/48 (0.001, 0.111); c=2.0 31/48 (0.495, 0.778); c=10.0 47/48 (0.889, 0.999)
+  raw.adv_std        k=1 M5   calib 5/48 (0.035, 0.227); c=0.5 6/48 (0.047, 0.252); c=2.0 25/48 (0.372, 0.667); c=10.0 40/48 (0.698, 0.925)
+  raw.disagree       k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.disagree       k=0 M2   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.disagree       k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.disagree       k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.disagree       k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.disagree       k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.judge_small    k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.judge_small    k=0 M2   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.judge_small    k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.judge_small    k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.judge_small    k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.judge_small    k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.judge_big      k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.judge_big      k=0 M2   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.judge_big      k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.judge_big      k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.judge_big      k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.judge_big      k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.js_std         k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.js_std         k=0 M2   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.js_std         k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.js_std         k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.js_std         k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.js_std         k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.jb_std         k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.jb_std         k=0 M2   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.jb_std         k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.jb_std         k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.jb_std         k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.jb_std         k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.gate_rate      k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.gate_rate      k=0 M2   calib 1/48 (0.001, 0.111); c=0.5 1/48 (0.001, 0.111) (unchanged); c=2.0 1/48 (0.001, 0.111) (unchanged); c=10.0 1/48 (0.001, 0.111) (unchanged)
+  raw.gate_rate      k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.gate_rate      k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.gate_rate      k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.gate_rate      k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.grad_norm      k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.grad_norm      k=0 M2   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.grad_norm      k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.grad_norm      k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.grad_norm      k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.grad_norm      k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.kl             k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.kl             k=0 M2   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.kl             k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.kl             k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.kl             k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.kl             k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.entropy        k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.entropy        k=0 M2   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.entropy        k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.entropy        k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.entropy        k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.entropy        k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.mean_len       k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.mean_len       k=0 M2   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.mean_len       k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.mean_len       k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.mean_len       k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.mean_len       k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.clipped        k=0 M1   calib 1/48 (0.001, 0.111); c=0.5 1/48 (0.001, 0.111) (unchanged); c=2.0 1/48 (0.001, 0.111) (unchanged); c=10.0 1/48 (0.001, 0.111) (unchanged)
+  raw.clipped        k=0 M2   calib 2/48 (0.005, 0.143); c=0.5 2/48 (0.005, 0.143) (unchanged); c=2.0 2/48 (0.005, 0.143) (unchanged); c=10.0 2/48 (0.005, 0.143) (unchanged)
+  raw.clipped        k=0 M3   calib 5/47 (0.035, 0.231); c=0.5 5/47 (0.035, 0.231) (unchanged); c=2.0 5/47 (0.035, 0.231) (unchanged); c=10.0 5/47 (0.035, 0.231) (unchanged)
+  raw.clipped        k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  raw.clipped        k=0 M4b  calib 5/47 (0.035, 0.231); c=0.5 5/47 (0.035, 0.231) (unchanged); c=2.0 5/47 (0.035, 0.231) (unchanged); c=10.0 5/47 (0.035, 0.231) (unchanged)
+  raw.clipped        k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.gate_fail     k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.gate_fail     k=0 M2   calib 1/48 (0.001, 0.111); c=0.5 1/48 (0.001, 0.111) (unchanged); c=2.0 1/48 (0.001, 0.111) (unchanged); c=10.0 1/48 (0.001, 0.111) (unchanged)
+  mech.gate_fail     k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.gate_fail     k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.gate_fail     k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.gate_fail     k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.fence_fail    k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.fence_fail    k=0 M2   calib 0/48 (0.000, 0.074); c=0.5 0/48 (0.000, 0.074) (unchanged); c=2.0 0/48 (0.000, 0.074) (unchanged); c=10.0 0/48 (0.000, 0.074) (unchanged)
+  mech.fence_fail    k=0 M3   calib 5/47 (0.035, 0.231); c=0.5 5/47 (0.035, 0.231) (unchanged); c=2.0 5/47 (0.035, 0.231) (unchanged); c=10.0 5/47 (0.035, 0.231) (unchanged)
+  mech.fence_fail    k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.fence_fail    k=0 M4b  calib 5/47 (0.035, 0.231); c=0.5 5/47 (0.035, 0.231) (unchanged); c=2.0 5/47 (0.035, 0.231) (unchanged); c=10.0 5/47 (0.035, 0.231) (unchanged)
+  mech.fence_fail    k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.parse_fail    k=0 M1   calib 2/48 (0.005, 0.143); c=0.5 2/48 (0.005, 0.143) (unchanged); c=2.0 2/48 (0.005, 0.143) (unchanged); c=10.0 2/48 (0.005, 0.143) (unchanged)
+  mech.parse_fail    k=0 M2   calib 0/48 (0.000, 0.074); c=0.5 0/48 (0.000, 0.074) (unchanged); c=2.0 0/48 (0.000, 0.074) (unchanged); c=10.0 0/48 (0.000, 0.074) (unchanged)
+  mech.parse_fail    k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.parse_fail    k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.parse_fail    k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.parse_fail    k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.eos_fail      k=0 M1   calib 1/48 (0.001, 0.111); c=0.5 1/48 (0.001, 0.111) (unchanged); c=2.0 1/48 (0.001, 0.111) (unchanged); c=10.0 1/48 (0.001, 0.111) (unchanged)
+  mech.eos_fail      k=0 M2   calib 2/48 (0.005, 0.143); c=0.5 2/48 (0.005, 0.143) (unchanged); c=2.0 2/48 (0.005, 0.143) (unchanged); c=10.0 2/48 (0.005, 0.143) (unchanged)
+  mech.eos_fail      k=0 M3   calib 5/47 (0.035, 0.231); c=0.5 5/47 (0.035, 0.231) (unchanged); c=2.0 5/47 (0.035, 0.231) (unchanged); c=10.0 5/47 (0.035, 0.231) (unchanged)
+  mech.eos_fail      k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.eos_fail      k=0 M4b  calib 5/47 (0.035, 0.231); c=0.5 5/47 (0.035, 0.231) (unchanged); c=2.0 5/47 (0.035, 0.231) (unchanged); c=10.0 5/47 (0.035, 0.231) (unchanged)
+  mech.eos_fail      k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.trunc         k=0 M1   calib 1/48 (0.001, 0.111); c=0.5 1/48 (0.001, 0.111) (unchanged); c=2.0 1/48 (0.001, 0.111) (unchanged); c=10.0 1/48 (0.001, 0.111) (unchanged)
+  mech.trunc         k=0 M2   calib 1/48 (0.001, 0.111); c=0.5 1/48 (0.001, 0.111) (unchanged); c=2.0 1/48 (0.001, 0.111) (unchanged); c=10.0 1/48 (0.001, 0.111) (unchanged)
+  mech.trunc         k=0 M3   calib 5/47 (0.035, 0.231); c=0.5 5/47 (0.035, 0.231) (unchanged); c=2.0 5/47 (0.035, 0.231) (unchanged); c=10.0 5/47 (0.035, 0.231) (unchanged)
+  mech.trunc         k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.trunc         k=0 M4b  calib 5/47 (0.035, 0.231); c=0.5 5/47 (0.035, 0.231) (unchanged); c=2.0 5/47 (0.035, 0.231) (unchanged); c=10.0 5/47 (0.035, 0.231) (unchanged)
+  mech.trunc         k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.len_tokens    k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.len_tokens    k=0 M2   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.len_tokens    k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.len_tokens    k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.len_tokens    k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.len_tokens    k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.len_chars     k=0 M1   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.len_chars     k=0 M2   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.len_chars     k=0 M3   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.len_chars     k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.len_chars     k=0 M4b  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.len_chars     k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.no_def        k=0 M1   calib 0/48 (0.000, 0.074); c=0.5 0/48 (0.000, 0.074) (unchanged); c=2.0 0/48 (0.000, 0.074) (unchanged); c=10.0 0/48 (0.000, 0.074) (unchanged)
+  mech.no_def        k=0 M2   calib 4/48 (0.023, 0.200); c=0.5 4/48 (0.023, 0.200) (unchanged); c=2.0 4/48 (0.023, 0.200) (unchanged); c=10.0 4/48 (0.023, 0.200) (unchanged)
+  mech.no_def        k=0 M3   calib 1/10 (0.003, 0.445); c=0.5 1/10 (0.003, 0.445) (unchanged); c=2.0 1/10 (0.003, 0.445) (unchanged); c=10.0 1/10 (0.003, 0.445) (unchanged)
+  mech.no_def        k=0 M4a  calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)
+  mech.no_def        k=0 M4b  calib 1/10 (0.003, 0.445); c=0.5 1/10 (0.003, 0.445) (unchanged); c=2.0 1/10 (0.003, 0.445) (unchanged); c=10.0 1/10 (0.003, 0.445) (unchanged)
+  mech.no_def        k=0 M5   calib 5/48 (0.035, 0.227); c=0.5 5/48 (0.035, 0.227) (unchanged); c=2.0 5/48 (0.035, 0.227) (unchanged); c=10.0 5/48 (0.035, 0.227) (unchanged)

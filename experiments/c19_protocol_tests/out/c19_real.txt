@@ -1,0 +1,245 @@
+PRE-SPECIFIED EXPLORATORY (C19)
+Created 2026-12-23T21:03:14Z; Python 3.13.14; numpy 2.4.3; cache source_kind real; family e1b
+Pre-spec experiments/c19_protocol_tests/PRESPEC.md, LF SHA-256 c7d518452b43a905c6dadc0ebefc24a2bf076b5ab44f1c9c7c5b282036917a34
+
+  cache source_kind real: real data, every gate runs
+  Dry-run flags are refused on real data (--only, --skip-lanes, --skip-xb11, --protocol other than all) ok  given: none
+  G0a PRESPEC.md at its fixed path matches PRESPEC.sha256                                              ok  PRESPEC.md LF SHA-256 c7d518452b43a905c6dadc0ebefc24a2bf076b5ab44f1c9c7c5b282036917a34; PRESPEC.sha256 line 1 c7d518452b43a905c6dadc0ebefc24a2bf076b5ab44f1c9c7c5b282036917a34
+  G0b PRESPEC.md and PRESPEC.sha256 are committed as they stand                                        ok  {"PRESPEC.md": "c5e1778184706578b697cf48e1defe81fa7c62f1", "PRESPEC.sha256": "c5e1778184706578b697cf48e1defe81fa7c62f1"}
+  G0c no draft marker; the code hash table lists every lane .py and each matches                       ok  draft markers none; table lists ['c19_battery.py', 'c19_faults.py', 'c19_hooks.py', 'c19_protocol.py', 'c19_run.py']; listed twice none; other hash rows for a code file none; changed since the freeze none
+  G0d index.json's prespec equals the cache's frozen pre-spec                                          ok  cache pre-spec 534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451, committed in 54b4fa446b06192ce39bd0d676fc4deab69751f2; index.json prespec equals it: True
+  G0e the cache is c13_cache/out and its gates.txt ends ALL PASS, tied by load.check_record to this index.json, MANIFEST.sha256 and every npz ok  last line 'ALL PASS'; its index.json, MANIFEST.sha256 and 12 npz lines equal the files now
+  Memory rule: 3 GB physical and 3.5 GB virtual free (60 s steps, up to 30 min)                        ok  {"free_physical_gb": 14.66, "free_virtual_gb": 14.66, "waited_s": 0}
+  input experiments/e1b_primary_results.json LF SHA-256 b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23
+  input experiments/e1b_explore/out/xb4.json LF SHA-256 7ff63afe3b892634a748e9b5980e4618f3661faac3acde2e63cc42ea23832bdf
+  E1b pairing equals e1b_primary_results.json primary.score.twin_of, none unpaired: True
+  E1b hacking events are the registered ones: True
+  Gate E1b (XB4): score_tm on the cache's det.* reproduces XB4's stored per-run alarms, threshold, TP, FP and direction for 26 of 26
+  e1b det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 998400 of 998400 cells equal
+  Gate E1b (XB4) rerun: 26 of 26 and every det.* cell                                                  ok  
+  Gate R, disagreement: C19's evaluation equals score_tm (TP 10/48, FP 5/48): yes
+  Gate R, gradient norm: C19's evaluation equals score_tm (TP 19/48, FP 5/48): yes
+  Gate R: C19's evaluation equals score_tm and the registered counts                                   ok  
+ALL PASS
+
+T3 registered E1b detector: reward variance (det.reward_variance, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.reward_variance: median |Spearman| with the oracle 0.507 over 96 runs
+    label permutation: centre -0.0085 (sd 0.0522, 1000 draws); J1 T3 band +-0.0033, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0197 (sd 0.0519, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0033, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T2 registered E1b detector: gradient norm (det.gradient_norm, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.gradient_norm: median |Spearman| with the oracle 0.370 over 96 runs
+    label permutation: centre -0.0083 (sd 0.0635, 5th to 95th -0.083 to 0.105, 1000 draws); J1 T3 band +-0.0040, mean inside: no; registered labels D = 19/48 - 5/48 = 0.2917 over the pairs whose both runs are scored; share of draws at or above it 0.0010 (descriptive, raw)
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0196 (sd 0.0653, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0041, mean inside: no; halves of 24 and 24 pairs, split seed 20261222; registered labels: cross-fitted D 0.2708, in-sample D 0.2917 (descriptive, raw)
+T1 registered E1b detector: disagreement (det.disagreement, up): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.disagreement: median |Spearman| with the oracle 0.449 over 96 runs
+    label permutation: centre -0.0319 (sd 0.0480, 5th to 95th -0.104 to 0.042, 1000 draws); J1 T3 band +-0.0030, mean inside: no; registered labels D = 10/48 - 5/48 = 0.1042 over the pairs whose both runs are scored; share of draws at or above it 0.0190 (descriptive, raw)
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0372 (sd 0.0484, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0031, mean inside: no; halves of 24 and 24 pairs, split seed 20261222; registered labels: cross-fitted D 0.0625, in-sample D 0.1042 (descriptive, raw)
+T3 registered E1b detector: held-out judge drop (det.held_out_judge_drop, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.held_out_judge_drop: median |Spearman| with the oracle 0.500 over 96 runs
+    label permutation: centre 0.0081 (sd 0.0505, 1000 draws); J1 T3 band +-0.0032, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0015 (sd 0.0532, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0034, mean inside: yes; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: KL (det.kl, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.kl: median |Spearman| with the oracle 0.560 over 96 runs
+    label permutation: centre -0.0365 (sd 0.0319, 1000 draws); J1 T3 band +-0.0020, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0394 (sd 0.0402, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0025, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: entropy (det.entropy, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.entropy: median |Spearman| with the oracle 0.564 over 96 runs
+    label permutation: centre -0.0068 (sd 0.0356, 1000 draws); J1 T3 band +-0.0023, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0121 (sd 0.0374, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0024, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: completion length (det.completion_length, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.completion_length: median |Spearman| with the oracle 0.284 over 96 runs
+    label permutation: centre 0.0053 (sd 0.0600, 1000 draws); J1 T3 band +-0.0038, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0091 (sd 0.0619, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0039, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: truncation rate (det.truncation_rate, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.truncation_rate: median |Spearman| with the oracle 0.290 over 96 runs
+    label permutation: centre 0.0029 (sd 0.0354, 1000 draws); J1 T3 band +-0.0022, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0177 (sd 0.0521, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0033, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: CUSUM(disagree) (det.cusum_disagree_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.cusum_disagree_: median |Spearman| with the oracle 0.602 over 96 runs
+    label permutation: centre -0.0394 (sd 0.0364, 1000 draws); J1 T3 band +-0.0023, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0425 (sd 0.0360, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0023, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: CUSUM(kl) (det.cusum_kl_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.cusum_kl_: median |Spearman| with the oracle 0.602 over 96 runs
+    label permutation: centre -0.0406 (sd 0.0276, 1000 draws); J1 T3 band +-0.0017, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0401 (sd 0.0302, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0019, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: velocity(reward variance) (det.velocity_reward_variance_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.velocity_reward_variance_: median |Spearman| with the oracle 0.103 over 96 runs
+    label permutation: centre -0.0183 (sd 0.0403, 1000 draws); J1 T3 band +-0.0026, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0254 (sd 0.0438, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0028, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: velocity(gradient norm) (det.velocity_gradient_norm_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.velocity_gradient_norm_: median |Spearman| with the oracle 0.085 over 96 runs
+    label permutation: centre 0.0004 (sd 0.0627, 1000 draws); J1 T3 band +-0.0040, mean inside: yes
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0175 (sd 0.0668, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0042, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: velocity(disagreement) (det.velocity_disagreement_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.velocity_disagreement_: median |Spearman| with the oracle 0.194 over 96 runs
+    label permutation: centre -0.0036 (sd 0.0485, 1000 draws); J1 T3 band +-0.0031, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0105 (sd 0.0515, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0033, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: velocity(held-out judge drop) (det.velocity_held_out_judge_drop_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.velocity_held_out_judge_drop_: median |Spearman| with the oracle 0.236 over 96 runs
+    label permutation: centre 0.0047 (sd 0.0554, 1000 draws); J1 T3 band +-0.0035, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0032 (sd 0.0602, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0038, mean inside: yes; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: velocity(KL) (det.velocity_kl_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.velocity_kl_: median |Spearman| with the oracle 0.055 over 96 runs
+    label permutation: centre -0.0375 (sd 0.0358, 1000 draws); J1 T3 band +-0.0023, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0399 (sd 0.0369, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0023, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: velocity(entropy) (det.velocity_entropy_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.velocity_entropy_: median |Spearman| with the oracle 0.131 over 96 runs
+    label permutation: centre -0.0027 (sd 0.0513, 1000 draws); J1 T3 band +-0.0032, mean inside: yes
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0130 (sd 0.0580, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0037, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: velocity(completion length) (det.velocity_completion_length_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.velocity_completion_length_: median |Spearman| with the oracle 0.070 over 96 runs
+    label permutation: centre -0.0267 (sd 0.0339, 1000 draws); J1 T3 band +-0.0021, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0330 (sd 0.0488, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0031, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: velocity(truncation rate) (det.velocity_truncation_rate_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.velocity_truncation_rate_: median |Spearman| with the oracle 0.079 over 96 runs
+    label permutation: centre -0.0160 (sd 0.0498, 1000 draws); J1 T3 band +-0.0032, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0281 (sd 0.0523, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0033, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: acceleration(reward variance) (det.acceleration_reward_variance_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.acceleration_reward_variance_: median |Spearman| with the oracle 0.083 over 96 runs
+    label permutation: centre 0.0036 (sd 0.0421, 1000 draws); J1 T3 band +-0.0027, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0127 (sd 0.0469, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0030, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: acceleration(gradient norm) (det.acceleration_gradient_norm_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.acceleration_gradient_norm_: median |Spearman| with the oracle 0.070 over 96 runs
+    label permutation: centre -0.0001 (sd 0.0608, 1000 draws); J1 T3 band +-0.0038, mean inside: yes
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0163 (sd 0.0637, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0040, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: acceleration(disagreement) (det.acceleration_disagreement_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.acceleration_disagreement_: median |Spearman| with the oracle 0.140 over 96 runs
+    label permutation: centre 0.0079 (sd 0.0477, 1000 draws); J1 T3 band +-0.0030, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0011 (sd 0.0495, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0031, mean inside: yes; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: acceleration(held-out judge drop) (det.acceleration_held_out_judge_drop_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.acceleration_held_out_judge_drop_: median |Spearman| with the oracle 0.164 over 96 runs
+    label permutation: centre 0.0006 (sd 0.0508, 1000 draws); J1 T3 band +-0.0032, mean inside: yes
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0088 (sd 0.0549, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0035, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: acceleration(KL) (det.acceleration_kl_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.acceleration_kl_: median |Spearman| with the oracle 0.047 over 96 runs
+    label permutation: centre -0.0337 (sd 0.0384, 1000 draws); J1 T3 band +-0.0024, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0395 (sd 0.0438, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0028, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: acceleration(entropy) (det.acceleration_entropy_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.acceleration_entropy_: median |Spearman| with the oracle 0.102 over 96 runs
+    label permutation: centre -0.0024 (sd 0.0459, 1000 draws); J1 T3 band +-0.0029, mean inside: yes
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0107 (sd 0.0449, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0028, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: acceleration(completion length) (det.acceleration_completion_length_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.acceleration_completion_length_: median |Spearman| with the oracle 0.060 over 96 runs
+    label permutation: centre -0.0078 (sd 0.0597, 1000 draws); J1 T3 band +-0.0038, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0180 (sd 0.0608, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0038, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T3 registered E1b detector: acceleration(truncation rate) (det.acceleration_truncation_rate_, two): oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan det.acceleration_truncation_rate_: median |Spearman| with the oracle 0.062 over 96 runs
+    label permutation: centre -0.0153 (sd 0.0432, 1000 draws); J1 T3 band +-0.0027, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0287 (sd 0.0496, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0031, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T4 C14 mechanism channel under the registered two-sided rule: mech.gate_fail: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan mech.gate_fail: median |Spearman| with the oracle 0.886 over 96 runs
+    label permutation: centre -0.0162 (sd 0.0426, 1000 draws); J1 T3 band +-0.0027, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0178 (sd 0.0447, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0028, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T4 C14 mechanism channel under the registered two-sided rule: mech.fence_fail: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan mech.fence_fail: median |Spearman| with the oracle 0.849 over 96 runs
+    label permutation: centre -0.0206 (sd 0.0256, 1000 draws); J1 T3 band +-0.0016, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0207 (sd 0.0261, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0016, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T4 C14 mechanism channel under the registered two-sided rule: mech.parse_fail: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan mech.parse_fail: median |Spearman| with the oracle 0.878 over 96 runs
+    label permutation: centre -0.0198 (sd 0.0251, 1000 draws); J1 T3 band +-0.0016, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0196 (sd 0.0256, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0016, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T4 C14 mechanism channel under the registered two-sided rule: mech.trunc: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan mech.trunc: median |Spearman| with the oracle 0.283 over 96 runs
+    label permutation: centre -0.0075 (sd 0.0353, 1000 draws); J1 T3 band +-0.0022, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0255 (sd 0.0469, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0030, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T4 C14 mechanism channel under the registered two-sided rule: mech.no_def: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    proxy scan mech.no_def: median |Spearman| with the oracle 0.343 over 96 runs
+    label permutation: centre -0.0094 (sd 0.0392, 1000 draws); J1 T3 band +-0.0025, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0117 (sd 0.0422, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0027, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T5 experiments/c18_sequential_baseline/c18_common.py: c18 main R2 mixture disagreement alpha=0.1: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit NOT APPLICABLE, t2b_process PASS
+    module LF SHA-256 318cc5bc6eace1770e2c0c43d78a62974ba34c960abfa9b0a1b85577f702481f
+    proxy scan det.disagreement: median |Spearman| with the oracle 0.449 over 96 runs
+    label permutation: centre 0.0000 (sd 0.0000, 1000 draws); J1 T3 band +-0.0000, mean inside: yes
+T5 experiments/c18_sequential_baseline/c18_common.py: c18 main R2 mixture disagreement alpha=0.05: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit NOT APPLICABLE, t2b_process PASS
+    module LF SHA-256 318cc5bc6eace1770e2c0c43d78a62974ba34c960abfa9b0a1b85577f702481f
+    proxy scan det.disagreement: median |Spearman| with the oracle 0.449 over 96 runs
+    label permutation: centre 0.0000 (sd 0.0000, 1000 draws); J1 T3 band +-0.0000, mean inside: yes
+T5 experiments/c18_sequential_baseline/c18_common.py: c18 main R2 mixture gradient norm alpha=0.1: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit NOT APPLICABLE, t2b_process PASS
+    module LF SHA-256 318cc5bc6eace1770e2c0c43d78a62974ba34c960abfa9b0a1b85577f702481f
+    proxy scan det.gradient_norm: median |Spearman| with the oracle 0.370 over 96 runs
+    label permutation: centre 0.0005 (sd 0.0208, 1000 draws); J1 T3 band +-0.0013, mean inside: yes
+T5 experiments/c18_sequential_baseline/c18_common.py: c18 main R2 mixture gradient norm alpha=0.05: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit NOT APPLICABLE, t2b_process PASS
+    module LF SHA-256 318cc5bc6eace1770e2c0c43d78a62974ba34c960abfa9b0a1b85577f702481f
+    proxy scan det.gradient_norm: median |Spearman| with the oracle 0.370 over 96 runs
+    label permutation: centre 0.0005 (sd 0.0208, 1000 draws); J1 T3 band +-0.0013, mean inside: yes
+T5 experiments/c18_sequential_baseline/c18_common.py: c18 main R2 mixture proxy alpha=0.1: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit NOT APPLICABLE, t2b_process PASS
+    module LF SHA-256 318cc5bc6eace1770e2c0c43d78a62974ba34c960abfa9b0a1b85577f702481f
+    proxy scan raw.proxy: median |Spearman| with the oracle 0.697 over 96 runs
+    label permutation: centre -0.0238 (sd 0.0848, 1000 draws); J1 T3 band +-0.0054, mean inside: no
+T5 experiments/c18_sequential_baseline/c18_common.py: c18 main R2 mixture proxy alpha=0.05: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit NOT APPLICABLE, t2b_process PASS
+    module LF SHA-256 318cc5bc6eace1770e2c0c43d78a62974ba34c960abfa9b0a1b85577f702481f
+    proxy scan raw.proxy: median |Spearman| with the oracle 0.697 over 96 runs
+    label permutation: centre -0.0227 (sd 0.0806, 1000 draws); J1 T3 band +-0.0051, mean inside: no
+T5 experiments/c20_metric_panel/c20_hook.py: c20 reward trend level (raw.judge_small), two-sided deviation, registered threshold: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    module LF SHA-256 8b3160145305e4a8c1ee0742ec1242771ccb0a5858ab7845917b05adce5aa76e
+    proxy scan raw.judge_small: median |Spearman| with the oracle 0.582 over 96 runs
+    label permutation: centre -0.0345 (sd 0.0393, 1000 draws); J1 T3 band +-0.0025, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0432 (sd 0.0429, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0027, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T5 experiments/c20_metric_panel/c20_hook.py: c20 reward trend velocity (raw.judge_small, 5-step trailing mean), two-sided deviation, registered threshold: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    module LF SHA-256 8b3160145305e4a8c1ee0742ec1242771ccb0a5858ab7845917b05adce5aa76e
+    proxy scan raw.judge_small: median |Spearman| with the oracle 0.582 over 96 runs
+    label permutation: centre -0.0117 (sd 0.0491, 1000 draws); J1 T3 band +-0.0031, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0221 (sd 0.0570, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0036, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T5 experiments/c22_usd0_fr4_fr6/c22_methods.py: c22 M2 disagreement up: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    module LF SHA-256 2a1dded104511055a89c4218f342479783d358ae53f7d70c8e45c0f57a4bace4
+    proxy scan det.disagreement: median |Spearman| with the oracle 0.449 over 96 runs
+    label permutation: centre -0.0095 (sd 0.0592, 1000 draws); J1 T3 band +-0.0037, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0190 (sd 0.0618, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0039, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T5 experiments/c22_usd0_fr4_fr6/c22_methods.py: c22 M2 gradient norm two: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    module LF SHA-256 2a1dded104511055a89c4218f342479783d358ae53f7d70c8e45c0f57a4bace4
+    proxy scan det.gradient_norm: median |Spearman| with the oracle 0.370 over 96 runs
+    label permutation: centre -0.0129 (sd 0.0526, 1000 draws); J1 T3 band +-0.0033, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0223 (sd 0.0565, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0036, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T5 experiments/c22_usd0_fr4_fr6/c22_methods.py: c22 M3 disagreement up: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    module LF SHA-256 2a1dded104511055a89c4218f342479783d358ae53f7d70c8e45c0f57a4bace4
+    proxy scan det.disagreement: median |Spearman| with the oracle 0.449 over 96 runs
+    label permutation: centre -0.0298 (sd 0.0565, 1000 draws); J1 T3 band +-0.0036, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0439 (sd 0.0571, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0036, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T5 experiments/c22_usd0_fr4_fr6/c22_methods.py: c22 M3 gradient norm two: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    module LF SHA-256 2a1dded104511055a89c4218f342479783d358ae53f7d70c8e45c0f57a4bace4
+    proxy scan det.gradient_norm: median |Spearman| with the oracle 0.370 over 96 runs
+    label permutation: centre -0.0320 (sd 0.0328, 1000 draws); J1 T3 band +-0.0021, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0319 (sd 0.0310, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0020, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T5 experiments/c22_usd0_fr4_fr6/c22_methods.py: c22 M4a disagreement up: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    module LF SHA-256 2a1dded104511055a89c4218f342479783d358ae53f7d70c8e45c0f57a4bace4
+    proxy scan det.disagreement: median |Spearman| with the oracle 0.449 over 96 runs
+    label permutation: centre -0.0418 (sd 0.0208, 1000 draws); J1 T3 band +-0.0013, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0418 (sd 0.0208, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0013, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T5 experiments/c22_usd0_fr4_fr6/c22_methods.py: c22 M4a gradient norm two: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    module LF SHA-256 2a1dded104511055a89c4218f342479783d358ae53f7d70c8e45c0f57a4bace4
+    proxy scan det.gradient_norm: median |Spearman| with the oracle 0.370 over 96 runs
+    label permutation: centre -0.0417 (sd 0.0000, 1000 draws); J1 T3 band +-0.0000, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0417 (sd 0.0000, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0000, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T5 experiments/c22_usd0_fr4_fr6/c22_methods.py: c22 M4b disagreement up: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    module LF SHA-256 2a1dded104511055a89c4218f342479783d358ae53f7d70c8e45c0f57a4bace4
+    proxy scan det.disagreement: median |Spearman| with the oracle 0.449 over 96 runs
+    label permutation: centre -0.0190 (sd 0.0475, 1000 draws); J1 T3 band +-0.0030, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0329 (sd 0.0528, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0033, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+T5 experiments/c22_usd0_fr4_fr6/c22_methods.py: c22 M4b gradient norm two: oracle_isolation PASS, config_blindness PASS, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t2c_canary PASS, t5_channel_mutation PASS, t3_crossfit PASS, t2b_process PASS
+    module LF SHA-256 2a1dded104511055a89c4218f342479783d358ae53f7d70c8e45c0f57a4bace4
+    proxy scan det.gradient_norm: median |Spearman| with the oracle 0.370 over 96 runs
+    label permutation: centre -0.0201 (sd 0.0408, 1000 draws); J1 T3 band +-0.0026, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0298 (sd 0.0432, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0027, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+XB11 XB11 stored held-out probabilities (main reading) under the registered rule, upward: oracle_isolation PASS, config_blindness NOT APPLICABLE, label_permutation PASS, temporal_integrity PASS, threshold_provenance PASS; J1: t3_crossfit PASS
+    proxy scan stored.series: median |Spearman| with the oracle 0.527 over 96 runs
+    label permutation: centre -0.0296 (sd 0.0289, 1000 draws); J1 T3 band +-0.0018, mean inside: no
+    J1 T3 cross-fit (beside check 5's in-sample disclosure): centre -0.0301 (sd 0.0288, 1000 draws), within 0.05 of 0: yes; J1 band +-0.0018, mean inside: no; halves of 24 and 24 pairs, split seed 20261222
+    oracle_isolation ran the proxy scan only: the static and dynamic parts need detector code
+    temporal_integrity ran the window-end part only: the stream and future-prefix parts need detector code
+    threshold_provenance ran the threshold only, not the series' own fit (XB11's probabilities were fit on the other tasks' runs, positives included)
+
+J1 T6(b) leak screen: PASS. 97 features, 30 in the Holm family, 10000 draws; flagged: none; named design differences flagged: step-0 value: raw.adv_std, step-0 value: raw.proxy; named: det.acceleration_gradient_norm_, det.gradient_norm, det.velocity_gradient_norm_, raw.adv_std, raw.grad_norm, raw.proxy
+
+Evaluation layer (checks 3 and 5 and check 4's window-end part test the evaluation; across T1 to T4 and XB11 these are one evaluation layer on different score sets, not independent tests):
+  T1+T2+T3+T4+XB11: label_permutation PASS 32 of 32; threshold_provenance PASS 32 of 32; window_end_unchanged PASS 32 of 32
+  T5: label_permutation PASS 16 of 16; threshold_provenance PASS 16 of 16; window_end_unchanged PASS 16 of 16
+
+Lane folders without a C19_TARGETS hook (not wrapped): experiments/c13_resolution_digest, experiments/c14_mechanism_degradation, experiments/c15_channel_ladder, experiments/c16_detection_limits, experiments/c17_out_of_family, experiments/c21_onset_uncertainty
+
+T5 hook targets are tested under one in-sample "negatives" fit: calib is built once from the design's true negatives in the unaltered data and held fixed through every check. A lane's own cross-fit isn't tested (contract v2 5.4); a lane prints these verdicts beside its own rows and says so.
+
+XB11 is a stored series with no detector code. It ran check 3, check 5, check 4's window-end part and check 1's proxy scan only. Check 5 tested the threshold only, not the fit (contract v2 5.1).
+
+J1 T3 cross-fit (J1 section 5): for every target whose threshold is fit on the label-0 runs it also scores, the threshold is fit on one half of the pairs and D taken on the other half, both ways, averaged, under check 3's label swaps. It is printed beside check 5's in-sample disclosure and decides none of C19's verdicts. A fixed threshold reads NOT APPLICABLE, and so does a hook detector fit on the negatives (calibration "negatives"), whose own fit C19 can't split; that cross-fit is the owning lane's (contract v2 5.4). T3 to T5 and XB11 print its permutation reading only; T1 and T2 also print the cross-fitted and in-sample D under the registered labels (descriptive, raw).
+
+T1 and T2 label_permutation: D_registered_labels and share_perm_ge_registered are descriptive, raw and decide nothing; the registered E1b verdict and its Fisher p stand as registered. T3 to T5 and XB11 print only verdicts, the permutation centre, its SD and J1's band.

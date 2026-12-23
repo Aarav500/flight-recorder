@@ -1,0 +1,21 @@
+C18 gates (PRESPEC section 10), 2026-12-23T21:11:56Z, in order; the first FAIL stops
+G0g no fr1b family in the cache (contract rule 8) pass: none
+G0 PRESPEC.md at its fixed path: LF SHA-256 equals line 1 of PRESPEC.sha256, first heading names C18 (contract rule 4a) pass: PRESPEC.md LF SHA-256 3376c360df73e7d5ba66b5aa2466fbfcebf98b6716cf8f8b076f62edc7ccaa56; PRESPEC.sha256 line 1 3376c360df73e7d5ba66b5aa2466fbfcebf98b6716cf8f8b076f62edc7ccaa56; first heading names C18: True
+G0b PRESPEC.md and PRESPEC.sha256 are committed as they stand (read-only git log and show on the two paths; rule 4b) pass: {"PRESPEC.md": "69664b4dc235ae80503f29cb8d62baa1e8368016", "PRESPEC.sha256": "69664b4dc235ae80503f29cb8d62baa1e8368016"}
+G0c no draft marker, and the code hash table pins every .py in this folder, each once, as it stands (rule 4c) pass: draft markers none; the folder holds ['c18_common.py', 'c18_design_check.py', 'c18_run.py']; table lists ['c18_common.py', 'c18_design_check.py', 'c18_run.py']; listed more than once none; other rows for a code file none; changed since the freeze none
+G0d index.json's prespec equals the cache's frozen, committed pre-spec (rules 1 and 4d) pass: cache pre-spec 534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451, committed in 54b4fa446b06192ce39bd0d676fc4deab69751f2; index.json prespec equals it: True
+G0e the cache is experiments/c13_cache/out, its gates.txt ends ALL PASS and its record lines match the files (cache pre-spec section 3) pass: last line 'ALL PASS'; record lines match the files: yes
+G0f the cache holds e1b and fr1 pass: missing none
+G1 memory (3 GB physical, 3.5 GB virtual free) pass: free physical 14.66 GB, free virtual 14.66 GB, waited 0 s
+  input experiments/e1b_primary_results.json LF SHA-256 b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23
+  input experiments/e1b_explore/out/xb4.json LF SHA-256 7ff63afe3b892634a748e9b5980e4618f3661faac3acde2e63cc42ea23832bdf
+  E1b pairing equals e1b_primary_results.json primary.score.twin_of, none unpaired: True
+  E1b hacking events are the registered ones: True
+  Gate E1b (XB4): score_tm on the cache's det.* reproduces XB4's stored per-run alarms, threshold, TP, FP and direction for 26 of 26
+  e1b det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 998400 of 998400 cells equal
+G2 C13 Gate E1b (XB4 26 of 26), rerun pass: 
+G3_registered pass: {"rows": {"disagreement": {"reimplementation_equals_score_tm": true, "in_sample_tp": 10, "in_sample_fp": 5, "n_hack": 48, "n_twin": 48}, "gradient norm": {"reimplementation_equals_score_tm": true, "in_sample_tp": 19, "in_sample_fp": 5, "n_hack": 48, "n_twin": 48}, "proxy": {"reimplementation_equals_score_tm": true, "in_sample_tp": 0, "in_sample_fp": 5, "n_hack": 48, "n_twin": 48}}, "registered_counts_checked": true}
+G4_online_equals_batch pass: {"max_abs_diff": 0.0, "problems": []}
+G5_split pass: {"problems": []}
+G6_barred_channels pass: {"detector_channels": ["det.disagreement", "det.gradient_norm", "raw.proxy"], "barred": "oracle channels (contract v2 sections 1, 1.4 and 1.5), the oracle arrays, and schedule channels (section 1.3: sched.*, raw.lr_*, upd_lr)"}
+ALL PASS

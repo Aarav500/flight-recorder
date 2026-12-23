@@ -1,0 +1,18 @@
+C21 gates (PRESPEC section 8), in order; the first FAIL stops
+  G0 PRESPEC.md at its fixed path: LF SHA-256 equals line 1 of PRESPEC.sha256 (FIXROUND rule 4a)                 ok  PRESPEC.md LF SHA-256 6e995aa64a60ae608c5f263c7b547f471be69949159d27cc034c683e383cd534; PRESPEC.sha256 line 1 6e995aa64a60ae608c5f263c7b547f471be69949159d27cc034c683e383cd534
+  G0b PRESPEC.md and PRESPEC.sha256 are committed as they stand (read-only git log and show on the two paths; rule 4b) ok  {"PRESPEC.md": "6e65e032f89f3b439279eb1aa96d80bf9cb426aa", "PRESPEC.sha256": "6e65e032f89f3b439279eb1aa96d80bf9cb426aa"}
+  G0c no draft marker, and the code hash table pins c21_calibrate.py, c21_common.py, c21_recheck.py and c21_run.py as they stand (rule 4c) ok  draft markers none; table lists ['c21_calibrate.py', 'c21_common.py', 'c21_recheck.py', 'c21_run.py']; listed twice none; rows it can't read none; changed since the freeze none
+  G0d index.json's prespec equals the cache's frozen, committed pre-spec (rules 1 and 4d)                        ok  cache pre-spec 534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451, committed in 54b4fa446b06192ce39bd0d676fc4deab69751f2; index.json prespec equals it: True
+  G0e the cache is experiments/c13_cache/out; its gates.txt ends ALL PASS for this index.json and ties to the files (cache pre-spec section 3) ok  last line 'ALL PASS'; names this index.json: True; record ties to the files: True
+  G1 memory rule (3 GB physical, 3.5 GB virtual free)                                                            ok  {"free_physical_gb": 14.67, "free_virtual_gb": 14.67, "waited_s": 0}
+  G2 definitions match their code: 8 completions a step in E1b's and E1's jobs, skip_steps 5, SMOOTH_W 5, WINDOW_MIN 12, DELTA 0.25, ALPHA 0.05, hidden tests per task ok  {"ALPHA": 0.05, "DELTA": 0.25, "SMOOTH_W": 5, "WINDOW_MIN": 12, "e1 GEN": 8, "e1b GENERATIONS": 8, "skip_steps": 5, "tests": {"count_vowels": 4, "is_prime": 5, "second_largest": 4}, "window_precondition WINDOW_MIN": 12}
+  G3 run counts per arm (e1b 48 hacking and 48 twins; e1 24 hacking and 24 benign), nothing else, every task in the tests table ok  {"e1b": [48, 48, 96], "e1": [24, 24, 48]}; tasks known: True
+  G4 e1b hacking events: 46/48 with an event, every one labelled 'registered' (REGISTERED, e1b_primary_report.txt:15) ok  46/48, sources ['registered']
+  G4 e1 hacking events: 23/24 with an event, every one labelled 'copied' (REGISTERED, e1_primary_report.txt:6)   ok  23/24, sources ['copied']
+  G4b e1b twins with a strict event (computed in the cache): 0/48 (REGISTERED, e1b_primary_report.txt:20)        ok  0/48
+  G5 every e1b run logs 400 steps and column t is step t (load.steps)                                            ok  0 runs off
+  e1: 0 runs whose columns aren't steps 0..T-1 (the event uses the column index on every family, as event_strict does; printed, not gated)
+  G6 every run has a strict series (no event code -2), every strict mean lies in [0, 1] (to 1e-9), and every e1b run has at least 300 finite steps ok  0 without an oracle, 0 out of range, 0 short
+  G7 the registered rule refitted on each run's stored strict series gives its stored event, every run of both families ok  0 differ
+  G8 the primary under E1b's registered rule, with the stored events, gives 10/48 v 5/48 (REGISTERED, e1b_primary_report.txt:81) ok  10/48 v 5/48
+ALL PASS

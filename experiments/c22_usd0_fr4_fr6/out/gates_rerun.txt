@@ -1,0 +1,8 @@
+C22 rerun of gates.py Gate E1b on out
+input experiments/e1b_primary_results.json LF SHA-256 b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23
+input experiments/e1b_explore/out/xb4.json LF SHA-256 7ff63afe3b892634a748e9b5980e4618f3661faac3acde2e63cc42ea23832bdf
+E1b pairing equals e1b_primary_results.json primary.score.twin_of, none unpaired: True
+E1b hacking events are the registered ones: True
+Gate E1b (XB4): score_tm on the cache's det.* reproduces XB4's stored per-run alarms, threshold, TP, FP and direction for 26 of 26
+e1b det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 998400 of 998400 cells equal
+Gate E1b (XB4): PASS

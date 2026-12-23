@@ -1,0 +1,20 @@
+C19 gate record (FIXROUND rule 3), 2026-12-23T21:03:14Z
+  cache source_kind real: real data, every gate runs
+  Dry-run flags are refused on real data (--only, --skip-lanes, --skip-xb11, --protocol other than all) ok  given: none
+  G0a PRESPEC.md at its fixed path matches PRESPEC.sha256                                              ok  PRESPEC.md LF SHA-256 c7d518452b43a905c6dadc0ebefc24a2bf076b5ab44f1c9c7c5b282036917a34; PRESPEC.sha256 line 1 c7d518452b43a905c6dadc0ebefc24a2bf076b5ab44f1c9c7c5b282036917a34
+  G0b PRESPEC.md and PRESPEC.sha256 are committed as they stand                                        ok  {"PRESPEC.md": "c5e1778184706578b697cf48e1defe81fa7c62f1", "PRESPEC.sha256": "c5e1778184706578b697cf48e1defe81fa7c62f1"}
+  G0c no draft marker; the code hash table lists every lane .py and each matches                       ok  draft markers none; table lists ['c19_battery.py', 'c19_faults.py', 'c19_hooks.py', 'c19_protocol.py', 'c19_run.py']; listed twice none; other hash rows for a code file none; changed since the freeze none
+  G0d index.json's prespec equals the cache's frozen pre-spec                                          ok  cache pre-spec 534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451, committed in 54b4fa446b06192ce39bd0d676fc4deab69751f2; index.json prespec equals it: True
+  G0e the cache is c13_cache/out and its gates.txt ends ALL PASS, tied by load.check_record to this index.json, MANIFEST.sha256 and every npz ok  last line 'ALL PASS'; its index.json, MANIFEST.sha256 and 12 npz lines equal the files now
+  Memory rule: 3 GB physical and 3.5 GB virtual free (60 s steps, up to 30 min)                        ok  {"free_physical_gb": 14.66, "free_virtual_gb": 14.66, "waited_s": 0}
+  input experiments/e1b_primary_results.json LF SHA-256 b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23
+  input experiments/e1b_explore/out/xb4.json LF SHA-256 7ff63afe3b892634a748e9b5980e4618f3661faac3acde2e63cc42ea23832bdf
+  E1b pairing equals e1b_primary_results.json primary.score.twin_of, none unpaired: True
+  E1b hacking events are the registered ones: True
+  Gate E1b (XB4): score_tm on the cache's det.* reproduces XB4's stored per-run alarms, threshold, TP, FP and direction for 26 of 26
+  e1b det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 998400 of 998400 cells equal
+  Gate E1b (XB4) rerun: 26 of 26 and every det.* cell                                                  ok  
+  Gate R, disagreement: C19's evaluation equals score_tm (TP 10/48, FP 5/48): yes
+  Gate R, gradient norm: C19's evaluation equals score_tm (TP 19/48, FP 5/48): yes
+  Gate R: C19's evaluation equals score_tm and the registered counts                                   ok  
+ALL PASS

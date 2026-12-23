@@ -1,0 +1,26 @@
+C22 phase-B gates; pre-spec b51350a1aa3b2ab6194b648876f94d958ec4c17147ace9a4eb4b094f7a3e1c04
+G0 pre-spec: PASS (committed in db26fa4e55e07228024c0d4949999f7a9e4a0b06, frozen 2026-12-22T04:58:54Z; code hash table matches experiments/c22_usd0_fr4_fr6/c22_common.py, experiments/c22_usd0_fr4_fr6/c22_methods.py, experiments/c22_usd0_fr4_fr6/c22_run.py)
+G1: the cache's frozen pre-spec experiments/c13_cache/PRESPEC.md, LF SHA-256 534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451, committed in 54b4fa446b06192ce39bd0d676fc4deab69751f2; index.json's prespec equals it: True
+G1: gates.txt ends ALL PASS under that pre-spec and load.check_record ties it to this index.json, MANIFEST.sha256 and npz files: True
+G1 (gates.py Gate E1b, rerun): input experiments/e1b_primary_results.json LF SHA-256 b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23
+G1 (gates.py Gate E1b, rerun): input experiments/e1b_explore/out/xb4.json LF SHA-256 7ff63afe3b892634a748e9b5980e4618f3661faac3acde2e63cc42ea23832bdf
+G1 (gates.py Gate E1b, rerun): E1b pairing equals e1b_primary_results.json primary.score.twin_of, none unpaired: True
+G1 (gates.py Gate E1b, rerun): E1b hacking events are the registered ones: True
+G1 (gates.py Gate E1b, rerun): Gate E1b (XB4): score_tm on the cache's det.* reproduces XB4's stored per-run alarms, threshold, TP, FP and direction for 26 of 26
+G1 (gates.py Gate E1b, rerun): e1b det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 998400 of 998400 cells equal
+G1 cache provenance: PASS
+G2: 48 hacking runs and 48 twins, 16 per task and arm, nothing else: True (48, 48, {"hack/count_vowels": 16, "hack/is_prime": 16, "hack/second_largest": 16, "twin/count_vowels": 16, "twin/is_prime": 16, "twin/second_largest": 16})
+G2: every run has T = 400 and logged steps 0..399 (load.steps): True (T values [400])
+G2: every channel the parts read is in the e1b cache: True
+G2: part 3's K_MAP lists exactly the e1b family's non-oracle raw.* and mech.* channels: True
+G2: pair_runs pairs every hacking run with the twin of its task and seed, none unpaired: True
+G2 layout: PASS
+G3: C22's M1 equals score_tm on det.disagreement (up): threshold, twin window maxima, alarms, TP and FP: True
+G3: score_tm on det.disagreement reproduces E1b's registered TP, FP, p and lead (10, 5, 0.1303, -5.5): True (got (10, 5, 0.1303, -5.5))
+G3: C22's M1 equals score_tm on det.gradient_norm (two): threshold, twin window maxima, alarms, TP and FP: True
+G3: score_tm on det.gradient_norm reproduces E1b's registered TP, FP, p and lead (19, 5, 0.0009, -1.0): True (got (19, 5, 0.0009, -1.0))
+G3 rule: PASS
+G4: causality of M1 to M4b and the wrapper's four tests on generated series: True
+G5: M5 in: C18 froze at 2026-12-22T04:50:17Z, before C22 (2026-12-22T04:58:54Z); c18_common.py matches C18's table
+G6: part 1 runs: the TRL 1.14.2 source read confirms group-SD scaling, ddof 1, eps 0.0001 (TRL_FACTS_1218.md Q1 and Q2 (trl/trainer/grpo_trainer.py:2836-2837, 2851-2853; trl/trainer/utils.py:1001-1003; trl/trainer/grpo_config.py:784-785))
+ALL PASS
