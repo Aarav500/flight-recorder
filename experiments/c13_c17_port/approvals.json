@@ -1,0 +1,11 @@
+{
+ "launches": {
+  "phaseb": {
+   "usd": 1.93,
+   "words": "Launch C13 to C17 (launch phaseb) on one on-demand c7i.2xlarge in us-east-1, at most USD 1.93 in all, one retry after a failed setup included, outside the CPU runner's USD 4.00 total: 2026-12-21 \"PLs do everything on aws\"; 2026-12-23 \"Yes, launch it\" to \"Should I commit and push the C13 to C17 files, then launch C13 to C17 on one AWS machine with the root login, for at most USD 1.93 in total including one retry if setup fails, on top of your USD 4 limit?\""
+  }
+ },
+ "caller_root": {
+  "words": "The AWS CLI root login, which every earlier CPU launch used, runs this launch (--dry-run, --submit, --status, --collect): 2026-12-21 \"PLs do everything on aws\"; 2026-12-23 \"Yes, launch it\" to \"Should I commit and push the C13 to C17 files, then launch C13 to C17 on one AWS machine with the root login, for at most USD 1.93 in total including one retry if setup fails, on top of your USD 4 limit?\""
+ }
+}
