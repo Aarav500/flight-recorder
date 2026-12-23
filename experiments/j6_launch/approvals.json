@@ -13,7 +13,11 @@
    "about USD 250 to 322 expected and about USD 926 at worst"
   ],
   "words": "2026-12-22 \"Go ahead with J 6's paid runs\"",
-  "note": "The yes ends at USD 926 for all launches together, relaunches included."
+  "note": "The yes ends at USD 926 for all launches together, relaunches included.",
+  "later": [
+   "2026-12-23 \"Yes\" to: \"Can I switch J6 to 16 rounds and, once those checks pass,",
+   "launch the 48 main runs and 6 repeats within the USD 926 limit?\""
+  ]
  },
  "caller_root": {
   "words": "2026-12-22 \"Yes\"",
@@ -67,9 +71,9 @@
   },
   "build_reviewed": {
    "met": "yes",
-   "date": "2026-12-22",
-   "evidence": "joint:d5b3a972a51245b0e90813f2548faccc1c448682, JOB_PINS.md",
-   "reviewed_commit": "93bbec172473e24d5b7ec51e73fb54d2214bc9cd"
+   "date": "2026-12-23",
+   "evidence": "joint:04ae82b3447434ea14543f548a3400bf74d55b44, JOB_PINS.md",
+   "reviewed_commit": "e722f92ba2af2d57932b238e930c780261a1aa8d"
   }
  }
 }
