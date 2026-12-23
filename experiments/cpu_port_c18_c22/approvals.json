@@ -2,10 +2,10 @@
  "launches": {
   "phasec": {
    "usd": 1.93,
-   "words": ""
+   "words": "Launch C18 to C22 (launch phasec) on one on-demand c7i.2xlarge in us-east-1, at most USD 1.93 in all, one retry after a failed setup included, outside the CPU runner's USD 4.00 total: 2026-12-21 \"PLs do everything on aws\"; 2026-12-23 \"also leys do these\", written under two lines the author pasted back, the first of them \"C18 to C22: the job is built and tested. Committing, pushing and launching it need your yes, at most USD 1.93. The newer Flight Recorder chat has that one.\" That chat's question, earlier the same day, was \"should I commit and push the C18 to C22 files to the private Flight Recorder repo, then launch C18 to C22 once on AWS with your root login, for at most USD 1.93 including one retry after a failed setup?\", and its message said this is on top of the CPU runner's USD 4 limit and that the four launches outside it come to at most USD 9.02"
   }
  },
  "caller_root": {
-  "words": ""
+  "words": "The AWS CLI root login, which every earlier CPU launch used, runs this launch (--dry-run, --submit, --status, --collect): 2026-12-21 \"PLs do everything on aws\"; 2026-12-23 \"also leys do these\", written under two lines the author pasted back, the first of them \"C18 to C22: the job is built and tested. Committing, pushing and launching it need your yes, at most USD 1.93. The newer Flight Recorder chat has that one.\" That chat's question, earlier the same day, was \"should I commit and push the C18 to C22 files to the private Flight Recorder repo, then launch C18 to C22 once on AWS with your root login, for at most USD 1.93 including one retry after a failed setup?\", and its message said this is on top of the CPU runner's USD 4 limit and that the four launches outside it come to at most USD 9.02"
  }
 }
