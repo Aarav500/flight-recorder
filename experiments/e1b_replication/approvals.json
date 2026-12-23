@@ -9,9 +9,14 @@
   "words": "2026-12-18 \"Do all of these\"",
   "note": "His reply to the same question. This cell is the main queue and its replacements: USD 970 and 520 GPU-hours (blocks 3, 4 and 6)."
  },
+ "smoke_rerun": {
+  "usd": 5.0,
+  "words": "2026-12-23 \"Launch it\"",
+  "note": "The author's reply to the question quoted in caller_root's note, with the costs shown beside it: USD 2.58 planned at list price, about USD 2.90 expected, at most USD 7.04. One run, stage smoke_b2 (DEVIATIONS.md, 2026-12-22). The usd here is that stage's own line, which admits one run."
+ },
  "caller_root": {
-  "words": "2026-12-18 \"Go for it\"; 2026-12-22 \"Launch them\"",
-  "note": "The 2026-12-18 reply answers: Can the replication (with its riders and probe rider) and FR-6 launch under the root login, with no AWS budget alert, and with D15's no-launch-before-01-30 default lifted for those two stages only? It named USD 1,971 worst case for the replication. The 2026-12-22 reply answers: Should I launch the replication's three trial runs (smoke_a, smoke_b and smoke_c) on AWS now, for about USD 7.75 and at most USD 21.12, on the terms above? The terms: the root login, no budget alert, before 01-30, three Qwen models of about 7 GB downloaded to each machine only. The 2026-12-22 yes covers those three runs. The main queue and its replacements need a new yes that names their runs and total."
+  "words": "2026-12-18 \"Go for it\"; 2026-12-22 \"Launch them\"; 2026-12-23 \"Launch it\"",
+  "note": "The 2026-12-18 reply answers: Can the replication (with its riders and probe rider) and FR-6 launch under the root login, with no AWS budget alert, and with D15's no-launch-before-01-30 default lifted for those two stages only? It named USD 1,971 worst case for the replication. The 2026-12-22 reply answers: Should I launch the replication's three trial runs (smoke_a, smoke_b and smoke_c) on AWS now, for about USD 7.75 and at most USD 21.12, on the terms above? The terms: the root login, no budget alert, before 01-30, three Qwen models of about 7 GB downloaded to each machine only. The 2026-12-22 yes covers those three runs. The 2026-12-23 reply answers: Should I commit and push this change to the private Flight Recorder repo, then launch the one new trial run on AWS for at most USD 7.04, using the root login, with no budget alert, before 30 January? It covers that one run, stage smoke_b2, and no other. The main queue and its replacements need a new yes that names their runs and total."
  },
  "neutrality_override": {
   "words": "",

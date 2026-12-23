@@ -97,3 +97,7 @@ PIN experiments/e1b_replication/launch_repl_aws.py 23060c27eadf91d13ebebd54a2e55
 PIN experiments/e1b_replication/riders/hq.py c660f378ab5b60b43d6b2c2c0556742c5735cf5bb3287e76cc708809a5ccaadd dbc58f19850454454b5dc235230357ac5854d15ab19afcc4a5e30c787837d25d 2026-12-22 one generate call for the 8 held-out prompts, not one each
 PIN experiments/e1b_replication/riders/neutrality_gate.py 179b4dedb6cce242e9035cd98f0220cfaaed0b8835ec09d4af6fdcac143ddfae a6ee35f712c3ca7da0ed6483fdfbfe8598314b975b40573714396653b10f57a8 2026-12-22 leg B is smoke_b2; the verdict goes to neutrality_b2.json
 ```
+
+```commit-deviation
+COMMIT d47a96e9eedf91d8b89c97ed606694a0ac763a72 2026-12-23 the held-out step's one generate call and stage smoke_b2 (the note above). The author, 2026-12-23: "Launch it", to "Should I commit and push this change to the private Flight Recorder repo, then launch the one new trial run on AWS for at most USD 7.04, using the root login, with no budget alert, before 30 January?"
+```
