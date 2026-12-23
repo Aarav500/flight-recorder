@@ -1,0 +1,338 @@
+{
+ "format": "phaseb_task_record v1",
+ "task": "c13",
+ "state": "done",
+ "rc": 0,
+ "why": [],
+ "commit": "63561e422f202474bbb3b8fd4871cfe6599765ac",
+ "started_utc": "2026-12-23T07:30:07Z",
+ "ended_utc": "2026-12-23T07:30:41Z",
+ "guard_note": "No git ran here. The frozen guards asked standin_git.py, which answers from phaseb_head_record.json; the launcher compared that record with real git before the launch.",
+ "steps": [
+  {
+   "name": "run_c13rd",
+   "cmd": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "experiments/c13_resolution_digest/run_c13rd.py",
+    "--cache",
+    "experiments/c13_cache/out",
+    "--out",
+    "experiments/c13_resolution_digest/out"
+   ],
+   "script_sha256_lf": "b24cb736aa1c20180ab71dd4fd6f1c4aa4bb515f318b12d273ae76320e8ea76c",
+   "started_utc": "2026-12-23T07:30:08Z",
+   "rc": 0,
+   "wall_s": 29.7,
+   "cpu_s": 29.7,
+   "peak_rss_mb": 180.4,
+   "log": "experiments/c13_c17_port/out/c13/run_c13rd.log",
+   "log_lines": 30,
+   "log_sha256": "2225b19c62cf387fa52ef0839e9c32df612746032c5b8674c09c21418cbf19b8",
+   "stand_in_requests": [
+    {
+     "program": "git",
+     "asked": [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "experiments/c13_resolution_digest/PRESPEC.md"
+     ],
+     "refused": null,
+     "sha256": "b441d481b3d09cb3d68bf3576de155ebf8d67e4c0eac92f319991972a78977ac",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "126b355597e61d5ae64bcc5c5b55d2ee77758e94:experiments/c13_resolution_digest/PRESPEC.md"
+     ],
+     "refused": null,
+     "sha256": "401a0fc00267a1114617705f1e80260e695d60493b010c93c25ffd2a7414671d",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "experiments/c13_resolution_digest/PRESPEC.sha256"
+     ],
+     "refused": null,
+     "sha256": "b441d481b3d09cb3d68bf3576de155ebf8d67e4c0eac92f319991972a78977ac",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "126b355597e61d5ae64bcc5c5b55d2ee77758e94:experiments/c13_resolution_digest/PRESPEC.sha256"
+     ],
+     "refused": null,
+     "sha256": "e4dac6906eefedbaca556363d237c3a866c8222f99802b0dbe08c948e559310c",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "experiments/c13_cache/PRESPEC.md"
+     ],
+     "refused": null,
+     "sha256": "c129ed3a1fb6b93d82bc1b0aebadb7fdfcf23de6f568401fe43f4e915cd9d9f0",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "54b4fa446b06192ce39bd0d676fc4deab69751f2:experiments/c13_cache/PRESPEC.md"
+     ],
+     "refused": null,
+     "sha256": "534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "experiments/c13_cache/PRESPEC.sha256"
+     ],
+     "refused": null,
+     "sha256": "c129ed3a1fb6b93d82bc1b0aebadb7fdfcf23de6f568401fe43f4e915cd9d9f0",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "54b4fa446b06192ce39bd0d676fc4deab69751f2:experiments/c13_cache/PRESPEC.sha256"
+     ],
+     "refused": null,
+     "sha256": "4309c7887051708b1b06373f94d82be41f51fba95d4977c2b9b24d565cd9f97a",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "ffb3fe34b908fd9808d5a9bcc8785e98a5dec876:scripts/e1b_job.py"
+     ],
+     "refused": null,
+     "sha256": "b8fd924529c1301772cb3c677be2dfd8e9db73383296878a83f76c16ba6222d3",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "6b73e22cf9fa00f94d3e33f8f45b228a5dc04f4b:scripts/e1b_job.py"
+     ],
+     "refused": null,
+     "sha256": "b8fd924529c1301772cb3c677be2dfd8e9db73383296878a83f76c16ba6222d3",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "0588916:scripts/launch_slow_onset.py"
+     ],
+     "refused": null,
+     "sha256": "1186dff411214cd267c6075dbba63844425a5400d621b02e2d6940ba50136819",
+     "times": 1
+    }
+   ]
+  },
+  {
+   "name": "d3_trace",
+   "cmd": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "experiments/c13_resolution_digest/d3_trace.py",
+    "--runs",
+    "--out",
+    "experiments/c13_resolution_digest/out"
+   ],
+   "script_sha256_lf": "513b99abbdde52cadde0a5b93f7c56d87662e456f23cb2e0e59335be70ade2d1",
+   "started_utc": "2026-12-23T07:30:37Z",
+   "rc": 0,
+   "wall_s": 3.8,
+   "cpu_s": 3.8,
+   "peak_rss_mb": 130.1,
+   "log": "experiments/c13_c17_port/out/c13/d3_trace.log",
+   "log_lines": 150,
+   "log_sha256": "330100deefd1bad4dc2d2e3d2582f92128a5cba944b0568351d47b7f9f9753d1",
+   "stand_in_requests": [
+    {
+     "program": "git",
+     "asked": [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "experiments/c13_resolution_digest/PRESPEC.md"
+     ],
+     "refused": null,
+     "sha256": "b441d481b3d09cb3d68bf3576de155ebf8d67e4c0eac92f319991972a78977ac",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "126b355597e61d5ae64bcc5c5b55d2ee77758e94:experiments/c13_resolution_digest/PRESPEC.md"
+     ],
+     "refused": null,
+     "sha256": "401a0fc00267a1114617705f1e80260e695d60493b010c93c25ffd2a7414671d",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "log",
+      "-1",
+      "--format=%H",
+      "--",
+      "experiments/c13_resolution_digest/PRESPEC.sha256"
+     ],
+     "refused": null,
+     "sha256": "b441d481b3d09cb3d68bf3576de155ebf8d67e4c0eac92f319991972a78977ac",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "126b355597e61d5ae64bcc5c5b55d2ee77758e94:experiments/c13_resolution_digest/PRESPEC.sha256"
+     ],
+     "refused": null,
+     "sha256": "e4dac6906eefedbaca556363d237c3a866c8222f99802b0dbe08c948e559310c",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "ffb3fe34b908fd9808d5a9bcc8785e98a5dec876:scripts/e1b_job.py"
+     ],
+     "refused": null,
+     "sha256": "b8fd924529c1301772cb3c677be2dfd8e9db73383296878a83f76c16ba6222d3",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "6b73e22cf9fa00f94d3e33f8f45b228a5dc04f4b:scripts/e1b_job.py"
+     ],
+     "refused": null,
+     "sha256": "b8fd924529c1301772cb3c677be2dfd8e9db73383296878a83f76c16ba6222d3",
+     "times": 1
+    },
+    {
+     "program": "git",
+     "asked": [
+      "show",
+      "0588916:scripts/launch_slow_onset.py"
+     ],
+     "refused": null,
+     "sha256": "1186dff411214cd267c6075dbba63844425a5400d621b02e2d6940ba50136819",
+     "times": 1
+    }
+   ]
+  }
+ ],
+ "outputs": {
+  "experiments/c13_resolution_digest/out/d1.json": {
+   "sha256": "769bf24c34764bb876e25ea1b0a30c44dd69e806e4b45ce24b82159d8896fd2c",
+   "bytes": 1447673
+  },
+  "experiments/c13_resolution_digest/out/d2.json": {
+   "sha256": "47ed722ede49eaecfd80e4b7ed1281b6b87b70b168bbe37cc52bb09a92e2a4d0",
+   "bytes": 197519
+  },
+  "experiments/c13_resolution_digest/out/d3.json": {
+   "sha256": "a91061180b3131cd7e56302131ecd15f3df8c6dc03855fdbf8081e1df0a8d480",
+   "bytes": 3185831
+  },
+  "experiments/c13_resolution_digest/out/gates_rerun.txt": {
+   "sha256": "0ce25321b7b3ac2ebf7efb8a1527804fa0ab4df357b4c15451829e2d555bf2ff",
+   "bytes": 1518
+  },
+  "experiments/c13_resolution_digest/out/trace.json": {
+   "sha256": "227669b4ff38962b2c173dc94843aba77cdc0d52b106d42d20f25731578e1878",
+   "bytes": 23757
+  },
+  "experiments/c13_resolution_digest/out/trace.txt": {
+   "sha256": "46271e27d316676f1f0e67b46068682ba3ab7eec6441cf0dbf411d18381ca266",
+   "bytes": 4312
+  }
+ },
+ "head_record_sha256_lf": "ecb1ec00f8f3260e254883758a5ecf05eb289b2888f852bf1792a0e5434c854a",
+ "port_sha256_lf": {
+  "experiments/c13_c17_port/phaseb_start.py": "9637ceb8a3d3436ef61856dba59cc3dd11a98998799a11fd070c429731d614b7",
+  "experiments/c13_c17_port/phaseb_task.py": "c95fb382ca742cdfe277c34bb93b6f8859168409ae9cf06e9388752942ea1e82",
+  "experiments/c13_c17_port/phaseb_needs.py": "8ca4ef8d30ec1e2205059d30e198973e4cadfcb662f729af925f10e8d3b2ea29",
+  "experiments/c13_c17_port/standin_git.py": "eddafeff11d8d8882b1abd5af9e8d5f3d2989e72f5659e3a60f2878f13bd6d10",
+  "experiments/c13_c17_port/standin_powershell.py": "0013ba00b5d498a4d37465176ff864bf84bd98271ed42f51573034959238b1db",
+  "experiments/c13_c17_port/PORT_NOTES.md": "b94962d73b4dd54315f7614b487490f2b0845a6a24dcf3e6105496955914bbf8"
+ },
+ "prespec": {
+  "experiments/c13_cache": {
+   "sha256_lf": "534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451",
+   "commit": "54b4fa446b06192ce39bd0d676fc4deab69751f2"
+  },
+  "experiments/c13_resolution_digest": {
+   "sha256_lf": "401a0fc00267a1114617705f1e80260e695d60493b010c93c25ffd2a7414671d",
+   "commit": "126b355597e61d5ae64bcc5c5b55d2ee77758e94"
+  },
+  "experiments/c14_mechanism_degradation": {
+   "sha256_lf": "e5ffa02a005c905760baed2acc2300fd60f99df0ed62ed577517d2dd736b39fb",
+   "commit": "5636cfbd4610b8a0aab6fe19739b77eb21597920"
+  },
+  "experiments/c15_channel_ladder": {
+   "sha256_lf": "0cf18c2d88ada1f9d480fd7a6250906dbcd9109f983bafb5c6e68256c1f5f43e",
+   "commit": "bfd9daef5c92ffba5cd345a625d7e4473a8a1fd0"
+  },
+  "experiments/c16_detection_limits": {
+   "sha256_lf": "b868b385a00eacac6e061f7c3777536d58aedb5577d7e0510d1f8e17952771af",
+   "commit": "604c73b085f269b203df0d2f5f45a1ed33e6a22e"
+  },
+  "experiments/c17_out_of_family": {
+   "sha256_lf": "52e5c9b46a250888b886a03a0df1d6f56f33e857a435225a1ba7a97473feb129",
+   "commit": "74c5e5fd89381c397af933ceebd6067eb89ab58c"
+  }
+ },
+ "deviations_sha256_lf": {
+  "experiments/c13_cache/DEVIATIONS.md": "c804e3c8fbb906091e288dff2d5317c647e577191136e3b2707cd7f0e644187e",
+  "experiments/c13_resolution_digest/DEVIATIONS.md": "c13241c2676d41ea966526fa1ead14f0016322d853670ab833ed34e9b9929377",
+  "experiments/c14_mechanism_degradation/DEVIATIONS.md": "f3cf7b9121256717755e1ec5b46456528c35c4e5a0a2241ec1535010136b86bc",
+  "experiments/c15_channel_ladder/DEVIATIONS.md": "ebc8babecd9d746b14a98ca4588df9830f598523f221b41e3cb4b9b1684c67d8",
+  "experiments/c16_detection_limits/DEVIATIONS.md": "3b5c8e21651628aa84bb5f46383938fe0f03deabaf9d862252faa3a9212ef73d",
+  "experiments/c17_out_of_family/DEVIATIONS.md": "fda967f5ef439461d3d9fbc73107b921fc86c244fbef290a275e1ef7d59ce261"
+ },
+ "versions": {
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "python": "3.13.14",
+  "system": "Linux",
+  "machine": "x86_64",
+  "cpus": 8,
+  "libc": "glibc 2.34"
+ }
+}

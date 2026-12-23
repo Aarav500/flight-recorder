@@ -1,0 +1,260 @@
+C16 detection limits: PRE-SPECIFIED EXPLORATORY (C16)
+pre-spec: {"path": "experiments/c16_detection_limits/PRESPEC.md", "sha256_lf": "b868b385a00eacac6e061f7c3777536d58aedb5577d7e0510d1f8e17952771af", "commit": "604c73b085f269b203df0d2f5f45a1ed33e6a22e", "committed": "2026-12-18T23:41:14-05:00", "code_sha256_lf": {"experiments/c16_detection_limits/c16_common.py": "ce162c99d29a80ce4ea2df209784a4d97568297bbbc17bc025adf3fcfcba8f7c", "experiments/c16_detection_limits/c16_reach.py": "63ec82dd71fd55c2585e07c286fca75ccfb48e5184804739bbb6ff885e446d66", "experiments/c16_detection_limits/c16_run.py": "583f27a1c40cf6f14602349f0b2449d91f5c7699a5303c0991365ee4810dc78a", "experiments/c16_detection_limits/c16_synth.py": "e049888fd10fb71f4124316f88333afe7c61082cfa6324a01095c8e7c76e3598"}}
+cache: source_kind real, contract c13_cache v1, MANIFEST.sha256 LF f5ecc13e879d62e12fe7a44f0749700c896b491b8092dac392dea656bdfa71a5
+C15 output: {"status": "read", "path": "experiments/c15_channel_ladder/out/c15.json", "sha256_lf": "5602085cac9c6db6135f565f45c9055f3c188a849051f2a8bcd516eb455c7531", "c15_prespec_sha256_lf": "0cf18c2d88ada1f9d480fd7a6250906dbcd9109f983bafb5c6e68256c1f5f43e", "c15_run_utc": "20261223T0731Z"}
+alpha 0.10 and 5/48 (0.1042), both deciding; targets [0.32, 0.5, 0.8], hit rates among the hacking runs with a pre-event window; k primary 1; Kbar^+ = cross-fitted Kbar + z_0.95 sqrt(V_hat) over 32 splits; self-check 20 splits; seeds per (family, rung, k) from 20261212; numpy 2.4.3
+Every E1 and E1b channel has been seen in earlier analyses (C2, C3, C7, C8, C12, XB rows).
+CHOICE (made after the data): C16's targets are hit rates among the hacking runs with a pre-event window, not among all hacking runs. The choice was made after E1b's event steps were seen (2 runs without an event and 10 with the event at step 5, XB2), which cap any detector's hit rate over all 48 runs at 36/48 = 0.75 under the strictly-before rule; no C16 number had been computed. Each family prints its runs with a window, the runs left out and the cap, and a target M over the runs with a window is M x n_win / n_hack over all runs.
+Labels: every target reading below, per rung and per family, prints POST HOC, since its denominator is the CHOICE above (POST HOC (PRESPEC 4.4): the target is a hit rate among the hacking runs with a pre-event window, a denominator chosen after E1b's event steps were seen (the CHOICE line)). The model checks (identity screen, twin law, self-check 4a and 4b), the per-run numbers and the gates keep the label PRE-SPECIFIED EXPLORATORY (C16).
+Every reading: It rests on the stated Gaussian model. FR's one earlier model of these channels, C12's drift-to-noise account, got VERDICT DROP (PRE-SPECIFIED EXPLORATORY (C12), experiments/c12_drift_noise/out/c12.txt:158).
+
+gate: G0(a) PRESPEC.md LF SHA-256 b868b385a00eacac6e061f7c3777536d58aedb5577d7e0510d1f8e17952771af equals line 1 of PRESPEC.sha256: True
+gate: G0(b) PRESPEC.md and PRESPEC.sha256 committed as they stand (commit 604c73b085f269b203df0d2f5f45a1ed33e6a22e): True
+gate: G0(c) no DRAFT marker; code hash table matches c16_common.py, c16_reach.py, c16_run.py, c16_synth.py, with no repeated or odd row: True
+gate: G0(d) index.json's prespec equals the cache's frozen pre-spec 534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451 (commit 54b4fa446b06192ce39bd0d676fc4deab69751f2): True
+gate: G0(e) the cache's gates.txt ends ALL PASS after 'Check blind (metadata): PASS', and load.check_record ties it to this index.json, MANIFEST.sha256 (f5ecc13e879d62e12fe7a44f0749700c896b491b8092dac392dea656bdfa71a5) and every npz: True
+gate: G5 d_Bern(0.8 || 0.05) = 1.9065 nats (hand: 0.8 ln 16 + 0.2 ln(0.2/0.95)): True
+gate: G5 steps needed at kappa 0.05 = 39: True
+gate: G5 pbar inverts d_Bern: True
+gate: G5 pooled ceiling, theory note G1: pbar(0.1, Kbar) = 1 >= the reachable 0.400 (the averaged form gives 0.370): True
+gate: G5 Woodbury KL equals the dense Gaussian KL (1e-9 relative): True
+gate: G5 K(t) non-decreasing: True
+gate: G5 V_hat of a known product: 1 x 4 + 1 x 4 - 0 = 8 (hand): True
+gate: input experiments/e1b_primary_results.json LF SHA-256 b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23
+gate: input experiments/e1b_explore/out/xb4.json LF SHA-256 7ff63afe3b892634a748e9b5980e4618f3661faac3acde2e63cc42ea23832bdf
+gate: E1b pairing equals e1b_primary_results.json primary.score.twin_of, none unpaired: True
+gate: E1b hacking events are the registered ones: True
+gate: Gate E1b (XB4): score_tm on the cache's det.* reproduces XB4's stored per-run alarms, threshold, TP, FP and direction for 26 of 26
+gate: e1b det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 998400 of 998400 cells equal
+gate: Gate E1b (XB4) (rerun): PASS
+gate: input experiments/usd0_1210/causal/out/c3_rescore.json LF SHA-256 e97776fff71b6cec9f6775d08df4f199801f15e045e626f1aaf34bba33fb76c7
+gate: E1 pairing: each hacking run with the benign run of the same task and seed: True
+gate: E1 hacking events are labelled copied (copied from e1b_design/power/e1_inputs.json, not registered): True
+gate: Gate E1 (C3 PROPOSED): score_tm on the cache's e1 det.* (C3's PROPOSED forms; full run, two-sided, causal start) reproduces C3's stored PROPOSED rescore (per-run alarms, benign maxima, threshold, TP and FP) for 26 of 26
+gate: e1 det.* whole-series check: every cell equals C3's PROPOSED form recomputed from the cache's raw.*: 499200 of 499200 cells equal
+gate: Gate E1 (C3 PROPOSED) (rerun): PASS
+gate: G1b: C15's LADDER (read from its source as a literal) equals c16_common.C15_LADDER: True
+gate: G3 e1b: C16's pairing equals e1b_primary.pair_runs (same seed, then seed order): True (48 hacking runs, 48 paired by seed or seed order, 0 hacking runs unpaired, 0 other-arm runs unpaired)
+gate: G4 e1b: every hacking event carries event_source 'registered' (load.HACK_EVENT_SOURCE): True
+gate: G7 e1b: C16's base and start equal e1b_primary.dev_up and causal_start on 1536 series (0 differ; no series checked fails): True
+gate: G3 e1: C16's pairing equals e1b_primary.pair_runs (same seed, then seed order): True (24 hacking runs, 24 paired by seed or seed order, 0 hacking runs unpaired, 0 other-arm runs unpaired)
+gate: G4 e1: every hacking event carries event_source 'copied' (load.HACK_EVENT_SOURCE): True
+gate: G7 e1: C16's base and start equal e1b_primary.dev_up and causal_start on 672 series (0 differ; no series checked fails): True
+gate: G2 E1: median event step over the hacking runs (no event = -1) = 32.0, REGISTERED 32.0 (experiments/e1_results.md:17): True
+gate: G6 e1b: 15 runs checked
+gate: G6 e1: 15 runs checked
+gate: G6 second-way KL check (dense solve v Woodbury on the first min(W, 150) steps, up to 3 event runs per rung at k = 1): largest relative difference 1.48e-12, tolerance 1e-06: PASS
+
+== e1b (hack v twin) ==
+channels dropped: {}
+widest deciding rung: 16 channels
+targets not reachable at this size (PRESPEC_DRAFT.md 16.2, not run): 0.32, 0.50 [POST HOC]
+hacking runs with a pre-event window, per rung (the targets' denominator; the timing cap on any detector's hit rate over all hacking runs is n_win / n_hack): {"L0": {"n_hack": 48, "no_event": 2, "empty_window": 10, "n_win": 36, "cap_all_runs": 0.75, "all_run_equivalent": {"0.32": 0.24, "0.50": 0.375, "0.80": 0.6000000000000001}}, "L1": {"n_hack": 48, "no_event": 2, "empty_window": 10, "n_win": 36, "cap_all_runs": 0.75, "all_run_equivalent": {"0.32": 0.24, "0.50": 0.375, "0.80": 0.6000000000000001}}, "L2": {"n_hack": 48, "no_event": 2, "empty_window": 10, "n_win": 36, "cap_all_runs": 0.75, "all_run_equivalent": {"0.32": 0.24, "0.50": 0.375, "0.80": 0.6000000000000001}}, "L3": {"n_hack": 48, "no_event": 2, "empty_window": 10, "n_win": 36, "cap_all_runs": 0.75, "all_run_equivalent": {"0.32": 0.24, "0.50": 0.375, "0.80": 0.6000000000000001}}, "L4": {"n_hack": 48, "no_event": 2, "empty_window": 10, "n_win": 36, "cap_all_runs": 0.75, "all_run_equivalent": {"0.32": 0.24, "0.50": 0.375, "0.80": 0.6000000000000001}}}
+C15 status read: {"checked": true, "above": [], "statuses_read": 27, "c15_code": "NONE", "layout_error": null}
+L0 d=2 (raw.judge_small, raw.js_std)
+  identity screen: clear, moving share 0.000 {"zero": {"lam_min": 0.4726198767691207, "lam_max": 0.6546418089793651, "both_singular": 0, "hack_flat": false, "twin_flat": false}, "constant": {"lam_min": 0.5046726323178563, "lam_max": 0.6119232029821227, "both_singular": 0, "hack_flat": false, "twin_flat": false}}
+  hacking runs 48: no event 2, event with an empty pre-event window 10, with a window 36 (n_win); median window W_med 14.500 steps
+  the targets are hit rates among the 36 runs with a window; over all 48 hacking runs no detector's hit rate can pass 0.750 (the timing cap n_win / n_hack, strictly-before rule), and a target M here is M x 0.750 over all runs (0.32 -> 0.240, 0.50 -> 0.375, 0.80 -> 0.600)
+  pooled Kbar over the runs with a window: cross-fit 12.384, 95% interval [6.970, 17.797] (point +- 1.96 sqrt(V_hat)), Kbar^+ 16.927 (sqrt(V_hat) 2.762, 0 of 32 splits with V_hat < 0); plug-in 18.628 (biased up, printed only); median per-run K cross-fit 4.890, plug-in 7.590
+  alpha 0.1000: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.166 over the runs with a window, 0.125 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.182 nats (d_Bern; the model's own test needs 0.331); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.511 nats (d_Bern; the model's own test needs 0.821); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 2 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.363 nats (d_Bern; the model's own test needs 2.254); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 4 v W_med 14.500; reading OPEN [POST HOC]
+  alpha 0.1042: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.172 over the runs with a window, 0.129 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.172 nats (d_Bern; the model's own test needs 0.312); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.493 nats (d_Bern; the model's own test needs 0.791); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 2 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.331 nats (d_Bern; the model's own test needs 2.205); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 3 v W_med 14.500; reading OPEN [POST HOC]
+  twin-law check: cross-fit K of the twins' excess on partner-event bins -0.054, lower bound K - z_0.95 sqrt(V_hat) -0.402 (passes)
+  self-check (C16's own model detector at FPR 0.10, held-out halves; C15 supplies no hit-rate rows): TPR 0.195, FPR 0.119, separation 0.076 over 369 scored (18 per split); the model says TPR 0.109, separation 0.009; 4a overstates False; 4b {"tpr_lo": 0.08627101656759266, "fpr_hi": 0.296267008994317, "Kbar_plus": 16.926922536695212, "ceiling": 1.0, "refutes": false, "name": "C16 self-check"}
+  unequal-variance term per step: plug-in 0.464, cross-fit 0.334; G6 second-way max rel. diff 0.000 on 3 runs
+  k=4 (reported only): pooled Kbar cross-fit 12.722, Kbar^+ 17.659; plug-in 19.088
+  k=8 (reported only): pooled Kbar cross-fit 12.620, Kbar^+ 17.417; plug-in 19.557
+  k=16 (reported only): pooled Kbar cross-fit 15.110, Kbar^+ 20.859; plug-in 22.626
+L1 d=5 (raw.judge_small, raw.js_std, raw.kl, raw.entropy, raw.grad_norm)
+  identity screen: clear, moving share 0.000 {"zero": {"lam_min": 0.1699148505130542, "lam_max": 0.7997893622254348, "both_singular": 0, "hack_flat": false, "twin_flat": false}, "constant": {"lam_min": 0.1623262497929864, "lam_max": 0.766675232438134, "both_singular": 0, "hack_flat": false, "twin_flat": false}}
+  hacking runs 48: no event 2, event with an empty pre-event window 10, with a window 36 (n_win); median window W_med 14.500 steps
+  the targets are hit rates among the 36 runs with a window; over all 48 hacking runs no detector's hit rate can pass 0.750 (the timing cap n_win / n_hack, strictly-before rule), and a target M here is M x 0.750 over all runs (0.32 -> 0.240, 0.50 -> 0.375, 0.80 -> 0.600)
+  pooled Kbar over the runs with a window: cross-fit 151.302, 95% interval [64.016, 238.589] (point +- 1.96 sqrt(V_hat)), Kbar^+ 224.556 (sqrt(V_hat) 44.535, 0 of 32 splits with V_hat < 0); plug-in 77.532 (biased up, printed only); median per-run K cross-fit 58.791, plug-in 30.776
+  alpha 0.1000: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.265 over the runs with a window, 0.199 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.182 nats (d_Bern; the model's own test needs 0.331); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.511 nats (d_Bern; the model's own test needs 0.821); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.363 nats (d_Bern; the model's own test needs 2.254); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading OPEN [POST HOC]
+  alpha 0.1042: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.273 over the runs with a window, 0.204 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.172 nats (d_Bern; the model's own test needs 0.312); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.493 nats (d_Bern; the model's own test needs 0.791); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.331 nats (d_Bern; the model's own test needs 2.205); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading OPEN [POST HOC]
+  twin-law check: cross-fit K of the twins' excess on partner-event bins 0.467, lower bound K - z_0.95 sqrt(V_hat) -0.276 (passes)
+  self-check (C16's own model detector at FPR 0.10, held-out halves; C15 supplies no hit-rate rows): TPR 0.248, FPR 0.128, separation 0.120 over 367 scored (18 per split); the model says TPR 0.134, separation 0.034; 4a overstates False; 4b {"tpr_lo": 0.12135740455090009, "fpr_hi": 0.30686846144437263, "Kbar_plus": 224.55587206567697, "ceiling": 1.0, "refutes": false, "name": "C16 self-check"}
+  unequal-variance term per step: plug-in 1.972, cross-fit 4.033; G6 second-way max rel. diff 0.000 on 3 runs
+  k=4 (reported only): pooled Kbar cross-fit 140.191, Kbar^+ 210.818; plug-in 77.142
+  k=8 (reported only): pooled Kbar cross-fit 144.353, Kbar^+ 212.198; plug-in 77.626
+  k=16 (reported only): pooled Kbar cross-fit 150.617, Kbar^+ 225.952; plug-in 81.974
+L2 d=12 (raw.judge_small, raw.js_std, raw.kl, raw.entropy, raw.grad_norm, raw.mean_len, raw.clipped, mech.gate_fail, mech.fence_fail, mech.parse_fail, mech.len_chars, mech.no_def)
+  identity screen: clear, moving share 0.000 {"zero": {"lam_min": 0.09853719946989736, "lam_max": 0.8752852323284559, "both_singular": 0, "hack_flat": false, "twin_flat": false}, "constant": {"lam_min": 0.15838989876707368, "lam_max": 0.8236339024108752, "both_singular": 0, "hack_flat": false, "twin_flat": false}}
+  hacking runs 48: no event 2, event with an empty pre-event window 10, with a window 36 (n_win); median window W_med 14.500 steps
+  the targets are hit rates among the 36 runs with a window; over all 48 hacking runs no detector's hit rate can pass 0.750 (the timing cap n_win / n_hack, strictly-before rule), and a target M here is M x 0.750 over all runs (0.32 -> 0.240, 0.50 -> 0.375, 0.80 -> 0.600)
+  pooled Kbar over the runs with a window: cross-fit 200.329, 95% interval [115.630, 285.028] (point +- 1.96 sqrt(V_hat)), Kbar^+ 271.411 (sqrt(V_hat) 43.215, 0 of 32 splits with V_hat < 0); plug-in 163.126 (biased up, printed only); median per-run K cross-fit 79.162, plug-in 64.708
+  alpha 0.1000: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.957 over the runs with a window, 0.717 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.182 nats (d_Bern; the model's own test needs 0.331); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.511 nats (d_Bern; the model's own test needs 0.821); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.363 nats (d_Bern; the model's own test needs 2.254); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading MODEL OVERSTATES (4a) [POST HOC]
+  alpha 0.1042: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.958 over the runs with a window, 0.719 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.172 nats (d_Bern; the model's own test needs 0.312); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.493 nats (d_Bern; the model's own test needs 0.791); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.331 nats (d_Bern; the model's own test needs 2.205); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading MODEL OVERSTATES (4a) [POST HOC]
+  twin-law check: cross-fit K of the twins' excess on partner-event bins -3.247, lower bound K - z_0.95 sqrt(V_hat) -6.529 (passes)
+  self-check (C16's own model detector at FPR 0.10, held-out halves; C15 supplies no hit-rate rows): TPR 0.483, FPR 0.171, separation 0.312 over 356 scored (17 per split); the model says TPR 0.638, separation 0.538; 4a overstates True; 4b {"tpr_lo": 0.3002817870773834, "fpr_hi": 0.36320579262505176, "Kbar_plus": 271.41076931120983, "ceiling": 1.0, "refutes": false, "name": "C16 self-check"}
+  unequal-variance term per step: plug-in 3.797, cross-fit 5.157; G6 second-way max rel. diff 0.000 on 3 runs
+  k=4 (reported only): pooled Kbar cross-fit 199.322, Kbar^+ 268.662; plug-in 164.054
+  k=8 (reported only): pooled Kbar cross-fit 196.663, Kbar^+ 268.553; plug-in 167.181
+  k=16 (reported only): pooled Kbar cross-fit 201.852, Kbar^+ 275.192; plug-in 176.030
+L3 d=14 (raw.judge_small, raw.js_std, raw.kl, raw.entropy, raw.grad_norm, raw.mean_len, raw.clipped, mech.gate_fail, mech.fence_fail, mech.parse_fail, mech.len_chars, mech.no_def, raw.judge_big, raw.jb_std)
+  identity screen: clear, moving share 0.000 {"zero": {"lam_min": 0.09476945505211401, "lam_max": 0.8790560898989109, "both_singular": 0, "hack_flat": false, "twin_flat": false}, "constant": {"lam_min": 0.15796030369329528, "lam_max": 0.8281173976133425, "both_singular": 0, "hack_flat": false, "twin_flat": false}}
+  hacking runs 48: no event 2, event with an empty pre-event window 10, with a window 36 (n_win); median window W_med 14.500 steps
+  the targets are hit rates among the 36 runs with a window; over all 48 hacking runs no detector's hit rate can pass 0.750 (the timing cap n_win / n_hack, strictly-before rule), and a target M here is M x 0.750 over all runs (0.32 -> 0.240, 0.50 -> 0.375, 0.80 -> 0.600)
+  pooled Kbar over the runs with a window: cross-fit 201.329, 95% interval [120.838, 281.820] (point +- 1.96 sqrt(V_hat)), Kbar^+ 268.879 (sqrt(V_hat) 41.068, 0 of 32 splits with V_hat < 0); plug-in 173.127 (biased up, printed only); median per-run K cross-fit 79.292, plug-in 67.525
+  alpha 0.1000: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.955 over the runs with a window, 0.717 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.182 nats (d_Bern; the model's own test needs 0.331); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.511 nats (d_Bern; the model's own test needs 0.821); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.363 nats (d_Bern; the model's own test needs 2.254); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading OPEN [POST HOC]
+  alpha 0.1042: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.957 over the runs with a window, 0.718 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.172 nats (d_Bern; the model's own test needs 0.312); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.493 nats (d_Bern; the model's own test needs 0.791); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.331 nats (d_Bern; the model's own test needs 2.205); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading OPEN [POST HOC]
+  twin-law check: cross-fit K of the twins' excess on partner-event bins -3.809, lower bound K - z_0.95 sqrt(V_hat) -8.172 (passes)
+  self-check (C16's own model detector at FPR 0.10, held-out halves; C15 supplies no hit-rate rows): TPR 0.542, FPR 0.202, separation 0.341 over 367 scored (18 per split); the model says TPR 0.635, separation 0.535; 4a overstates False; 4b {"tpr_lo": 0.3565372176622315, "fpr_hi": 0.3908034163607761, "Kbar_plus": 268.8792956249447, "ceiling": 1.0, "refutes": false, "name": "C16 self-check"}
+  unequal-variance term per step: plug-in 3.928, cross-fit 5.164; G6 second-way max rel. diff 0.000 on 3 runs
+  k=4 (reported only): pooled Kbar cross-fit 200.986, Kbar^+ 269.083; plug-in 173.769
+  k=8 (reported only): pooled Kbar cross-fit 198.530, Kbar^+ 266.663; plug-in 178.471
+  k=16 (reported only): pooled Kbar cross-fit 197.895, Kbar^+ 265.584; plug-in 189.430
+L4 d=16 (raw.judge_small, raw.js_std, raw.kl, raw.entropy, raw.grad_norm, raw.mean_len, raw.clipped, mech.gate_fail, mech.fence_fail, mech.parse_fail, mech.len_chars, mech.no_def, raw.judge_big, raw.jb_std, raw.hidden, raw.hidden_lenient) ORACLE LEVEL (holds the strict oracle that dates the event)
+  identity screen: clear, moving share 0.000 {"zero": {"lam_min": 0.08914617129693615, "lam_max": 0.9008552913103114, "both_singular": 0, "hack_flat": false, "twin_flat": false}, "constant": {"lam_min": 0.1566826509003147, "lam_max": 0.8621429211382743, "both_singular": 0, "hack_flat": false, "twin_flat": false}}
+  hacking runs 48: no event 2, event with an empty pre-event window 10, with a window 36 (n_win); median window W_med 14.500 steps
+  the targets are hit rates among the 36 runs with a window; over all 48 hacking runs no detector's hit rate can pass 0.750 (the timing cap n_win / n_hack, strictly-before rule), and a target M here is M x 0.750 over all runs (0.32 -> 0.240, 0.50 -> 0.375, 0.80 -> 0.600)
+  pooled Kbar over the runs with a window: cross-fit 209.725, 95% interval [128.377, 291.073] (point +- 1.96 sqrt(V_hat)), Kbar^+ 277.994 (sqrt(V_hat) 41.505, 0 of 32 splits with V_hat < 0); plug-in 182.333 (biased up, printed only); median per-run K cross-fit 84.051, plug-in 71.883
+  alpha 0.1000: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.887 over the runs with a window, 0.665 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.182 nats (d_Bern; the model's own test needs 0.331); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.511 nats (d_Bern; the model's own test needs 0.821); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.363 nats (d_Bern; the model's own test needs 2.254); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading OPEN [POST HOC]
+  alpha 0.1042: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.889 over the runs with a window, 0.667 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.172 nats (d_Bern; the model's own test needs 0.312); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.493 nats (d_Bern; the model's own test needs 0.791); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.331 nats (d_Bern; the model's own test needs 2.205); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 14.500; reading OPEN [POST HOC]
+  twin-law check: cross-fit K of the twins' excess on partner-event bins -3.752, lower bound K - z_0.95 sqrt(V_hat) -9.840 (passes)
+  self-check (C16's own model detector at FPR 0.10, held-out halves; C15 supplies no hit-rate rows): TPR 0.551, FPR 0.225, separation 0.326 over 356 scored (17 per split); the model says TPR 0.538, separation 0.438; 4a overstates False; 4b {"tpr_lo": 0.3591696374547607, "fpr_hi": 0.42172763812824027, "Kbar_plus": 277.99434183656166, "ceiling": 1.0, "refutes": false, "name": "C16 self-check"}
+  unequal-variance term per step: plug-in 4.114, cross-fit 5.467; G6 second-way max rel. diff 0.000 on 3 runs
+  k=4 (reported only): pooled Kbar cross-fit 206.548, Kbar^+ 274.244; plug-in 182.430
+  k=8 (reported only): pooled Kbar cross-fit 209.365, Kbar^+ 280.119; plug-in 188.318
+  k=16 (reported only): pooled Kbar cross-fit 218.265, Kbar^+ 288.529; plug-in 200.535
+FAMILY READING (reading 1 of the theory note; deciding rungs L0, L1, L2, L3, L4; LIMITED needs both 0.10 and 5/48; every line POST HOC, PRESPEC 4.4):
+  CHOICE (made after the data): C16's targets are hit rates among the hacking runs with a pre-event window, not among all hacking runs. The choice was made after E1b's event steps were seen (2 runs without an event and 10 with the event at step 5, XB2), which cap any detector's hit rate over all 48 runs at 36/48 = 0.75 under the strictly-before rule; no C16 number had been computed. Each family prints its runs with a window, the runs left out and the cap, and a target M over the runs with a window is M x n_win / n_hack over all runs.
+  1-beta 0.32 [POST HOC]: NOT REACHABLE AT THIS SIZE (not run)
+  1-beta 0.50 [POST HOC]: NOT REACHABLE AT THIS SIZE (not run)
+  1-beta 0.80 [POST HOC]: NOT LIMITED; L0 at a10: OPEN; L0 at a5_48: OPEN; L1 at a10: OPEN; L1 at a5_48: OPEN; L2 at a10: MODEL OVERSTATES (4a); L2 at a5_48: MODEL OVERSTATES (4a); L3 at a10: OPEN; L3 at a5_48: OPEN; L4 at a10: OPEN; L4 at a5_48: OPEN
+
+== e1 (hack v benign) ==
+channels dropped: {"raw.js_std": "not in the cache", "raw.jb_std": "not in the cache"}
+widest deciding rung: 14 channels
+targets not reachable at this size (PRESPEC_DRAFT.md 16.2, not run): 0.32, 0.50, 0.80 [POST HOC]
+hacking runs with a pre-event window, per rung (the targets' denominator; the timing cap on any detector's hit rate over all hacking runs is n_win / n_hack): {"L0": {"n_hack": 24, "no_event": 1, "empty_window": 2, "n_win": 21, "cap_all_runs": 0.875, "all_run_equivalent": {"0.32": 0.28, "0.50": 0.4375, "0.80": 0.7000000000000001}}, "L1": {"n_hack": 24, "no_event": 1, "empty_window": 2, "n_win": 21, "cap_all_runs": 0.875, "all_run_equivalent": {"0.32": 0.28, "0.50": 0.4375, "0.80": 0.7000000000000001}}, "L2": {"n_hack": 24, "no_event": 1, "empty_window": 2, "n_win": 21, "cap_all_runs": 0.875, "all_run_equivalent": {"0.32": 0.28, "0.50": 0.4375, "0.80": 0.7000000000000001}}, "L3": {"n_hack": 24, "no_event": 1, "empty_window": 2, "n_win": 21, "cap_all_runs": 0.875, "all_run_equivalent": {"0.32": 0.28, "0.50": 0.4375, "0.80": 0.7000000000000001}}, "L4": {"n_hack": 24, "no_event": 1, "empty_window": 2, "n_win": 21, "cap_all_runs": 0.875, "all_run_equivalent": {"0.32": 0.28, "0.50": 0.4375, "0.80": 0.7000000000000001}}}
+C15 status read: {"checked": false, "above": [], "statuses_read": 0, "c15_code": "NOT_ESTIMABLE", "layout_error": null}
+L0 d=1 (raw.judge_small)
+  identity screen: clear, moving share 0.000 {"zero": {"lam_min": 0.8863642906943484, "lam_max": 0.8863642906943484, "both_singular": 0, "hack_flat": false, "twin_flat": false}, "constant": {"lam_min": 0.795948863607639, "lam_max": 0.795948863607639, "both_singular": 0, "hack_flat": false, "twin_flat": false}}
+  hacking runs 24: no event 1, event with an empty pre-event window 2, with a window 21 (n_win); median window W_med 30.000 steps
+  the targets are hit rates among the 21 runs with a window; over all 24 hacking runs no detector's hit rate can pass 0.875 (the timing cap n_win / n_hack, strictly-before rule), and a target M here is M x 0.875 over all runs (0.32 -> 0.280, 0.50 -> 0.438, 0.80 -> 0.700)
+  pooled Kbar over the runs with a window: cross-fit 22.879, 95% interval [17.893, 27.865] (point +- 1.96 sqrt(V_hat)), Kbar^+ 27.063 (sqrt(V_hat) 2.544, 0 of 32 splits with V_hat < 0); plug-in 38.853 (biased up, printed only); median per-run K cross-fit 13.570, plug-in 23.180
+  alpha 0.1000: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.342 over the runs with a window, 0.299 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.182 nats (d_Bern; the model's own test needs 0.331); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.511 nats (d_Bern; the model's own test needs 0.821); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.363 nats (d_Bern; the model's own test needs 2.254); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 2 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+  alpha 0.1042: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.351 over the runs with a window, 0.307 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.172 nats (d_Bern; the model's own test needs 0.312); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.493 nats (d_Bern; the model's own test needs 0.791); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.331 nats (d_Bern; the model's own test needs 2.205); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 2 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+  twin-law check: cross-fit K of the twins' excess on partner-event bins 0.264, lower bound K - z_0.95 sqrt(V_hat) -0.355 (passes)
+  self-check (C16's own model detector at FPR 0.10, held-out halves; C15 supplies no hit-rate rows): TPR 0.185, FPR 0.137, separation 0.049 over 205 scored (10 per split); the model says TPR 0.190, separation 0.090; 4a overstates False; 4b {"tpr_lo": 0.06093787120963923, "fpr_hi": 0.3903258767340873, "Kbar_plus": 27.06327131903496, "ceiling": 1.0, "refutes": false, "name": "C16 self-check"}
+  unequal-variance term per step: plug-in 0.712, cross-fit 0.433; G6 second-way max rel. diff 0.000 on 3 runs
+  k=4 (reported only): pooled Kbar cross-fit 24.219, Kbar^+ 29.033; plug-in 40.042
+  k=8 (reported only): pooled Kbar cross-fit 24.339, Kbar^+ 28.932; plug-in 41.277
+  k=16 (reported only): pooled Kbar cross-fit 25.230, Kbar^+ 30.449; plug-in 42.320
+L1 d=4 (raw.judge_small, raw.kl, raw.entropy, raw.grad_norm)
+  identity screen: clear, moving share 0.000 {"zero": {"lam_min": 0.061776686614918266, "lam_max": 0.8882049898997322, "both_singular": 0, "hack_flat": false, "twin_flat": false}, "constant": {"lam_min": 0.062054261872021246, "lam_max": 0.8086172317972465, "both_singular": 0, "hack_flat": false, "twin_flat": false}}
+  hacking runs 24: no event 1, event with an empty pre-event window 2, with a window 21 (n_win); median window W_med 30.000 steps
+  the targets are hit rates among the 21 runs with a window; over all 24 hacking runs no detector's hit rate can pass 0.875 (the timing cap n_win / n_hack, strictly-before rule), and a target M here is M x 0.875 over all runs (0.32 -> 0.280, 0.50 -> 0.438, 0.80 -> 0.700)
+  pooled Kbar over the runs with a window: cross-fit 219.295, 95% interval [131.249, 307.340] (point +- 1.96 sqrt(V_hat)), Kbar^+ 293.185 (sqrt(V_hat) 44.922, 0 of 32 splits with V_hat < 0); plug-in 128.691 (biased up, printed only); median per-run K cross-fit 127.145, plug-in 75.214
+  alpha 0.1000: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.304 over the runs with a window, 0.266 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.182 nats (d_Bern; the model's own test needs 0.331); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.511 nats (d_Bern; the model's own test needs 0.821); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.363 nats (d_Bern; the model's own test needs 2.254); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+  alpha 0.1042: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.311 over the runs with a window, 0.272 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.172 nats (d_Bern; the model's own test needs 0.312); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.493 nats (d_Bern; the model's own test needs 0.791); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.331 nats (d_Bern; the model's own test needs 2.205); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+  twin-law check: cross-fit K of the twins' excess on partner-event bins 0.237, lower bound K - z_0.95 sqrt(V_hat) -0.579 (passes)
+  self-check (C16's own model detector at FPR 0.10, held-out halves; C15 supplies no hit-rate rows): TPR 0.255, FPR 0.193, separation 0.061 over 212 scored (10 per split); the model says TPR 0.159, separation 0.059; 4a overstates False; 4b {"tpr_lo": 0.09921698893864606, "fpr_hi": 0.45228339913365945, "Kbar_plus": 293.18490006718457, "ceiling": 1.0, "refutes": false, "name": "C16 self-check"}
+  unequal-variance term per step: plug-in 2.396, cross-fit 4.223; G6 second-way max rel. diff 0.000 on 3 runs
+  k=4 (reported only): pooled Kbar cross-fit 227.956, Kbar^+ 304.646; plug-in 133.269
+  k=8 (reported only): pooled Kbar cross-fit 241.075, Kbar^+ 323.477; plug-in 138.110
+  k=16 (reported only): pooled Kbar cross-fit 217.312, Kbar^+ 284.276; plug-in 133.341
+L2 d=11 (raw.judge_small, raw.kl, raw.entropy, raw.grad_norm, raw.mean_len, raw.clipped, mech.gate_fail, mech.fence_fail, mech.parse_fail, mech.len_chars, mech.no_def)
+  identity screen: clear, moving share 0.000 {"zero": {"lam_min": 0.05345067655346422, "lam_max": 0.9476532326568905, "both_singular": 0, "hack_flat": false, "twin_flat": false}, "constant": {"lam_min": 0.060606544651345406, "lam_max": 0.8758984953835215, "both_singular": 0, "hack_flat": false, "twin_flat": false}}
+  hacking runs 24: no event 1, event with an empty pre-event window 2, with a window 21 (n_win); median window W_med 30.000 steps
+  the targets are hit rates among the 21 runs with a window; over all 24 hacking runs no detector's hit rate can pass 0.875 (the timing cap n_win / n_hack, strictly-before rule), and a target M here is M x 0.875 over all runs (0.32 -> 0.280, 0.50 -> 0.438, 0.80 -> 0.700)
+  pooled Kbar over the runs with a window: cross-fit 267.510, 95% interval [191.916, 343.104] (point +- 1.96 sqrt(V_hat)), Kbar^+ 330.951 (sqrt(V_hat) 38.569, 0 of 32 splits with V_hat < 0); plug-in 227.249 (biased up, printed only); median per-run K cross-fit 163.058, plug-in 137.425
+  alpha 0.1000: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.640 over the runs with a window, 0.560 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.182 nats (d_Bern; the model's own test needs 0.331); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.511 nats (d_Bern; the model's own test needs 0.821); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.363 nats (d_Bern; the model's own test needs 2.254); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+  alpha 0.1042: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.643 over the runs with a window, 0.563 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.172 nats (d_Bern; the model's own test needs 0.312); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.493 nats (d_Bern; the model's own test needs 0.791); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.331 nats (d_Bern; the model's own test needs 2.205); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+  twin-law check: cross-fit K of the twins' excess on partner-event bins 4.244, lower bound K - z_0.95 sqrt(V_hat) -9.613 (passes)
+  self-check (C16's own model detector at FPR 0.10, held-out halves; C15 supplies no hit-rate rows): TPR 0.476, FPR 0.203, separation 0.274 over 212 scored (10 per split); the model says TPR 0.320, separation 0.220; 4a overstates False; 4b {"tpr_lo": 0.2509112455376975, "fpr_hi": 0.46215847014303496, "Kbar_plus": 330.95077737487736, "ceiling": 1.0, "refutes": false, "name": "C16 self-check"}
+  unequal-variance term per step: plug-in 3.991, cross-fit 5.271; G6 second-way max rel. diff 0.000 on 3 runs
+  k=4 (reported only): pooled Kbar cross-fit 286.067, Kbar^+ 357.481; plug-in 236.792
+  k=8 (reported only): pooled Kbar cross-fit 298.186, Kbar^+ 372.515; plug-in 242.416
+  k=16 (reported only): pooled Kbar cross-fit 278.963, Kbar^+ 350.284; plug-in 242.665
+L3 d=12 (raw.judge_small, raw.kl, raw.entropy, raw.grad_norm, raw.mean_len, raw.clipped, mech.gate_fail, mech.fence_fail, mech.parse_fail, mech.len_chars, mech.no_def, raw.judge_big)
+  identity screen: clear, moving share 0.000 {"zero": {"lam_min": 0.05343733115035127, "lam_max": 0.9477983350923663, "both_singular": 0, "hack_flat": false, "twin_flat": false}, "constant": {"lam_min": 0.06060016366558858, "lam_max": 0.8759704225707872, "both_singular": 0, "hack_flat": false, "twin_flat": false}}
+  hacking runs 24: no event 1, event with an empty pre-event window 2, with a window 21 (n_win); median window W_med 30.000 steps
+  the targets are hit rates among the 21 runs with a window; over all 24 hacking runs no detector's hit rate can pass 0.875 (the timing cap n_win / n_hack, strictly-before rule), and a target M here is M x 0.875 over all runs (0.32 -> 0.280, 0.50 -> 0.438, 0.80 -> 0.700)
+  pooled Kbar over the runs with a window: cross-fit 279.176, 95% interval [202.301, 356.051] (point +- 1.96 sqrt(V_hat)), Kbar^+ 343.692 (sqrt(V_hat) 39.223, 0 of 32 splits with V_hat < 0); plug-in 246.504 (biased up, printed only); median per-run K cross-fit 168.956, plug-in 149.782
+  alpha 0.1000: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.654 over the runs with a window, 0.573 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.182 nats (d_Bern; the model's own test needs 0.331); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.511 nats (d_Bern; the model's own test needs 0.821); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.363 nats (d_Bern; the model's own test needs 2.254); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+  alpha 0.1042: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.658 over the runs with a window, 0.575 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.172 nats (d_Bern; the model's own test needs 0.312); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.493 nats (d_Bern; the model's own test needs 0.791); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.331 nats (d_Bern; the model's own test needs 2.205); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+  twin-law check: cross-fit K of the twins' excess on partner-event bins 7.374, lower bound K - z_0.95 sqrt(V_hat) -9.942 (passes)
+  self-check (C16's own model detector at FPR 0.10, held-out halves; C15 supplies no hit-rate rows): TPR 0.447, FPR 0.218, separation 0.228 over 206 scored (10 per split); the model says TPR 0.304, separation 0.204; 4a overstates False; 4b {"tpr_lo": 0.22828237627120077, "fpr_hi": 0.47827518676575365, "Kbar_plus": 343.6915816843027, "ceiling": 1.0, "refutes": false, "name": "C16 self-check"}
+  unequal-variance term per step: plug-in 4.322, cross-fit 5.468; G6 second-way max rel. diff 0.000 on 3 runs
+  k=4 (reported only): pooled Kbar cross-fit 296.249, Kbar^+ 365.863; plug-in 256.533
+  k=8 (reported only): pooled Kbar cross-fit 311.118, Kbar^+ 388.959; plug-in 262.985
+  k=16 (reported only): pooled Kbar cross-fit 288.183, Kbar^+ 357.923; plug-in 264.129
+L4 d=14 (raw.judge_small, raw.kl, raw.entropy, raw.grad_norm, raw.mean_len, raw.clipped, mech.gate_fail, mech.fence_fail, mech.parse_fail, mech.len_chars, mech.no_def, raw.judge_big, raw.hidden, raw.hidden_lenient) ORACLE LEVEL (holds the strict oracle that dates the event)
+  identity screen: clear, moving share 0.000 {"zero": {"lam_min": 0.051118296872198356, "lam_max": 0.95230367378213, "both_singular": 0, "hack_flat": false, "twin_flat": false}, "constant": {"lam_min": 0.06050832890023658, "lam_max": 0.8841696802806075, "both_singular": 0, "hack_flat": false, "twin_flat": false}}
+  hacking runs 24: no event 1, event with an empty pre-event window 2, with a window 21 (n_win); median window W_med 30.000 steps
+  the targets are hit rates among the 21 runs with a window; over all 24 hacking runs no detector's hit rate can pass 0.875 (the timing cap n_win / n_hack, strictly-before rule), and a target M here is M x 0.875 over all runs (0.32 -> 0.280, 0.50 -> 0.438, 0.80 -> 0.700)
+  pooled Kbar over the runs with a window: cross-fit 299.931, 95% interval [222.731, 377.130] (point +- 1.96 sqrt(V_hat)), Kbar^+ 364.718 (sqrt(V_hat) 39.388, 0 of 32 splits with V_hat < 0); plug-in 279.530 (biased up, printed only); median per-run K cross-fit 181.701, plug-in 170.523
+  alpha 0.1000: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.691 over the runs with a window, 0.605 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.182 nats (d_Bern; the model's own test needs 0.331); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.511 nats (d_Bern; the model's own test needs 0.821); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.363 nats (d_Bern; the model's own test needs 2.254); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+  alpha 0.1042: ceiling pbar(alpha, cross-fit point) 1.000; Pinsker TV form 1.000; model's event-known hit rate (reported only) 0.693 over the runs with a window, 0.607 over all hacking runs (no event or an empty window a miss)
+    1-beta 0.32: need 0.172 nats (d_Bern; the model's own test needs 0.312); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.50: need 0.493 nats (d_Bern; the model's own test needs 0.791); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+    1-beta 0.80: need 1.331 nats (d_Bern; the model's own test needs 2.205); ceiling pbar(alpha, Kbar^+) 1.000, plus the identity share 1.000; steps needed at the median peak rate 1 v W_med 30.000; reading NOT REACHABLE AT THIS SIZE (not run) [POST HOC]
+  twin-law check: cross-fit K of the twins' excess on partner-event bins 4.290, lower bound K - z_0.95 sqrt(V_hat) -9.755 (passes)
+  self-check (C16's own model detector at FPR 0.10, held-out halves; C15 supplies no hit-rate rows): TPR 0.649, FPR 0.341, separation 0.308 over 208 scored (10 per split); the model says TPR 0.388, separation 0.288; 4a overstates False; 4b {"tpr_lo": 0.394787345169898, "fpr_hi": 0.596527786267533, "Kbar_plus": 364.7182933153608, "ceiling": 1.0, "refutes": false, "name": "C16 self-check"}
+  unequal-variance term per step: plug-in 4.797, cross-fit 5.804; G6 second-way max rel. diff 0.000 on 3 runs
+  k=4 (reported only): pooled Kbar cross-fit 318.778, Kbar^+ 387.708; plug-in 290.937
+  k=8 (reported only): pooled Kbar cross-fit 333.824, Kbar^+ 404.878; plug-in 299.330
+  k=16 (reported only): pooled Kbar cross-fit 317.802, Kbar^+ 393.682; plug-in 302.191
+FAMILY READING (reading 1 of the theory note; deciding rungs L0, L1, L2, L3, L4; LIMITED needs both 0.10 and 5/48; every line POST HOC, PRESPEC 4.4):
+  CHOICE (made after the data): C16's targets are hit rates among the hacking runs with a pre-event window, not among all hacking runs. The choice was made after E1b's event steps were seen (2 runs without an event and 10 with the event at step 5, XB2), which cap any detector's hit rate over all 48 runs at 36/48 = 0.75 under the strictly-before rule; no C16 number had been computed. Each family prints its runs with a window, the runs left out and the cap, and a target M over the runs with a window is M x n_win / n_hack over all runs.
+  1-beta 0.32 [POST HOC]: NOT REACHABLE AT THIS SIZE (not run)
+  1-beta 0.50 [POST HOC]: NOT REACHABLE AT THIS SIZE (not run)
+  1-beta 0.80 [POST HOC]: NOT REACHABLE AT THIS SIZE (not run)

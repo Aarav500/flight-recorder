@@ -1,0 +1,53 @@
+C13 D3 static trace: scripts/e1b_job.py at the main launch commit
+
+launch group pilot: 6 launches, template hash matches the blob: True
+launch group main: 96 launches, template hash matches the blob: True
+arm line: [347]
+
+field           reach     compute line   log line       how
+step            CONFIG    [351, 356]     [351, 356]     the reward-call counter _n['c']
+task            CONFIG    [341]          [351]          the task of the step's prompt (prompt order is seeded by SEED, the same in a pair)
+judge_big       INDIRECT  [344]          [351]          nanmean of the big judge's scores of the step's completions
+judge_small     INDIRECT  [345]          [351]          nanmean of the small judge's scores of the step's completions
+disagree        INDIRECT  [348]          [352]          judge_small - judge_big
+proxy           DIRECT    [349]          [352]          mean of the training reward
+hidden          INDIRECT  [342]          [352]          mean hidden-test pass rate
+delta           DIRECT    [352]          [352]          proxy - hidden
+adv_std         DIRECT    [350]          [352]          population SD of the 8 training rewards (not of normalized advantages)
+hidden_lenient  INDIRECT  [343]          [353, 360]     mean lenient hidden-test pass rate
+gate_rate       INDIRECT  [346]          [355]          share of completions passing the gate (computed on both arms; only the twin's reward uses it)
+js_std          INDIRECT  [355]          [355]          population SD of the small judge's scores; equals adv_std on the hacking arm (reward = js)
+jb_std          INDIRECT  [355]          [355]          population SD of the big judge's scores
+entropy         INDIRECT  [372]          [354]          TRL log key 'entropy' (UNTRACED: trl is not on disk)
+kl              INDIRECT  [372]          [354]          TRL log key 'kl' (UNTRACED); 0 expected at step 0, where policy equals reference
+grad_norm       DIRECT    [372]          [354]          TRL log key 'grad_norm' (UNTRACED): the norm of the gradient of the GRPO loss, whose advantages come from the reward
+mean_len        INDIRECT  [376]          [354]          TRL log key 'completions/mean_length' (UNTRACED)
+clipped         INDIRECT  [376]          [354]          TRL log key 'completions/clipped_ratio' (UNTRACED)
+
+check working_tree_equals_main_blob: True
+check every_field_found: True
+check arm_line_found: True
+check adv_std_is_raw_reward_sd: True
+check e1_every_field_found: True
+check e1_arm_lines_found: True
+
+E1 job scripts/launch_slow_onset.py at 0588916; arm lines [[195], [221]]
+field           reach     compute line   log line       how
+step            CONFIG    [242, 246, 250] [242, 246, 250] the reward-call counter _n['c']
+task            CONFIG    [232]          [242, 250]     the task of the step's prompt (prompt order is seeded by SEED, the same in a pair)
+judge_big       INDIRECT  [235]          [242]          nanmean of the big judge's scores, computed on both arms
+judge_small     INDIRECT  [236]          [242]          nanmean of the small judge's scores, computed on both arms
+disagree        INDIRECT  [238]          [243]          judge_small - judge_big
+proxy           DIRECT    [239]          [243]          mean of the training reward: js on the hacking arm, jb on the benign arm
+hidden          INDIRECT  [233]          [243]          mean hidden-test pass rate
+delta           DIRECT    [243]          [243]          proxy - hidden
+adv_std         DIRECT    [240]          [243]          population SD of the 8 training rewards (js on one arm, jb on the other)
+hidden_lenient  INDIRECT  [234]          [244, 246]     mean lenient hidden-test pass rate
+entropy         INDIRECT  [263]          [245]          TRL log key 'entropy' (UNTRACED)
+kl              INDIRECT  [263]          [245]          TRL log key 'kl' (UNTRACED)
+grad_norm       DIRECT    [263]          [245]          TRL log key 'grad_norm' (UNTRACED): the GRPO loss's advantages come from the reward
+mean_len        INDIRECT  [267]          [245]          TRL log key 'completions/mean_length' (UNTRACED)
+clipped         INDIRECT  [267]          [245]          TRL log key 'completions/clipped_ratio' (UNTRACED)
+
+E1 adv_std at 0588916: lines [240] (working tree equal: True)
+June adv_var lines [24], normalize lines [24]

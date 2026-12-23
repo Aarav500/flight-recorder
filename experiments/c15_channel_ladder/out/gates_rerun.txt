@@ -1,0 +1,46 @@
+C15 gates, PRE-SPECIFIED EXPLORATORY (C15), 20261223T0731Z
+G0 C15's pre-spec is frozen, committed and binds the code (experiments/c15_channel_ladder/PRESPEC.md): PASS (0cf18c2d88ad, commit bfd9daef5c92)
+memory: free physical 14.66 GB, free virtual 14.66 GB (need 3.0 / 3.5)
+G1 the cache lane's pre-spec is frozen and committed (extract.cache_prespec): PASS (experiments/c13_cache/PRESPEC.md 534cc3b8d231, committed in 54b4fa446b06)
+G1 index.json's prespec equals the cache's frozen pre-spec: PASS (index.json says 534cc3b8d231)
+G1 the cache's gates.txt ends with ALL PASS: PASS (ALL PASS)
+G1 the cache's gates.txt names the cache pre-spec's hash: PASS (gates.txt names 534cc3b8d231)
+G1 the cache's gates.txt records this index.json's LF SHA-256: PASS (gates.txt records 41f03bf53491)
+G1 the cache's gates.txt holds 'Check blind (metadata): PASS' (decision (a)'s metadata test): PASS (found)
+G1 the cache's gates.txt binds MANIFEST.sha256 and every npz as they are now (load.check_record): PASS (MANIFEST f5ecc13e879d, 12 npz)
+  input experiments/e1b_primary_results.json LF SHA-256 b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23
+  input experiments/e1b_explore/out/xb4.json LF SHA-256 7ff63afe3b892634a748e9b5980e4618f3661faac3acde2e63cc42ea23832bdf
+  E1b pairing equals e1b_primary_results.json primary.score.twin_of, none unpaired: True
+  E1b hacking events are the registered ones: True
+  Gate E1b (XB4): score_tm on the cache's det.* reproduces XB4's stored per-run alarms, threshold, TP, FP and direction for 26 of 26
+  e1b det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 998400 of 998400 cells equal
+G1 C13 Gate E1b (XB4) rerun by C15 on this cache: PASS (e1b det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 998400 of )
+  input experiments/usd0_1210/causal/out/c3_rescore.json LF SHA-256 e97776fff71b6cec9f6775d08df4f199801f15e045e626f1aaf34bba33fb76c7
+  E1 pairing: each hacking run with the benign run of the same task and seed: True
+  E1 hacking events are labelled copied (copied from e1b_design/power/e1_inputs.json, not registered): True
+  Gate E1 (C3 PROPOSED): score_tm on the cache's e1 det.* (C3's PROPOSED forms; full run, two-sided, causal start) reproduces C3's stored PROPOSED rescore (per-run alarms, benign maxima, threshold, TP and FP) for 26 of 26
+  e1 det.* whole-series check: every cell equals C3's PROPOSED form recomputed from the cache's raw.*: 499200 of 499200 cells equal
+G1 C13 Gate E1 (C3 PROPOSED) rerun by C15 on this cache: PASS (e1 det.* whole-series check: every cell equals C3's PROPOSED form recomputed from the cache's raw.*: 499200 of 499200 ce)
+G4 e1b ladder channels present: PASS (absent and allowed: none)
+G2/G3 e1b counts: 48 hacking v 48 twin: PASS
+G2/G3 e1b: every hacking event is labelled registered (event_source): PASS (48 of 48)
+G2 e1b pairing equals experiments/e1b_primary_results.json primary.score.twin_of, none unpaired: PASS (48 pairs)
+G R e1b: score_tm on raw channels reproduces 8 rows: E1b's registered level rows: PASS (all equal)
+G M e1b: score_tm on mech.gate_fail and mech.fence_fail reproduces C7's stored M1 and M2 rows (experiments/c7_completion_monitors/out/c7.json): PASS (6 of 6 rows equal)
+G5 e1b features: 1255304 values equal the loop version; named points are trajectory rows: PASS (largest relative difference 2.22e-16)
+G5 e1b classifier at pre4: sklearn and Newton held-out log-odds agree for every row (L0, L1, L2, L3, L4, N1, N2, N3, O): PASS (largest difference 2.55e-06)
+G5 e1b AUROC at pre4 equals e1b_primary.auroc_mid: PASS (largest difference 0.00e+00)
+G5 e1b classifier at post: sklearn and Newton held-out log-odds agree for every row (L0, L1, L2, L3, L4, N1, N2, N3, O): PASS (largest difference 3.35e-06)
+G5 e1b AUROC at post equals e1b_primary.auroc_mid: PASS (largest difference 0.00e+00)
+G4 e1 ladder channels present: PASS (absent and allowed: raw.js_std, raw.jb_std)
+G2/G3 e1 counts: 24 hacking v 24 benign: PASS
+G2/G3 e1: every hacking event is labelled copied (event_source): PASS (24 of 24)
+G2/G3 e1 pairing: same task and seed, none unpaired: PASS (24 pairs)
+G R e1: score_tm on raw channels reproduces 1 rows: E1b's registered rule on E1 (PRE:80, seen data; strict hits): PASS (all equal)
+G M e1: score_tm on mech.gate_fail and mech.fence_fail reproduces C7's stored M1 and M2 rows (experiments/c7_completion_monitors/out/c7.json): PASS (6 of 6 rows equal)
+G5 e1 features: 552792 values equal the loop version; named points are trajectory rows: PASS (largest relative difference 3.77e-16)
+G5 e1 classifier at pre4: PASS (not estimable, nothing to check)
+G5 e1 classifier at post: sklearn and Newton held-out log-odds agree for every row (L0, L1, L2, L3, L4, N1, N2, N3, O): PASS (largest difference 5.19e-06)
+G5 e1 AUROC at post equals e1b_primary.auroc_mid: PASS (largest difference 0.00e+00)
+ALL PASS
+

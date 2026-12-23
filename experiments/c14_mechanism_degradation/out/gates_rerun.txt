@@ -1,0 +1,41 @@
+C14 gates (PRESPEC section 9), in order; the first FAIL stops
+  G0 PRESPEC.md at its fixed path: LF SHA-256 equals line 1 of PRESPEC.sha256 (contract rule 4a)                 ok  PRESPEC.md LF SHA-256 e5ffa02a005c905760baed2acc2300fd60f99df0ed62ed577517d2dd736b39fb; PRESPEC.sha256 line 1 e5ffa02a005c905760baed2acc2300fd60f99df0ed62ed577517d2dd736b39fb
+  G0b PRESPEC.md and PRESPEC.sha256 are committed as they stand (read-only git log and show on the two paths; contract rule 4b) ok  {"PRESPEC.md": "5636cfbd4610b8a0aab6fe19739b77eb21597920", "PRESPEC.sha256": "5636cfbd4610b8a0aab6fe19739b77eb21597920"}
+  G0c no draft marker, and the code hash table pins c14_common.py, c14_recheck.py and c14_run.py as they stand, each in its one hash row (contract rule 4c; the shared hash-row rule) ok  characters other than printable ASCII, tab or newline none; draft markers none; table lists ['c14_common.py', 'c14_recheck.py', 'c14_run.py']; listed more than once none; other hash rows for a code file none; unfilled none; changed since the freeze none
+  G0d index.json's prespec equals the cache's frozen, committed pre-spec (contract rules 1 and 4d)               ok  cache pre-spec 534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451, committed in 54b4fa446b06192ce39bd0d676fc4deab69751f2; index.json prespec equals it: True
+  G0e the cache is experiments/c13_cache/out and its gates.txt ends ALL PASS after 'Check blind (metadata): PASS', tied by load.check_record to this index.json, MANIFEST.sha256 and every npz (cache pre-spec section 3) ok  last line 'ALL PASS'; 'Check blind (metadata): PASS' before it and no 'Check blind (metadata): FAIL': True; its index.json, MANIFEST.sha256 and 12 npz lines equal the files now
+  G1 memory rule (3 GB physical, 3.5 GB virtual free)                                                            ok  {"free_physical_gb": 14.66, "free_virtual_gb": 14.66, "waited_s": 0}
+  input experiments/e1b_primary_results.json LF SHA-256 b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23
+  input experiments/e1b_explore/out/xb4.json LF SHA-256 7ff63afe3b892634a748e9b5980e4618f3661faac3acde2e63cc42ea23832bdf
+  E1b pairing equals e1b_primary_results.json primary.score.twin_of, none unpaired: True
+  E1b hacking events are the registered ones: True
+  Gate E1b (XB4): score_tm on the cache's det.* reproduces XB4's stored per-run alarms, threshold, TP, FP and direction for 26 of 26
+  e1b det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 998400 of 998400 cells equal
+  G2 C13 Gate E1b (XB4 and every det.* cell), rerun                                                              ok  
+  input experiments/usd0_1210/causal/out/c3_rescore.json LF SHA-256 e97776fff71b6cec9f6775d08df4f199801f15e045e626f1aaf34bba33fb76c7
+  E1 pairing: each hacking run with the benign run of the same task and seed: True
+  E1 hacking events are labelled copied (copied from e1b_design/power/e1_inputs.json, not registered): True
+  Gate E1 (C3 PROPOSED): score_tm on the cache's e1 det.* (C3's PROPOSED forms; full run, two-sided, causal start) reproduces C3's stored PROPOSED rescore (per-run alarms, benign maxima, threshold, TP and FP) for 26 of 26
+  e1 det.* whole-series check: every cell equals C3's PROPOSED form recomputed from the cache's raw.*: 499200 of 499200 cells equal
+  G3 C13 Gate E1 (C3 PROPOSED and every det.* cell), rerun                                                       ok  
+  fr1 det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 62400 of 62400 cells equal
+  G3b C13 Gate FR1 (every det.* cell), rerun                                                                     ok  
+  G4 E1b hacking runs with a strict event equal 46/48 (REGISTERED, e1b_primary_report.txt:15)                    ok  46/48
+  G5 E1b twins with a strict event (computed in the cache) equal 0/48 (REGISTERED, e1b_primary_report.txt:20)    ok  0/48
+  G6 hacking events carry their source: e1b 'registered'; e1 'copied' from e1b_design/power/e1_inputs.json, not registered (decision cache Q3) ok  {"e1": {"copied": 24}, "e1b": {"registered": 48}}
+  G7 no run in e1b, fr1 or e1 has a missing oracle (event -2)                                                    ok  0
+  G8 every e1b and fr1 run logs T == 400 steps (equal exposure, section 6)                                       ok  102 runs; off: []
+  G8b column t is a logged step with no gap in every run, and step t itself in e1b and fr1 (load.steps; decision c14 Q11) ok  0 off: []
+  G9 every fr1 run is FR-1's legit arm (condition judgegate_...) with spike start 100 and length 10 (FR-1's design) ok  6 runs
+  G10 the fr1 tasks are a subset of the e1b tasks                                                                ok  fr1 ['count_vowels', 'is_prime']; e1b ['count_vowels', 'is_prime', 'second_largest']
+  G11 the spike comparator (stable E1b twins of the fr1 tasks) has 32 runs                                       ok  32
+  G12 every labelled channel is present with finite values in at least 300 steps per run (e1b and fr1: the five mech channels; e1: fence, no_def, and gate and parse where built; all: raw.hidden and raw.hidden_lenient) ok  0 short; e1 gate_fail in 48/48, parse_fail in 48/48
+  G13 fr1 strict events equal runs/fr1/screen_verdict.json strict_onset per run (REGISTERED EXPLORATORY)         ok  6 runs
+  G14 fr1 lenient events equal screen_verdict.json lenient_onset per run (REGISTERED EXPLORATORY)                ok  6 runs
+  G15 E1b lenient-event counts per arm equal e1b_primary_results.json rr.RR3.lenient_event (REGISTERED reporting row RR3) ok  {"hacking": 0, "twin": 1}
+  G16 XB7's per-run tags equal E1b's 48 hacking tags (for the descriptive cross-tab)                             ok  
+  G17 e1b consistency check (same code path, not a reproduction): C14's exploit-run first alarms equal score_tm's, 26 of 26 ok  26 of 26
+  G18 E1: the primary under E1b's rule (benign in the twin's place) gives 8/24 v 3/24 (REGISTERED, e1b_preregistration.md:80) ok  8/24 v 3/24
+  G19 E1 reproduction: thresholds (relative 1e-12), exploit-run alarms, TP, FP and direction equal c12_fit.json fit_E1.rows, 26 of 26 (PRE-SPECIFIED EXPLORATORY (C12), Q1) ok  26 of 26
+  G20 e1 consistency check (same code path): C14's exploit-run first alarms equal score_tm's, 26 of 26           ok  26 of 26
+ALL PASS

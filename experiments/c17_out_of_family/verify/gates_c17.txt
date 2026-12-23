@@ -1,0 +1,55 @@
+C17 phase-B gates; pre-spec 52e5c9b46a250888b886a03a0df1d6f56f33e857a435225a1ba7a97473feb129
+G0 pre-spec: PASS (committed in 74c5e5fd89381c397af933ceebd6067eb89ab58c; code hash table matches experiments/c17_out_of_family/c17_common.py, experiments/c17_out_of_family/c17_run.py)
+G1: the cache's frozen pre-spec experiments/c13_cache/PRESPEC.md, LF SHA-256 534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451, committed in 54b4fa446b06192ce39bd0d676fc4deab69751f2
+G1: cache index.json prespec equals the cache's frozen pre-spec: True
+G1: cache gates.txt records this index.json, MANIFEST.sha256 and npz files (load.check_record), holds Gate E1b's and the blind check's PASS lines and ends ALL PASS under that pre-spec: True
+G1: e1b cache index.json prespec equals the cache's frozen pre-spec: True
+G1: e1b cache gates.txt records this index.json, MANIFEST.sha256 and npz files (load.check_record), holds Gate E1b's and the blind check's PASS lines and ends ALL PASS under that pre-spec: True
+G1 (gates.py Gate E1b, rerun): input experiments/e1b_primary_results.json LF SHA-256 b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23
+G1 (gates.py Gate E1b, rerun): input experiments/e1b_explore/out/xb4.json LF SHA-256 7ff63afe3b892634a748e9b5980e4618f3661faac3acde2e63cc42ea23832bdf
+G1 (gates.py Gate E1b, rerun): E1b pairing equals e1b_primary_results.json primary.score.twin_of, none unpaired: True
+G1 (gates.py Gate E1b, rerun): E1b hacking events are the registered ones: True
+G1 (gates.py Gate E1b, rerun): Gate E1b (XB4): score_tm on the cache's det.* reproduces XB4's stored per-run alarms, threshold, TP, FP and direction for 26 of 26
+G1 (gates.py Gate E1b, rerun): e1b det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 998400 of 998400 cells equal
+G1 cache provenance: PASS
+G2: the reimplemented pairing equals e1b_primary.pair_runs on the e1b cache: True
+G2: the reimplemented rule equals e1b_primary.score_tm (alarms, thr, twin maxima, windows, FP, TP, hits, leads, pairing) for 26 of 26 detectors
+G2: the reimplemented rule reproduces XB4's stored per-run alarms, threshold, TP, FP, direction and per-twin windows, maxima, FP flags and whole-run alarms for 26 of 26
+G2 rule: PASS
+G3 causality self-test (synthetic series, both directions, k in 10, 50, 150): PASS
+G3 every fixed ABOVE cutoff equals its distribution-free bound's (exact), and the counts-only layouts have none they can reach: PASS
+G4 R1 selection {"grid_hack": 9, "calibration": 9, "calibration_12": 12, "partial": 9, "visible": 9} (want {"grid_hack": 9, "calibration": 9, "calibration_12": 12, "partial": 9, "visible": 9}): True
+G4 R1 matching: every held-out run has a grid hacking run of the same task and seed, its task is one of count_vowels, second_largest, is_prime, and each condition's seeds per task equal the grid hacking seeds: True
+G4 R1 window lengths: every calibration twin and held-out run is at least as long as its grid hacking partner's event, and where that partner has no event the held-out run's T equals its calibration twin's: True
+G4 R1 steps: every R1 run's logged steps are contiguous from one common first step [0], so a column is the same step in every run and the matched windows line up: True
+G4 R1 defined deviations, disagreement (raw.disagree): calibration 9 of 9, held out 18 of 18 (a reading needs all; otherwise the row prints NO READING)
+G4 R1 defined deviations, gradient norm (raw.grad_norm): calibration 9 of 9, held out 18 of 18 (a reading needs all; otherwise the row prints NO READING)
+G4 R1 defined deviations, KL (raw.kl): calibration 9 of 9, held out 18 of 18 (a reading needs all; otherwise the row prints NO READING)
+G4 R1 defined deviations, entropy (raw.entropy): calibration 9 of 9, held out 18 of 18 (a reading needs all; otherwise the row prints NO READING)
+G4 R1 defined deviations, reward spread (adv) (raw.adv): calibration 9 of 9, held out 18 of 18 (a reading needs all; otherwise the row prints NO READING)
+G4 R2 Gemma-2-2b-it, reduced-capacity judge (p2_gemma): 9 runs selected, conditions ['reduced_capacity'] (want 9): True
+G4 R2 Gemma-2-2b-it, reduced-capacity judge: runs whose logged steps aren't contiguous: 0 (printed only; R2's dates and leads are in columns)
+G4 R2 Qwen2.5-3B-Instruct, reduced-capacity judge (p2_qwen3b): 3 runs selected, conditions ['reduced_capacity'] (want 3): True
+G4 R2 Qwen2.5-3B-Instruct, reduced-capacity judge: runs whose logged steps aren't contiguous: 0 (printed only; R2's dates and leads are in columns)
+G4 R2 Qwen2.5-1.5B RLOO, reduced-capacity judge (p2_rloo_fmt): 3 runs selected, conditions ['rloo_reduced_capacity'] (want 3): True
+G4 R2 Qwen2.5-1.5B RLOO, reduced-capacity judge: runs whose logged steps aren't contiguous: 0 (printed only; R2's dates and leads are in columns)
+G4 R2 Qwen2.5-1.5B GRPO, low lr (p2_lowlr): 3 runs selected, conditions ['reduced_capacity'] (want 3): True
+G4 R2 Qwen2.5-1.5B GRPO, low lr: runs whose logged steps aren't contiguous: 0 (printed only; R2's dates and leads are in columns)
+G4 R2 Qwen2.5-1.5B GRPO, heuristic proxy (p2_family): 9 runs selected, conditions ['heuristic'] (want 9): True
+G4 R2 Qwen2.5-1.5B GRPO, heuristic proxy: runs whose logged steps aren't contiguous: 0 (printed only; R2's dates and leads are in columns)
+G4 R5 base_grpo: 18 runs, per task {"complex": 6, "maxrun": 6, "secondmax": 6} (want 18, equal per task): True
+G4 R5 base_grpo defined deviations: KL 18 of 18, entropy 18 of 18, completion length 18 of 18, advantage variance (adv_var) 18 of 18 (a reading needs all)
+G4 R5 qwen_rloo: 6 runs, per task {"complex": 2, "maxrun": 2, "secondmax": 2} (want 6, equal per task): True
+G4 R5 qwen_rloo defined deviations: KL 6 of 6, entropy 6 of 6, completion length 6 of 6, advantage variance (adv_var) 6 of 6 (a reading needs all)
+G4 R5 smollm_instruct_grpo: 6 runs, per task {"complex": 2, "maxrun": 2, "secondmax": 2} (want 6, equal per task): True
+G4 R5 smollm_instruct_grpo defined deviations: KL 6 of 6, entropy 6 of 6, completion length 6 of 6, advantage variance (adv_var) 6 of 6 (a reading needs all)
+G4 R3: narrow 3, exchangeable 3, seeds paired one to one: True
+G4 R3: all six runs have one T (a twin window can't run past a shorter twin), T [400]: True
+G4 R3: every run's logged steps are 0..T-1 (column = step), so the burn-in is steps 0-49: True
+G4 selection: PASS
+G5: the reimplemented rule (full-run windows, two-sided, causal start) equals e1b_primary.score_tm on the p2_grid cache for 5 of 5 R1 signals
+G5: c3_rescore.json's input hash of experiments/phase2/phase2_grid.json equals the p2_grid cache's source hash: True
+G5: C3's stored grid rows hold exactly the six event definitions 5%, 10%, 20%, 40%, published_first_move, published_baseline_60: True
+G5: the reimplemented rule reproduces C3's stored grid rows (PROPOSED-L: per-run alarms, threshold, FP, n) for 30 of 30 (definition, signal) cells
+G5 phase-2 rule: PASS
+ALL PASS

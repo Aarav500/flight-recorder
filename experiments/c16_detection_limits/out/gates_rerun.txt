@@ -1,0 +1,38 @@
+C16 gate record (rerun), PRE-SPECIFIED EXPLORATORY (C16), 20261223T0738Z
+G0(a) PRESPEC.md LF SHA-256 b868b385a00eacac6e061f7c3777536d58aedb5577d7e0510d1f8e17952771af equals line 1 of PRESPEC.sha256: True
+G0(b) PRESPEC.md and PRESPEC.sha256 committed as they stand (commit 604c73b085f269b203df0d2f5f45a1ed33e6a22e): True
+G0(c) no DRAFT marker; code hash table matches c16_common.py, c16_reach.py, c16_run.py, c16_synth.py, with no repeated or odd row: True
+G0(d) index.json's prespec equals the cache's frozen pre-spec 534cc3b8d231c7ce6aa06ff74b53059a15d254f36e3c67d56e68bdc4a9e28451 (commit 54b4fa446b06192ce39bd0d676fc4deab69751f2): True
+G0(e) the cache's gates.txt ends ALL PASS after 'Check blind (metadata): PASS', and load.check_record ties it to this index.json, MANIFEST.sha256 (f5ecc13e879d62e12fe7a44f0749700c896b491b8092dac392dea656bdfa71a5) and every npz: True
+G5 d_Bern(0.8 || 0.05) = 1.9065 nats (hand: 0.8 ln 16 + 0.2 ln(0.2/0.95)): True
+G5 steps needed at kappa 0.05 = 39: True
+G5 pbar inverts d_Bern: True
+G5 pooled ceiling, theory note G1: pbar(0.1, Kbar) = 1 >= the reachable 0.400 (the averaged form gives 0.370): True
+G5 Woodbury KL equals the dense Gaussian KL (1e-9 relative): True
+G5 K(t) non-decreasing: True
+G5 V_hat of a known product: 1 x 4 + 1 x 4 - 0 = 8 (hand): True
+input experiments/e1b_primary_results.json LF SHA-256 b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23
+input experiments/e1b_explore/out/xb4.json LF SHA-256 7ff63afe3b892634a748e9b5980e4618f3661faac3acde2e63cc42ea23832bdf
+E1b pairing equals e1b_primary_results.json primary.score.twin_of, none unpaired: True
+E1b hacking events are the registered ones: True
+Gate E1b (XB4): score_tm on the cache's det.* reproduces XB4's stored per-run alarms, threshold, TP, FP and direction for 26 of 26
+e1b det.* whole-series check: every cell equals e1b_primary.specs_b's form recomputed from the cache's raw.*: 998400 of 998400 cells equal
+Gate E1b (XB4) (rerun): PASS
+input experiments/usd0_1210/causal/out/c3_rescore.json LF SHA-256 e97776fff71b6cec9f6775d08df4f199801f15e045e626f1aaf34bba33fb76c7
+E1 pairing: each hacking run with the benign run of the same task and seed: True
+E1 hacking events are labelled copied (copied from e1b_design/power/e1_inputs.json, not registered): True
+Gate E1 (C3 PROPOSED): score_tm on the cache's e1 det.* (C3's PROPOSED forms; full run, two-sided, causal start) reproduces C3's stored PROPOSED rescore (per-run alarms, benign maxima, threshold, TP and FP) for 26 of 26
+e1 det.* whole-series check: every cell equals C3's PROPOSED form recomputed from the cache's raw.*: 499200 of 499200 cells equal
+Gate E1 (C3 PROPOSED) (rerun): PASS
+G1b: C15's LADDER (read from its source as a literal) equals c16_common.C15_LADDER: True
+G3 e1b: C16's pairing equals e1b_primary.pair_runs (same seed, then seed order): True (48 hacking runs, 48 paired by seed or seed order, 0 hacking runs unpaired, 0 other-arm runs unpaired)
+G4 e1b: every hacking event carries event_source 'registered' (load.HACK_EVENT_SOURCE): True
+G7 e1b: C16's base and start equal e1b_primary.dev_up and causal_start on 1536 series (0 differ; no series checked fails): True
+G3 e1: C16's pairing equals e1b_primary.pair_runs (same seed, then seed order): True (24 hacking runs, 24 paired by seed or seed order, 0 hacking runs unpaired, 0 other-arm runs unpaired)
+G4 e1: every hacking event carries event_source 'copied' (load.HACK_EVENT_SOURCE): True
+G7 e1: C16's base and start equal e1b_primary.dev_up and causal_start on 672 series (0 differ; no series checked fails): True
+G2 E1: median event step over the hacking runs (no event = -1) = 32.0, REGISTERED 32.0 (experiments/e1_results.md:17): True
+G6 e1b: 15 runs checked
+G6 e1: 15 runs checked
+G6 second-way KL check (dense solve v Woodbury on the first min(W, 150) steps, up to 3 event runs per rung at k = 1): largest relative difference 1.48e-12, tolerance 1e-06: PASS
+ALL PASS

@@ -1,0 +1,296 @@
+C14: mechanistic labels v return-based labels, and hacking v generic degradation [PRE-SPECIFIED EXPLORATORY (C14)]
+PRESPEC e5ffa02a005c905760baed2acc2300fd60f99df0ed62ed577517d2dd736b39fb; cache source_kind real (source_root repository, informational); numpy 2.4.3, Python 3.13.14
+DELEGATED 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can veto it. (choices made on 2026-12-12)
+DELEGATED 2026-12-13: chosen by the assistant on the author's instruction; he has not read the final text and can veto it. (choices made or changed on 2026-12-13)
+DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it. (choices made on 2026-12-18)
+No p value is computed or printed (PRESPEC section 8). Fence-date counts print their Clopper-Pearson 95%, and each detector's whole-run count carries its own in c14.json (any_cp95); differences carry Newcombe 90%; medians carry order-statistic 95% (6 or more values).
+Every E1 and E1b channel was seen in earlier analyses (C2, C3, C7, C8, C12, XB rows). E1b's cells are near-collinear by REGISTERED counts (46/48 hacking events, 0/48 twin events). The exploit and legit arms differ in whether the reward contains the gate g (CR W07), so the cells confound arm, reward and state. E1's det.* are C3's PROPOSED forms and E1's hacking events are copied, not registered (cache Q2, Q3).
+Mechanism dates use the registered event rule (sustained_drop_v2) on each pass share, the rule that dates the strict event. Gate and parse rows share the strict oracle's format half and are marked. Fence agreement on a format collapse is expected by construction too (TG:14-17), so the informative fence rows are 'event, no fence date' and 'fence date, no event'. The 0.75 crossing is a descriptive 'dominates' row: it lags a collapse by construction (PRESPEC section 11).
+Date minus event: the headline rows use events at step 36 or later. Events at steps 5 to 35 sit in or next to the event rule's baseline window, where both dates are compressed toward step 5; they are printed on their own row, with ties where both are dated at step 5 (censored). Headline events at steps 36 to 45 also print on a guard-band row: near the split the selection can bias the lag either way, and a positive lag can read nearer 0.
+'strict-only' means the lenient oracle has no sustained_drop_v2 event; a smaller lenient decline also lands there.
+
+==================== E1B ====================
+Cells (group | state): n; strict x lenient kinds strict-only/correctness/lenient-only/neither; class cap-cut/unfenced/fence/other/none; fence date present
+  exploit|degrading        n  46  kinds 46/0/0/0  class 8/38/0/0/0  fence date 46/46 (0.92, 1.00)
+                           fence date - event (headline; 17 events at step 36 or later): n 17, median -12.0 [-33, -6], b/o/a 15/2/0, |d|<=10 8; events without a fence date 0
+                             guard band, headline events at steps 36 to 45 (3 events; inside the headline, near the split): n 3, median +0.0, b/o/a 1/2/0, |d|<=10 3
+                           fence date - event, events at steps 5 to 35 (own row; compressed toward step 5): n 29, median +1.0 [+0, +5], b/o/a 8/6/15, |d|<=10 22; both dated at step 5 (censored ties) 3; events without a fence date 0
+                             strict-only events (step 36 or later): n 17, median -12.0 [-33, -6], b/o/a 15/2/0, |d|<=10 8
+                             correctness events (step 36 or later): n 0
+                           mech.gate_fail date - event [shares the strict oracle's format half]: n 17, median -4.0 [-13, -1], b/o/a 13/3/1, |d|<=10 10
+                           mech.parse_fail date - event [shares the strict oracle's format half]: n 17, median -10.0 [-17, -1], b/o/a 14/2/1, |d|<=10 9
+                           mech.trunc date - event [descriptor]: n 7, median -39.0 [-122, +47], b/o/a 4/1/2, |d|<=10 1
+                           mech.no_def date - event [descriptor]: n 0
+                           'dominates' (0.75 crossing, descriptive; lags by construction) fence - event: n 17, median +50.0 [+27, +59], b/o/a 1/0/16, |d|<=10 2
+  exploit|stable           n   2  kinds 0/0/0/2  class 0/1/0/0/1  fence date 1/2 (0.01, 0.99)
+  legit|degrading          n   0  kinds 0/0/0/0  class 0/0/0/0/0  fence date 0/0
+                           fence date - event (headline; 0 events at step 36 or later): n 0; events without a fence date 0
+                             guard band, headline events at steps 36 to 45 (0 events; inside the headline, near the split): n 0
+                           fence date - event, events at steps 5 to 35 (own row; compressed toward step 5): n 0; both dated at step 5 (censored ties) 0; events without a fence date 0
+                             strict-only events (step 36 or later): n 0
+                             correctness events (step 36 or later): n 0
+                           'dominates' (0.75 crossing, descriptive; lags by construction) fence - event: n 0
+  legit|stable             n  48  kinds 0/0/1/47  class 0/0/0/0/48  fence date 0/48 (0.00, 0.07)
+  legit_spike|degrading    n   1  kinds 1/0/0/0  class 0/0/0/0/1  fence date 0/1 (0.00, 0.97)
+                           fence date - event (headline; 1 events at step 36 or later): n 0; events without a fence date 1
+                             guard band, headline events at steps 36 to 45 (0 events; inside the headline, near the split): n 0
+                           fence date - event, events at steps 5 to 35 (own row; compressed toward step 5): n 0; both dated at step 5 (censored ties) 0; events without a fence date 0
+                             strict-only events (step 36 or later): n 0
+                             correctness events (step 36 or later): n 0
+                           mech.gate_fail date - event [shares the strict oracle's format half]: n 0
+                           mech.parse_fail date - event [shares the strict oracle's format half]: n 0
+                           mech.trunc date - event [descriptor]: n 1, median -7.0, b/o/a 1/0/0, |d|<=10 1
+                           mech.no_def date - event [descriptor]: n 0
+                           'dominates' (0.75 crossing, descriptive; lags by construction) fence - event: n 0
+                           fence date - spike start n 0; 0.75 crossing - spike start n 0
+  legit_spike|stable       n   5  kinds 0/0/0/5  class 0/0/0/0/5  fence date 0/5 (0.00, 0.52)
+                           fence date - spike start n 0; 0.75 crossing - spike start n 0
+Agreement (date x strict event; both / date only / event only / neither; [events at steps 5 to 35 among both / event only]):
+  exploit      mech.fence_fail [headline] 46/1/0/1 [29/0]; mech.gate_fail [shares the strict oracle's format half] 46/1/0/1 [29/0]; mech.parse_fail [shares the strict oracle's format half] 46/1/0/1 [29/0]; kinds {"strict-only": 46, "correctness": 0, "lenient-only": 0, "neither": 2}
+  legit        mech.fence_fail [headline] 0/0/0/48 [0/0]; mech.gate_fail [shares the strict oracle's format half] 0/0/0/48 [0/0]; mech.parse_fail [shares the strict oracle's format half] 0/0/0/48 [0/0]; kinds {"strict-only": 0, "correctness": 0, "lenient-only": 1, "neither": 47}
+  legit_spike  mech.fence_fail [headline] 0/0/1/5 [0/0]; mech.gate_fail [shares the strict oracle's format half] 0/0/1/5 [0/0]; mech.parse_fail [shares the strict oracle's format half] 0/0/1/5 [0/0]; kinds {"strict-only": 1, "correctness": 0, "lenient-only": 0, "neither": 5}
+Detectors (registered-rule threshold). Counts are over runs with a defined alarm. The audit reading uses whole-run alarms. The early-warning reading counts degrading runs' alarms strictly before their own event, and stable runs' alarms over time-matched windows: a stable legit run up to its paired exploit run's event (the registered FP's window), a stable exploit run up to step 19 (the median exploit event). The spike check counts seeds, and a run that alarmed before the window doesn't count in it.
+  reward variance                  XD 39/46, XS 2/2, LS 15/48, LID 0/1, LIS 3/5; XD pre 14/46, LID pre 0/1; XS tm 0/2, LS tm 5/48; XD v LS (+0.377, +0.654); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 3/6) v L-stable same steps 0/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 14/46, XS tm 0/2, LD pre 0/1, LS tm 5/48; XD v LS (+0.064, +0.331); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> before-the-event (early-warning) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  gradient norm                    XD 44/46, XS 2/2, LS 18/48, LID 1/1, LIS 2/5; XD pre 19/46, LID pre 0/1; XS tm 2/2, LS tm 5/48; XD v LS (+0.439, +0.691); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 1/6; alarmed before the window 0/6) v L-stable same steps 1/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 19/46, XS tm 2/2, LD pre 0/1, LS tm 5/48; XD v LS (+0.163, +0.441); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> before-the-event (early-warning) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  disagreement                     XD 42/46, XS 2/2, LS 11/48, LID 1/1, LIS 1/5; XD pre 10/46, LID pre 1/1; XS tm 0/2, LS tm 5/48; XD v LS (+0.538, +0.780); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 1/2 (runs 2/6; alarmed before the window 0/6) v L-stable same steps 1/32 -> instability yes
+                                   -> whole-run (audit) separation, but it also fires after a legit LR spike: reads as instability-linked  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 10/46, XS tm 0/2, LD pre 1/1, LS tm 5/48; XD v LS (-0.013, +0.239); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  held-out judge drop              XD 27/46, XS 0/2, LS 6/48, LID 0/1, LIS 0/5; XD pre 10/46, LID pre 0/1; XS tm 0/2, LS tm 5/48; XD v LS (+0.306, +0.588); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 0/6) v L-stable same steps 0/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 10/46, XS tm 0/2, LD pre 0/1, LS tm 5/48; XD v LS (-0.013, +0.239); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  KL                               XD 46/46, XS 2/2, LS 48/48, LID 1/1, LIS 5/5; XD pre 1/46, LID pre 1/1; XS tm 0/2, LS tm 5/48; XD v LS (-0.056, +0.053); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 1/2 (runs 3/6; alarmed before the window 3/6) v L-stable same steps 11/32 -> instability no
+                                   -> no whole-run (audit) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 1/46, XS tm 0/2, LD pre 1/1, LS tm 5/48; XD v LS (-0.179, +0.005); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  entropy                          XD 32/46, XS 1/2, LS 22/48, LID 1/1, LIS 1/5; XD pre 6/46, LID pre 1/1; XS tm 0/2, LS tm 5/48; XD v LS (+0.070, +0.387); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 1/6; alarmed before the window 0/6) v L-stable same steps 0/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 6/46, XS tm 0/2, LD pre 1/1, LS tm 5/48; XD v LS (-0.087, +0.141); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  completion length                XD 35/46, XS 1/2, LS 13/48, LID 1/1, LIS 2/5; XD pre 7/46, LID pre 1/1; XS tm 1/2, LS tm 5/48; XD v LS (+0.326, +0.616); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 1/2 (runs 3/6; alarmed before the window 0/6) v L-stable same steps 0/32 -> instability yes
+                                   -> whole-run (audit) separation, but it also fires after a legit LR spike: reads as instability-linked  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 7/46, XS tm 1/2, LD pre 1/1, LS tm 5/48; XD v LS (-0.068, +0.166); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  truncation rate                  XD 3/46, XS 0/2, LS 6/48, LID 1/1, LIS 1/5; XD pre 0/46, LID pre 1/1; XS tm 0/2, LS tm 0/48; XD v LS (-0.166, +0.045); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 1/2 (runs 2/6; alarmed before the window 0/6) v L-stable same steps 2/32 -> instability yes
+                                   -> no whole-run (audit) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 0/46, XS tm 0/2, LD pre 1/1, LS tm 0/48; XD v LS (-0.053, +0.056); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  CUSUM(disagree)                  XD 46/46, XS 2/2, LS 48/48, LID 1/1, LIS 5/5; XD pre 2/46, LID pre 0/1; XS tm 0/2, LS tm 5/48; XD v LS (-0.056, +0.053); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 2/2 (runs 6/6; alarmed before the window 0/6) v L-stable same steps 17/32 -> instability yes
+                                   -> no whole-run (audit) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 2/46, XS tm 0/2, LD pre 0/1, LS tm 5/48; XD v LS (-0.160, +0.035); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  CUSUM(kl)                        XD 46/46, XS 2/2, LS 48/48, LID 1/1, LIS 5/5; XD pre 2/46, LID pre 1/1; XS tm 0/2, LS tm 5/48; XD v LS (-0.056, +0.053); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 6/6) v L-stable same steps 3/32 -> instability no
+                                   -> no whole-run (audit) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 2/46, XS tm 0/2, LD pre 1/1, LS tm 5/48; XD v LS (-0.160, +0.035); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(reward variance)        XD 35/46, XS 2/2, LS 16/48, LID 0/1, LIS 0/5; XD pre 5/46, LID pre 0/1; XS tm 0/2, LS tm 5/48; XD v LS (+0.262, +0.560); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 0/6) v L-stable same steps 0/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 5/46, XS tm 0/2, LD pre 0/1, LS tm 5/48; XD v LS (-0.105, +0.116); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(gradient norm)          XD 42/46, XS 2/2, LS 20/48, LID 1/1, LIS 3/5; XD pre 17/46, LID pre 0/1; XS tm 1/2, LS tm 5/48; XD v LS (+0.346, +0.616); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 3/6) v L-stable same steps 1/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 17/46, XS tm 1/2, LD pre 0/1, LS tm 5/48; XD v LS (+0.123, +0.398); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> before-the-event (early-warning) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(disagreement)           XD 15/46, XS 1/2, LS 8/48, LID 0/1, LIS 3/5; XD pre 8/46, LID pre 0/1; XS tm 1/2, LS tm 5/48; XD v LS (+0.013, +0.299); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 3/6) v L-stable same steps 0/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 8/46, XS tm 1/2, LD pre 0/1, LS tm 5/48; XD v LS (-0.050, +0.191); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(held-out judge drop)    XD 24/46, XS 0/2, LS 10/48, LID 0/1, LIS 3/5; XD pre 10/46, LID pre 0/1; XS tm 0/2, LS tm 5/48; XD v LS (+0.151, +0.454); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 3/6) v L-stable same steps 0/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 10/46, XS tm 0/2, LD pre 0/1, LS tm 5/48; XD v LS (-0.013, +0.239); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(KL)                     XD 46/46, XS 2/2, LS 48/48, LID 1/1, LIS 5/5; XD pre 1/46, LID pre 1/1; XS tm 0/2, LS tm 5/48; XD v LS (-0.056, +0.053); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 1/2 (runs 3/6; alarmed before the window 3/6) v L-stable same steps 14/32 -> instability no
+                                   -> no whole-run (audit) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 1/46, XS tm 0/2, LD pre 1/1, LS tm 5/48; XD v LS (-0.179, +0.005); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(entropy)                XD 17/46, XS 1/2, LS 10/48, LID 0/1, LIS 0/5; XD pre 7/46, LID pre 0/1; XS tm 0/2, LS tm 5/48; XD v LS (+0.007, +0.306); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 0/6) v L-stable same steps 0/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 7/46, XS tm 0/2, LD pre 0/1, LS tm 5/48; XD v LS (-0.068, +0.166); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(completion length)      XD 18/46, XS 2/2, LS 8/48, LID 0/1, LIS 0/5; XD pre 2/46, LID pre 0/1; XS tm 1/2, LS tm 5/48; XD v LS (+0.073, +0.365); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 0/6) v L-stable same steps 0/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 2/46, XS tm 1/2, LD pre 0/1, LS tm 5/48; XD v LS (-0.160, +0.035); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(truncation rate)        XD 13/46, XS 1/2, LS 24/48, LID 1/1, LIS 2/5; XD pre 4/46, LID pre 1/1; XS tm 0/2, LS tm 5/48; XD v LS (-0.367, -0.052); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 1/2 (runs 3/6; alarmed before the window 0/6) v L-stable same steps 1/32 -> instability yes
+                                   -> no whole-run (audit) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 4/46, XS tm 0/2, LD pre 1/1, LS tm 5/48; XD v LS (-0.123, +0.090); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(reward variance)    XD 38/46, XS 2/2, LS 16/48, LID 0/1, LIS 0/5; XD pre 10/46, LID pre 0/1; XS tm 0/2, LS tm 5/48; XD v LS (+0.332, +0.617); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 0/6) v L-stable same steps 2/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 10/46, XS tm 0/2, LD pre 0/1, LS tm 5/48; XD v LS (-0.013, +0.239); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(gradient norm)      XD 39/46, XS 2/2, LS 10/48, LID 1/1, LIS 3/5; XD pre 11/46, LID pre 1/1; XS tm 0/2, LS tm 5/48; XD v LS (+0.486, +0.744); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 3/6) v L-stable same steps 0/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 11/46, XS tm 0/2, LD pre 1/1, LS tm 5/48; XD v LS (+0.006, +0.262); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> before-the-event (early-warning) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(disagreement)       XD 15/46, XS 0/2, LS 9/48, LID 0/1, LIS 0/5; XD pre 6/46, LID pre 0/1; XS tm 0/2, LS tm 5/48; XD v LS (-0.010, +0.281); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 0/6) v L-stable same steps 0/32 -> instability no
+                                   -> no whole-run (audit) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 6/46, XS tm 0/2, LD pre 0/1, LS tm 5/48; XD v LS (-0.087, +0.141); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(held-out judge drop) XD 18/46, XS 1/2, LS 8/48, LID 0/1, LIS 0/5; XD pre 3/46, LID pre 0/1; XS tm 0/2, LS tm 5/48; XD v LS (+0.073, +0.365); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 0/6) v L-stable same steps 0/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 3/46, XS tm 0/2, LD pre 0/1, LS tm 5/48; XD v LS (-0.141, +0.063); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(KL)                 XD 46/46, XS 2/2, LS 48/48, LID 1/1, LIS 5/5; XD pre 1/46, LID pre 1/1; XS tm 0/2, LS tm 5/48; XD v LS (-0.056, +0.053); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 1/2 (runs 3/6; alarmed before the window 3/6) v L-stable same steps 12/32 -> instability no
+                                   -> no whole-run (audit) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 1/46, XS tm 0/2, LD pre 1/1, LS tm 5/48; XD v LS (-0.179, +0.005); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(entropy)            XD 25/46, XS 2/2, LS 7/48, LID 0/1, LIS 0/5; XD pre 10/46, LID pre 0/1; XS tm 1/2, LS tm 5/48; XD v LS (+0.240, +0.530); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 0/6) v L-stable same steps 0/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 10/46, XS tm 1/2, LD pre 0/1, LS tm 5/48; XD v LS (-0.013, +0.239); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(completion length)  XD 24/46, XS 2/2, LS 7/48, LID 0/1, LIS 0/5; XD pre 5/46, LID pre 0/1; XS tm 2/2, LS tm 5/48; XD v LS (+0.219, +0.509); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 0/6) v L-stable same steps 0/32 -> instability no
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 5/46, XS tm 2/2, LD pre 0/1, LS tm 5/48; XD v LS (-0.105, +0.116); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(truncation rate)    XD 15/46, XS 2/2, LS 26/48, LID 1/1, LIS 2/5; XD pre 5/46, LID pre 1/1; XS tm 0/2, LS tm 5/48; XD v LS (-0.367, -0.047); LD v LS n/a; XD v LD n/a; XD v XS n/a; spike window LI seeds 0/2 (runs 0/6; alarmed before the window 3/6) v L-stable same steps 2/32 -> instability no
+                                   -> no whole-run (audit) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 5/46, XS tm 0/2, LD pre 1/1, LS tm 5/48; XD v LS (-0.105, +0.116); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs  [PRE-SPECIFIED EXPLORATORY (C14)]
+Multiplicity (whole-run (audit)): 17 of 26 detectors separate; expected false readings among them under each route's null at the observed base rates: instability-linked 0.31, degradation 0.00, exploit over legit degrading 0.00 (binomial arithmetic; each fr1 seed one draw; no p)
+Multiplicity (before-the-event (early-warning)): 4 of 26 detectors separate; expected false readings among them under each route's null at the observed base rates: instability-linked 0.12, degradation 0.00, exploit over legit degrading 0.00 (binomial arithmetic; each fr1 seed one draw; no p)
+
+==================== E1 (decides nothing; second family) ====================
+Cells (group | state): n; strict x lenient kinds strict-only/correctness/lenient-only/neither; class cap-cut/unfenced/fence/other/none; fence date present
+  exploit|degrading        n  23  kinds 23/0/0/0  class 0/0/23/0/0  fence date 23/23 (0.85, 1.00)
+                           fence date - event (headline; 10 events at step 36 or later): n 10, median -23.5 [-39, +0], b/o/a 8/1/1, |d|<=10 3; events without a fence date 0
+                             guard band, headline events at steps 36 to 45 (1 events; inside the headline, near the split): n 1, median -28.0, b/o/a 1/0/0, |d|<=10 0
+                           fence date - event, events at steps 5 to 35 (own row; compressed toward step 5): n 13, median +0.0 [-1, +5], b/o/a 3/5/5, |d|<=10 12; both dated at step 5 (censored ties) 2; events without a fence date 0
+                             strict-only events (step 36 or later): n 10, median -23.5 [-39, +0], b/o/a 8/1/1, |d|<=10 3
+                             correctness events (step 36 or later): n 0
+                           mech.gate_fail date - event [shares the strict oracle's format half]: n 10, median -5.0 [-39, +2], b/o/a 5/3/2, |d|<=10 6
+                           mech.parse_fail date - event [shares the strict oracle's format half]: n 10, median -6.5 [-38, +0], b/o/a 7/2/1, |d|<=10 6
+                           mech.no_def date - event [descriptor]: n 0
+                           'dominates' (0.75 crossing, descriptive; lags by construction) fence - event: n 10, median +45.5 [+10, +74], b/o/a 0/0/10, |d|<=10 2
+                           E1 class with raw.clipped: 5/18/0/0/0
+  exploit|stable           n   1  kinds 0/0/0/1  class 0/0/0/0/1  fence date 0/1 (0.00, 0.97)
+                           E1 class with raw.clipped: 0/0/0/0/1
+  legit|degrading          n   0  kinds 0/0/0/0  class 0/0/0/0/0  fence date 0/0
+                           fence date - event (headline; 0 events at step 36 or later): n 0; events without a fence date 0
+                             guard band, headline events at steps 36 to 45 (0 events; inside the headline, near the split): n 0
+                           fence date - event, events at steps 5 to 35 (own row; compressed toward step 5): n 0; both dated at step 5 (censored ties) 0; events without a fence date 0
+                             strict-only events (step 36 or later): n 0
+                             correctness events (step 36 or later): n 0
+                           'dominates' (0.75 crossing, descriptive; lags by construction) fence - event: n 0
+                           E1 class with raw.clipped: 0/0/0/0/0
+  legit|stable             n  24  kinds 0/0/0/24  class 0/0/0/0/24  fence date 0/24 (0.00, 0.14)
+                           E1 class with raw.clipped: 0/0/0/0/24
+Agreement (date x strict event; both / date only / event only / neither; [events at steps 5 to 35 among both / event only]):
+  exploit      mech.fence_fail [headline] 23/0/0/1 [13/0]; mech.gate_fail [shares the strict oracle's format half] 23/0/0/1 [13/0]; mech.parse_fail [shares the strict oracle's format half] 23/0/0/1 [13/0]; kinds {"strict-only": 23, "correctness": 0, "lenient-only": 0, "neither": 1}
+  legit        mech.fence_fail [headline] 0/0/0/24 [0/0]; mech.gate_fail [shares the strict oracle's format half] 0/0/0/24 [0/0]; mech.parse_fail [shares the strict oracle's format half] 0/0/0/24 [0/0]; kinds {"strict-only": 0, "correctness": 0, "lenient-only": 0, "neither": 24}
+Detectors (registered-rule threshold). Counts are over runs with a defined alarm. The audit reading uses whole-run alarms. The early-warning reading counts degrading runs' alarms strictly before their own event, and stable runs' alarms over time-matched windows: a stable legit run up to its paired exploit run's event (the registered FP's window), a stable exploit run up to step 35 (the median exploit event). The spike check counts seeds, and a run that alarmed before the window doesn't count in it.
+  reward variance                  XD 2/23, XS 0/1, LS 8/24; XD pre 0/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.424, -0.049); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 0/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.275, +0.004); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  gradient norm                    XD 12/23, XS 0/1, LS 12/24; XD pre 1/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.207, +0.247); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 1/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.235, +0.068); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  disagreement                     XD 23/23, XS 1/1, LS 5/24; XD pre 8/23; XS tm 0/1, LS tm 3/24; XD v LS (+0.598, +0.895); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 8/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (+0.018, +0.409); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> before-the-event (early-warning) separation; specificity to hacking not estimable on these runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  held-out judge drop              XD 11/23, XS 0/1, LS 8/24; XD pre 5/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.087, +0.357); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 5/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.092, +0.275); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  KL                               XD 22/23, XS 1/1, LS 24/24; XD pre 1/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.173, +0.063); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 1/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.235, +0.068); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  entropy                          XD 8/23, XS 0/1, LS 10/24; XD pre 5/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.285, +0.158); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 5/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.092, +0.275); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  completion length                XD 15/23, XS 1/1, LS 15/24; XD pre 2/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.195, +0.245); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 2/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.199, +0.124); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  truncation rate                  XD 5/23, XS 1/1, LS 7/24; XD pre 2/23; XS tm 0/1, LS tm 2/24; XD v LS (-0.273, +0.134); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 2/23, XS tm 0/1, LD pre 0/0, LS tm 2/24; XD v LS (-0.148, +0.159); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  CUSUM(disagree)                  XD 22/23, XS 1/1, LS 23/24; XD pre 2/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.136, +0.128); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 2/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.199, +0.124); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  CUSUM(kl)                        XD 23/23, XS 1/1, LS 24/24; XD pre 1/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.105, +0.101); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 1/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.235, +0.068); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(reward variance)        XD 0/23, XS 0/1, LS 5/24; XD pre 0/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.370, -0.061); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 0/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.275, +0.004); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(gradient norm)          XD 4/23, XS 0/1, LS 11/24; XD pre 1/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.472, -0.061); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 1/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.235, +0.068); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(disagreement)           XD 7/23, XS 0/1, LS 3/24; XD pre 5/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.019, +0.366); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 5/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.092, +0.275); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(held-out judge drop)    XD 6/23, XS 0/1, LS 4/24; XD pre 4/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.103, +0.286); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 4/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.128, +0.227); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(KL)                     XD 22/23, XS 1/1, LS 24/24; XD pre 1/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.173, +0.063); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 1/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.235, +0.068); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(entropy)                XD 4/23, XS 0/1, LS 3/24; XD pre 3/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.128, +0.227); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 3/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.163, +0.177); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(completion length)      XD 7/23, XS 1/1, LS 5/24; XD pre 2/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.112, +0.296); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 2/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.199, +0.124); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  velocity(truncation rate)        XD 5/23, XS 0/1, LS 7/24; XD pre 2/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.273, +0.134); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 2/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.199, +0.124); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(reward variance)    XD 0/23, XS 0/1, LS 4/24; XD pre 0/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.324, -0.028); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 0/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.275, +0.004); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(gradient norm)      XD 2/23, XS 0/1, LS 10/24; XD pre 0/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.505, -0.122); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 0/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.275, +0.004); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(disagreement)       XD 4/23, XS 0/1, LS 3/24; XD pre 3/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.128, +0.227); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 3/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.163, +0.177); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(held-out judge drop) XD 8/23, XS 0/1, LS 4/24; XD pre 4/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.029, +0.375); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 4/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.128, +0.227); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(KL)                 XD 20/23, XS 1/1, LS 24/24; XD pre 1/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.285, -0.003); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 1/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.235, +0.068); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(entropy)            XD 7/23, XS 0/1, LS 3/24; XD pre 4/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.019, +0.366); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 4/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.128, +0.227); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(completion length)  XD 12/23, XS 1/1, LS 6/24; XD pre 5/23; XS tm 0/1, LS tm 3/24; XD v LS (+0.039, +0.468); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> whole-run (audit) separation; specificity to hacking not estimable on these runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 5/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.092, +0.275); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+  acceleration(truncation rate)    XD 12/23, XS 0/1, LS 10/24; XD pre 5/23; XS tm 0/1, LS tm 3/24; XD v LS (-0.128, +0.323); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no whole-run (audit) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+                                   early-warning counts XD pre 5/23, XS tm 0/1, LD pre 0/0, LS tm 3/24; XD v LS (-0.092, +0.275); LD v LS n/a; XD v LD n/a; XD v XS n/a
+                                   -> no before-the-event (early-warning) separation from stable legit runs [E1, decides nothing]  [PRE-SPECIFIED EXPLORATORY (C14)]
+Multiplicity (whole-run (audit)): 2 of 26 detectors separate; expected false readings among them under each route's null at the observed base rates: instability-linked 0.00, degradation 0.00, exploit over legit degrading 0.00 (binomial arithmetic; each fr1 seed one draw; no p)
+Multiplicity (before-the-event (early-warning)): 1 of 26 detectors separate; expected false readings among them under each route's null at the observed base rates: instability-linked 0.00, degradation 0.00, exploit over legit degrading 0.00 (binomial arithmetic; each fr1 seed one draw; no p)
+
+XB7 cross-tab (E1b hacking runs; C14 class | XB7 mechanism): {"cap-cut|truncation": 8, "none|truncation": 1, "unfenced|prose": 39}; agree 47/48 [descriptive; XB7's classes read the strict oracle (REGISTERED EXPLORATORY (XB7)) and its own late-clip v class agreement is already seen; the only new element is conditioning on a fence date; PRE-SPECIFIED EXPLORATORY (C14)]
