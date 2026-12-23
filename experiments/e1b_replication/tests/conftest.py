@@ -52,6 +52,23 @@ SYNTHETIC_E1B_RESULTS = {"synthetic_fixture": True,
                          "secondary": {"gradient norm": {"tp": 14, "n_hack": 48, "fp": 7, "n_twin": 48}}}
 
 
+def add_linux_powershell(bindir, env, posix, found):
+    """Puts linux_powershell.py on env's PATH as `powershell`, only on a posix machine that has none (found)."""
+    if not posix or found:
+        return
+    Path(bindir).mkdir(parents=True, exist_ok=True)
+    p = Path(bindir) / "powershell"
+    p.write_bytes(('#!/bin/sh\nexec "%s" -B "%s" "$@"\n' % (sys.executable, HERE / "linux_powershell.py")).encode())
+    p.chmod(0o755)
+    env["PATH"] = str(bindir) + os.pathsep + env.get("PATH", "")
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _linux_powershell(tmp_path_factory):
+    if os.name != "nt":
+        add_linux_powershell(tmp_path_factory.mktemp("pwsh"), os.environ, True, shutil.which("powershell"))
+
+
 def git(cwd, *args, check=True):
     r = subprocess.run(["git", "-C", str(cwd), "-c", "user.name=t", "-c", "user.email=t@t", "-c",
                         "core.autocrlf=false", "-c", "commit.gpgsign=false"] + list(args), capture_output=True)
@@ -97,11 +114,23 @@ class Clone:
         return self.commit
 
 
+def contract_approvals():
+    """approvals.json as the contract gives it (section 6): the money cells filled, every other cell empty."""
+    t = (REPO / "experiments" / "PAID_BUILD_1218_CONTRACT.md").read_bytes().replace(b"\r\n", b"\n").decode("ascii")
+    j = t.index("```json\n", t.index("`experiments/e1b_replication/approvals.json` (Lane R writes it exactly so)")) + 8
+    return t[j:t.index("\n```", j) + 1].encode("ascii")
+
+
 def plan_bytes(rel):
-    """A working-tree file's LF bytes for a clone; a PRESPEC.md in its draft form, also after its freeze
-    (riders/testing/draft_form.py)."""
+    """A working-tree file's LF bytes for a clone, as it was before the freeze: a PRESPEC.md in its draft form
+    (riders/testing/draft_form.py), approvals.json as the contract gives it, DEVIATIONS.md without its PIN and COMMIT
+    rows. A clone freezes the files as they are now, so rows and words written since the real freeze don't fit it."""
     import importlib.util
     raw = (REPO / rel).read_bytes().replace(b"\r\n", b"\n")
+    if rel == LANE + "/approvals.json":
+        return contract_approvals()
+    if rel == LANE + "/DEVIATIONS.md":
+        return re.sub(rb"^```(?:pins|commit)-deviation\n.*?^```\n", b"", raw, flags=re.M | re.S)
     if not rel.endswith("PRESPEC.md"):
         return raw
     spec = importlib.util.spec_from_file_location("repl_tests_draft_form", str(REPO / LANE / "riders" / "testing" /

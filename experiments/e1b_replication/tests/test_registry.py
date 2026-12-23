@@ -15,10 +15,11 @@ def test_registry_selftest(clone, capsys):
 
 def test_constants(clone):
     import e1b_repl_registry as R
-    assert R.CEILINGS == {"smoke": ("Smoke", 10.0, 10.0), "primary": ("Primary", 520.0, 970.0)}
+    assert R.CEILINGS == {"smoke": ("Smoke", 10.0, 10.0), "primary": ("Primary", 520.0, 970.0),
+                          "smoke_rerun": ("Smoke rerun", 5.0, 5.0)}
     assert (R.CAP_H, R.CAP_USD) == (530.0, 980.0)
     assert R.BUDGET_GROUP == {"smoke_a": "smoke", "smoke_b": "smoke", "smoke_c": "smoke", "main": "primary",
-                              "main_replace": "primary"}
+                              "main_replace": "primary", "smoke_b2": "smoke_rerun"}
 
 
 def _launcher():

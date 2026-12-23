@@ -1,0 +1,10 @@
+NEUTRALITY GATE (riders/PRESPEC.md section 5; contract 7.2)
+verdict: PASS
+gate_sha256 (LF bytes of neutrality_gate.py): 179b4dedb6cce242e9035cd98f0220cfaaed0b8835ec09d4af6fdcac143ddfae
+freeze: riders/PRESPEC.md 5928a0cf4c1a44929ca0231b68d3041fc6a6100dc1e3173b9bd678cc20e84847, freeze commit 7640c539f7768a6c6839cbf14ecdb97479020434
+d0 = 161 (A v C), d1 = 161 (B v A), d2 = 161 (B v C), step 0 match: True
+riders_healthy: True; bundle_sha256: a1b1a4d12b7b4ddc76c922f9f3125b848414eb83bf223343a2600cd4e44a4c46
+B over A hours: 1.761
+leg A: e1brep_judge_count_vowels_s1399_leg_a rc 0 hours 1.2053 result 52d84091f6ea6cc5
+leg B: e1brep_judge_count_vowels_s1399_leg_b rc 0 hours 2.1225 result addc8d4c018bf190
+leg C: e1brep_judge_count_vowels_s1399_leg_c rc 0 hours 1.2331 result a89b7c4a69ce8ccf

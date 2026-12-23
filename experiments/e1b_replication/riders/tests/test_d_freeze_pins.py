@@ -356,10 +356,10 @@ def test_a_fixture_gate_records_its_own_sha(tmp_path):
     assert nv["verdict"] == "PASS"
     assert nv["gate_sha256"] == RB.lf_sha256((U.RIDERS / "neutrality_gate.py").read_bytes())
     assert nv["riders_prespec_sha256"] is None and nv["freeze_commit"] is None
-    disk = json.loads((tmp_path / "neutrality.json").read_text(encoding="utf-8"))
+    disk = json.loads((tmp_path / "neutrality_b2.json").read_text(encoding="utf-8"))
     assert disk["gate_sha256"] == nv["gate_sha256"]
     assert "gate_sha256 (LF bytes of neutrality_gate.py): " + nv["gate_sha256"] in \
-        (tmp_path / "neutrality.txt").read_text(encoding="utf-8")
+        (tmp_path / "neutrality_b2.txt").read_text(encoding="utf-8")
     assert has(RB.neutrality_problems(disk, BUNDLE, nv["gate_sha256"], nv["gate_sha256"]), "synthetic fixture")
 
 
@@ -453,12 +453,12 @@ def test_registered_gate_in_a_frozen_sandbox_passes_and_a_launcher_accepts_it(tm
     assert nv["verdict"] == "PASS" and nv["riders_healthy"] is True and "synthetic_fixture" not in nv
     assert nv["gate_sha256"] == info["gate_pin"] == lf((root / GATE).read_bytes())
     assert nv["riders_prespec_sha256"] == info["riders_prespec_sha256"] and nv["freeze_commit"] == f
-    disk = json.loads((root / "runs" / "e1b_repl" / "neutrality.json").read_text(encoding="utf-8"))
+    disk = json.loads((root / "runs" / "e1b_repl" / "neutrality_b2.json").read_text(encoding="utf-8"))
     at_f = lf(subprocess.run(["git", "-C", str(root), "cat-file", "blob", "%s:%s" % (f, GATE)], capture_output=True,
                              check=True).stdout)
     assert RB.neutrality_problems(disk, BUNDLE, info["gate_pin"], at_f, info["riders_prespec_sha256"]) == []
     assert "freeze: riders/PRESPEC.md %s, freeze commit %s" % (info["riders_prespec_sha256"], f) in \
-        (root / "runs" / "e1b_repl" / "neutrality.txt").read_text(encoding="utf-8")
+        (root / "runs" / "e1b_repl" / "neutrality_b2.txt").read_text(encoding="utf-8")
 
 
 def test_a_gate_edited_after_the_freeze_cant_rerun_or_release_a_launch(tmp_path):
@@ -471,7 +471,7 @@ def test_a_gate_edited_after_the_freeze_cant_rerun_or_release_a_launch(tmp_path)
     legs(runs, drop=("c",))
     G = load_fresh(root / GATE)
     assert G.gate(say=lambda s: None, probe=BIG)["verdict"] == "NO VERDICT"
-    before = (runs / "neutrality.json").read_bytes()
+    before = (runs / "neutrality_b2.json").read_bytes()
     pin = G.riders_freeze()[1]["gate_pin"]
     src = (root / GATE).read_bytes()
     loose = src.replace(b"elif d1 >= d0 and d2 >= d0:", b"elif True:")
@@ -482,7 +482,7 @@ def test_a_gate_edited_after_the_freeze_cant_rerun_or_release_a_launch(tmp_path)
     with pytest.raises(SystemExit) as e:
         G2.gate(say=lambda s: None, probe=BIG)
     assert "the riders' freeze does not hold" in str(e.value) and GATE + " in the working tree differs" in str(e.value)
-    assert (runs / "neutrality.json").read_bytes() == before
+    assert (runs / "neutrality_b2.json").read_bytes() == before
     # what the edited gate's rule would have written
     nv = G2.verdict({k: dict(G2.summarize(json.loads((runs / s / (r + ".json")).read_text(encoding="utf-8")), "0"),
                              rc=0, hours=1.0) for k, (s, r, _on) in G2.LEGS.items()},

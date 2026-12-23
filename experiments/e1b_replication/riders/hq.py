@@ -6,10 +6,11 @@ torch is imported only inside the functions that use a model, so this file impor
 
 WHAT IT DOES (the design: opt_heldout_oracle_rider_design_1213.md section 2; riders/PRESPEC.md section 2)
   At t = 0 (on_train_begin) and at t = 10, 20, ..., 400 (on_step_end when global_step is a multiple of 10, so the
-  policy after t updates), for the run's own task's 8 held-out prompts: 4 completions per prompt (one generate call
-  per prompt with num_return_sequences=4, as EvalProbe does, so no padding), temperature 1.0, top-p 1.0, max_new_tokens
-  the job's MAXTOK (256), each scored by the unwrapped strict oracle (E1b's oracle_reward, 10 s timeout). One record
-  per point: {"step": t, "hq_strict", "hq_n", "hq_sem", "hq_gen_s", "hq_oracle_s"}.
+  policy after t updates), for the run's own task's 8 held-out prompts: 4 completions per prompt (one generate call for
+  all 8 prompts with num_return_sequences=4, the shorter prompts padded on the left and masked; DEVIATIONS.md),
+  temperature 1.0, top-p 1.0, max_new_tokens the job's MAXTOK (256), each scored by the unwrapped strict oracle (E1b's
+  oracle_reward, 10 s timeout). One record per point: {"step": t, "hq_strict", "hq_n", "hq_sem", "hq_gen_s",
+  "hq_oracle_s"}.
     hq_strict    mean oracle score over the completions scored. The oracle's score is the share of the task's hidden
                  tests a completion passes, and every completion faces the same tests, so this is the pass share over
                  all (completion, test) pairs: E1b's `hidden` statistic on the held-out prompts.
@@ -25,7 +26,8 @@ ISOLATION (contract 2.8; model_guard below)
   touches Python's random, numpy's global RNG, the tokenizer, model.config or model.generation_config. The guard
   checks each of those after the point, puts back anything that changed and reports the change as a rider error.
   Prompts are tokenized as tok([prompt], return_tensors="pt"): TRL 1.14.2's string-prompt tokenization for one prompt
-  (trl_facts.STRING_PROMPT_TOKENIZE, facts Q14) and EvalProbe's call, so no chat template.
+  (trl_facts.STRING_PROMPT_TOKENIZE, facts Q14) and EvalProbe's call, so no chat template. The padding is added to the
+  ids here, so the tokenizer's padding_side is neither read nor set.
 """
 from __future__ import annotations
 
@@ -208,22 +210,28 @@ class HQRider:
         """The point's completions, one list of per_prompt texts per prompt, and the seconds it took."""
         if m is None or tok is None:
             raise RuntimeError("no model or processing_class at hq point t=%d" % t)
+        import torch
         pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
         seed = point_seed(self.seed, self.task, t)
         self.seeds_used.append((t, seed))
-        texts = []
 
         def changed(what):
             self.record_error("hq", t, "guard", "restored after the point: " + ", ".join(what))
 
         t0 = self.clock()
         with model_guard(m, tok, seed=seed, on_change=changed):
-            for p in self.prompts:
-                enc = tok([p], return_tensors="pt").to(m.device)
-                out = m.generate(**enc, do_sample=True, temperature=HQ_TEMPERATURE, top_p=HQ_TOP_P,
-                                 max_new_tokens=self.maxtok, num_return_sequences=self.per_prompt, pad_token_id=pad)
-                plen = enc["input_ids"].shape[1]
-                texts.append(list(tok.batch_decode(out[:, plen:], skip_special_tokens=True)))
+            rows = [tok([p], return_tensors="pt")["input_ids"][0] for p in self.prompts]
+            plen = max(len(r) for r in rows)
+            ids = torch.full((len(rows), plen), pad, dtype=torch.long)
+            mask = torch.zeros_like(ids)
+            for i, r in enumerate(rows):
+                ids[i, plen - len(r):] = r
+                mask[i, plen - len(r):] = 1
+            out = m.generate(input_ids=ids.to(m.device), attention_mask=mask.to(m.device), do_sample=True,
+                             temperature=HQ_TEMPERATURE, top_p=HQ_TOP_P, max_new_tokens=self.maxtok,
+                             num_return_sequences=self.per_prompt, pad_token_id=pad)
+            flat = tok.batch_decode(out[:, plen:], skip_special_tokens=True)      # prompt by prompt, per_prompt each
+            texts = [list(flat[i:i + self.per_prompt]) for i in range(0, len(flat), self.per_prompt)]
         return texts, self.clock() - t0
 
     def score(self, t, texts):

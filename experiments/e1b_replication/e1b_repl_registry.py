@@ -13,7 +13,8 @@ spend rule and the hours writer, and both are unchanged here.
    "PIN <path> <old> <new> <YYYY-MM-DD> <reason>" rows inside ```pins-deviation blocks (K-judge's form).
    registered_commits() is the freeze commit plus the COMMIT rows, and nothing else.
 2. How much has a budget group committed? PRESPEC.md section 12. The groups are 'smoke' (smoke_a, smoke_b, smoke_c)
-   and 'primary' (main and main_replace); E1b's J3 group goes. committed() and room() are E1b's.
+   and 'primary' (main and main_replace); E1b's J3 group goes. committed() and room() are E1b's. 'smoke_rerun'
+   (smoke_b2) isn't in section 12: DEVIATIONS.md adds it after the freeze, with its own approvals.json cell.
 3. How are measured hours written? E1b's update_instance_hours(), into runs/e1b_repl/instance_hours.json.
 
 Standard library only.
@@ -41,12 +42,14 @@ PRICE = dict(TYPES)
 # Planning GPU-hours of one run, the figure the ceilings were built from (section 4: "About 1.4 GPU-hours per run";
 # experiments/e1b_power.py GPU_H_PER_RUN = 125/90). At g6e.xlarge's price it is section 4's USD 2.58 per run.
 PLAN_H = 125 / 90
-# PRESPEC.md section 12 rows (contract 4.1): (the row's first cell; ceiling GPU-hours; ceiling USD)
-CEILINGS = {"smoke": ("Smoke", 10.0, 10.0), "primary": ("Primary", 520.0, 970.0)}
+# PRESPEC.md section 12 rows (contract 4.1): (the row's first cell; ceiling GPU-hours; ceiling USD). smoke_rerun has no
+# row there and isn't in the section 12 total: it's DEVIATIONS.md's one added leg, and USD 5 admits exactly one.
+CEILINGS = {"smoke": ("Smoke", 10.0, 10.0), "primary": ("Primary", 520.0, 970.0),
+            "smoke_rerun": ("Smoke rerun", 5.0, 5.0)}
 BUDGET_GROUP = {"smoke_a": "smoke", "smoke_b": "smoke", "smoke_c": "smoke", "main": "primary",
-                "main_replace": "primary"}                                         # stage -> group
+                "main_replace": "primary", "smoke_b2": "smoke_rerun"}               # stage -> group
 # Planning hours per launch record: every record is one run (PLAN_H).
-PLAN_H_PER_RECORD = {"smoke": PLAN_H, "primary": PLAN_H}
+PLAN_H_PER_RECORD = {"smoke": PLAN_H, "primary": PLAN_H, "smoke_rerun": PLAN_H}
 CAP_USD = 980.0                                                                    # section 12 total
 CAP_H = 530.0                                                                      # section 12 total
 HOURS_LOCK_WAIT_S = 120.0     # how long update_instance_hours waits for another writer's lock file
@@ -415,8 +418,9 @@ def _main_queue(rate):
 def _selftest_groups():
     """Contract 4.1 groups and the 4.5 arithmetic (9.5(f) cases)."""
     assert set(BUDGET_GROUP.values()) == set(CEILINGS) == set(PLAN_H_PER_RECORD)
-    assert abs(sum(c[2] for c in CEILINGS.values()) - CAP_USD) < 1e-9          # 10 + 970 = 980
-    assert abs(sum(c[1] for c in CEILINGS.values()) - CAP_H) < 1e-9            # 10 + 520 = 530
+    rows = [c for g, c in CEILINGS.items() if g != "smoke_rerun"]              # section 12's own rows
+    assert abs(sum(c[2] for c in rows) - CAP_USD) < 1e-9                       # 10 + 970 = 980
+    assert abs(sum(c[1] for c in rows) - CAP_H) < 1e-9                         # 10 + 520 = 530
     assert TYPES[0] == ("g6e.xlarge", 1.861) and abs(PLAN_H - 125 / 90) < 1e-12
     # smoke: three legs fit (4.17 GPU-h, USD 7.75 at plan), a fourth would count USD 10.34
     legs = []
@@ -427,6 +431,11 @@ def _selftest_groups():
     assert abs(h - 4.1667) < 1e-3 and abs(u - 7.754) < 1e-3, (u, h)
     assert not _launch_fits(legs, "smoke", {}, 1)
     assert abs((u + PLAN_H * 1.861) - 10.339) < 1e-3
+    # the added rider leg (DEVIATIONS.md): one fits USD 5 at plan (USD 2.58), a second would count USD 5.17
+    assert _launch_fits(legs, "smoke_rerun", {}, 1)
+    b2 = [{"stage": "smoke_b2", "instance_id": "i-s3", "instance_type": "g6e.xlarge"}]
+    assert not _launch_fits(legs + b2, "smoke_rerun", {}, 1)
+    assert committed(legs + b2, "smoke", hours={}) == (u, h)
     # the main queue in one submit at plan: 408.3 GPU-h and USD 759.91
     assert _launch_fits([], "primary", {}, 294)
     assert abs(294 * PLAN_H - 408.33) < 1e-2 and abs(294 * PLAN_H * 1.861 - 759.91) < 1e-2

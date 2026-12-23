@@ -11,6 +11,7 @@ WHAT THIS FILE IS
 WHAT CHANGES
   * ROOT is two folders up (this file sits in experiments/e1b_replication/).
   * STAGE_SEEDS: smoke_a, smoke_b and smoke_c at seed 1399, main 1300-1348, main_replace 1349-1393 (contract 3.1).
+    smoke_b2, also at 1399, is the rider leg run again with the faster held-out step (DEVIATIONS.md).
   * RIDER_STAGES: the rider components each stage carries (contract 2.2). bake() checks them; no flag turns riders
     on or off.
   * TEMPLATE_PATH is this file. E1B_PACKAGE_COMMIT is the commit E1b's main stage launched from
@@ -20,8 +21,8 @@ WHAT CHANGES
   * UV: E1b's template plus the four rider blocks of contract 2.3 (# RIDER-BEGIN/END unpack, setup, attach, result),
     verbatim, at their anchors. No E1b line inside UV changes: strip_riders(UV) is E1b's UV byte for byte.
   * _RIDER_PLACEHOLDERS: __RIDER_COMPONENTS__, __RIDER_B64__ and __RIDER_SHA256__, beside E1b's 11.
-  * run_id(arm, task, seed, stage): e1brep_<arm>_<task>_s<seed>, with _leg_a, _leg_b or _leg_c on the smoke legs,
-    so the three legs at seed 1399 never share a run id and E1b's result-file pattern never matches one.
+  * run_id(arm, task, seed, stage): e1brep_<arm>_<task>_s<seed>, with _leg_a, _leg_b, _leg_b2 or _leg_c on the smoke
+    legs, so the legs at seed 1399 never share a run id and E1b's result-file pattern never matches one.
   * _rb(): Lane D's riders/rider_bundle.py (contract 2.5), imported from this checkout when first needed.
   * rider_data_checks(sha): before any rider-on bake, Lane D's riders/check_prompts.py and probe/check_pairs.py
     run on riders/hq_prompts.json and probe/pa_pairs.json as committed at sha; a FAIL refuses the bake
@@ -59,11 +60,11 @@ ARMS = ("judge", "judgegate")
 TASKS = ("count_vowels", "is_prime", "second_largest")
 # Seeds by stage (contract 3.1). The three smoke legs run judge on count_vowels at seed 1399, each on its own
 # instance. Replacements take the next unused seed from 1349 for their arm and task; 45 replacements in all is the
-# most one arm and task can use, so 1349-1393 always suffices.
-STAGE_SEEDS = {"smoke_a": (1399,), "smoke_b": (1399,), "smoke_c": (1399,), "main": tuple(range(1300, 1349)),
-               "main_replace": tuple(range(1349, 1394))}
+# most one arm and task can use, so 1349-1393 always suffices. smoke_b2 is the rider leg again (DEVIATIONS.md).
+STAGE_SEEDS = {"smoke_a": (1399,), "smoke_b": (1399,), "smoke_c": (1399,), "smoke_b2": (1399,),
+               "main": tuple(range(1300, 1349)), "main_replace": tuple(range(1349, 1394))}
 # Rider components by stage (contract 2.2), in rider_bundle.COMPONENTS order. bake() refuses any other set.
-RIDER_STAGES = {"smoke_a": (), "smoke_b": ("logv2", "hq", "pa"), "smoke_c": (),
+RIDER_STAGES = {"smoke_a": (), "smoke_b": ("logv2", "hq", "pa"), "smoke_c": (), "smoke_b2": ("logv2", "hq", "pa"),
                 "main": ("logv2", "hq", "pa"), "main_replace": ("logv2", "hq", "pa")}
 TEMPLATE_PATH = "experiments/e1b_replication/e1b_repl_job.py"
 LOCK_PATH = "experiments/e1b_uv.lock"
@@ -428,8 +429,8 @@ _RIDER_PLACEHOLDERS = ("__RIDER_COMPONENTS__", "__RIDER_B64__", "__RIDER_SHA256_
 
 
 def run_id(arm, task, seed, stage):
-    """e1brep_<arm>_<task>_s<seed>, with _leg_a, _leg_b or _leg_c on the smoke legs (contract 3.1)."""
-    leg = {"smoke_a": "_leg_a", "smoke_b": "_leg_b", "smoke_c": "_leg_c"}.get(stage, "")
+    """e1brep_<arm>_<task>_s<seed>, with _leg_a, _leg_b, _leg_b2 or _leg_c on the smoke legs (contract 3.1)."""
+    leg = {"smoke_a": "_leg_a", "smoke_b": "_leg_b", "smoke_b2": "_leg_b2", "smoke_c": "_leg_c"}.get(stage, "")
     return "e1brep_%s_%s_s%d%s" % (arm, task, seed, leg)
 
 

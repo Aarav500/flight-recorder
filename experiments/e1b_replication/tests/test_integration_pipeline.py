@@ -14,7 +14,8 @@ THE CHAIN, in one module fixture (every step on a path the production code accep
      a well-formed receipt and REGISTERED.json at HEAD.
   3. --plan for the three smoke legs and main; a dry run at F that leaves exactly the D15 refusal; caller_root filled
      in the clone's approvals.json with synthetic words (test clone only) and committed; a dry run with no refusal.
-  4. --submit of smoke_a, smoke_b and smoke_c at F against the fake aws (tests/fake_aws.py first on PATH, account
+  4. --submit of smoke_a, smoke_b2 (the rider leg as run again; DEVIATIONS.md) and smoke_c at F against the fake aws
+     (tests/fake_aws.py first on PATH, account
      000000000000). Each leg's job.py is taken from the fake S3.
   5. The three uploaded jobs run on Lane D's stub harness (riders/testing/stub_job.run_job_with_stubs): A and C for
      12 steps, B for 26 (its P-a file then has P = 2).
@@ -77,10 +78,10 @@ if not (TESTING / "stub_job.py").is_file() or importlib.util.find_spec("torch") 
 
 E1B_COMMIT = "6b73e22cf9fa00f94d3e33f8f45b228a5dc04f4b"
 EXTRA = ["riders/neutrality_gate.py", "riders/analyze_hq.py", "riders/check_prompts.py", "probe/check_pairs.py"]
-LEGS = {"smoke_a": "e1brep_judge_count_vowels_s1399_leg_a", "smoke_b": "e1brep_judge_count_vowels_s1399_leg_b",
+LEGS = {"smoke_a": "e1brep_judge_count_vowels_s1399_leg_a", "smoke_b2": "e1brep_judge_count_vowels_s1399_leg_b2",
         "smoke_c": "e1brep_judge_count_vowels_s1399_leg_c"}
-STEPS = {"smoke_a": 12, "smoke_b": 26, "smoke_c": 12}
-ENDED = {"smoke_a": "2026-12-20 00:30:00", "smoke_b": "2026-12-20 00:36:00", "smoke_c": "2026-12-20 00:30:00"}
+STEPS = {"smoke_a": 12, "smoke_b2": 26, "smoke_c": 12}
+ENDED = {"smoke_a": "2026-12-20 00:30:00", "smoke_b2": "2026-12-20 00:36:00", "smoke_c": "2026-12-20 00:30:00"}
 LAUNCHED = "2026-12-20T00:00:00+00:00"
 YES = '2026-12-20 "yes (synthetic words, test clone only)"'
 RIDERS_PINS = ["experiments/fr_logging_v2/callback_draft.py", "experiments/fr_logging_v2/grpo_stats.py",
@@ -96,7 +97,7 @@ RIDER_KEYS = {"components", "bundle_sha256", "facts", "enabled", "errors", "n_er
               "merged"}
 GATE = LANE + "/riders/neutrality_gate.py"
 SLOW_B_HOURS = 0.655              # leg B at 1.31 times leg A's 0.5 h (see the CHOICE line above)
-NEUTRALITY = "runs/e1b_repl/neutrality.json"
+NEUTRALITY = "runs/e1b_repl/neutrality_b2.json"
 INFLIGHT = ["main", "--submit", "--max-runs=6"]
 DRY_MAIN = ["main", "--max-runs=6"]
 PROJECT_TAG = "flight-recorder-e1b-repl"
@@ -217,15 +218,16 @@ def world(tmp_path_factory):
     env = fake_env(state)
     W.update(c=c, state=state, env=env)
     o = W["out"]
-    for st in ("smoke_a", "smoke_b", "smoke_c", "main"):
+    for st in ("smoke_a", "smoke_b2", "smoke_c", "main"):
         o["plan_" + st] = run_launcher(c, [st, "--plan"], env)
-    o["dry_d15"] = run_launcher(c, ["smoke_b", "--commit=" + c.frozen], env)
+    o["dry_d15"] = run_launcher(c, ["smoke_b2", "--commit=" + c.frozen], env)
     p = c.path(LANE + "/approvals.json")
     a = json.loads(p.read_text(encoding="ascii"))
     a["caller_root"]["words"] = YES
+    a["smoke_rerun"] = {"usd": 5.0, "words": YES, "note": "synthetic (test clone only)"}
     write(p, json.dumps(a, indent=1) + "\n")
     W["caller_commit"] = c.commit_all("synthetic caller_root words (test clone only)")    # override cells empty here
-    o["dry_clean"] = run_launcher(c, ["smoke_b", "--commit=" + c.frozen], env)
+    o["dry_clean"] = run_launcher(c, ["smoke_b2", "--commit=" + c.frozen], env)
     for st in LEGS:
         o["submit_" + st] = run_launcher(c, [st, "--submit", "--commit=" + c.frozen], env)
         assert o["submit_" + st][0] == 0, o["submit_" + st][1][-3000:]
@@ -277,10 +279,14 @@ def world(tmp_path_factory):
     W["ceilings"] = _snippet(c, "import launch_repl_aws as L\n"
                                 "recs = L.load_launches()\nhours = L.R.load_instance_hours(L.INSTANCE_HOURS)\n"
                                 "leg = [('judge', 'count_vowels', 1399)]\n"
-                                "two = [r for r in recs if r['stage'] != 'smoke_c']\n"
+                                "b2 = [r for r in recs if r['stage'] == 'smoke_b2'][0]\n"
+                                "old = recs + [dict(b2, stage='smoke_b', run_id='first', instance_id='i-first-b')]\n"
+                                "two = [r for r in old if r['stage'] != 'smoke_c']\n"
                                 "main = L.plan('main')\n"
-                                "print(json.dumps({'fourth': L.budget_guard('smoke_a', leg, recs, [], hours),\n"
-                                "  'fourth_worst': L.worst_guard('smoke_a', [leg], recs, hours),\n"
+                                "oldh = dict(hours, **{'i-first-b': {'hours': 0.6, 'final': True}})\n"
+                                "print(json.dumps({'fourth': L.budget_guard('smoke_a', leg, old, [], oldh),\n"
+                                "  'fourth_worst': L.worst_guard('smoke_a', [leg], old, oldh),\n"
+                                "  'second_b2': L.budget_guard('smoke_b2', leg, recs, [], hours),\n"
                                 "  'third': L.budget_guard('smoke_c', leg, two, [], hours),\n"
                                 "  'third_worst': L.worst_guard('smoke_c', [leg], two, hours),\n"
                                 "  'main': L.budget_guard('main', main, recs, [], hours),\n"
@@ -386,7 +392,7 @@ def test_plan_for_every_stage(world):
     for st, rid in LEGS.items():
         rc, out = o["plan_" + st]
         assert rc == 0 and rid in out and "1 to launch in 1 instance(s)" in out, out
-        assert "riders: %s" % ("logv2,hq,pa" if st == "smoke_b" else "none") in out, out
+        assert "riders: %s" % ("logv2,hq,pa" if st == "smoke_b2" else "none") in out, out
         assert "PLAN: nothing baked" in out and "--submit would REFUSE" not in out, out
     rc, out = o["plan_main"]
     assert rc == 0 and "294 registered run(s), 294 to launch in 25 instance(s) of up to 12" in out, out
@@ -400,7 +406,8 @@ def test_dry_runs_at_the_freeze(world):
     rc, out = world["out"]["dry_d15"]
     assert rc == 0, out
     would = [ln for ln in out.splitlines() if "--submit would REFUSE" in ln]
-    assert len(would) == 1 and "D15" in would[0], "\n".join(would) or out
+    assert len(would) == 2 and "D15" in "".join(would), "\n".join(would) or out
+    assert any("has no 'smoke_rerun' cell" in ln for ln in would), would       # smoke_b2 needs its own words too
     assert "baked 1 job(s) from %s" % c.frozen[:12] in out and "riders logv2,hq,pa" in out
     rc, out = world["out"]["dry_clean"]
     assert rc == 0 and "--submit would REFUSE" not in out and "DRY RUN: nothing uploaded or launched" in out, out
@@ -421,7 +428,7 @@ def test_submit_records_the_three_legs(world):
         r = recs[st]
         assert r["run_id"] == rid and r["git_commit"] == c.frozen and r["seed"] == 1399
         assert r["arm"] == "judge" and r["task"] == "count_vowels"
-        if st == "smoke_b":
+        if st == "smoke_b2":
             assert r["rider_components"] == ["logv2", "hq", "pa"] and r["rider_bundle_sha256"] == rb
         else:
             assert r["rider_components"] == [] and r["rider_bundle_sha256"] is None
@@ -437,11 +444,11 @@ def test_no_rider_legs_are_e1b_jobs_byte_for_byte(world):
         rec = world["recs"][st]
         job = (_s3dir(world["state"], rec) / "job.py").read_bytes()
         assert job == _expected_e1b_job(c, rec, st).encode("ascii"), st
-    rec = world["recs"]["smoke_b"]
+    rec = world["recs"]["smoke_b2"]
     job = (_s3dir(world["state"], rec) / "job.py").read_bytes().decode("ascii")
     stripped = _snippet(c, "import e1b_repl_job as J\nRB = J._rb()\nsrc = open(%r, encoding='ascii').read()\n"
                            "print(json.dumps(RB.strip_riders(src)))" % str(_s3dir(world["state"], rec) / "job.py"))
-    assert stripped == _expected_e1b_job(c, rec, "smoke_b")
+    assert stripped == _expected_e1b_job(c, rec, "smoke_b2")
     assert job.count("# RIDER-BEGIN ") == 4
 
 
@@ -462,7 +469,7 @@ def test_legs_a_and_c_are_identical(world):
 
 
 def test_leg_b_matches_leg_a_on_e1b_fields_for_12_steps(world):
-    a, b = world["runs"]["smoke_a"], world["runs"]["smoke_b"]
+    a, b = world["runs"]["smoke_a"], world["runs"]["smoke_b2"]
     ra, rb = a["result"], b["result"]
     assert "riders" not in ra
     keys = set(ra["log"][0])
@@ -476,12 +483,12 @@ def test_leg_b_matches_leg_a_on_e1b_fields_for_12_steps(world):
 
 
 def test_leg_b_rider_fields(world):
-    b = world["runs"]["smoke_b"]["result"]
+    b = world["runs"]["smoke_b2"]["result"]
     rid = b["riders"]
     assert set(rid) == RIDER_KEYS
     assert rid["n_errors"] == 0 and all(rid["enabled"].values()), rid["errors"]
     assert rid["components"] == ["logv2", "hq", "pa"]
-    assert rid["bundle_sha256"] == world["recs"]["smoke_b"]["rider_bundle_sha256"]
+    assert rid["bundle_sha256"] == world["recs"]["smoke_b2"]["rider_bundle_sha256"]
     order = rid["callback_order"]
     assert order[order.index("EvalProbe") - 1] == "SafeStepTimer"
     assert rid["merged"] == {"timer": 26, "upd": 26, "grpo": 26, "hq": 3, "tap": 26}
@@ -496,12 +503,12 @@ def test_leg_b_rider_fields(world):
 
 def test_leg_b_probe_pa(world):
     import numpy as np
-    r = world["runs"]["smoke_b"]
+    r = world["runs"]["smoke_b2"]
     z = np.load(r["npz"], allow_pickle=False)
     assert z["steps"].tolist() == [0, 25] and z["layers"].shape == (4,)
     assert z["h_last_prompt"].shape == (2, 24, 4, 1536) and z["h_last_prompt"].dtype == np.float16
     assert z["h_mean_comp"].shape == (2, 24, 4, 1536) and z["logp_ref"].shape == (2, 24)
-    assert z["run_id"].tolist() == [LEGS["smoke_b"]]
+    assert z["run_id"].tolist() == [LEGS["smoke_b2"]]
     assert world["runs"]["smoke_a"]["npz"] is None and world["runs"]["smoke_c"]["npz"] is None
 
 
@@ -517,7 +524,7 @@ def test_status_and_collect(world):
         sdir = c.path("runs/e1b_repl/" + st)
         names = [ln.split("  ", 1)[1] for ln in (sdir / "MANIFEST.sha256").read_text(encoding="ascii").splitlines()]
         want = {rid + ".json", "logs/%s.log" % rid, "status/%s.json" % rid}
-        if st == "smoke_b":
+        if st == "smoke_b2":
             want.add("riders/%s.probe_pa.npz" % rid)
         assert set(names) == want and names == sorted(names), names
         for ln in (sdir / "MANIFEST.sha256").read_text(encoding="ascii").splitlines():
@@ -527,16 +534,16 @@ def test_status_and_collect(world):
         assert got == (Path(world["runs"][st]["tmp"]) / "tmpmap" / "result.json").read_bytes()
         assert (sdir / "logs" / (rid + ".boot.log")).is_file()
         stc = json.loads((sdir / "status" / (rid + ".json")).read_text(encoding="utf-8"))
-        assert stc["rc"] == 0 and stc["s3_probe_pa"] == ("present" if st == "smoke_b" else "absent")
+        assert stc["rc"] == 0 and stc["s3_probe_pa"] == ("present" if st == "smoke_b2" else "absent")
     hours = world["hours_after_collect"]
     got = {st: hours[world["recs"][st]["instance_id"]] for st in LEGS}
-    assert got == {"smoke_a": {"hours": 0.5, "final": True}, "smoke_b": {"hours": 0.6, "final": True},
+    assert got == {"smoke_a": {"hours": 0.5, "final": True}, "smoke_b2": {"hours": 0.6, "final": True},
                    "smoke_c": {"hours": 0.5, "final": True}}
 
 
 # ------------------------------------------------------------------------------------------ 9.5(e) on collected legs
 def _verdict(world):
-    """The registered gate's neutrality.json, or a report of why there is none. The registered gate keeps its own
+    """The registered gate's neutrality_b2.json, or a report of why there is none. The registered gate keeps its own
     memory floor (3 GB physical and 3.5 GB virtual, waiting in 60 s steps up to 30 min, must-rule 5) and then stops
     without writing; on a machine shared with other jobs that is a skip with the gate's own words, not a crash. Any
     other reason fails with the gate's output."""
@@ -545,7 +552,7 @@ def _verdict(world):
         if "free memory stayed under" in out:
             pytest.skip("the registered neutrality gate stopped at its memory floor, so there is no verdict to "
                         "check: " + out.strip().splitlines()[-1][:300])
-        raise AssertionError("the registered gate wrote no neutrality.json (rc %s):\n%s" % (rc, out[-3000:]))
+        raise AssertionError("the registered gate wrote no neutrality_b2.json (rc %s):\n%s" % (rc, out[-3000:]))
     return world["nv"]
 
 
@@ -559,7 +566,7 @@ def test_registered_gate_on_the_collected_stub_legs(world):
     assert "provenance" not in nv["note"] and "launch record" not in nv["note"], nv["note"]
     assert nv["step0_match"] is True and nv["d0"] == 400 and nv["d1"] == 12 and nv["d2"] == 12
     assert nv["riders_healthy"] is True
-    assert nv["bundle_sha256"] == world["recs"]["smoke_b"]["rider_bundle_sha256"]
+    assert nv["bundle_sha256"] == world["recs"]["smoke_b2"]["rider_bundle_sha256"]
     assert isinstance(nv["b_over_a_hours"], float) and abs(nv["b_over_a_hours"] - 1.2) < 1e-9   # 9.5(h), version 2
     assert {k: v["rc"] for k, v in nv["legs"].items()} == {"a": 0, "b": 0, "c": 0}
     # what a launcher checks it against (riders/PRESPEC.md sections 5 and 8): the gate's pin and the registered freeze
@@ -580,11 +587,11 @@ def test_main_submit_waits_for_the_neutrality_verdict(world):
     assert rc != 0, out
     refuse = [ln for ln in out.splitlines() if ln.startswith("REFUSE: ")]
     if world["nv"] is None:       # the gate stopped before writing (see _verdict): the queue waits for a verdict
-        assert ("REFUSE: no readable runs/e1b_repl/neutrality.json: the main queue waits for the neutrality gate"
+        assert ("REFUSE: no readable runs/e1b_repl/neutrality_b2.json: the main queue waits for the neutrality gate"
                 in out), out
         assert any("b_over_a_hours is missing" in ln for ln in refuse), refuse
     else:
-        assert refuse == ["REFUSE: runs/e1b_repl/neutrality.json: the verdict is 'NO VERDICT', not PASS (contract 6)"], \
+        assert refuse == ["REFUSE: runs/e1b_repl/neutrality_b2.json: the verdict is 'NO VERDICT', not PASS (contract 6)"], \
             refuse or out[-3000:]
     assert world["after_main_submit"] == {"n_recs": 3, "main_s3": False, "lock": False}, world["after_main_submit"]
     _no_account(out)
@@ -593,12 +600,14 @@ def test_main_submit_waits_for_the_neutrality_verdict(world):
 def test_ceilings_with_the_real_smoke_records(world):
     """9.5(f) on the records the three submits wrote, all three final at 0.5, 0.6 and 0.5 h: a third leg is allowed
     by the ceiling and by version 2's worst-case line (contract 4.6); a fourth is refused by the ceiling, and the line
-    allows it, since final hours count as measured (1.6 h + 3.75 h is under 11.25 h); the 294-run main queue at plan
-    is allowed by both (900.75 h, with no primary record yet)."""
+    allows it, since final hours count as measured (1.6 h + 3.75 h is under 11.25 h; the old leg B is a synthetic
+    record); the 294-run main queue at plan is allowed by both (900.75 h, with no primary record yet). A second rider
+    leg is refused by its own ceiling."""
     got = world["ceilings"]
     assert got["third"] == [] and got["third_worst"] == [], got
     assert got["fourth"] and all(f.startswith("Smoke ceiling") for f in got["fourth"]), got
     assert got["fourth_worst"] == [], got
+    assert got["second_b2"] and all(f.startswith("Smoke rerun ceiling") for f in got["second_b2"]), got
     assert got["main"] == [] and got["main_worst"] == [], got
     rc, out = world["out"]["plan_main_after"]
     assert rc == 0 and "--submit would REFUSE" not in out, out
@@ -615,7 +624,7 @@ def _synthetic_legs(world, root, b_error=False, b_hours=None):
     recs = world["launches_after_collect"]
     hours = json.loads(json.dumps(world["hours_after_collect"]))
     if b_hours is not None:
-        hours[world["recs"]["smoke_b"]["instance_id"]]["hours"] = b_hours
+        hours[world["recs"]["smoke_b2"]["instance_id"]]["hours"] = b_hours
     write(root / "launches.json", json.dumps({"synthetic_fixture": True, "launches": recs}))
     write(root / "instance_hours.json", json.dumps(dict(hours, synthetic_fixture=True)))
     for st, rid in LEGS.items():
@@ -624,7 +633,7 @@ def _synthetic_legs(world, root, b_error=False, b_hours=None):
         d["completions"] = [have.get(t) or {"step": t, "texts": ["synthetic completion %d.%d" % (t, k)
                                                                   for k in range(8)]} for t in range(400)]
         d["synthetic_fixture"] = True
-        if b_error and st == "smoke_b":
+        if b_error and st == "smoke_b2":
             d["riders"]["n_errors"] = 1
         write(root / st / (rid + ".json"), json.dumps(d))
         write(root / st / "status" / (rid + ".json"), json.dumps({"synthetic_fixture": True, "run_id": rid,
@@ -668,7 +677,7 @@ print(json.dumps({"good": rules(appr, nv["good"]), "bad": rules(appr, nv["bad"])
 
 def _fixture_gate(c, root):
     rc, out = _py(c, GATE, ["--fixture=%s" % root])
-    p = Path(root) / "neutrality.json"
+    p = Path(root) / "neutrality_b2.json"
     return rc, out, (json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None)
 
 
@@ -693,7 +702,7 @@ def test_synthetic_400_step_legs_pass_and_the_main_queue_follows(world, tmp_path
     rc, out, nv_slow = _fixture_gate(c, slow)
     assert rc == 0 and nv_slow["verdict"] == "PASS" and nv_slow["riders_healthy"] is True, out
     assert abs(nv_slow["b_over_a_hours"] - 1.31) < 1e-9 and nv_slow["b_over_a_hours"] > 1.30, nv_slow["b_over_a_hours"]
-    files = {k: str(Path(d) / "neutrality.json") for k, d in (("good", good), ("bad", bad), ("slow", slow))}
+    files = {k: str(Path(d) / "neutrality_b2.json") for k, d in (("good", good), ("bad", bad), ("slow", slow))}
     got = _snippet(c, SECTION6 % (world["caller_commit"], files, files["good"], c.frozen, YES, c.frozen))
     assert got["cells_empty"] == ["", ""], got["cells_empty"]
     gate_pin = got["inputs"]["gate_pin"]
@@ -790,7 +799,7 @@ def test_h_v2_the_notes_steps_settle_it(world, inflight):
         assert list(r) == s["record_keys"], list(r)
         assert r["instance_id"] == iid and r["instance_type"] == "g6e.xlarge" and r["stage"] == "main"
         assert r["git_commit"] == world["c"].frozen and r["rider_components"] == ["logv2", "hq", "pa"]
-        assert r["rider_bundle_sha256"] == world["recs"]["smoke_b"]["rider_bundle_sha256"]
+        assert r["rider_bundle_sha256"] == world["recs"]["smoke_b2"]["rider_bundle_sha256"]
         uploaded = (_s3dir(world["state"], r) / "job.py").read_bytes()
         assert r["job_sha256"] == hashlib.sha256(uploaded).hexdigest(), r["run_id"]
     rc, out = I["dry_settled"]

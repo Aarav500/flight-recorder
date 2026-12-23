@@ -82,11 +82,11 @@ def test_hq_texts_are_the_seeded_ones(frr):
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(1000 * (10 * 1399 + 0) + 10)
         with torch.no_grad():
-            for p in r.prompts:
-                enc = tok([p], return_tensors="pt")
-                out = m.generate(**enc, do_sample=True, temperature=1.0, top_p=1.0, max_new_tokens=64,
-                                 num_return_sequences=4, pad_token_id=0)
-                want.append(tok.batch_decode(out[:, enc["input_ids"].shape[1]:], skip_special_tokens=True))
+            enc = tok(r.prompts, return_tensors="pt")                 # TinyTokenizer pads on the left
+            out = m.generate(**enc, do_sample=True, temperature=1.0, top_p=1.0, max_new_tokens=64,
+                             num_return_sequences=4, pad_token_id=0)
+            flat = tok.batch_decode(out[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
+            want = [flat[i:i + 4] for i in range(0, 32, 4)]
     assert texts == want
 
 

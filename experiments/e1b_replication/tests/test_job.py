@@ -59,7 +59,7 @@ def test_run_ids(clone):
     assert J.STAGE_SEEDS["main"] == tuple(range(1300, 1349))
     assert J.STAGE_SEEDS["main_replace"] == tuple(range(1349, 1394))
     assert J.RIDER_STAGES == {"smoke_a": (), "smoke_b": ("logv2", "hq", "pa"), "smoke_c": (),
-                              "main": ("logv2", "hq", "pa"), "main_replace": ("logv2", "hq", "pa")}
+                              "smoke_b2": ("logv2", "hq", "pa"), "main": ("logv2", "hq", "pa"), "main_replace": ("logv2", "hq", "pa")}
 
 
 def test_bake_rider_off_and_on(clone, frozen_clone, tmp_path):

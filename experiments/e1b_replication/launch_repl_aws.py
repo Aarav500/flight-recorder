@@ -12,18 +12,20 @@ WHAT
 STAGES (contract 3.1; fixed here and in the job copy's STAGE_SEEDS and RIDER_STAGES, never on the command line)
   smoke_a, smoke_b, smoke_c   judge on count_vowels at seed 1399, one run per instance, g6e.xlarge only. smoke_b
                               carries the riders (logv2, hq, pa); smoke_a and smoke_c carry none. Budget group smoke.
+  smoke_b2                    smoke_b again with the faster held-out step (DEVIATIONS.md). Budget group smoke_rerun,
+                              which needs its own words in approvals.json "smoke_rerun".
   main                        294 runs: seeds 1300-1348 x {judge, judgegate} x 3 tasks, 12 per instance, seed by
                               seed, with each seed's six runs in a fixed shuffled order (order_key).
   main_replace                the runs listed in runs/e1b_repl/main_replace.json, each seed the next unused one from
                               1349 for its arm and task, at most 45 in all, 14 per instance.
   LAUNCH_CAP is 192 per arm over main and main_replace; the smoke legs don't count. Run ids are e1brep_<arm>_<task>_s<seed>,
-  with _leg_a, _leg_b or _leg_c on the smoke legs.
+  with _leg_a, _leg_b, _leg_b2 or _leg_c on the smoke legs.
 
 S3 AND LOCAL FILES (contract 2.10, 3.1, 3.5)
   s3://fr-deploy-<acct>/e1/e1b_repl/<stage>/<run_id>/ holds E1b's six files plus probe_pa.npz on a rider run (one
   user-data line uploads it). The bucket is parsed from the BUCKET line of scripts/launch_e1b_aws.py, never imported
   and never printed: every line this launcher prints has the account id replaced by <acct>. Local: runs/e1b_repl/,
-  with launches.json, instance_hours.json, launch.lock, neutrality.json and one folder per stage holding
+  with launches.json, instance_hours.json, launch.lock, neutrality_b2.json and one folder per stage holding
   <run_id>.json, logs/, status/, riders/<run_id>.probe_pa.npz and MANIFEST.sha256 (results, job logs, final status
   copies and npz files). Each status copy gets "s3_probe_pa": "present" or "absent".
 
@@ -45,11 +47,12 @@ SPEND GUARDS (contract 4.3, 6 and 8; every one also printed by the dry run)
   * REGISTERED.json at HEAD names the freeze commit and PRESPEC.md's SHA-256, and --commit is registered (the
     freeze commit or a COMMIT row of DEVIATIONS.md at HEAD);
   * PRESPEC.md section 12's row for the stage's group has the registry's ceilings, a date and the author's quoted
-    words, and approvals.json at HEAD has the group's cell with the same USD and the same quoted words;
+    words, and approvals.json at HEAD has the group's cell with the same USD and the same quoted words; smoke_b2's
+    group has no row there, and needs only its approvals.json cell (DEVIATIONS.md);
   * E1b's ceiling rule (e1b_repl_registry.committed and room), LAUNCH_CAP and MAX_REPLACEMENTS;
   * at --submit: the caller is checked first (FR-1's caller_problem; a root caller needs --allow-root and a filled
     caller_root cell); before 2027-01-30 (UTC) every --submit needs the caller_root cell filled (D15); main and
-    main_replace need runs/e1b_repl/neutrality.json to pass rider_bundle.neutrality_problems (verdict PASS,
+    main_replace need runs/e1b_repl/neutrality_b2.json to pass rider_bundle.neutrality_problems (verdict PASS,
     riders_healthy true, this launch's bundle_sha256, no synthetic_fixture key, gate_sha256 equal to
     neutrality_gate.py's pin in riders/PRESPEC.md, the gate at --commit equal to that pin, and REGISTERED.json's
     riders_prespec_sha256), or a filled neutrality_override cell; and, as its own rule, a b_over_a_hours of at most
@@ -96,7 +99,7 @@ import e1b_repl_job as J  # noqa: E402  bake(), ARMS, TASKS, STAGE_SEEDS, RIDER_
 import e1b_repl_registry as R  # noqa: E402  registered commits, and the spend rule shared with analyze_repl
 from e1b_repl_registry import BUDGET_GROUP, CEILINGS, PLAN_H, PRICE, TYPES  # noqa: E402,F401  one copy, in the registry
 
-STAGES = ("smoke_a", "smoke_b", "smoke_c", "main", "main_replace")
+STAGES = ("smoke_a", "smoke_b", "smoke_c", "smoke_b2", "main", "main_replace")
 E1B_LAUNCHER = "scripts/launch_e1b_aws.py"     # its BUCKET line is parsed here, never imported, never printed
 
 
@@ -124,7 +127,7 @@ LAUNCHES = RUNS_DIR / "launches.json"
 REPLACE_LIST = RUNS_DIR / "main_replace.json"
 INSTANCE_HOURS = R.INSTANCE_HOURS    # runs/e1b_repl/instance_hours.json, read by the registry's committed()
 LOCK = RUNS_DIR / "launch.lock"      # held for the whole of a --submit
-NEUTRALITY = RUNS_DIR / "neutrality.json"                   # Lane D's neutrality gate writes it (contract 7.4)
+NEUTRALITY = RUNS_DIR / "neutrality_b2.json"                # Lane D's neutrality gate writes it (DEVIATIONS.md)
 AUDIT_RAW = "paper/freeze/e1b_repl_%s/cloudtrail.json"      # gitignored: the raw events hold identity and IP
 AUDIT_REDACTED = "runs/e1b_repl/audit/%s_cloudtrail.json"
 AUDIT_KEYS = ("EventId", "EventName", "EventTime", "EventSource", "Resources")
@@ -163,10 +166,11 @@ CAPACITY_CODES = ("InsufficientInstanceCapacity", "SpotMaxPriceTooLow", "Unsuppo
 
 LAUNCH_CAP = 192             # launches per arm, main and main_replace together (contract 3.1)
 MAX_REPLACEMENTS = 45        # in all (contract 3.1)
-RUNS_PER_INSTANCE = {"smoke_a": 1, "smoke_b": 1, "smoke_c": 1, "main": 12, "main_replace": 14}   # contract 3.1
+RUNS_PER_INSTANCE = {"smoke_a": 1, "smoke_b": 1, "smoke_c": 1, "smoke_b2": 1, "main": 12, "main_replace": 14}
 # Version 2 (contract 4.6): the worst-case line, in instance-hours on g6e.xlarge, the only type launched.
 RATE = 1.877111                                  # USD an instance-hour on g6e.xlarge, all in (design figures, section 2)
-WORST_H = {"smoke": 11.25, "primary": 1038.75}   # instance-hours: 4.5's hard rows, USD 21.12 and USD 1,949.85 at RATE
+# instance-hours: 4.5's hard rows, USD 21.12 and USD 1,949.85 at RATE; one leg to its backstop for smoke_b2, USD 7.04
+WORST_H = {"smoke": 11.25, "primary": 1038.75, "smoke_rerun": 3.75}
 # Version 2 (contract 6): above this B to A hours ratio of the smoke legs, the main queue waits for the author.
 RATIO_ASK = 1.30
 # Version 2 (contract 4.7): the tag every instance carries, and the states the tag scan looks at.
@@ -514,7 +518,7 @@ def plan(stage):
     """[(arm, task, seed)] in launch order (contract 3.1): each smoke leg is judge on count_vowels at seed 1399;
     main goes seed by seed, so any whole-seed prefix is balanced across arm and task and keeps the pairs together.
     Inside a seed the six runs follow order_key, so neither arm nor any task always goes first."""
-    if stage in ("smoke_a", "smoke_b", "smoke_c"):
+    if stage in ("smoke_a", "smoke_b", "smoke_c", "smoke_b2"):
         return [("judge", "count_vowels", J.STAGE_SEEDS[stage][0])]
     if stage == "main":
         return [r for s in J.STAGE_SEEDS["main"]
@@ -1036,10 +1040,14 @@ def prespec_problems(sha):
 def section12_problems(text, stage, appr=None):
     """Contract 4.3 steps 1-3 -> (fail, note): section 12's rows equal CEILINGS and the Total row CAP_H and CAP_USD;
     the stage's row holds 'the author, YYYY-MM-DD: "<words>", asked "<the question in section 0>"'; approvals.json at
-    HEAD (or appr) has the group's cell with the row's USD and the same quoted words."""
+    HEAD (or appr) has the group's cell with the row's USD and the same quoted words. smoke_rerun (smoke_b2) isn't in
+    section 12: DEVIATIONS.md adds it, so only its approvals.json cell is checked, for words and USD, and only when
+    that stage launches. Section 12's own rows are held to the registry for every stage."""
     fail, note = [], []
     rows = freeze_record(text)["rows"]
     for _group, (label, ceil_h, ceil_usd) in CEILINGS.items():
+        if _group == "smoke_rerun":
+            continue
         row = rows.get(label)
         if row is None:
             fail.append("section 12 has no %s row" % label)
@@ -1051,20 +1059,24 @@ def section12_problems(text, stage, appr=None):
         fail.append("section 12's Total row is not %s GPU-h and USD %s" % (R.CAP_H, R.CAP_USD))
     group = BUDGET_GROUP[stage]
     label, _ceil_h, ceil_usd = CEILINGS[group]
-    row = rows.get(label)
-    if row is None:
-        return fail, note
-    cell = (row["approved"] or "").strip()
-    why = approval_problem(cell)
-    m = _APPROVAL_FORM.fullmatch(cell)
-    if why:
-        return fail + ["section 12 %s row: 'Approved by the author' %s at HEAD" % (label, why)], note
-    if m is None:
-        return fail + ["section 12 %s row: the approval isn't in the form 'the author, YYYY-MM-DD: \"<his words>\", "
-                       "asked \"<the question in section 0>\"'" % label], note
-    if m.group(3) not in " ".join(ln.strip() for ln in (R.section(text, 0) or [])):
-        return fail + ["section 12 %s row: the question it quotes isn't in section 0" % label], note
-    note.append("section 12 %s approval: the author, %s" % (label, m.group(1)))
+    m = None
+    if group == "smoke_rerun":
+        note.append("%s approval: approvals.json's own cell; its line is DEVIATIONS.md's, not section 12's" % label)
+    else:
+        row = rows.get(label)
+        if row is None:
+            return fail, note
+        cell = (row["approved"] or "").strip()
+        why = approval_problem(cell)
+        m = _APPROVAL_FORM.fullmatch(cell)
+        if why:
+            return fail + ["section 12 %s row: 'Approved by the author' %s at HEAD" % (label, why)], note
+        if m is None:
+            return fail + ["section 12 %s row: the approval isn't in the form 'the author, YYYY-MM-DD: \"<his words>\", "
+                           "asked \"<the question in section 0>\"'" % label], note
+        if m.group(3) not in " ".join(ln.strip() for ln in (R.section(text, 0) or [])):
+            return fail + ["section 12 %s row: the question it quotes isn't in section 0" % label], note
+        note.append("section 12 %s approval: the author, %s" % (label, m.group(1)))
     if appr is None:
         appr, why = _approvals_at_head()
         if why:
@@ -1075,7 +1087,7 @@ def section12_problems(text, stage, appr=None):
     why = approval_problem(cellj.get("words"))
     if why:
         fail.append("%s %s: the approval %s" % (APPROVALS_PATH, group, why))
-    elif _QUOTED.search(cellj["words"]).group(0)[1:-1] != m.group(2):
+    elif m is not None and _QUOTED.search(cellj["words"]).group(0)[1:-1] != m.group(2):
         fail.append("%s %s quotes other words than section 12's %s row" % (APPROVALS_PATH, group, label))
     usd = cellj.get("usd")
     if isinstance(usd, bool) or not isinstance(usd, (int, float)) or float(usd) != ceil_usd:
@@ -1085,7 +1097,7 @@ def section12_problems(text, stage, appr=None):
 
 def submit_rules(stage, bundle_sha256, appr=None, now=None, neutrality=None, commit=None, riders=None):
     """Contract 6 at --submit, beside the caller check (check_caller): before 2027-01-30 (UTC) a filled caller_root
-    cell (D15). For main and main_replace, runs/e1b_repl/neutrality.json (or neutrality, for tests) must pass
+    cell (D15). For main and main_replace, runs/e1b_repl/neutrality_b2.json (or neutrality, for tests) must pass
     rider_bundle.neutrality_problems: verdict PASS, riders_healthy true, this launch's bundle_sha256, no
     synthetic_fixture key, gate_sha256 equal to neutrality_gate.py's pin in riders/PRESPEC.md at HEAD, the gate at
     the launch commit (commit, default HEAD) equal to that pin, and the riders_prespec_sha256 REGISTERED.json names;

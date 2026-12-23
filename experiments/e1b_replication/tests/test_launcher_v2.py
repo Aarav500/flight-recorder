@@ -15,13 +15,13 @@ from pathlib import Path
 
 import pytest
 
-from conftest import (FAKE_ACCOUNT, LANE, REPO, calls, fake_env, frozen_with_riders, git, run_launcher, write)
+from conftest import (FAKE_ACCOUNT, LANE, REPO, calls, contract_approvals, fake_env, frozen_with_riders, git,
+                      run_launcher, write)
 
 ACCT = FAKE_ACCOUNT
 CAPACITY = ("aws ec2 run-instances failed: An error occurred (InsufficientInstanceCapacity) when calling the "
             "RunInstances operation: We currently do not have sufficient capacity")
 TIMEOUT = 'aws ec2 run-instances failed: Read timeout on endpoint URL: "https://ec2.%s.amazonaws.com/"'
-CONTRACT = REPO / "experiments" / "PAID_BUILD_1218_CONTRACT.md"
 
 
 def _L():
@@ -123,7 +123,7 @@ def iso(tmp_path, monkeypatch):
     for name, val in (("BUCKET", "fr-deploy-" + ACCT), ("ACCOUNT", ACCT), ("ROOT", tmp_path), ("RUNS_DIR", rd),
                       ("LAUNCHES", rd / "launches.json"), ("INSTANCE_HOURS", rd / "instance_hours.json"),
                       ("LOCK", rd / "launch.lock"), ("REPLACE_LIST", rd / "main_replace.json"),
-                      ("NEUTRALITY", rd / "neutrality.json")):
+                      ("NEUTRALITY", rd / "neutrality_b2.json")):
         monkeypatch.setattr(L, name, val)
     monkeypatch.setattr(R, "INSTANCE_HOURS", rd / "instance_hours.json")
     monkeypatch.setattr(L, "render", lambda stage, rids, **kw: "#!/bin/sh\n# fake user data\n")
@@ -219,7 +219,7 @@ def test_table_packing_and_plans_pass(argv):
 
 def test_worst_case_constants():
     L = _L()
-    assert L.RATE == 1.877111 and L.WORST_H == {"smoke": 11.25, "primary": 1038.75}
+    assert L.RATE == 1.877111 and L.WORST_H == {"smoke": 11.25, "primary": 1038.75, "smoke_rerun": 3.75}
     assert round(L.WORST_H["smoke"] * L.RATE, 2) == 21.12 and round(L.WORST_H["primary"] * L.RATE, 2) == 1949.85
 
 
@@ -450,7 +450,7 @@ def test_smoke_legs_untouched():
 def test_neutrality_through_rider_bundle(nv, gate, why):
     fail = _rules("main", APPR, nv, gate)
     assert any(why in f for f in fail), fail
-    assert all(f.startswith("runs/e1b_repl/neutrality.json: ") for f in fail), fail
+    assert all(f.startswith("runs/e1b_repl/neutrality_b2.json: ") for f in fail), fail
     assert _rules("main", dict(APPR, neutrality_override=FILLED), nv, gate) == []
 
 
@@ -462,12 +462,17 @@ def test_draft_clone_verdict_is_refused_for_the_gate_pin(clone):
 
 
 def test_approvals_json_is_the_contracts():
-    t = CONTRACT.read_bytes().decode("ascii")
-    i = t.index("`experiments/e1b_replication/approvals.json` (Lane R writes it exactly so)")
-    j = t.index("```json\n", i) + len("```json\n")
-    want = t[j:t.index("\n```", j) + 1]
-    got = (REPO / LANE / "approvals.json").read_bytes().decode("ascii")
-    assert got == want and json.loads(got)["hours_ratio_override"]["words"] == ""
+    """The money cells are the contract's. Any other cell is empty or holds dated, quoted words, and the only cell
+    the contract doesn't have is smoke_rerun (DEVIATIONS.md), at its own ceiling."""
+    want = json.loads(contract_approvals())
+    got = json.loads((REPO / LANE / "approvals.json").read_bytes().decode("ascii"))
+    assert want["hours_ratio_override"]["words"] == ""
+    assert (got["smoke"], got["primary"]) == (want["smoke"], want["primary"])
+    assert set(want) <= set(got) <= set(want) | {"smoke_rerun"}
+    L = _L()
+    for k, cell in got.items():
+        assert cell["words"] == "" or L.approval_problem(cell["words"]) is None, k
+    assert got.get("smoke_rerun", {"usd": 5.0})["usd"] == L.CEILINGS["smoke_rerun"][2]
 
 
 # ------------------------------------------------------------------------------------------ 9.5(h), unit level

@@ -6,7 +6,8 @@ section 5). ASCII only.
 
 WHAT IT DECIDES, EXACTLY
   Three full-length smoke legs at seed 1399, judge on count_vowels, each on its own g6e.xlarge: A without riders
-  (stage smoke_a), B with them (smoke_b), C without (smoke_c). The ordered completion text lists COMPS[t]["texts"]
+  (stage smoke_a), B with them (smoke_b2, the rider leg run again with the faster held-out step; DEVIATIONS.md), C
+  without (smoke_c). The first rider leg, smoke_b, isn't read. The ordered completion text lists COMPS[t]["texts"]
   are compared step by step. d0 is the first t where A and C differ (400 if none), d1 the first where B and A differ,
   d2 the first where B and C differ. All three must match at t = 0. PASS when they match at step 0, d1 >= d0 and
   d2 >= d0; "FAIL (step 0)" when they don't all match at step 0; FAIL otherwise. If d0 is 1, the note says the
@@ -27,8 +28,9 @@ WHAT IT READS (contract 7.4)
   for up to 30 minutes before refusing.
 
 WHAT IT WRITES
-  <root>/neutrality.json, with the keys of contract 7.2, and neutrality.txt. <root> is runs/e1b_repl, or the fixture
-  folder. An existing neutrality.json is replaced only when its verdict is "NO VERDICT" (a leg was missing then); a
+  <root>/neutrality_b2.json, with the keys of contract 7.2, and neutrality_b2.txt. <root> is runs/e1b_repl, or the
+  fixture folder. The first rider leg's verdict, neutrality.json and .txt, is never touched. An existing
+  neutrality_b2.json is replaced only when its verdict is "NO VERDICT" (a leg was missing then); a
   PASS or FAIL already written is never overwritten. The main session copies the text verdict into
   experiments/e1b_replication/riders/out/. Nothing is written while a leg that has a result still has no final
   instance hours, since the hours ratio decides the launch and a PASS can't be written again.
@@ -65,8 +67,9 @@ FIXTURE_KEY = "synthetic_fixture"
 STEPS = 400
 SEED = 1399
 LEGS = {"a": ("smoke_a", "e1brep_judge_count_vowels_s1399_leg_a", False),
-        "b": ("smoke_b", "e1brep_judge_count_vowels_s1399_leg_b", True),
+        "b": ("smoke_b2", "e1brep_judge_count_vowels_s1399_leg_b2", True),
         "c": ("smoke_c", "e1brep_judge_count_vowels_s1399_leg_c", False)}
+OUT_NAME = "neutrality_b2"        # neutrality.json holds the first rider leg's verdict (DEVIATIONS.md)
 B_COMPONENTS = ["logv2", "hq", "pa"]
 ENABLED_OF = {"logv2": ("timer", "upd", "grpo", "tap"), "hq": ("hq",), "pa": ("pa",)}
 MEM_PHYS_KB, MEM_VIRT_KB = 3 * 1024 * 1024, int(3.5 * 1024 * 1024)
@@ -291,7 +294,7 @@ def _read_json(path: Path, fixture: bool, kind: str):
 
 
 def gate(root=None, fixture=False, say=print, probe=None, sleep=None) -> dict:
-    """Read the three legs one at a time, decide, write neutrality.json and .txt. -> the neutrality dict."""
+    """Read the three legs one at a time, decide, write OUT_NAME's .json and .txt. -> the neutrality dict."""
     root = Path(root) if root is not None else RUNS_ROOT
     if fixture:
         if root.resolve().is_relative_to((ROOT / "runs").resolve()):
@@ -307,7 +310,7 @@ def gate(root=None, fixture=False, say=print, probe=None, sleep=None) -> dict:
                              "read and nothing was written:\n  " + "\n  ".join(probs))
         frozen = {"riders_prespec_sha256": info["riders_prespec_sha256"], "freeze_commit": info["freeze_commit"]}
     wait_for_memory(say, not fixture, probe=probe, sleep=sleep)
-    out_json, out_txt = root / "neutrality.json", root / "neutrality.txt"
+    out_json, out_txt = root / (OUT_NAME + ".json"), root / (OUT_NAME + ".txt")
     if out_json.exists():
         try:
             prev = json.loads(out_json.read_text(encoding="utf-8")).get("verdict")

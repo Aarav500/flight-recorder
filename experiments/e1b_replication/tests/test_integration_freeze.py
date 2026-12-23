@@ -210,7 +210,7 @@ def test_i1_neutrality_verdict_without_gate_code_sha_is_refused(frozen):
     assert R["gate_at_f"] == gate_pin and R["reg"]["commit"] == c.frozen
     assert R["inputs"] == {"gate_pin": gate_pin, "gate_at_commit": gate_pin,
                            "riders_prespec_sha256": R["reg"]["riders_prespec_sha256"]}, R["inputs"]
-    pinned_rule = ("runs/e1b_repl/neutrality.json: it was written by a neutrality_gate.py whose LF SHA-256 isn't the "
+    pinned_rule = ("runs/e1b_repl/neutrality_b2.json: it was written by a neutrality_gate.py whose LF SHA-256 isn't the "
                    "pinned one (contract 6)")
     assert R["no_gate_sha"] == [pinned_rule], R["no_gate_sha"]
     assert R["pinned_gate"] == [], R["pinned_gate"]

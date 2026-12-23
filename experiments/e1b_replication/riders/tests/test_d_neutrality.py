@@ -131,14 +131,27 @@ def test_gate_end_to_end_on_a_fixture(tmp_path):
     nv = NG.gate(root=tmp_path, fixture=True, say=lambda s: None, probe=lambda: (10 ** 8, 10 ** 8))
     assert nv["verdict"] == "PASS" and nv["riders_healthy"] is True
     assert nv["b_over_a_hours"] == pytest.approx(1.25)
-    raw = (tmp_path / "smoke_b" / "e1brep_judge_count_vowels_s1399_leg_b.json").read_bytes()
+    raw = (tmp_path / "smoke_b2" / "e1brep_judge_count_vowels_s1399_leg_b2.json").read_bytes()
     assert nv["legs"]["b"]["result_sha256"] == hashlib.sha256(raw).hexdigest()
-    on_disk = json.loads((tmp_path / "neutrality.json").read_text(encoding="utf-8"))
+    on_disk = json.loads((tmp_path / "neutrality_b2.json").read_text(encoding="utf-8"))
     assert set(on_disk) >= {"verdict", "d0", "d1", "d2", "step0_match", "riders_healthy", "bundle_sha256", "legs",
                             "b_over_a_hours", "note"}
-    assert "verdict: PASS" in (tmp_path / "neutrality.txt").read_text(encoding="utf-8")
+    assert "verdict: PASS" in (tmp_path / "neutrality_b2.txt").read_text(encoding="utf-8")
     with pytest.raises(SystemExit):                       # a PASS already written is never overwritten
         NG.gate(root=tmp_path, fixture=True, say=lambda s: None, probe=lambda: (10 ** 8, 10 ** 8))
+
+
+def test_the_first_legs_verdict_is_left_alone(tmp_path):
+    """The verdict on the first rider leg stays on disk as it was written, and the first rider leg isn't read."""
+    make_fixture(tmp_path)
+    first = {n: tmp_path / n for n in ("neutrality.json", "neutrality.txt")}
+    for p in first.values():
+        p.write_bytes(b"the first verdict")
+    (tmp_path / "smoke_b").mkdir()
+    (tmp_path / "smoke_b" / "e1brep_judge_count_vowels_s1399_leg_b.json").write_bytes(b"not JSON")
+    nv = NG.gate(root=tmp_path, fixture=True, say=lambda s: None, probe=lambda: (10 ** 8, 10 ** 8))
+    assert nv["verdict"] == "PASS" and nv["legs"]["b"]["run_id"].endswith("_leg_b2")
+    assert all(p.read_bytes() == b"the first verdict" for p in first.values())
 
 
 def test_gate_replaces_only_a_no_verdict(tmp_path):
@@ -164,7 +177,7 @@ def test_gate_waits_for_every_legs_final_hours(tmp_path):
         _write(hp, h)
         with pytest.raises(SystemExit, match="final hours"):
             NG.gate(root=tmp_path, fixture=True, say=lambda s: None, probe=big)
-        assert not (tmp_path / "neutrality.json").exists() and not (tmp_path / "neutrality.txt").exists()
+        assert not (tmp_path / "neutrality_b2.json").exists() and not (tmp_path / "neutrality_b2.txt").exists()
     make_fixture(tmp_path)
     assert NG.gate(root=tmp_path, fixture=True, say=lambda s: None, probe=big)["verdict"] == "PASS"
 
