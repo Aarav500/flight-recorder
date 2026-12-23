@@ -975,9 +975,9 @@ def test_g4_the_yield_yes_alone_refuses_supply_and_extension_and_usd_must_be_the
         submit()
 
 
-def test_g4_the_committed_approvals_hold_the_yield_and_supply_yes_only():
-    # 2026-12-22: the supply stage got its own yes ("Yes, launch it", approvals.json in 3973acb), so this test now
-    # expects the yield and supply yeses and no extension yes. It was the yield yes alone until then.
+def test_g4_the_committed_approvals_hold_one_yes_for_each_stage():
+    # 2026-12-22: the supply stage got its own yes ("Yes, launch it", approvals.json in 3973acb). 2026-12-23: the
+    # extension got its own ("Yes, run the extension"). This test was the yield yes alone, then yield and supply.
     path, plan_path = FR1B / "approvals.json", FR1B / "plan.json"
     if not path.is_file() or not plan_path.is_file():
         pytest.skip("approvals.json or plan.json is not in the folder yet")
@@ -988,11 +988,11 @@ def test_g4_the_committed_approvals_hold_the_yield_and_supply_yes_only():
     d = hashlib.sha256(GATES_BYTES).digest()
     receipts = {appr["stamp"]["receipt"]: _ots(d)}
     assert appr["stamp"] == {"kind": "ots", "receipt": RECEIPT}
-    for s in ("yield", "supply"):
+    for s in L.STAGES:
         assert L.approvals_problems(appr, s, ceil[s], d, receipts.get) == []
     assert appr["stages"]["supply"]["words"] == '2026-12-22 "Yes, launch it"'
-    assert L.approvals_problems(appr, "extension", ceil["extension"], d, receipts.get) == [
-        "%s has no approval for stage extension" % L.APPROVALS_PATH]
+    assert appr["stages"]["extension"]["words"] == '2026-12-23 "Yes, run the extension"'
+    assert sorted(appr["stages"]) == sorted(L.STAGES)
     assert L.root_consent_problem(appr) is None
 
 

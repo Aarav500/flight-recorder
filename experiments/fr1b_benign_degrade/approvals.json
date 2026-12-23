@@ -19,6 +19,24 @@
     "range 0.24 to 0.38 at 19/48), so the stage can show only large differences. It said the 57-run extension",
     "is not covered and needs its own yes. usd 101 is plan.json's stage line, which stops no instance."
    ]
+  },
+  "extension": {
+   "usd": 191,
+   "words": "2026-12-23 \"Yes, run the extension\"",
+   "note": [
+    "The author's reply in FR-1b's stage chat, about 05:20Z on 2026-12-23. It is the text of the answer button",
+    "shown with the question \"Yes or no to FR-1b's 57-run extension as listed?\". The list named: the 57",
+    "extension runs at I2 (42 twins and 15 judge-arm runs, seeds 730-743), one g6e.xlarge on demand each, in at",
+    "most 5 submits inside 24 h; about USD 152 expected, the USD 191 stage line, and at most USD 402 (the",
+    "timers' bound); the AWS root login; no AWS budget alert (from the 2026-12-22 check, not rechecked); that",
+    "it lifts D15, the 01-30 no-launch default, for this stage only; that it waits until J5, J6 and the E1b",
+    "replication leave room for 18 machines at once; I2's counts after supply (19 of 24 twins LD, 17 broad and",
+    "2 format-type; 3 PS; 2 early; 15 of 15 judge-arm runs EPD, 0 EPS); PRESPEC section 11's option A rows",
+    "(0.81 for both contrasts at 19/48, 0.20 to 0.21 at 10/48, at yield 0.5); and the same script's functions",
+    "at I2's observed rates, labelled as not the plan's (LD v PS 0.34 at 19/48 and 0.02 at 10/48, EPD v LD 0.89",
+    "and 0.27; without the extension 0.00 and 0.49 at 19/48). usd 191 is plan.json's stage line, which stops no",
+    "instance."
+   ]
   }
  },
  "stamp": {
