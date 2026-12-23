@@ -1,0 +1,5 @@
+# What the frozen scripts printed on the runner. It holds gate details and result text, so it stays local; each task's
+# record.json, which holds none, may be committed.
+# DELEGATED 2026-12-21: chosen by the assistant on the author's instruction; the author hasn't read the final text and
+# can veto it.
+out/*/*.log
