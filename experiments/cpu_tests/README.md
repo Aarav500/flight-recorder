@@ -122,11 +122,11 @@ Written here instead, because the runner's version can't be reused without an ed
 * The count of what was spent: the runner's skips a folder with no record.
 * Collect: the runner's unpacks into the repository tree and exits 0 when a task failed.
 
-## Not yet seen on Linux
+## Seen on Linux, and not
 
-Nothing here has run on the real machine. Open until the first launch: installing git from inside a task, the time to
-install the packages (the default Linux build of torch is large), killing a suite's process group, peak memory, and
-the suites' own behaviour there. Start with one short suite, then one that needs git.
+The first launches ran on 2026-12-22. Seen since then: git installed from inside a task, the packages with torch, suites
+that read HEAD through git, and each suite's time and peak memory, which `--collect` prints. Not seen yet: the end of a
+suite that runs past its `timeout_min`, when its process group has to be killed.
 
 Each `timeout_min` comes from the suite's runs from its shipped files on the PC, about five times the slowest or, for
 runs measured while the PC was overloaded, somewhat over the slowest. `e1b_replication` has 60 against 32 measured,
