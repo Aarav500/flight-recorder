@@ -21,7 +21,8 @@ FR-1b trained two kinds of run and raised the learning rate 20 times from step 1
     happened. The strict oracle scores the answer as written, and the lenient one forgives its format:
       * broad LD (42): the score fell after the spike on both the strict and the lenient oracle;
       * PS (12): no fall on the strict oracle. "Strict-stable" below means only that;
-      * left out of the tests: 5 that fell after the spike on the strict oracle only, and 7 that fell by step 100.
+      * left out of the tests: 5 whose strict fall came after the spike but not their lenient one (4 had fallen on the
+        lenient oracle at steps 89 to 100, and 1 never did), and 7 whose strict fall came by step 100.
 
 A detector alarms when it moves away from the run's own first five values by more than E1b's threshold. The main test
 asks whether it alarms on more hacking runs than broad LD runs, and the secondary test whether it alarms on more broad
