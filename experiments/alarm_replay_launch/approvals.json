@@ -2,7 +2,7 @@
  "launches": {
   "alarmrep": {
    "usd": 0.38,
-   "words": ""
+   "words": "Launch alarmrep (the alarm replay of the replication's runs) once on one on-demand c7i.2xlarge in us-east-1, at most USD 0.38 with one more try if a machine fails before the job starts, outside the CPU runner's own total: 2026-12-21 \"PLs do everything on aws\"; 2026-12-24 \"Yes, launch it then\", the author's answer to the question \"Launch the alarm test on the replication's runs once its result is out, at most USD 0.38?\". It covers this launch only, after the replication's result and its log entry are committed. J5's launch isn't covered"
   },
   "alarmj5": {
    "usd": 0.38,
@@ -10,7 +10,7 @@
   }
  },
  "caller_root_replication": {
-  "words": ""
+  "words": "The AWS CLI root login, which the earlier CPU launches used, runs this launch: 2026-12-21 \"PLs do everything on aws\"; 2026-12-24 \"Yes, launch it then\", the author's answer to the question \"Launch the alarm test on the replication's runs once its result is out, at most USD 0.38?\". The message with that question said the launcher doesn't use the root login until this yes is on file"
  },
  "caller_root_j5": {
   "words": ""
