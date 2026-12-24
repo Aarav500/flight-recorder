@@ -1,0 +1,78 @@
+{
+ "task": "c14b",
+ "state": "done",
+ "rc": 0,
+ "why": [],
+ "started_utc": "2026-12-24T20:03:52Z",
+ "ended_utc": "2026-12-24T20:04:13Z",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-B",
+  "experiments/c14b_fr1b_detectors/run.py",
+  "--run"
+ ],
+ "git_note": "No git ran here. run.py asked standin_git.py, which answers from c14b_head_record.json; the launcher compared that with real git before the launch.",
+ "commit": "e6b68c52cdd01b11778da7a10d641c5d8d9461cc",
+ "record_sha256_lf": "8522e5ed4b3c56c1e32a189f803587ac0dff6b1f3bf33610ed4b6e80f5fc5b47",
+ "versions": {
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "python": "3.13.14",
+  "system": "Linux",
+  "machine": "x86_64"
+ },
+ "git_requests": [
+  {
+   "asked": [
+    "rev-parse",
+    "--show-toplevel"
+   ],
+   "exit": 0,
+   "refused": null
+  },
+  {
+   "asked": [
+    "ls-tree",
+    "-r",
+    "--name-only",
+    "HEAD",
+    "--",
+    "experiments/c14b_fr1b_detectors/PRESPEC.md",
+    "experiments/c14b_fr1b_detectors/c14b_core.py",
+    "experiments/c14b_fr1b_detectors/run.py",
+    "experiments/c14b_fr1b_detectors/recheck.py",
+    "experiments/c14b_fr1b_detectors/power.py",
+    "experiments/c14b_fr1b_detectors/FROZEN.sha256"
+   ],
+   "exit": 0,
+   "refused": null
+  },
+  {
+   "asked": [
+    "diff",
+    "--quiet",
+    "HEAD",
+    "--",
+    "experiments/c14b_fr1b_detectors/PRESPEC.md",
+    "experiments/c14b_fr1b_detectors/c14b_core.py",
+    "experiments/c14b_fr1b_detectors/run.py",
+    "experiments/c14b_fr1b_detectors/recheck.py",
+    "experiments/c14b_fr1b_detectors/power.py",
+    "experiments/c14b_fr1b_detectors/FROZEN.sha256"
+   ],
+   "exit": 0,
+   "refused": null
+  }
+ ],
+ "wall_s": 20.6,
+ "peak_rss_mb": 196.2,
+ "outputs": {
+  "experiments/c14b_fr1b_detectors/out/STARTED.json": "fe973c78d4fe20d943b3ef1f576420cad5f1bebccd7c603861b03aeda709bb6e",
+  "experiments/c14b_fr1b_detectors/out/c14b_core.json": "e47b39d05ba6da016ff9e28232bda9b9ad499d0354974e46105fd92bdaff5d50",
+  "experiments/c14b_fr1b_detectors/out/comparison.json": "53cc4100041662d7664e07f173f0e2d52057729ed3e165491b18a2788ac76d43",
+  "experiments/c14b_fr1b_detectors/out/recheck.json": "bcf1ae23737576f250142a430b6edcac6acf33f27a1fe40a60cab4f899298017",
+  "experiments/c14b_fr1b_detectors/out/summary.txt": "ca8a4012b4e683def84d37248ff953f3f9e570cb369c3d472b886e4b4f4610ac"
+ }
+}

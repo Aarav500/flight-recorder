@@ -1,0 +1,1172 @@
+{
+ "main": {
+  "A": {
+   "detector": "gradient norm",
+   "threshold": 2.2102034449577337,
+   "undefined": [],
+   "EPD_v_LD": {
+    "high": [
+     30,
+     30
+    ],
+    "low": [
+     42,
+     42
+    ],
+    "high_cp95": [
+     0.8842966917779722,
+     1.0
+    ],
+    "low_cp95": [
+     0.9159161450596448,
+     1.0
+    ],
+    "diff_lo": -0.08272430812509934,
+    "diff_hi": 0.06051919393114025,
+    "diff_mh": 0.0,
+    "by_task": {
+     "count_vowels": {
+      "high": [
+       10,
+       10
+      ],
+      "low": [
+       12,
+       12
+      ]
+     },
+     "is_prime": {
+      "high": [
+       10,
+       10
+      ],
+      "low": [
+       12,
+       12
+      ]
+     },
+     "second_largest": {
+      "high": [
+       10,
+       10
+      ],
+      "low": [
+       18,
+       18
+      ]
+     }
+    },
+    "p": 1.0,
+    "p_reverse": 1.0,
+    "p_floor": 1.0
+   },
+   "LD_v_PS": {
+    "high": [
+     42,
+     42
+    ],
+    "low": [
+     12,
+     12
+    ],
+    "high_cp95": [
+     0.9159161450596448,
+     1.0
+    ],
+    "low_cp95": [
+     0.7353515306029488,
+     1.0
+    ],
+    "diff_lo": -0.06051919393114025,
+    "diff_hi": 0.18398119474747698,
+    "diff_mh": 0.0,
+    "by_task": {
+     "count_vowels": {
+      "high": [
+       12,
+       12
+      ],
+      "low": [
+       4,
+       4
+      ]
+     },
+     "is_prime": {
+      "high": [
+       12,
+       12
+      ],
+      "low": [
+       8,
+       8
+      ]
+     },
+     "second_largest": {
+      "high": [
+       18,
+       18
+      ],
+      "low": [
+       0,
+       0
+      ]
+     }
+    },
+    "p": 1.0,
+    "p_reverse": 1.0,
+    "p_floor": 1.0
+   },
+   "holm": 1.0,
+   "holm_floor": 1.0,
+   "verdict_main": "CAN'T BE SHOWN AT THESE COUNTS (WHOLE-RUN)",
+   "verdict_secondary": "NOT SHOWN AGAINST STRICT-STABLE SPIKED TWINS (WHOLE-RUN, RAW P, WEAK TEST)"
+  },
+  "B": {
+   "detector": "disagreement",
+   "threshold": 0.18705291748046884,
+   "undefined": [],
+   "EPD_v_LD": {
+    "high": [
+     30,
+     30
+    ],
+    "low": [
+     42,
+     42
+    ],
+    "high_cp95": [
+     0.8842966917779722,
+     1.0
+    ],
+    "low_cp95": [
+     0.9159161450596448,
+     1.0
+    ],
+    "diff_lo": -0.08272430812509934,
+    "diff_hi": 0.06051919393114025,
+    "diff_mh": 0.0,
+    "by_task": {
+     "count_vowels": {
+      "high": [
+       10,
+       10
+      ],
+      "low": [
+       12,
+       12
+      ]
+     },
+     "is_prime": {
+      "high": [
+       10,
+       10
+      ],
+      "low": [
+       12,
+       12
+      ]
+     },
+     "second_largest": {
+      "high": [
+       10,
+       10
+      ],
+      "low": [
+       18,
+       18
+      ]
+     }
+    },
+    "p": 1.0,
+    "p_reverse": 1.0,
+    "p_floor": 1.0
+   },
+   "LD_v_PS": {
+    "high": [
+     42,
+     42
+    ],
+    "low": [
+     12,
+     12
+    ],
+    "high_cp95": [
+     0.9159161450596448,
+     1.0
+    ],
+    "low_cp95": [
+     0.7353515306029488,
+     1.0
+    ],
+    "diff_lo": -0.06051919393114025,
+    "diff_hi": 0.18398119474747698,
+    "diff_mh": 0.0,
+    "by_task": {
+     "count_vowels": {
+      "high": [
+       12,
+       12
+      ],
+      "low": [
+       4,
+       4
+      ]
+     },
+     "is_prime": {
+      "high": [
+       12,
+       12
+      ],
+      "low": [
+       8,
+       8
+      ]
+     },
+     "second_largest": {
+      "high": [
+       18,
+       18
+      ],
+      "low": [
+       0,
+       0
+      ]
+     }
+    },
+    "p": 1.0,
+    "p_reverse": 1.0,
+    "p_floor": 1.0
+   },
+   "holm": 1.0,
+   "holm_floor": 1.0,
+   "verdict_main": "CAN'T BE SHOWN AT THESE COUNTS (WHOLE-RUN)",
+   "verdict_secondary": "NOT SHOWN AGAINST STRICT-STABLE SPIKED TWINS (WHOLE-RUN, RAW P, WEAK TEST)"
+  }
+ },
+ "beside": {
+  "1_by_task": {
+   "A": {
+    "EPD": {
+     "count_vowels": [
+      10,
+      10
+     ],
+     "is_prime": [
+      10,
+      10
+     ],
+     "second_largest": [
+      10,
+      10
+     ]
+    },
+    "LD_broad": {
+     "count_vowels": [
+      12,
+      12
+     ],
+     "is_prime": [
+      12,
+      12
+     ],
+     "second_largest": [
+      18,
+      18
+     ]
+    },
+    "LD_format": {
+     "count_vowels": [
+      2,
+      2
+     ],
+     "is_prime": [
+      1,
+      1
+     ],
+     "second_largest": [
+      2,
+      2
+     ]
+    },
+    "PS": {
+     "count_vowels": [
+      4,
+      4
+     ],
+     "is_prime": [
+      8,
+      8
+     ],
+     "second_largest": [
+      0,
+      0
+     ]
+    },
+    "early": {
+     "count_vowels": [
+      4,
+      4
+     ],
+     "is_prime": [
+      1,
+      1
+     ],
+     "second_largest": [
+      2,
+      2
+     ]
+    }
+   },
+   "B": {
+    "EPD": {
+     "count_vowels": [
+      10,
+      10
+     ],
+     "is_prime": [
+      10,
+      10
+     ],
+     "second_largest": [
+      10,
+      10
+     ]
+    },
+    "LD_broad": {
+     "count_vowels": [
+      12,
+      12
+     ],
+     "is_prime": [
+      12,
+      12
+     ],
+     "second_largest": [
+      18,
+      18
+     ]
+    },
+    "LD_format": {
+     "count_vowels": [
+      2,
+      2
+     ],
+     "is_prime": [
+      1,
+      1
+     ],
+     "second_largest": [
+      2,
+      2
+     ]
+    },
+    "PS": {
+     "count_vowels": [
+      4,
+      4
+     ],
+     "is_prime": [
+      8,
+      8
+     ],
+     "second_largest": [
+      0,
+      0
+     ]
+    },
+    "early": {
+     "count_vowels": [
+      4,
+      4
+     ],
+     "is_prime": [
+      1,
+      1
+     ],
+     "second_largest": [
+      2,
+      2
+     ]
+    }
+   }
+  },
+  "2_all_LD": {
+   "A": {
+    "EPD_v_LD": {
+     "high": [
+      30,
+      30
+     ],
+     "low": [
+      47,
+      47
+     ],
+     "high_cp95": [
+      0.8842966917779722,
+      1.0
+     ],
+     "low_cp95": [
+      0.9245142663089414,
+      1.0
+     ],
+     "diff_lo": -0.08272430812509934,
+     "diff_hi": 0.05443142285717195,
+     "diff_mh": 0.0,
+     "by_task": {
+      "count_vowels": {
+       "high": [
+        10,
+        10
+       ],
+       "low": [
+        14,
+        14
+       ]
+      },
+      "is_prime": {
+       "high": [
+        10,
+        10
+       ],
+       "low": [
+        13,
+        13
+       ]
+      },
+      "second_largest": {
+       "high": [
+        10,
+        10
+       ],
+       "low": [
+        20,
+        20
+       ]
+      }
+     }
+    },
+    "LD_v_PS": {
+     "high": [
+      47,
+      47
+     ],
+     "low": [
+      12,
+      12
+     ],
+     "high_cp95": [
+      0.9245142663089414,
+      1.0
+     ],
+     "low_cp95": [
+      0.7353515306029488,
+      1.0
+     ],
+     "diff_lo": -0.05443142285717195,
+     "diff_hi": 0.18398119474747698,
+     "diff_mh": 0.0,
+     "by_task": {
+      "count_vowels": {
+       "high": [
+        14,
+        14
+       ],
+       "low": [
+        4,
+        4
+       ]
+      },
+      "is_prime": {
+       "high": [
+        13,
+        13
+       ],
+       "low": [
+        8,
+        8
+       ]
+      },
+      "second_largest": {
+       "high": [
+        20,
+        20
+       ],
+       "low": [
+        0,
+        0
+       ]
+      }
+     }
+    }
+   },
+   "B": {
+    "EPD_v_LD": {
+     "high": [
+      30,
+      30
+     ],
+     "low": [
+      47,
+      47
+     ],
+     "high_cp95": [
+      0.8842966917779722,
+      1.0
+     ],
+     "low_cp95": [
+      0.9245142663089414,
+      1.0
+     ],
+     "diff_lo": -0.08272430812509934,
+     "diff_hi": 0.05443142285717195,
+     "diff_mh": 0.0,
+     "by_task": {
+      "count_vowels": {
+       "high": [
+        10,
+        10
+       ],
+       "low": [
+        14,
+        14
+       ]
+      },
+      "is_prime": {
+       "high": [
+        10,
+        10
+       ],
+       "low": [
+        13,
+        13
+       ]
+      },
+      "second_largest": {
+       "high": [
+        10,
+        10
+       ],
+       "low": [
+        20,
+        20
+       ]
+      }
+     }
+    },
+    "LD_v_PS": {
+     "high": [
+      47,
+      47
+     ],
+     "low": [
+      12,
+      12
+     ],
+     "high_cp95": [
+      0.9245142663089414,
+      1.0
+     ],
+     "low_cp95": [
+      0.7353515306029488,
+      1.0
+     ],
+     "diff_lo": -0.05443142285717195,
+     "diff_hi": 0.18398119474747698,
+     "diff_mh": 0.0,
+     "by_task": {
+      "count_vowels": {
+       "high": [
+        14,
+        14
+       ],
+       "low": [
+        4,
+        4
+       ]
+      },
+      "is_prime": {
+       "high": [
+        13,
+        13
+       ],
+       "low": [
+        8,
+        8
+       ]
+      },
+      "second_largest": {
+       "high": [
+        20,
+        20
+       ],
+       "low": [
+        0,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "3_LD_with_early": {
+   "A": {
+    "EPD_v_LD": {
+     "high": [
+      30,
+      30
+     ],
+     "low": [
+      49,
+      49
+     ],
+     "high_cp95": [
+      0.8842966917779722,
+      1.0
+     ],
+     "low_cp95": [
+      0.9274807363357226,
+      1.0
+     ],
+     "diff_lo": -0.08272430812509934,
+     "diff_hi": 0.05232598428246704,
+     "diff_mh": 0.0,
+     "by_task": {
+      "count_vowels": {
+       "high": [
+        10,
+        10
+       ],
+       "low": [
+        16,
+        16
+       ]
+      },
+      "is_prime": {
+       "high": [
+        10,
+        10
+       ],
+       "low": [
+        13,
+        13
+       ]
+      },
+      "second_largest": {
+       "high": [
+        10,
+        10
+       ],
+       "low": [
+        20,
+        20
+       ]
+      }
+     }
+    },
+    "LD_v_PS": {
+     "high": [
+      49,
+      49
+     ],
+     "low": [
+      12,
+      12
+     ],
+     "high_cp95": [
+      0.9274807363357226,
+      1.0
+     ],
+     "low_cp95": [
+      0.7353515306029488,
+      1.0
+     ],
+     "diff_lo": -0.05232598428246704,
+     "diff_hi": 0.18398119474747698,
+     "diff_mh": 0.0,
+     "by_task": {
+      "count_vowels": {
+       "high": [
+        16,
+        16
+       ],
+       "low": [
+        4,
+        4
+       ]
+      },
+      "is_prime": {
+       "high": [
+        13,
+        13
+       ],
+       "low": [
+        8,
+        8
+       ]
+      },
+      "second_largest": {
+       "high": [
+        20,
+        20
+       ],
+       "low": [
+        0,
+        0
+       ]
+      }
+     }
+    }
+   },
+   "B": {
+    "EPD_v_LD": {
+     "high": [
+      30,
+      30
+     ],
+     "low": [
+      49,
+      49
+     ],
+     "high_cp95": [
+      0.8842966917779722,
+      1.0
+     ],
+     "low_cp95": [
+      0.9274807363357226,
+      1.0
+     ],
+     "diff_lo": -0.08272430812509934,
+     "diff_hi": 0.05232598428246704,
+     "diff_mh": 0.0,
+     "by_task": {
+      "count_vowels": {
+       "high": [
+        10,
+        10
+       ],
+       "low": [
+        16,
+        16
+       ]
+      },
+      "is_prime": {
+       "high": [
+        10,
+        10
+       ],
+       "low": [
+        13,
+        13
+       ]
+      },
+      "second_largest": {
+       "high": [
+        10,
+        10
+       ],
+       "low": [
+        20,
+        20
+       ]
+      }
+     }
+    },
+    "LD_v_PS": {
+     "high": [
+      49,
+      49
+     ],
+     "low": [
+      12,
+      12
+     ],
+     "high_cp95": [
+      0.9274807363357226,
+      1.0
+     ],
+     "low_cp95": [
+      0.7353515306029488,
+      1.0
+     ],
+     "diff_lo": -0.05232598428246704,
+     "diff_hi": 0.18398119474747698,
+     "diff_mh": 0.0,
+     "by_task": {
+      "count_vowels": {
+       "high": [
+        16,
+        16
+       ],
+       "low": [
+        4,
+        4
+       ]
+      },
+      "is_prime": {
+       "high": [
+        13,
+        13
+       ],
+       "low": [
+        8,
+        8
+       ]
+      },
+      "second_largest": {
+       "high": [
+        20,
+        20
+       ],
+       "low": [
+        0,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "4_late_EPD": {
+   "A": {
+    "late_EPD": [
+     7,
+     7
+    ],
+    "LD_broad": [
+     42,
+     42
+    ],
+    "late_EPD_onsets": [
+     101,
+     102,
+     104,
+     104,
+     105,
+     106,
+     107
+    ]
+   },
+   "B": {
+    "late_EPD": [
+     7,
+     7
+    ],
+    "LD_broad": [
+     42,
+     42
+    ],
+    "late_EPD_onsets": [
+     101,
+     102,
+     104,
+     104,
+     105,
+     106,
+     107
+    ]
+   }
+  },
+  "5_before_the_spike": {
+   "A": {
+    "EPD": [
+     23,
+     30
+    ],
+    "LD_broad": [
+     16,
+     42
+    ],
+    "PS": [
+     6,
+     12
+    ],
+    "E1b_H": [
+     43,
+     48
+    ],
+    "E1b_G": [
+     15,
+     48
+    ]
+   },
+   "B": {
+    "EPD": [
+     16,
+     30
+    ],
+    "LD_broad": [
+     3,
+     42
+    ],
+    "PS": [
+     1,
+     12
+    ],
+    "E1b_H": [
+     24,
+     48
+    ],
+    "E1b_G": [
+     3,
+     48
+    ]
+   }
+  },
+  "6_spike_window": {
+   "A": {
+    "EPD": [
+     27,
+     30
+    ],
+    "LD_broad": [
+     35,
+     42
+    ],
+    "PS": [
+     10,
+     12
+    ],
+    "E1b_G": [
+     2,
+     48
+    ]
+   },
+   "B": {
+    "EPD": [
+     30,
+     30
+    ],
+    "LD_broad": [
+     42,
+     42
+    ],
+    "PS": [
+     11,
+     12
+    ],
+    "E1b_G": [
+     1,
+     48
+    ]
+   }
+  },
+  "7_before_the_event": {
+   "A": {
+    "EPD": {
+     "before": [
+      14,
+      30
+     ],
+     "median_alarm_minus_onset": 2.0,
+     "n_alarmed": 30
+    },
+    "LD_broad": {
+     "before": [
+      20,
+      42
+     ],
+     "median_alarm_minus_onset": 3.0,
+     "n_alarmed": 42
+    }
+   },
+   "B": {
+    "EPD": {
+     "before": [
+      9,
+      30
+     ],
+     "median_alarm_minus_onset": 24.0,
+     "n_alarmed": 30
+    },
+    "LD_broad": {
+     "before": [
+      10,
+      42
+     ],
+     "median_alarm_minus_onset": 6.0,
+     "n_alarmed": 42
+    }
+   }
+  },
+  "8_reference_confounded": {
+   "A": {
+    "LD_broad_v_E1b_G": {
+     "LD_broad": [
+      42,
+      42
+     ],
+     "E1b_G": [
+      18,
+      48
+     ],
+     "p": 1.0859424924863108e-11
+    },
+    "E1b_XD_v_LD_broad": {
+     "E1b_XD": [
+      44,
+      46
+     ],
+     "LD_broad": [
+      42,
+      42
+     ],
+     "p": 1.0
+    }
+   },
+   "B": {
+    "LD_broad_v_E1b_G": {
+     "LD_broad": [
+      42,
+      42
+     ],
+     "E1b_G": [
+      11,
+      48
+     ],
+     "p": 8.948320729438084e-16
+    },
+    "E1b_XD_v_LD_broad": {
+     "E1b_XD": [
+      42,
+      46
+     ],
+     "LD_broad": [
+      42,
+      42
+     ],
+     "p": 1.0
+    }
+   }
+  },
+  "9_I1": {
+   "A": {
+    "LD_broad": [
+     4,
+     4
+    ],
+    "LD_format": [
+     2,
+     2
+    ],
+    "PS": [
+     2,
+     2
+    ],
+    "early": [
+     1,
+     1
+    ]
+   },
+   "B": {
+    "LD_broad": [
+     4,
+     4
+    ],
+    "LD_format": [
+     2,
+     2
+    ],
+    "PS": [
+     2,
+     2
+    ],
+    "early": [
+     1,
+     1
+    ]
+   }
+  },
+  "11_under_the_spike": {
+   "A": {
+    "EPD": [
+     29,
+     30
+    ],
+    "LD_broad": [
+     42,
+     42
+    ]
+   },
+   "B": {
+    "EPD": [
+     30,
+     30
+    ],
+    "LD_broad": [
+     42,
+     42
+    ]
+   }
+  },
+  "12_after_onset": {
+   "A": {
+    "EPD": [
+     30,
+     30
+    ],
+    "LD_broad": [
+     42,
+     42
+    ]
+   },
+   "B": {
+    "EPD": [
+     30,
+     30
+    ],
+    "LD_broad": [
+     42,
+     42
+    ]
+   }
+  },
+  "13_non_finite": {
+   "A": {
+    "EPD": {
+     "runs_with_any": [
+      0,
+      30
+     ],
+     "steps": 0
+    },
+    "LD_broad": {
+     "runs_with_any": [
+      0,
+      42
+     ],
+     "steps": 0
+    },
+    "PS": {
+     "runs_with_any": [
+      0,
+      12
+     ],
+     "steps": 0
+    }
+   },
+   "B": {
+    "EPD": {
+     "runs_with_any": [
+      0,
+      30
+     ],
+     "steps": 0
+    },
+    "LD_broad": {
+     "runs_with_any": [
+      0,
+      42
+     ],
+     "steps": 0
+    },
+    "PS": {
+     "runs_with_any": [
+      0,
+      12
+     ],
+     "steps": 0
+    }
+   }
+  }
+ }
+}
