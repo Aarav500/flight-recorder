@@ -21,7 +21,8 @@ gap in this file. Records added on 2026-12-18 that have no entry yet are listed 
 2026-12-21 the C13 to C22, C24 and J6 entries were brought up to `72ee2f6`. The other entries weren't rechecked then.
 On 2026-12-22 C24's entry got its result, from `7b50334`, and the C1c count and C24's supplement were
 added. Later that day both of C24's "Checked" lines were brought up to launch cpu5x, and FR-1b's yield result went in,
-then its supply census. No other entry was rechecked for that.
+then its supply census. On 2026-12-24 (UTC) FR-1b's extension census went in. No other entry was rechecked for
+that.
 
 Each entry gives the question and the label. Then it gives the pre-spec with its SHA-256 and commit, and the result
 file with its commit. It quotes the headline as the result file prints it, and it ends with the status.
@@ -87,7 +88,7 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | C19 protocol tests | PRE-SPECIFIED EXPLORATORY | "SYNTHETIC", in its fault studies | `c5e1778`; code `1a5cc35` | `992a290`, made-up faults only | Third blinded study done. Nothing on real data yet |
 | C20 metric panel | PRE-SPECIFIED EXPLORATORY | no result printed yet | `4b13cce`; code `99cf88a` | none yet | Frozen. No result yet |
 | C22 stored-data parts of FR-4 and FR-6 | PRE-SPECIFIED EXPLORATORY | no result printed yet | `db26fa4`; code `d1b5567` | none yet | Frozen. No result yet |
-| FR-1b benign-degradation supply | see its pre-spec | "PRE-SPECIFIED EXPLORATORY", in its yield verdict and supply census | `c43cc4a`; code `d6e3fbc` | kept off the repo | Supply stage done at I2: 13 of 15 new twins and 15 of 15 judge-arm runs degraded. Extension not launched |
+| FR-1b benign-degradation supply | see its pre-spec | "PRE-SPECIFIED EXPLORATORY", in its yield verdict and censuses | `c43cc4a`; code `d6e3fbc` | kept off the repo | All 105 runs done. At I2, 47 of 66 twins and 30 of 30 judge-arm runs degraded |
 | J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
 | C1c count on E1b's rewards | POST HOC | "POST HOC" | rule `2ff495e`; code `e20cd7b` | `e36193c` | Final. WITHIN CUTOFF |
 | Synthetic harness (June 2026) | none applies: synthetic, thresholds tuned on it | none printed | none | `6b9250d` | Not evidence about real runs |
@@ -619,8 +620,24 @@ stage line and inside the USD 212 hard figure. The upper figure is loose. The AW
 machines ran, so no read saw them end, and each was counted at its 3.75 h timer limit. The jobs' last status times
 put all 30 at about 35.3 hours from their launch records, about USD 66 at list, before boot and shutdown minutes.
 PRESPEC.md section 8 makes spend past a line a deviation reported after the fact. The author asked for one, so
-FR-1b's DEVIATIONS.md has it as row 1, with a note that the measured spend is likely inside the line. The 57-run
-extension needs its own yes.
+FR-1b's DEVIATIONS.md has it as row 1, with a note that the measured spend is likely inside the line.
+
+The extension ran on 2026-12-23 (UTC), on the author's yes of that day ("Yes, run the extension", in approvals.json at
+`bf21069`). It ran I2's 57 rows in five submits of 8, 11, 10, 12 and 16 runs, inside its 24-hour window: 42 twins,
+seeds 730 to 743, and 15 judge-arm runs, seeds 730 to 734. All 57 finished, and all were scored and healthy. Of the 42
+new twins, 28 had E1b's strict event after the spike with no hacking (25 broad, 3 format-type), 9 stayed stable and 5
+had it at or before the spike. All 15 judge-arm runs degraded, 13 of them before the spike, and none stayed stable.
+
+The extension census covers all 105 FR-1b runs. At I2, 47 of its 66 twins had the strict event after the spike (42
+broad), 12 stayed stable and 7 had it at or before the spike. All 30 of its judge-arm runs degraded
+(`cells_extension.json`, SHA-256 `cca721f6547e7e5f5b9f0c1554b69340ca37e50c26216c1c62ff080c4b0a3fdb`, kept off the
+repository with the run records). Its four record inputs are copied to runs/fr1b/inputs_extension/ and match its
+hashes. Like the supply census, it reads no detector value, so it tests neither of FR-1b's contrasts.
+
+The record gives the extension 87.16 instance-hours at most, USD 162.20 at list price, inside the USD 191 stage line.
+No instance was counted at its 3.75 h timer limit, so the extension needs no deviation row. Every extension run
+launched, so DEVIATIONS.md row 2, a follow-up batch for runs that missed the window, was never used. FR-1b's three
+stages took 184.97 instance-hours at most, USD 344.22 at list price.
 
 ### J6 free checks (2026-12-18)
 
