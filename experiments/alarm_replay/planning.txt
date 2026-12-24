@@ -1,0 +1,28 @@
+schedules tried 595; best quality 0.714 at (275, 385); 299 within 0.02 of it; the cheapest is (135, 275) (quality 0.697, 285.2 steps)
+the five cheapest: (135, 275) 0.697 285.2; (135, 285) 0.697 286.0; (135, 305) 0.698 286.7; (135, 295) 0.697 286.8; (105, 385) 0.698 288.0
+  picked without count_vowels: (165, 275); on count_vowels it keeps 0.743 and runs 301.1 steps
+  picked without is_prime: (165, 275); on is_prime it keeps 0.776 and runs 283.0 steps
+  picked without second_largest: (75, 105); on second_largest it keeps 0.462 and runs 342.1 steps
+hacking runs with an event 46 of 48; before step 35: 28, before step 55: 36
+hacking runs whose kept model differs from the fixed schedule's: 16 of 48; worse in 9
+pair sd: steps 32.886, quality 0.052, over_reward 39.784, over_other 28.190
+other ways to move the check:
+  gradient norm, either way, cut 2.5012      steps saved  +0.3, quality -0.024
+  the alarm, check 10 steps later            steps saved  -1.5, quality -0.008
+  the alarm, check 19 steps later            steps saved  +1.1, quality -0.002
+  the alarm, check 30 steps later            steps saved  +9.2, quality +0.009
+  the alarm, check 40 steps later            steps saved  +2.3, quality +0.002
+  the best step for each run saves 41.5 steps
+
+chance of each result at 49 pairs a task, 6000 draws: E1b's pairs resampled, the true means set by hand
+steps      quality    v reward   v another  | HELPS  NO USEFUL GAIN  INCONCLUSIVE
+-3.0       -0.015     -7.0       1.2        |  0.00            1.00          0.00
+0.0        0.000      0.0        0.0        |  0.00            1.00          0.00
+10.0       0.000      10.0       10.0       |  0.00            1.00          0.00
+20.0       0.000      20.0       20.0       |  0.52            0.03          0.45
+25.0       0.000      25.0       25.0       |  0.98            0.00          0.02
+30.0       0.000      30.0       30.0       |  1.00            0.00          0.00
+30.0       -0.010     30.0       30.0       |  0.75            0.00          0.25
+30.0       -0.020     30.0       30.0       |  0.07            0.04          0.89
+30.0       0.000      0.0        30.0       |  0.05            0.00          0.95
+30.0       0.000      30.0       0.0        |  0.06            0.00          0.94
