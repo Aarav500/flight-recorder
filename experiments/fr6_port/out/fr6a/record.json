@@ -1,0 +1,49 @@
+{
+ "task": "fr6a",
+ "state": "done",
+ "rc": 0,
+ "why": [],
+ "started_utc": "2026-12-24T17:58:43Z",
+ "ended_utc": "2026-12-24T17:58:54Z",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-B",
+  "experiments/fr6_benign_shift/analyze_fr6.py"
+ ],
+ "git_note": "No git ran here. The analysis asked standin_git.py, which answers from fr6a_head_record.json; the launcher compared that with real git before the launch.",
+ "commit": "ed7b243a7ed2471bb7299d531c8118923e483cac",
+ "record_sha256_lf": "970f7d7839877f00e026ad047d5f31a85b88b30d9fd68b029e89ca7b38abb4aa",
+ "versions": {
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "python": "3.13.14",
+  "system": "Linux",
+  "machine": "x86_64"
+ },
+ "git_requests": [
+  {
+   "asked": [
+    "cat-file",
+    "blob",
+    "HEAD:experiments/fr6_benign_shift/PRESPEC.md"
+   ],
+   "refused": null
+  },
+  {
+   "asked": [
+    "cat-file",
+    "blob",
+    "HEAD:experiments/fr6_benign_shift/DEVIATIONS.md"
+   ],
+   "refused": null
+  }
+ ],
+ "wall_s": 10.3,
+ "peak_rss_mb": 118.3,
+ "outputs": {
+  "experiments/fr6_benign_shift/out/fr6_h6_k0.json": "149eab8ad8438be81436651412aff3a256be25dfbcc9c62197767634b037ea5b",
+  "experiments/fr6_benign_shift/out/fr6_h6_k0.txt": "fde2ddc496ba56ad247c4402b831e0318c22dbe371fc128b8b3836514e58f707"
+ }
+}

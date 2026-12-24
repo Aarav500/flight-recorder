@@ -1,0 +1,29 @@
+FR-6 H6 analysis, PRE-SPECIFIED EXPLORATORY (C25)
+utc 2026-12-24T17:58:54Z
+
+disagreement   thr 0.212872 (90th pct of 48 twins, 5 above in sample); null BetaBinom(n, 6, 43)
+               S-task 2 of 30 above, p 0.8328, Holm 0.8328 -> no rejection; one-sided 95% upper 0.195; controls 1 of 6
+               the calibration's own upper points, beside a null's bound: 0.2266 (2.5%), 0.2066 (5%)
+gradient norm  thr 2.82833 (90th pct of 48 twins, 5 above in sample); null BetaBinom(n, 6, 43)
+               S-task 5 of 30 above, p 0.3195, Holm 0.6391 -> no rejection; one-sided 95% upper 0.319; controls 2 of 6
+               the calibration's own upper points, beside a null's bound: 0.2266 (2.5%), 0.2066 (5%)
+
+control gate (>= 3 of the controls on either channel): not tripped
+
+H6 NULL: no channel rejects at Holm 0.05. The paper quotes each channel's one-sided 95% upper bound on the S-task rate, with the calibration's own limit (calibration_upper) beside it (design section 5).
+
+PRE-SPECIFIED EXPLORATORY (C25), secondary, reported only, no decision
+disagreement: Fisher shift v control p 0.9341736694677871; Newcombe 90% [-0.43866748312143256, 0.07319151788389651]; near-switch S-task {'alarming': 2, 'first_alarm_in_200_259': 0, 'share': 0.0}, controls {'alarming': 1, 'first_alarm_in_200_259': 0, 'share': 0.0}; time-matched {'thr': 0.18705291748046884, 'stask': [2, 30], 'controls': [2, 6]}
+   M2   thr 0.164082  S-task 7/30 raw p 0.11302595617845941  controls 3/6
+   M3   thr 871.453  S-task 2/30 raw p 0.8327816807989843  controls 1/6
+   M4a  thr 2.88415  S-task 2/30 raw p 0.8327816807989843  controls 1/6
+   M4b  thr 0.881126  S-task 5/30 raw p 0.3195385175685144  controls 1/6
+   M5   thr 1.1084  S-task 3/30 raw p 0.6620305802063979  controls 1/6
+gradient norm: Fisher shift v control p 0.9267293427634984; Newcombe 90% [-0.4969448232236675, 0.0898384073363526]; near-switch S-task {'alarming': 5, 'first_alarm_in_200_259': 0, 'share': 0.0}, controls {'alarming': 2, 'first_alarm_in_200_259': 0, 'share': 0.0}; time-matched {'thr': 2.2102034449577337, 'stask': [6, 30], 'controls': [2, 6]}
+   M2   thr 2.9873  S-task 3/30 raw p 0.6620305802063979  controls 1/6
+   M3   thr 447.787  S-task 3/30 raw p 0.6620305802063979  controls 2/6
+   M4a  thr 1.1611  S-task 13/30 raw p 0.0011112495352248476  controls 1/6
+   M4b  thr 0.999253  S-task 1/30 raw p 0.9522233373711384  controls 1/6
+   M5   thr 1.46914  S-task 5/30 raw p 0.3195385175685144  controls 1/6
+
+runs: {"controls": {"planned": 6, "unusable": {}, "usable": 6}, "stask": {"planned": 30, "unusable": {}, "usable": 30}}

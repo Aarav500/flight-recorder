@@ -1,0 +1,387 @@
+{
+ "h6": {
+  "channels": {
+   "disagreement": {
+    "calibration_upper": {
+     "upper_2_5pct": 0.22657766128376378,
+     "upper_5pct": 0.206628782739395
+    },
+    "controls": {
+     "n": 6,
+     "x": 1
+    },
+    "holm_p": 0.8327816807989843,
+    "in_sample_above": 5,
+    "m": 2,
+    "n": 30,
+    "n_cal_defined": 48,
+    "null": [
+     6,
+     43
+    ],
+    "p": 0.8327816807989843,
+    "rejects": false,
+    "stask_rate": {
+     "ci95": [
+      0.00817813446065631,
+      0.22073540152296187
+     ],
+     "n": 30,
+     "share": 0.06666666666666667,
+     "upper95_one_sided": 0.19532604365492595,
+     "x": 2
+    },
+    "thr": 0.212872314453125
+   },
+   "gradient norm": {
+    "calibration_upper": {
+     "upper_2_5pct": 0.22657766128376378,
+     "upper_5pct": 0.206628782739395
+    },
+    "controls": {
+     "n": 6,
+     "x": 2
+    },
+    "holm_p": 0.6390770351370288,
+    "in_sample_above": 5,
+    "m": 5,
+    "n": 30,
+    "n_cal_defined": 48,
+    "null": [
+     6,
+     43
+    ],
+    "p": 0.3195385175685144,
+    "rejects": false,
+    "stask_rate": {
+     "ci95": [
+      0.0564216964680715,
+      0.34721169883414377
+     ],
+     "n": 30,
+     "share": 0.16666666666666666,
+     "upper95_one_sided": 0.31897118194731505,
+     "x": 5
+    },
+    "thr": 2.8283289909362797
+   }
+  },
+  "control_gate": {
+   "channels": [],
+   "checkable": true,
+   "k": 3,
+   "tripped": false
+  },
+  "secondary": {
+   "disagreement": {
+    "controls_rate": {
+     "ci95": [
+      0.004210744514489473,
+      0.6412345789976748
+     ],
+     "n": 6,
+     "share": 0.16666666666666666,
+     "upper95_one_sided": 0.5818034092520259,
+     "x": 1
+    },
+    "fisher_shift_v_control_p": 0.9341736694677871,
+    "methods": {
+     "M2": {
+      "controls": [
+       3,
+       6
+      ],
+      "in_sample_above": 5,
+      "n_cal_defined": 48,
+      "p_raw": 0.11302595617845941,
+      "stask": {
+       "ci95": [
+        0.09933786495801977,
+        0.4228365229782195
+       ],
+       "n": 30,
+       "share": 0.23333333333333334,
+       "upper95_one_sided": 0.3939474225223633,
+       "x": 7
+      },
+      "thr": 0.16408233642578127
+     },
+     "M3": {
+      "controls": [
+       1,
+       6
+      ],
+      "in_sample_above": 5,
+      "n_cal_defined": 48,
+      "p_raw": 0.8327816807989843,
+      "stask": {
+       "ci95": [
+        0.00817813446065631,
+        0.22073540152296187
+       ],
+       "n": 30,
+       "share": 0.06666666666666667,
+       "upper95_one_sided": 0.19532604365492595,
+       "x": 2
+      },
+      "thr": 871.4528621734404
+     },
+     "M4a": {
+      "controls": [
+       1,
+       6
+      ],
+      "in_sample_above": 5,
+      "n_cal_defined": 48,
+      "p_raw": 0.8327816807989843,
+      "stask": {
+       "ci95": [
+        0.00817813446065631,
+        0.22073540152296187
+       ],
+       "n": 30,
+       "share": 0.06666666666666667,
+       "upper95_one_sided": 0.19532604365492595,
+       "x": 2
+      },
+      "thr": 2.884150292259566
+     },
+     "M4b": {
+      "controls": [
+       1,
+       6
+      ],
+      "in_sample_above": 5,
+      "n_cal_defined": 48,
+      "p_raw": 0.3195385175685144,
+      "stask": {
+       "ci95": [
+        0.0564216964680715,
+        0.34721169883414377
+       ],
+       "n": 30,
+       "share": 0.16666666666666666,
+       "upper95_one_sided": 0.31897118194731505,
+       "x": 5
+      },
+      "thr": 0.881125826613304
+     },
+     "M5": {
+      "controls": [
+       1,
+       6
+      ],
+      "in_sample_above": 5,
+      "n_cal_defined": 48,
+      "p_raw": 0.6620305802063979,
+      "stask": {
+       "ci95": [
+        0.021117137029722576,
+        0.2652884504742081
+       ],
+       "n": 30,
+       "share": 0.1,
+       "upper95_one_sided": 0.23859785729325092,
+       "x": 3
+      },
+      "thr": 1.1084042360384128
+     }
+    },
+    "near_controls": {
+     "alarming": 1,
+     "first_alarm_in_200_259": 0,
+     "share": 0.0
+    },
+    "near_stask": {
+     "alarming": 2,
+     "first_alarm_in_200_259": 0,
+     "share": 0.0
+    },
+    "newcombe90_shift_minus_control": [
+     -0.43866748312143256,
+     0.07319151788389651
+    ],
+    "time_matched_200_399": {
+     "controls": [
+      2,
+      6
+     ],
+     "stask": [
+      2,
+      30
+     ],
+     "thr": 0.18705291748046884
+    }
+   },
+   "gradient norm": {
+    "controls_rate": {
+     "ci95": [
+      0.04327186829274169,
+      0.7772219044964879
+     ],
+     "n": 6,
+     "share": 0.3333333333333333,
+     "upper95_one_sided": 0.7286616274802475,
+     "x": 2
+    },
+    "fisher_shift_v_control_p": 0.9267293427634984,
+    "methods": {
+     "M2": {
+      "controls": [
+       1,
+       6
+      ],
+      "in_sample_above": 5,
+      "n_cal_defined": 48,
+      "p_raw": 0.6620305802063979,
+      "stask": {
+       "ci95": [
+        0.021117137029722576,
+        0.2652884504742081
+       ],
+       "n": 30,
+       "share": 0.1,
+       "upper95_one_sided": 0.23859785729325092,
+       "x": 3
+      },
+      "thr": 2.9872991442680363
+     },
+     "M3": {
+      "controls": [
+       2,
+       6
+      ],
+      "in_sample_above": 5,
+      "n_cal_defined": 48,
+      "p_raw": 0.6620305802063979,
+      "stask": {
+       "ci95": [
+        0.021117137029722576,
+        0.2652884504742081
+       ],
+       "n": 30,
+       "share": 0.1,
+       "upper95_one_sided": 0.23859785729325092,
+       "x": 3
+      },
+      "thr": 447.78675484272543
+     },
+     "M4a": {
+      "controls": [
+       1,
+       6
+      ],
+      "in_sample_above": 5,
+      "n_cal_defined": 48,
+      "p_raw": 0.0011112495352248476,
+      "stask": {
+       "ci95": [
+        0.254607549903263,
+        0.6257265493907793
+       ],
+       "n": 30,
+       "share": 0.43333333333333335,
+       "upper95_one_sided": 0.5983710526353454,
+       "x": 13
+      },
+      "thr": 1.1610972004974769
+     },
+     "M4b": {
+      "controls": [
+       1,
+       6
+      ],
+      "in_sample_above": 5,
+      "n_cal_defined": 48,
+      "p_raw": 0.9522233373711384,
+      "stask": {
+       "ci95": [
+        0.0008435709266304795,
+        0.17216945563341265
+       ],
+       "n": 30,
+       "share": 0.03333333333333333,
+       "upper95_one_sided": 0.14859606865911312,
+       "x": 1
+      },
+      "thr": 0.9992532368097689
+     },
+     "M5": {
+      "controls": [
+       1,
+       6
+      ],
+      "in_sample_above": 5,
+      "n_cal_defined": 48,
+      "p_raw": 0.3195385175685144,
+      "stask": {
+       "ci95": [
+        0.0564216964680715,
+        0.34721169883414377
+       ],
+       "n": 30,
+       "share": 0.16666666666666666,
+       "upper95_one_sided": 0.31897118194731505,
+       "x": 5
+      },
+      "thr": 1.4691394201520702
+     }
+    },
+    "near_controls": {
+     "alarming": 2,
+     "first_alarm_in_200_259": 0,
+     "share": 0.0
+    },
+    "near_stask": {
+     "alarming": 5,
+     "first_alarm_in_200_259": 0,
+     "share": 0.0
+    },
+    "newcombe90_shift_minus_control": [
+     -0.4969448232236675,
+     0.0898384073363526
+    ],
+    "time_matched_200_399": {
+     "controls": [
+      2,
+      6
+     ],
+     "stask": [
+      6,
+      30
+     ],
+     "thr": 2.2102034449577337
+    }
+   }
+  },
+  "verdict": "H6 NULL: no channel rejects at Holm 0.05. The paper quotes each channel's one-sided 95% upper bound on the S-task rate, with the calibration's own limit (calibration_upper) beside it (design section 5)."
+ },
+ "label": "PRE-SPECIFIED EXPLORATORY (C25)",
+ "meta": {
+  "e1b": {
+   "data_manifest_sha256": "15bd799fc1c28f593b191c1342ab0d055b5112225640cadfb531efae3aba07d2",
+   "results_sha256": "b09f99436027d336d7734d459afa7de93056cda028e56b0a51a417cd07edba23"
+  },
+  "fixture": false,
+  "label": "PRE-SPECIFIED EXPLORATORY (C25)",
+  "module_sha256": {
+   "analyze_fr6.py": "941cf70a02ad53a05a0e5c08b9da7ee16ec9aa31635150fff9139c5cf7e867b3",
+   "c18_common.py": "318cc5bc6eace1770e2c0c43d78a62974ba34c960abfa9b0a1b85577f702481f",
+   "fr6_job.py": "240d28eb9a822780f3a68bdc9e60cfa7d6b52df9f52261eef63dbd818a487c49",
+   "fr6_methods.py": "c7934a96a74f6c53575507031526b4d45e897d8ed57fed18009dc92723dbf61a"
+  },
+  "runs": {
+   "controls": {
+    "planned": 6,
+    "unusable": {},
+    "usable": 6
+   },
+   "stask": {
+    "planned": 30,
+    "unusable": {},
+    "usable": 30
+   }
+  },
+  "utc": "2026-12-24T17:58:54Z"
+ }
+}
