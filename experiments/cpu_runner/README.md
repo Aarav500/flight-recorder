@@ -308,6 +308,9 @@ for a launch of two tasks (cpu4, and cpu5 since 2026-12-21) and 76 min for one t
   0.60 line. The total for every CPU launch is then USD 3.1642, within the USD 4.00 the author set that day.
 * cpu5s (2026-12-22) asks for 10 min too: USD 0.1866, under its USD 0.19 line. The total is then USD 3.3508.
 * cpu5x (2026-12-22) is the same size: USD 0.1866, under its USD 0.19 line. The total is then USD 3.5373.
+* c14b (2026-12-24) has its own copy of the launcher's constants (`experiments/c14b_port/`) and its own records, so the
+  launcher here doesn't count it. It counts by hand: 20 min, USD 0.2488 under its USD 0.25 line. The total is then at
+  most USD 3.7861. A later launch here has to add that to what the launcher prints.
 
 Recorded launches plus a new one must stay at or under USD 4.00 (USD 2.00 until row (7), USD 3.00 until
 2026-12-22), and each launch name

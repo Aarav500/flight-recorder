@@ -1,0 +1,11 @@
+{
+ "launches": {
+  "c14b": {
+   "usd": 0.25,
+   "words": "Launch C14b's locked test on FR-1b's runs (launch c14b) once on one on-demand c7i.2xlarge in us-east-1, at most USD 0.25: 2026-12-21 \"PLs do everything on aws\"; 2026-12-24 \"yes, do it on aws\", the answer to \"Can I run the locked FR-1b test once? It's free and runs on this computer.\" That question named no price, because it asked about a run on the author's own computer. The limit here is USD 0.25. It fits in what was left of the USD 4.00 total for small AWS analysis runs, which the author set on 2026-12-22 with \"yes, raise it to USD 4 and run the count\""
+  }
+ },
+ "caller_root": {
+  "words": "The AWS CLI root login, which every earlier CPU launch used, runs this launch (--dry-run, --submit, --status, --collect): 2026-12-21 \"PLs do everything on aws\"; 2026-12-24 \"yes, do it on aws\", the answer to \"Can I run the locked FR-1b test once? It's free and runs on this computer.\" That question named no price, because it asked about a run on the author's own computer. The limit here is USD 0.25. It fits in what was left of the USD 4.00 total for small AWS analysis runs, which the author set on 2026-12-22 with \"yes, raise it to USD 4 and run the count\". The question didn't name the root login. The author's AWS sign-in of 2026-12-24 is that login"
+ }
+}
