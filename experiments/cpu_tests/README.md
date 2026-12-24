@@ -124,9 +124,9 @@ Written here instead, because the runner's version can't be reused without an ed
 
 ## Seen on Linux, and not
 
-The first launches ran on 2026-12-22. Seen since then: git installed from inside a task, the packages with torch, suites
-that read HEAD through git, and each suite's time and peak memory, which `--collect` prints. Not seen yet: the end of a
-suite that runs past its `timeout_min`, when its process group has to be killed.
+The first launches ran on 2026-12-22. Seen since then: git installed from inside a task, the packages with torch,
+suites that read HEAD through git, and each suite's time and peak memory, which `--collect` prints. Not seen yet: the
+end of a suite that runs past its `timeout_min`, when its process group has to be killed.
 
 Each `timeout_min` comes from the suite's runs from its shipped files on the PC, about five times the slowest or, for
 runs measured while the PC was overloaded, somewhat over the slowest. `e1b_replication` has 60 against 32 measured,

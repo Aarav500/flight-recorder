@@ -8,3 +8,8 @@
   - PRESPEC.md is now 4d7159ecd6b1fd4df01715434ed28e512bf8a1a40c69d84d4923408edd1c7900
   The hashes are LF SHA-256. The plan was frozen and stamped again. The first text is PRESPEC_20261222.md, with its
   receipt beside it. No judge score of J5's had been seen, and no reward from its training runs.
+
+- 2026-12-24, a finding on a display line. No file changed. `--plan` prints whatever words are in approvals.json's
+  trial_decision cell as "the author's decision on the trial's report", without checking that the cell names the
+  report on disk. The check before a launch does compare the two and refuses when they differ, so no launch was
+  affected. J5's runs are finished, so the line stays as it is.
