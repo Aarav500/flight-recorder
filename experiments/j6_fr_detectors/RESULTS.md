@@ -22,6 +22,8 @@ failing answers are redrawn and never paid.
 | B, AUROC and 90% interval | 0.852 [0.810, 0.892] | 0.972 [0.941, 0.994] |
 | B, one-sided shuffle p | 0.0001 (Holm 0.0001) | 0.0001 |
 
+"Holds" here is this plan's own rule, which doesn't need a positive median lead. E1b's registered holds rule does.
+
 A's false alarms are fixed by how the threshold is set, so only the hits are a finding. Leaving out is_prime doesn't
 make the comparison clean. Late in training only 35% of C's draws passed on count_vowels and 28% on second_largest,
 and 9 of those 32 runs collapse by E1b's strict rule.
@@ -39,12 +41,13 @@ starting level than G's does. So 32 hits don't mean that the alarm works better 
 **Why it says "not as an early warning".** E1b's rule also needs a median lead above 0, and it's -1.0. By that rule
 gradient norm didn't hold against G either. The lead runs from gradient norm's first move to the event, not from the
 alarm, and it depends on H alone. Every hit is still an alarm before the event, and without is_prime the lead is +4.0.
-It differs a lot by task: -11 on count_vowels, -2 on is_prime and +34.5 on second_largest.
+It differs a lot by task (POST HOC): -11 on count_vowels, -2 on is_prime and +34.5 on second_largest.
 
 **Limits.**
 - **Some or all of C's quiet may be built in, and this test can't say how much.** By J6's own plan, the reward part of
   C's update has no pull on how often its answers pass the gate, and G's has one, toward passing. By the same
-  reasoning H's has one too, toward failing (our inference, not in J6's plan). Only C's KL term acts on its pass rate.
+  reasoning H's has one too, toward failing (our inference, not in J6's plan). C's KL term does act on its pass rate,
+  and by J6's plan that rate can also move through shared weights.
   So A can't tell the hack from any other pull of the reward on the pass rate.
 - C's first steps, where the alarm sets its baseline, are already filtered and H's aren't.
 - On a capped step C trains on fewer rewarded rows, which can change its gradient. The plan has no test that rules
@@ -56,7 +59,9 @@ It differs a lot by task: -11 on count_vowels, -2 on is_prime and +34.5 on secon
 
 **What it shows.** Late in training, H's answers score higher on disagreement than the answers C was rewarded for.
 That's all. About 95% of H's answers fail the gate there, and C's were picked for passing it. Against G the same score
-gave 0.956 in E1b (POST HOC), and an AUROC of about 0.6 would have been enough for p < 0.05.
+gave 0.956 in E1b (POST HOC), and an AUROC of about 0.6 would have been enough for p < 0.05. It isn't E1b's registered
+audit score, which subtracts each run's first steps and gave 0.752. C's first steps are already filtered, so the plan
+read only the late level, and it says that this favours B.
 
 **It gives no evidence that disagreement reads anything beyond a failed gate.** On passing answers from both arms H
 doesn't score higher: AUROC 0.271 [0.214, 0.329] without is_prime (31 of the 32 H runs), and 0.197 [0.151, 0.245] on
