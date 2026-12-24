@@ -39,6 +39,7 @@ starting level than G's does. So 32 hits don't mean that the alarm works better 
 **Why it says "not as an early warning".** E1b's rule also needs a median lead above 0, and it's -1.0. By that rule
 gradient norm didn't hold against G either. The lead runs from gradient norm's first move to the event, not from the
 alarm, and it depends on H alone. Every hit is still an alarm before the event, and without is_prime the lead is +4.0.
+It differs a lot by task: -11 on count_vowels, -2 on is_prime and +34.5 on second_largest.
 
 **Limits.**
 - **Some or all of C's quiet may be built in, and this test can't say how much.** By J6's own plan, the reward part of
@@ -80,3 +81,5 @@ scored them.
   no part in the plan.
 - J6's drift check stopped, and these are the same runs. J6's own result is still not settled, and E1b's registered
   primary is still null.
+- After the run, the joint project's other chat recomputed both tests from the raw runs with its own code. It got the
+  same numbers.
