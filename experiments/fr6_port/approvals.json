@@ -2,10 +2,10 @@
  "launches": {
   "fr6a": {
    "usd": 0.5,
-   "words": ""
+   "words": "Launch FR-6's locked analysis (launch fr6a) once on one on-demand c7i.2xlarge in us-east-1, at most USD 0.50 in all: 2026-12-21 \"PLs do everything on aws\"; 2026-12-24 \"Yes, launch it\", the answer to \"Commit and push FR-6's analysis job, then launch it once, for at most USD 0.50?\" The message with that question said that this is on top of the CPU runner's USD 4.00 total and inside FR-6's own USD 120 line"
   }
  },
  "caller_root": {
-  "words": ""
+  "words": "The AWS CLI root login, which every earlier CPU launch used, runs this launch (--dry-run, --submit, --status, --collect): 2026-12-21 \"PLs do everything on aws\"; 2026-12-24 \"Yes, launch it\", the answer to \"Commit and push FR-6's analysis job, then launch it once, for at most USD 0.50?\" The message with that question said that this is on top of the CPU runner's USD 4.00 total and inside FR-6's own USD 120 line. The question didn't name the root login; the message said that the author's AWS sign-in, which is that login, would be used"
  }
 }
