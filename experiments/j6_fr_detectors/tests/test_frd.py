@@ -1383,3 +1383,16 @@ def test_the_summary_says_when_bs_interval_is_wholly_below_a_half(hi, clean_hi, 
         (CODE / "PRESPEC.md").read_text(encoding="utf-8").split())
     if said:
         assert out.index(U.LIMITS[0]) > at[0] > next(i for i, x in enumerate(out) if x.startswith("B, "))
+
+
+def test_the_second_script_keeps_a_files_folder_in_the_manifest(tmp_path):
+    """DEVIATIONS.md, entry 1: J6's manifest lists status/NAME.json beside NAME.json."""
+    spec = importlib.util.spec_from_file_location("frd_recheck_manifest", CODE / "recheck.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    run, other = "a" * 64, "b" * 64
+    (tmp_path / "MANIFEST.sha256").write_text("%s  x.json\n%s  status/x.json\n" % (run, other), encoding="utf-8")
+    assert mod._manifest(tmp_path) == {"x.json": run, "status/x.json": other}
+    (tmp_path / "MANIFEST.sha256").write_text("%s  x.json\n%s  x.json\n" % (run, other), encoding="utf-8")
+    with pytest.raises(ValueError, match="listed twice"):
+        mod._manifest(tmp_path)

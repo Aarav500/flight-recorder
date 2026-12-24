@@ -53,7 +53,7 @@ def _manifest(folder):
         if not line.strip():
             continue
         digest, name = line.split(None, 1)
-        name = name.strip().lstrip("*").replace("\\", "/").rsplit("/", 1)[-1]
+        name = name.strip().lstrip("*").replace("\\", "/")       # with its folder: status/ repeats the runs' names
         if listed.setdefault(name, digest.lower()) != digest.lower():
             raise ValueError("%s is listed twice with different hashes" % name)
     return listed
