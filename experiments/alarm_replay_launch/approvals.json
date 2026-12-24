@@ -1,0 +1,18 @@
+{
+ "launches": {
+  "alarmrep": {
+   "usd": 0.38,
+   "words": ""
+  },
+  "alarmj5": {
+   "usd": 0.38,
+   "words": ""
+  }
+ },
+ "caller_root_replication": {
+  "words": ""
+ },
+ "caller_root_j5": {
+  "words": ""
+ }
+}
