@@ -2,7 +2,7 @@
  "launches": {
   "repla": {
    "usd": 0.5,
-   "words": "Launch the replication's registered analysis (launch repla) once on one on-demand c7i.2xlarge in us-east-1, at most USD 0.50: 2026-12-21 \"PLs do everything on aws\"; 2026-12-25 \"Yes\", the author's answer (UTC date) to \"Can I commit the corrected entry to the replication plan's log, then launch its main analysis once on AWS for at most $0.50, once the file check passes?\" The message with that question also said that all 294 run files, including the models' answers, go to the author's private AWS storage and one machine. The files were checked against their manifest before this launch: 294 of 294 runs. The money counts toward the replication's own line and not toward the USD 4.00 total for small AWS analysis runs"
+   "words": "Launch the replication's registered analysis (launch repla) once on one on-demand c7i.2xlarge in us-east-1, at most USD 0.50: 2026-12-21 \"PLs do everything on aws\"; 2026-12-25 \"Yes\", the author's answer (UTC date) to \"Can I commit the corrected entry to the replication plan's log, then launch its main analysis once on AWS for at most $0.50, once the file check passes?\" The message with that question also said that all 294 run files, including the models' answers, go to the author's private AWS storage and one machine. The files were checked against their manifest before this launch: 294 of 294 runs. The money counts toward the replication's own line, outside the USD 4.00 total for small AWS analysis runs"
   }
  },
  "caller_root": {
