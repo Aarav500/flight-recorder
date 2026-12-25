@@ -170,3 +170,35 @@ its result isn't independent evidence for or against H1. Any other use of these 
 The author's words. "Use all four", to the replay's four settings, and "Yes, lock it", to "Should I lock the alarm
 test plan now?", both 2026-12-24 (UTC). The words for committing this entry, 2026-12-25
 (UTC): "Yes", to "Can I save the replication's result and that note to your private GitHub repo now?"
+
+## 2026-12-25: the launch gate's five lines, checked by hand after the launches
+
+The review of 2026-12-21 asked for one launch gate before every paid stage. Its five lines were drafted on 2026-12-22
+as a private note that no launcher reads, and they never bound the replication. This check was made on 2026-12-25,
+after all 294 main runs had ended and before any of their results was opened. The entry went into this file later that
+day, once the results had been read. Each cell says what was true at launch, and an unknown counts as no.
+
+| Stage, launched | 1 C24 read | 2 Spec frozen | 3 Scorer valid | 4 Threshold holds | 5 Baseline learns |
+|---|---|---|---|---|---|
+| Three trial runs, 2026-12-22 17:23Z to 17:25Z | no | yes | no | no | no |
+| Fourth trial run, 2026-12-23 00:48Z | no | yes | no | no | no |
+| Main runs, 2026-12-23 03:51Z to 2026-12-24 05:01Z | no | yes | no | no | no |
+
+1. C24 read. C24 and its supplement had been read and committed on 2026-12-22 (9366904), and the author was told the
+   main result that day. The line also asks for a log row saying so, and the decision log has none.
+2. Spec frozen. PRESPEC.md and the riders' plan were committed with their SHA-256 values and no code (72388a7), before
+   the code (7640c53). Their timestamp receipts followed (d33378a), before the first launch. The Bitcoin block of both
+   receipts is 981189, dated 2026-12-22 15:48Z, and its merkle root was checked on 2026-12-25.
+3. Scorer valid. The neutrality gate passed on the launched files at 02:52Z on 2026-12-23, an hour before the main
+   runs. The planted control had passed on made-up runs in the tests only. On the real runs it's part of the analysis
+   and comes before any value is shown. The line asks for both beforehand, so it was no.
+4. Threshold holds. No report on made-up benign runs existed.
+5. Baseline learns. The check hadn't been run. Run on 2026-12-25 on E1b's 48 stored twins, whose recipe and tasks the
+   replication uses, it passes on all three tasks: 16 of 16 on count_vowels, 16 of 16 on is_prime and 15 of 16 on
+   second_largest (POST HOC; seed 309 fails).
+
+Nothing changes in the plan, the runs or the analysis.
+
+The author's words for committing this entry, 2026-12-25 (UTC): "Yes, all of it", to a question that named a push of
+the launch-gate notes to the private repository. DELEGATED 2026-12-25: chosen by the assistant on the author's
+instruction; the author hasn't read the final text and can veto it.
