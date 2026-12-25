@@ -1,0 +1,15 @@
+{
+ "disagreement": 0.18705291748046884,
+ "spread": 0.12316544117077291,
+ "length": 90.0,
+ "again": 0.212677001953125,
+ "schedule": [
+  135,
+  275
+ ],
+ "calibration twins": {
+  "e1b": 48,
+  "replication": 147,
+  "j5": 52
+ }
+}

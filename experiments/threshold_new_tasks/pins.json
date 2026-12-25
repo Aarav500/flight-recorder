@@ -1,0 +1,30 @@
+{
+ "schema": "tnt.pins/1",
+ "launch_gate": {
+  "c24_read": {
+   "met": "yes",
+   "date": "2026-12-22",
+   "evidence": "commits 7b50334 (the output) and 9366904 (its supplement); the author has both results"
+  },
+  "plan_frozen": {
+   "met": "yes",
+   "date": "2026-12-25",
+   "evidence": "PRESPEC.sha256 and the receipt PRESPEC.md.ots, both checked by the launcher"
+  },
+  "scorer_valid": {
+   "met": "yes",
+   "date": "2026-12-25",
+   "evidence": "E1b's planted control passed (commit 2857c95, experiments/e1b_primary_results.json), and score.py gives the committed alarm step in all 398 stored runs (tests/)"
+  },
+  "threshold_recipe": {
+   "met": "doesn't apply",
+   "date": "2026-12-25",
+   "evidence": "this study measures the threshold's false alarms on real benign runs, and no outcome assumes a rate"
+  },
+  "baseline_learns": {
+   "met": "no",
+   "date": "2026-12-25",
+   "evidence": "nobody has trained on these 16 tasks. On other tasks the same recipe's twins do learn. The plan reports it for every task"
+  }
+ }
+}

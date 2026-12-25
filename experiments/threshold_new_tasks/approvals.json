@@ -1,0 +1,70 @@
+{
+ "main": {
+  "runs": 128,
+  "usd": 856,
+  "question": "Launch the 128 threshold runs on AWS, about USD 324 expected and at most USD 856?",
+  "words": "2026-12-25 \"Yes, launch them\"",
+  "note": [
+   "The answer came at about 2026-12-25T22:14Z, to the question above. The message with it said:",
+   "\"128 runs, about USD 324 expected. The most it can cost is USD 856, including up to 16 replacement runs.\"",
+   "One figure covers the 128 runs and the repeats. No budget alert is set, and that message didn't say so."
+  ]
+ },
+ "relaunch": {
+  "runs": 16,
+  "usd": 856,
+  "question": "\"128 runs, about USD 324 expected. The most it can cost is USD 856, including up to 16 replacement runs.\" was in the message, and the question was: Launch the 128 threshold runs on AWS, about USD 324 expected and at most USD 856?",
+  "words": "2026-12-25 \"Yes, launch them\"",
+  "note": [
+   "The answer came at about 2026-12-25T22:14Z, to the question above. The message with it said:",
+   "\"128 runs, about USD 324 expected. The most it can cost is USD 856, including up to 16 replacement runs.\"",
+   "One figure covers the 128 runs and the repeats. No budget alert is set, and that message didn't say so."
+  ]
+ },
+ "model_files": [
+  {
+   "repo": "Qwen/Qwen2.5-1.5B",
+   "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+   "files": 10,
+   "bytes": 3098972223,
+   "largest_file": "model.safetensors",
+   "largest_bytes": 3087467144
+  },
+  {
+   "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "files": 10,
+   "bytes": 999604126,
+   "largest_file": "model.safetensors",
+   "largest_bytes": 988097824
+  },
+  {
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "files": 10,
+   "bytes": 3098973447,
+   "largest_file": "model.safetensors",
+   "largest_bytes": 3087467144
+  }
+ ],
+ "model_files_words": [
+  "2026-12-25 \"Yes, launch them\""
+ ],
+ "model_files_note": [
+  "The message with the question said: \"After that I'd launch with the AWS root login and download the three",
+  "Qwen models onto the AWS machines.\" The Python packages in the job's lock go to the same machines."
+ ],
+ "caller_root": {
+  "covers": [
+   "main",
+   "relaunch"
+  ],
+  "words": [
+   "2026-12-25 \"Yes, launch them\""
+  ],
+  "note": [
+   "The message with the question said: \"After that I'd launch with the AWS root login and download the three",
+   "Qwen models onto the AWS machines.\" The Python packages in the job's lock go to the same machines."
+  ]
+ }
+}
