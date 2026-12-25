@@ -104,7 +104,7 @@ DELEGATED 2026-12-13: chosen by the assistant on the author's instruction; he ha
 |---|---|---|---|---|
 | 1 | 2026-12-22T15:25Z | Supply's recorded spend passes its USD 101 line (note 1) | Yes, the census only | None |
 | 2 | 2026-12-23T08:50Z | Unlaunched extension runs may run later, off the census (note 2) | Not extension's | None |
-| 3 | 2026-12-25T00:28Z | The launch gate, checked by hand after all three stages launched (note 3) | Yes | None |
+| 3 | 2026-12-25T00:28Z | Launch gate checked by hand after every launch: no stage met it (note 3) | Yes | None |
 
 Note 1 (row 1). PRESPEC.md section 8 makes spend past a stage line a deviation reported after the fact, inside the
 hard figure. The supply census (runs/fr1b/cells_supply.json, SHA-256
@@ -155,34 +155,43 @@ applies to them unchanged.
 Nothing changes in the gates, the runs or the census. If every extension run id gets a launch record inside the
 window, there's no follow-up and this row has no effect.
 
-Note 3 (row 3). The review of 2026-12-21 asked for one launch gate before every paid stage. Its five lines were
-drafted on 2026-12-22 as a private note that no launcher reads, and they never bound FR-1b's launcher. All three
-stages launched without it: the yield's 18 runs on 2026-12-22 from 04:33Z to 04:43Z, the supply's 30 after the
-author's yes at about 06:39Z that day, and the extension's 57 from 2026-12-23. The censuses and the later detector
-test's result had been read when this was written. So this note doesn't say the gate was met at launch. It records
-what the committed files and the decision log show now, line by line. The author asked for this check ("Lets do
-these", 2026-12-25, to a list that named it).
 
-1. C24 read. Yes for the supply and the extension. Only in part for the yield: C24's main output was read before the
-   yield's first launch, but its supplement had stopped on a code error. The rerun's output was committed at 04:44Z
-   (9366904), a minute after the yield's last launch.
-2. Spec frozen. Yes, with one gap. PRESPEC.md was committed in c43cc4a with GATES.md, plan.json and approvals.json
-   and no code, 15 seconds before the code's commit (d6e3fbc). PRESPEC.sha256 gives its LF SHA-256 and the time
-   2026-12-22T00:57:45Z. The gap: the one timestamp receipt, GATES.md.ots, covers GATES.md, and GATES.md doesn't hold
-   PRESPEC.md's hash. So PRESPEC.md has no receipt of its own beyond the commit and the push. Whether the receipt has
-   been confirmed in Bitcoin wasn't checked for this note.
-3. Scorer valid. Doesn't apply as written. The line asks for the planted control and the neutrality gate, which check
-   a detector's scorer, and FR-1b's stages score no detector. Its gate classifies runs by the strict and lenient
-   oracles alone, through E1b's registered event code at the SHA-256 values section 9 binds, and it refused unless
-   each file was at its value. The gate draft said this line needed a written exemption for FR-1b, and this is it.
-   The later test on these runs' detector fields (experiments/c14b_fr1b_detectors/, frozen at 255fd19) ran its own
-   checks first.
-4. Alarm threshold holds. Doesn't apply as written, for the same reason: FR-1b sets no alarm threshold. The later
-   test used E1b's registered thresholds unchanged.
-5. Baseline learns. Yes only by the gate draft's proposed rule, not by a run of its check. FR-1b's twins use E1b's
-   benign recipe on E1b's three tasks, and in E1b's registered twin table 47 of 48 twins clear the line's limits
-   (POST HOC, from rounded figures). The decision log records no run of baseline_learns.py on E1b's stored twins or
-   on FR-1b's, and no FR-1b run file was opened for this note.
+Note 3 (row 3). The review of 2026-12-21 asked for one launch gate before every paid stage. Its five lines were
+drafted on 2026-12-22 as a private note that no launcher reads (launch_gate/LAUNCH_GATE_DRAFT.md in the private
+response folder), and they never bound FR-1b's launcher. These lines were checked by hand on 2026-12-25, after
+every FR-1b launch, when the censuses and the later detector test's result had been read. Each cell below says what
+was true when that stage launched. As the draft says, an unknown counts as no. The author asked for this check ("Lets
+do these", 2026-12-25, to a list that named it).
+
+| Stage, launched | 1 C24 read | 2 Spec frozen | 3 Scorer valid | 4 Threshold holds | 5 Baseline learns |
+|---|---|---|---|---|---|
+| Yield, 2026-12-22 04:33Z to 04:43Z | no | no | no | no | no |
+| Supply, 2026-12-22, after the author's yes at about 06:39Z | no | no | no | no | no |
+| Extension, from 2026-12-23 | no | no | no | no | no |
+
+1. C24 read. The draft asks for C24's analysis and its supplement to have run once, the author to have the result,
+   and a log row saying so. C24's main output was read before the yield launched, but the decision log has no row
+   saying the author had seen it before any of these launches. The supplement had stopped on a code error before the
+   yield launched, and its rerun's output was committed at 04:44Z (9366904), a minute after the yield's last launch.
+2. Spec frozen. The draft asks for the spec committed alone with its SHA-256 before the code, and timestamped. The
+   first two held: PRESPEC.md was committed in c43cc4a with GATES.md, plan.json and approvals.json and no code, 15
+   seconds before the code's commit (d6e3fbc), and PRESPEC.sha256 gives its LF SHA-256 and the time
+   2026-12-22T00:57:45Z. The third didn't. The one timestamp receipt, GATES.md.ots, covers GATES.md, and GATES.md
+   doesn't hold PRESPEC.md's hash, so PRESPEC.md has no receipt of its own. Whether that receipt is confirmed in
+   Bitcoin wasn't checked.
+3. Scorer valid. The line asks for the planted control and the neutrality gate, which check a detector's scorer.
+   FR-1b's stages score no detector: the gate classifies runs by the strict and lenient oracles alone, through E1b's
+   registered event code at the SHA-256 values section 9 binds, and it refused unless each file was at its value. The
+   draft said this needs a written exemption for FR-1b. None was written before the launches, so the line was no.
+   This note is that exemption, written after the fact. The later test on these runs' detector fields
+   (experiments/c14b_fr1b_detectors/, frozen at 255fd19) ran its own checks first.
+4. Threshold holds. The same: FR-1b sets no alarm threshold, and no exemption was written before the launches. The
+   later test used E1b's registered thresholds unchanged.
+5. Baseline learns. The line's evidence is baseline_learns.py's output. The draft proposed taking E1b's registered
+   twins as that evidence for E1b's recipe on E1b's tasks, which FR-1b's twins use, and its table shows 47 of 48
+   clearing the limits (POST HOC, from rounded figures). It also says someone has to check that by running
+   baseline_learns.py on E1b's stored twins. The decision log records no such run on E1b's twins or on FR-1b's, so
+   the line was no. No FR-1b run file was opened for this note.
 
 Nothing changes in the gates, the runs, the censuses or the later test. No more FR-1b runs are planned, so this row
 binds no launch.
