@@ -6,13 +6,13 @@
   },
   "alarmj5": {
    "usd": 0.38,
-   "words": ""
+   "words": "Launch alarmj5 (the alarm replay of J5's runs, the second reading that decides nothing) once on one on-demand c7i.2xlarge in us-east-1, at most USD 0.38 with one more try if a machine fails before the job starts, outside the CPU runner's own total: 2026-12-21 \"PLs do everything on aws\"; 2026-12-25 \"Yes, run J5\", the author's answer to the question \"Run the same alarm test once on J5's 104 runs, at most USD 0.38?\". It covers this launch only. The message with the question gave the worst case, about USD 0.19, and what has to be said beside a J5 number"
   }
  },
  "caller_root_replication": {
   "words": "The AWS CLI root login, which the earlier CPU launches used, runs this launch: 2026-12-21 \"PLs do everything on aws\"; 2026-12-24 \"Yes, launch it then\", the author's answer to the question \"Launch the alarm test on the replication's runs once its result is out, at most USD 0.38?\". The message with that question said the launcher doesn't use the root login until this yes is on file"
  },
  "caller_root_j5": {
-  "words": ""
+  "words": "The AWS CLI root login, which the replication's alarm launch used with the author's yes of 2026-12-24, runs this launch too: 2026-12-21 \"PLs do everything on aws\"; 2026-12-25 \"Yes, run J5\", the author's answer to the question \"Run the same alarm test once on J5's 104 runs, at most USD 0.38?\". The question asked for the same test again and didn't name the login"
  }
 }
