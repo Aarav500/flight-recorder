@@ -18,6 +18,7 @@ OWN = ["README.md", "RULE.md", "INVENTORY.md", "requirements.in", "requirements.
        "replay_b.py", "replay_alarm.py", "worked_example.py", "compare.py", "expected.json", "make_tables.py",
        "check_tables.py", "make_expected.py", "tests/test_repro_package.py"]
 OTHERS = {"alarm_rows.csv": "alarm_replay/out/replication/rows.csv",
+          "alarm_rows_j5.csv": "alarm_replay/out/j5/rows.csv",
           "specs/study_147_plan.md": "e1b_replication/PRESPEC.md",
           "specs/study_147_plan.sha256": "e1b_replication/PRESPEC.sha256",
           "specs/study_147_deviations.md": "e1b_replication/DEVIATIONS.md",

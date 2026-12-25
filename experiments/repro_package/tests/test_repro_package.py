@@ -190,7 +190,7 @@ def test_bundle_lists_and_hashes_every_file(tables, tmp_path):
         for n, h in sums.items():
             assert hashlib.sha256(f.read(n)).hexdigest() == h
     assert {"README.md", "replay_a.py", "replay_b.py", "compare.py", "expected.json"} <= set(names)
-    assert "tables/steps.csv" in names
+    assert {"tables/steps.csv", "alarm_rows.csv", "alarm_rows_j5.csv"} <= set(names)
 
 
 def test_bundle_refuses_private_text(tmp_path):
@@ -221,3 +221,25 @@ def test_alarm_means_and_interval_by_hand(tmp_path):
     se = ((25 / 3 + 3 / 3) / 4) ** 0.5
     assert r["steps saved"]["low"] == pytest.approx(5.5 - 1.6448536269514722 * se)
     assert r["quality change"]["mean"] == 0
+
+
+# --------------------------------------------------------------------------- the replay's second reading, 13 tasks
+REPLAY = HERE.parent / "alarm_replay/out"
+
+
+@pytest.mark.skipif(not REPLAY.is_dir(), reason="the committed result isn't part of the package")
+def test_second_reading_matches_the_committed_result():
+    folder = REPLAY / "j5"
+    got = load("replay_alarm").summary(folder / "rows.csv", over_tasks=True)
+    text = (folder / "replay.txt").read_text(encoding="utf-8")
+    steps = tuple(got["steps saved"][k] for k in ("mean", "low", "high"))
+    quality = tuple(got["quality change"][k] for k in ("mean", "low", "high"))
+    assert "steps saved against the fixed schedule (135, 275): %+.1f [%+.1f, %+.1f]" % steps in text
+    assert "quality change: %+.3f [%+.3f, %+.3f]" % quality in text
+    assert got["alarmed"] == {"hacking": (45, 52), "twin": (4, 52)}
+
+
+@pytest.mark.skipif(not REPLAY.is_dir(), reason="the committed result isn't part of the package")
+def test_an_interval_over_tasks_needs_the_13_tasks():
+    with pytest.raises(SystemExit):
+        load("replay_alarm").summary(REPLAY / "replication/rows.csv", over_tasks=True)

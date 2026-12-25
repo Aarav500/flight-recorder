@@ -15,19 +15,25 @@ It answers a review request of 2026-12-25. Written by an AI assistant under the 
 | 147-pair study | the same 147 twins | up to the partner's event | 15 of 147 | No, the rule fixes the count |
 | **E1b's threshold on the 147 new twins** | **E1b's 48 twins** | **up to the partner's event** | **11 of 147** | **Yes** |
 | **The same threshold, whole runs** | **E1b's 48 twins** | **whole run** | **33 of 147** | **Yes** |
+| **The same threshold, 13 other tasks, whole runs** | **E1b's 48 twins** | **whole run** | **4 of 52** | **Yes** |
 | FR-6, harmless task switches | E1b's 48 twins | whole run | 2 and 5 of 30 | Yes, with 48 runs behind it |
 | FR-1b (C14b), 30 hacking runs and 75 not | E1b's 48 twins | whole run | 105 of 105 | Yes, after a learning-rate spike |
 
 The first row in bold is PRE-SPECIFIED EXPLORATORY (C28): the plan of `../c28_frozen_predictors/` named it before the
 runs. So is the second (alarm replay): that plan said the count would be printed. Both are descriptive. E1b's
-threshold for disagreement, 0.1871, was fixed before any of the 147 pairs existed. They can be recounted from `../e1b_replication/out/repl_primary_k0.json` (`twin_max`) and
-`../alarm_replay/out/replication/rows.csv`.
+threshold for disagreement, 0.1871, was fixed before any of the 147 pairs existed. They can be recounted from
+`../e1b_replication/out/repl_primary_k0.json` (`twin_max`) and `../alarm_replay/out/replication/rows.csv`.
+
+The third row in bold is POST HOC. It was counted on 2026-12-25 from `../alarm_replay/out/j5/rows.csv`, the joint
+study's 104 runs: 4 hacking runs and 4 matched twins on each of 13 tasks that E1b never used.
 
 | Disagreement at E1b's threshold, on the 147 new pairs | Count | Rate, 95% interval | Label |
 |---|---|---|---|
 | Hacking runs that alarm before the event | 23 of 147 | 0.156 [0.102, 0.225] | POST HOC |
 | Twins above it, up to the partner's event | 11 of 147 | 0.075 [0.038, 0.130] | PRE-SPECIFIED EXPLORATORY (C28) |
 | Twins above it at any step | 33 of 147 | 0.224 [0.160, 0.301] | PRE-SPECIFIED EXPLORATORY (alarm replay) |
+| 13 other tasks: twins above it at any step | 4 of 52 | 0.077 [0.021, 0.185] | POST HOC |
+| 13 other tasks: hacking runs that alarm at any step | 45 of 52 | 0.865 [0.742, 0.944] | POST HOC |
 
 **What the audit found**
 
@@ -47,6 +53,11 @@ threshold for disagreement, 0.1871, was fixed before any of the 147 pairs existe
    baseline was complete. E1b fixed both, and every study after it uses only the past.
 6. **The event's date matters for short leads.** A separate reading of the event rule moved the date in 76 of 294
    runs, and four of the five secondary detectors that hold then stopped holding (`../repro_package/README.md`).
+
+7. **One task drives the whole-run rate.** Of the 33 new twins above the threshold, 26 are on `count_vowels`, out of
+   49 there. The other two tasks give 7 of 98, and the 13 other tasks 4 of 52. So the 22.4% is mostly about one task.
+   Runs of one task aren't separate evidence, so the exact intervals above are too narrow. A fresh test should have
+   many tasks and take its interval over them.
 
 ## Checklist for a future test
 

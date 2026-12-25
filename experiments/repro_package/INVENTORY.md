@@ -1,7 +1,8 @@
 # What's in the package, and what isn't
 
-**Release status, 2026-12-25: built and checked, not published.** The numbers of the 147 pairs haven't been approved for
-release. Nothing here goes out before the author says so, naming the package and the place.
+**Release status, 2026-12-25: shared with chosen readers, not public.** The author said yes on 2026-12-25 to putting
+the numbers of the 147 pairs, and the rows on the joint study's 104 runs, on a private GitHub branch for a reader.
+That isn't a public release. There's no licence yet, so a reader shouldn't pass the numbers on.
 
 ## In the zip
 
@@ -11,9 +12,10 @@ release. Nothing here goes out before the author says so, naming the package and
 | `tables/runs.csv` | 294 rows: arm, task, seed and training settings |
 | `tables/steps.csv` | 117,600 rows: 15 logged numbers for each run and step |
 | `alarm_rows.csv` | 2,646 rows: what nine checking policies would've done in each stored run |
+| `alarm_rows_j5.csv` | 936 rows: the same for the joint study's 104 runs on 13 other tasks |
 | `expected.json` | 811 values from the committed result of the registered analysis |
 | `replay_a.py`, `replay_b.py`, `event_rule.py`, `compare.py` | Two separate recounts, the locked event function, the comparison |
-| `replay_alarm.py`, `worked_example.py` | The alarm replay's main table, and one pair step by step |
+| `replay_alarm.py`, `worked_example.py` | The alarm replay's two main tables, and one pair step by step |
 | `make_tables.py`, `check_tables.py`, `make_expected.py` | How the tables were made and checked. They need files that aren't here |
 | `tests/` | Tests on made-up runs |
 | `requirements.in`, `requirements.txt` | Two packages, numpy and scipy, with the hash of every allowed download |
@@ -45,6 +47,7 @@ Each hash is of the committed file. The commit is the last one that changed it.
 | `e1b_replication/out/repl_primary_k0.json`, the result | `173ba21` | `45490388a55e498d161bf9e486817ff7912e25a7be6d334783bf99165f584435` |
 | `alarm_replay/PRESPEC.md` | `78fd524` | `be1e3b2c67f8aa2f4c71535c52418e21962d56b581c90bca5a928de05edd3d63` |
 | `alarm_replay/out/replication/rows.csv` | `b218abc` | `579757dd0349dd043eaee7ab1592f39c83a2d6dee23c85bc0ae2a4aae6f6215e` |
+| `alarm_replay/out/j5/rows.csv` | `330464d` | `f37579499b83bb23e34bf5bceee8a1db8b671ac799c43c0b728e66e6b7f71e80` |
 
 ## Left out
 
@@ -53,12 +56,12 @@ Each hash is of the committed file. The commit is the last one that changed it.
 | The models' answers and the scores of single answers | Not approved for release. The answers come from a model with its own terms |
 | Raw run files, trainer logs and machine logs of the 294 runs | They hold the answers, machine ids and local paths |
 | `e1b_analysis_spec.md`, `e1b_preregistration.md` and the registered code | They name the author, so a blind reader can't have them. `RULE.md` states the rule in full |
-| The alarm replay's rows on the joint study's 104 runs | They belong to the joint study, and need the author's own yes |
+| The joint study's 104 runs, step by step | They belong to the joint study. Only the replay's rows are here |
 | The judges' and the policy's weights | Public models, not redistributed. Their names are in `runs.csv` |
 | Approvals, launch code, cloud settings and cost records | Private |
 
-## Before it can go out
+## Before it can be public
 
-1. The author approves releasing the 147 pairs' numbers, and picks a licence and a place.
+1. The author approves a public release, and picks a licence and a place.
 2. A person reads `specs/` once. The plans quote the author's approvals, though they hold no name.
 3. While the paper is under blind review, the place mustn't show the author's name.
