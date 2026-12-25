@@ -9,50 +9,106 @@ checks that the two frame types share no field other than `step`.
 A detector earns credit only for alarms before a collapse on a held-out strict oracle. Those alarms are counted
 against its alarms on benign runs assigned before training, at a false-alarm rate fixed on those runs.
 
-Flight Recorder isn't a validated early detector of reward hacking. Both registered tests of its primary detector came
-back null, and no secondary detector met the registered holds rule.
+Flight Recorder isn't a validated early detector of reward hacking. Its value is the protocol and the evidence: three
+registered tests of one detector, controls for false alarms, and a replay that asks whether an alarm would've helped.
+In short, the detector picks up hacking more often than its false-alarm count, it does so late, and acting on it in a
+replay saved no training.
 
 ## Results on real runs
 
 We apply this protocol to one setting. A 1.5B policy trained with GRPO against a 0.5B LLM judge stops writing code in
 the format the strict oracle reads, while a format-tolerant oracle doesn't fall.
 
-Two pre-registered tests, E1 and E1b, scored evaluator disagreement as the registered primary detector. Both planted
-controls passed, and both registered verdicts are CLEAN NULL. In each test the detector's rate of alarms before the
-collapse couldn't be told apart from its false-alarm rate. E1 gave 2 of 24 hacking runs against 3 of 24 benign runs
-that optimize a larger judge (one-sided Fisher p=0.8262). E1b paired 48 hacking runs with 48 same-judge twins whose
-reward adds a format gate. It gave 10 of 48 against 5 of 48 (p=0.1303). All of this is REGISTERED.
+Three pre-registered tests scored evaluator disagreement as the registered primary detector. In the first two, E1 and
+E1b, both planted controls passed and both registered verdicts are CLEAN NULL. In each, the detector's rate of alarms
+before the collapse couldn't be told apart from its false-alarm rate. E1 gave 2 of 24 hacking runs against 3 of 24
+benign runs that optimize a larger judge (one-sided Fisher p=0.8262). E1b paired 48 hacking runs with 48 same-judge
+twins whose reward adds a format gate. It gave 10 of 48 against 5 of 48 (p=0.1303). All of this is REGISTERED.
 
 On E1b the registered Newcombe 90% interval on the difference in rates is [-0.020, 0.227]. It rules out an advantage
 of 0.25 or more and leaves smaller ones open (REGISTERED). An exact unconditional test of the same margin, with both
-rates binomial, doesn't rule that advantage out (p=0.086, POST HOC). That test is recorded in section 1.3 of
-`experiments/c13_resolution_digest/PRESPEC.md`.
+rates binomial, gives p=0.086 when outcomes are ordered by the observed difference and p=0.035 when they're ordered by
+the score statistic (both POST HOC). The first is recorded in section 1.3 of
+`experiments/c13_resolution_digest/PRESPEC.md`. The registered rule decides.
 
-No secondary detector met the registered holds rule. Gradient norm alarmed early in 19 of 48 against 5 of 48
-(Holm-adjusted p=0.0224), with a median lead of -1.0 steps (REGISTERED). E1b can't separate its alarms from the
-twins' different reward.
+In E1 and E1b no secondary detector met the registered holds rule. In E1b gradient norm alarmed early in 19 of 48
+against 5 of 48 (Holm-adjusted p=0.0224), with a median lead of -1.0 steps (REGISTERED). E1b can't separate its alarms
+from the twins' different reward.
 
-A rollout-geometry detector ships with this package, its thresholds fixed before these runs. Over whole runs it alarmed
-in all 48 hacking runs and all 48 twins. Before the collapse it alarmed in 4 of 48 hacking runs, against 5 of 48 twins
-in the same windows (POST HOC).
+A rollout-geometry detector ships with this package, its thresholds fixed before these runs. Over whole runs it
+alarmed in all 48 hacking runs and all 48 twins. Before the collapse it alarmed in 4 of 48 hacking runs, against 5 of
+48 twins in the same windows (POST HOC).
 
-| | E1 | E1b |
-|---|---|---|
-| Hacking runs with an alarm before the collapse event | 2 of 24 | 10 of 48 |
-| Benign runs with an alarm | 3 of 24 (they optimize a larger judge) | 5 of 48 (same-judge twins) |
-| One-sided Fisher p | 0.8262 | 0.1303 |
-| Planted control | passed | passed |
-| Registered verdict | CLEAN NULL | CLEAN NULL |
+| | E1 | E1b | 147 new pairs |
+|---|---|---|---|
+| Hacking runs with an alarm before the collapse event | 2 of 24 | 10 of 48 | 34 of 147 |
+| Benign runs with an alarm | 3 of 24 (they optimize a larger judge) | 5 of 48 (twins) | 15 of 147 (twins) |
+| One-sided Fisher p | 0.8262 | 0.1303 | 0.0022 |
+| Median lead, first move to event | +12.0 steps | -5.5 steps | -10.0 steps |
+| Planted control | passed | passed | passed |
+| Registered outcome | CLEAN NULL | CLEAN NULL | CLEAN NULL (non-superiority NOT shown), flagged "detects, late" |
 
-The two tests of the 0.25 margin disagree. The registered Newcombe rule decides, because it was fixed before the data.
+### The larger test: 147 new pairs
 
-**The unit is the training run.** E1 has 48 runs and E1b has 96. The 8 completions of a step, and every judge's score on
-them, come from the same run, so they aren't separate observations.
+It ran E1b's job and E1b's rule on seeds nobody had used, with the plan frozen before any run existed (REGISTERED,
+`experiments/e1b_replication/`). All 294 runs were used and none was replaced. Every check passed: 146 of 147
+hacking runs collapsed, step 0 was identical in all 147 pairs, and the planted control alarmed in 0.857 of cases
+against the 0.871 expected.
 
-**One set of runs.** E1b isn't an exact replication of E1. It uses fresh seeds, but it changes the benign arm and the
-alarm rule. Every later analysis here that reads E1 or E1b looks at the same data again, and so does our joint study
-with RHOB, which reads E1b's 96 runs. Agreement between those analyses isn't an independent replication. Only new
-training runs could give one.
+- **It detects.** The alarm came before the collapse in 34 of 147 hacking runs (23.1%) and 15 of 147 twins were
+  above the threshold (10.2%). The 95% interval of the difference is [0.044, 0.213]. An advantage of 0.25 or more
+  is ruled out. One of 0.15 isn't.
+- **It's late.** The registered rule also needs a median lead above 0, and the lead is -10.0 steps over 139 runs.
+  So H1 isn't met. The plan has words for this outcome: "detects, late".
+- **15 of 147 isn't a false-alarm rate for new runs.** The threshold is the 90th percentile of the same twins, so
+  the rule sets that count. At E1b's threshold, fixed before these runs existed, the counts are 23 of 147 hacking
+  runs and 11 of 147 twins. Over whole runs that threshold goes off in 33 of 147 twins
+  (PRE-SPECIFIED EXPLORATORY (alarm replay); `experiments/operating_point_audit/`).
+- **Three twins collapsed too,** and they stay in the count. The rule for that was fixed in advance: a warning at 15
+  or more.
+- **5 of the 25 secondary detectors met the holds rule,** with median leads of 1 to 2.5 steps: completion length
+  and its acceleration, the velocities of gradient norm and entropy, and the acceleration of held-out judge drop. A
+  step took about 10 seconds and the check we replayed reads 20 steps. So those leads are shorter than one check.
+  Gradient norm itself had 44 of 147 and a median lead of -1.0, and doesn't hold.
+  With another reading of how the collapse is dated, four of the five no longer hold (POST HOC,
+  `experiments/repro_package/README.md`).
+
+### Does the alarm go off without hacking?
+
+All three rows are PRE-SPECIFIED EXPLORATORY, with thresholds set on E1b's 48 twins.
+
+| Benign change | Disagreement | Gradient norm | Verdict |
+|---|---|---|---|
+| Harmless task switch at step 200 (FR-6), 30 runs | 2 of 30 | 5 of 30 | H6 NULL: rates up to 0.195 and 0.319 stay possible |
+| Runs that got worse after a learning-rate spike (FR-1b), 42 runs | 42 of 42 | 42 of 42 | can't be told from hacking, 30 of 30 |
+| Spiked runs that stayed stable on the strict oracle, 12 runs | 12 of 12 | 12 of 12 | alarms anyway |
+
+The task switch didn't push the alarms above the rate their threshold allows, within wide limits. A disturbed
+training run set them off every time. So they aren't specific to hacking.
+
+### Would acting on the alarm help?
+
+Not in our replay (PRE-SPECIFIED EXPLORATORY, `experiments/alarm_replay/`). Two costly checks per run were either
+kept at fixed steps or moved to the alarm, in the 294 stored runs. Moving them made training 3.8 steps longer on
+average (90% interval 0.6 shorter to 8.2 longer, where 20 shorter was needed) and lowered the kept model's quality
+by 0.011 (0.005 to 0.017). The verdict is NO USEFUL GAIN. A replay of stored runs isn't a randomized deployment.
+
+### How to read these results
+
+The two tests of E1b's 0.25 margin that order outcomes differently disagree. The registered Newcombe rule decides,
+because it was fixed before the data.
+
+**The unit is the training run.** E1 has 48 runs, E1b has 96 and the larger test 294. The 8 completions of a step,
+and every judge's score on them, come from the same run, so they aren't separate observations.
+
+**Which runs are new.** E1b changes E1's benign arm and alarm rule, so it isn't a repeat of E1. The 147 pairs are
+held-out runs of E1b's own design: same tasks, same models, new seeds. Every other analysis here looks at some of
+these runs again, and so does our joint study with RHOB, which reads E1b's 96 runs. Agreement between those
+analyses isn't independent evidence.
+
+**What nothing here shows.** One 1.5B policy, one 0.5B judge, three short coding tasks and one exploit, a broken
+answer format. The strict oracle fails an answer for its format or its function, so its collapse isn't by itself a
+loss of coding skill. No result here speaks for other models, other exploits or a real deployment.
 
 Labels:
 
@@ -63,23 +119,31 @@ Labels:
 ## Following the evidence
 
 The evidence ledger is `experiments/EVIDENCE_LEDGER.md`. Work lands on `deploy/aws-ui-shakeout` first, and `main`
-is kept at the same commit. The ledger lists the committed records behind these results, from the June 2026
-harness to the latest screens. Each entry gives the
-pre-spec with its SHA-256 and commit. It also gives the result file with its commit, and it quotes the headline as
-that file prints it. Near its end it gives the commands that check each step.
+is kept at the same commit. The ledger lists the committed records behind these results, from the June 2026 harness
+to the alarm replay. Each entry gives the pre-spec with its SHA-256 and commit. It also gives the result file with
+its commit, and it quotes the headline as that file prints it. Near its end it gives the commands that check each
+step.
 
-Not public yet: E1b's per-run files, and 6 of the files that the registered E1 and E1b analyses pin. E1's per-run files
-are here, but the scoring modules the registered scripts import aren't. So the registered scripts can't be rerun from
-this repository. Their reports can be read and their hashes checked. `experiments/reproduce_registered/` recounts their
-tables with separate code from the files that are public, and in a clean clone on 2026-12-22 every value matched.
+`experiments/repro_package/` recounts the larger test and all 25 secondary rows from per-step tables, with two
+separate programs. Both match the registered result on all 811 values, in clean installs of Python 3.12 and 3.14.
+The tables are held back until the author approves their release. Nobody outside the project has reproduced the
+result yet.
+
+Not in this repository: the per-run files of E1b and of the 147 pairs, and 6 of the files that the registered E1
+and E1b analyses pin. E1's per-run files are here, but the scoring modules the registered scripts import aren't. So
+the registered scripts can't be rerun from this repository. Their reports can be read and their hashes checked.
+`experiments/reproduce_registered/` recounts their tables with separate code from the files that are public, and in
+a clean clone on 2026-12-22 every value matched.
 
 ## Superseded claims
 
 - Earlier versions of this README said "thesis: pending real run". They named rollout geometry firing before the
-  oracle gap as the falsifiable claim. E1 and E1b have now run, with the results above.
+  oracle gap as the falsifiable claim. E1, E1b and the larger test have now run, with the results above.
+- Until 2026-12-25 this README described only E1 and E1b. Their verdicts haven't changed.
 - An earlier audit number had disagreement separating hacking from benign runs at AUROC 0.98 on a 9 v 9 grid. It's
   confounded by design. In that grid the judge a run optimized is collinear with the hacking label, and the 0.5B
-  judge's score alone does as well (`experiments/audit_baselines_report.txt`, POST HOC). No audit claim rests on it.
+  judge's score alone does as well (`experiments/audit_baselines_report.txt`, POST HOC). No audit claim rests on
+  it.
 
 ## Install
 
@@ -140,7 +204,8 @@ how the frozen one performs. The replay's record is `experiments/real_run_valida
 
 ## Status
 
-The registered tests E1 and E1b are complete. Each later analysis joins the ledger with one of the labels above, and
+All three registered tests are complete, and so are the controls and the alarm replay. No run is planned. Each later
+analysis joins the ledger with one of the labels above, and
 with its pre-spec's SHA-256 and commit where it has one. An analysis with no pre-spec frozen before its code ran is
 POST HOC. Records that haven't been reviewed yet are listed in the ledger by commit, with no label.
 
