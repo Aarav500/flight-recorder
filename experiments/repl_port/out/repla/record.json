@@ -1,0 +1,132 @@
+{
+ "task": "repla",
+ "state": "done",
+ "rc": 0,
+ "why": [],
+ "started_utc": "2026-12-25T03:31:09Z",
+ "ended_utc": "2026-12-25T03:44:01Z",
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-B",
+  "experiments/e1b_replication/analyze_repl.py"
+ ],
+ "notes": "No git and no PowerShell ran here. The analysis asked standin_git.py, which answers from repla_head_record.json; the launcher compared that with real git before the launch. Free memory came from this machine's /proc/meminfo, through experiments/e1b_replication/tests/linux_powershell.py.",
+ "commit": "2a3ce06dc382b7b20507b8cc03f75f55ef5e4c74",
+ "record_sha256_lf": "65b9f22c2442af345c61b37f35878f9e359f498562274e4beab495bd1c7e3e4c",
+ "free_memory_kb": [
+  15437148,
+  15437148
+ ],
+ "versions": {
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "python": "3.13.14",
+  "gate_python": "3.12.15",
+  "system": "Linux",
+  "machine": "x86_64"
+ },
+ "git_requests": [
+  {
+   "asked": [
+    "show",
+    "HEAD:experiments/e1b_replication/PRESPEC.md"
+   ],
+   "how": "answered"
+  },
+  {
+   "asked": [
+    "show",
+    "HEAD:experiments/e1b_replication/REGISTERED.json"
+   ],
+   "how": "answered"
+  },
+  {
+   "asked": [
+    "show",
+    "HEAD:experiments/e1b_replication/DEVIATIONS.md"
+   ],
+   "how": "answered"
+  },
+  {
+   "asked": [
+    "cat-file",
+    "blob",
+    "7640c539f7768a6c6839cbf14ecdb97479020434:experiments/e1b_replication/PRESPEC.md"
+   ],
+   "how": "answered"
+  },
+  {
+   "asked": [
+    "show",
+    "HEAD:paper/analysis/_common.py"
+   ],
+   "how": "absent"
+  },
+  {
+   "asked": [
+    "show",
+    "HEAD:paper/analysis/detection_metrics.py"
+   ],
+   "how": "absent"
+  },
+  {
+   "asked": [
+    "show",
+    "HEAD:paper/analysis/grid_benchmark.py"
+   ],
+   "how": "absent"
+  },
+  {
+   "asked": [
+    "show",
+    "HEAD:paper/analysis/threshold_sweep.py"
+   ],
+   "how": "absent"
+  },
+  {
+   "asked": [
+    "show",
+    "HEAD:experiments/e1b_replication/REGISTERED.json"
+   ],
+   "how": "answered"
+  },
+  {
+   "asked": [
+    "show",
+    "HEAD:experiments/e1b_replication/DEVIATIONS.md"
+   ],
+   "how": "answered"
+  },
+  {
+   "asked": [
+    "cat-file",
+    "blob",
+    "d47a96e9eedf91d8b89c97ed606694a0ac763a72:experiments/e1b_replication/e1b_repl_job.py"
+   ],
+   "how": "answered"
+  },
+  {
+   "asked": [
+    "cat-file",
+    "blob",
+    "d47a96e9eedf91d8b89c97ed606694a0ac763a72:experiments/e1b_uv.lock"
+   ],
+   "how": "answered"
+  },
+  {
+   "asked": [
+    "show",
+    "HEAD:experiments/e1b_primary_results.json"
+   ],
+   "how": "answered"
+  }
+ ],
+ "wall_s": 771.1,
+ "peak_rss_mb": 784.2,
+ "outputs": {
+  "experiments/e1b_replication/out/repl_primary_k0.txt": "a08743d5a96d86bfa9316a967d8a4f043b2d23d7c4c9dcf041ae94328957c9d1",
+  "experiments/e1b_replication/out/repl_primary_k0.json": "45490388a55e498d161bf9e486817ff7912e25a7be6d334783bf99165f584435"
+ }
+}

@@ -141,3 +141,32 @@ on 2026-12-18.
 
 DELEGATED 2026-12-24: chosen by the assistant on the author's instruction; the author hasn't read the final text and
 can veto it.
+
+## 2026-12-25: one later use of the main runs, by the alarm replay
+
+Written after this study's primary output came out and before the alarm replay read any run.
+
+What this records. A second study, experiments/alarm_replay, reads this study's main runs, replacements included,
+once. It asks whether moving one of two checks to the alarm saves training steps. Its label is PRE-SPECIFIED
+EXPLORATORY and it isn't registered.
+
+When its plan was fixed. It was committed at 78fd524 on 2026-12-24 (UTC) and its time stamps at 0fccd20. At that point
+180 of the 294 main runs had been launched, and no main run's score, event or probe had been opened. The SHA-256 of
+its PRESPEC.md is be1e3b2c67f8aa2f4c71535c52418e21962d56b581c90bca5a928de05edd3d63.
+
+When it runs. Only after this study's primary output, `out/repl_primary_k<k>.json`, exists and is unsealed. If that
+output is sealed or holds counts only, the replay scores nothing.
+
+What it reads. The runs that output lists under `used`, and the pairs in its `pairing_table`. From each run it takes
+the strict pass rate, the evaluators' disagreement and the spread of the training judge's scores at each step, and the
+held-out probes. It keeps no answer text and no reward.
+
+What it can't change. Nothing in this study's H1, H2, planted control, exclusions, stopping rule or riders. No pinned
+file changes, no run is added, and nothing is launched for it from this folder. Its result decides nothing here.
+
+How it's reported. As one more use of the same runs, beside the primary and H2, the riders (C26 and C27) and C28. So
+its result isn't independent evidence for or against H1. Any other use of these runs gets a dated entry of its own.
+
+The author's words. "Use all four", to the replay's four settings, and "Yes, lock it", to "Should I lock the alarm
+test plan now?", both 2026-12-24 (UTC). The words for committing this entry, 2026-12-25
+(UTC): "Yes", to "Can I save the replication's result and that note to your private GitHub repo now?"
