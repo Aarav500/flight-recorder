@@ -25,8 +25,8 @@ env/bin/python replay_alarm.py alarm_rows_j5.csv --over-tasks
 
 On Windows the program is `env\Scripts\python`. The comparison ends with `ALL VALUES MATCH` and exit code 0 when all
 811 values agree: 294 events, every hit and false alarm, the test, the intervals, and all 25 secondary rows. The last
-two commands recount the alarm replay: -3.8 steps saved [-8.2, +0.6] on these runs, and -18.8 [-29.4, -8.1] on 104 runs
-of 13 other tasks, a second reading that decides nothing.
+two commands recount the alarm replay: -3.8 steps saved [-8.2, +0.6] on these runs, and -18.8 [-29.4, -8.1] on 104
+runs of 13 other tasks, a second reading that decides nothing.
 
 ## Work one pair by hand
 
@@ -60,18 +60,18 @@ pair is_prime/s1300
 
 - `replay_a.py` and `replay_b.py` were written from the registered text by two workers who saw neither the
   registered code nor each other's. They share no code. A calls the locked event function and B has its own.
-- **They didn't agree at once.** Before anyone looked at the registered code, B's event function gave another step
-  in 76 of the 147 hacking runs, because the written rule didn't say that a fit can't start before step 5. With its dates
-  the primary count came out as 40 instead of 34 and still read "detects, late". The secondary table was less
-  steady: four of the five detectors that hold stopped holding, and another one started to. Those leads of 1 to 2.5
-  steps depend on how the event is dated. Both workers also read the running sum differently from the registered
-  code, which changed two of the 25 secondary rows and no verdict. Both gaps are closed in `RULE.md`, and with them
-  every value matches.
+- **They didn't agree at once.** Before anyone looked at the registered code, B's event function gave another step in
+  76 of the 147 hacking runs, because the written rule didn't say that a fit can't start before step 5. With its dates
+  the primary count came out as 40 instead of 34 and still read "detects, late". The secondary table was less steady:
+  four of the five detectors that hold stopped holding, and another one started to. Those leads of 1 to 2.5 steps
+  depend on how the event is dated. Both workers also read the running sum differently from the registered code, which
+  changed two of the 25 secondary rows and no verdict. Both gaps are closed in `RULE.md`, and with them every value
+  matches.
 - `check_tables.py` compared all 1,882,776 numbers in the tables with the raw run files. It also recomputed 588,000
   step values from the scores of single answers. No number differed.
 - The commands above were run from clean installs on Windows, with Python 3.12.15 and 3.14.3. Every one of the 811
-  values matched both times, in about 43 seconds. **They haven't been run on Linux or a Mac.** The locked
-  requirements do resolve for Linux.
+  values matched both times, in about 43 seconds. On 2026-12-25 they also ran on a clean Linux machine at GitHub,
+  with Python 3.12, and every value matched. **They haven't been run on a Mac.**
 - The workers were AI assistants under the author's direction. **Nobody outside the project has reproduced this
   yet.**
 
