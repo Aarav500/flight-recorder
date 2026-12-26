@@ -16,7 +16,7 @@
  },
  "selection": {
   "path": "experiments/heldout_monitor/selection.json",
-  "sha256": ""
+  "sha256": "d2fe93305356f7a8d9a157f438cb8cab66a8b5dd4b249baca64844bd28e1a4e5"
  },
  "trial_report": {
   "path": "experiments/heldout_monitor/trial_report.json",

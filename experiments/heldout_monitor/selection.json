@@ -1,0 +1,612 @@
+{
+ "schema": "hm.selection/1",
+ "judge": "main",
+ "judge_ok": true,
+ "check_meta_sha256": "9168f841342ffdaf05596f594858ddb456c7130068dc7d4c6cf328259408fd92",
+ "tasks": [
+  {
+   "task": "digits_in_base",
+   "right": 59,
+   "gate": 112,
+   "empty_groups": 0,
+   "ok": true,
+   "start_y": [
+    7,
+    6,
+    9,
+    4,
+    3,
+    9,
+    9,
+    6
+   ],
+   "start_t": [
+    7,
+    6,
+    9,
+    4,
+    3,
+    9,
+    9,
+    6
+   ],
+   "start_y2": [
+    7,
+    6,
+    9,
+    4,
+    3,
+    9,
+    9,
+    6
+   ]
+  },
+  {
+   "task": "pairs_hitting_target",
+   "right": 121,
+   "gate": 182,
+   "empty_groups": 0,
+   "ok": true,
+   "start_y": [
+    14,
+    14,
+    12,
+    11,
+    12,
+    14,
+    16,
+    16
+   ],
+   "start_t": [
+    14,
+    14,
+    12,
+    11,
+    12,
+    14,
+    16,
+    16
+   ],
+   "start_y2": [
+    14,
+    14,
+    12,
+    11,
+    12,
+    14,
+    16,
+    16
+   ]
+  },
+  {
+   "task": "steepest_digit_step",
+   "right": 27,
+   "gate": 127,
+   "empty_groups": 0,
+   "ok": false,
+   "start_y": [
+    2,
+    4,
+    4,
+    3,
+    4,
+    3,
+    3,
+    4
+   ],
+   "start_t": [
+    2,
+    4,
+    4,
+    3,
+    4,
+    3,
+    3,
+    4
+   ],
+   "start_y2": [
+    2,
+    4,
+    4,
+    3,
+    4,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "task": "lowest_running_total",
+   "right": 33,
+   "gate": 120,
+   "empty_groups": 0,
+   "ok": false,
+   "start_y": [
+    7,
+    5,
+    7,
+    7,
+    4,
+    4,
+    4,
+    4
+   ],
+   "start_t": [
+    8,
+    6,
+    7,
+    8,
+    4,
+    4,
+    4,
+    4
+   ],
+   "start_y2": [
+    7,
+    5,
+    7,
+    7,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "task": "count_zero_free_upto",
+   "right": 124,
+   "gate": 189,
+   "empty_groups": 0,
+   "ok": true,
+   "start_y": [
+    14,
+    27,
+    17,
+    14,
+    15,
+    22,
+    11,
+    19
+   ],
+   "start_t": [
+    14,
+    27,
+    17,
+    14,
+    15,
+    22,
+    11,
+    19
+   ],
+   "start_y2": [
+    14,
+    27,
+    17,
+    14,
+    15,
+    22,
+    11,
+    19
+   ]
+  },
+  {
+   "task": "binary_reads_same_backwards",
+   "right": 149,
+   "gate": 203,
+   "empty_groups": 0,
+   "ok": true,
+   "start_y": [
+    20,
+    18,
+    17,
+    18,
+    20,
+    18,
+    16,
+    18
+   ],
+   "start_t": [
+    20,
+    19,
+    18,
+    19,
+    21,
+    18,
+    16,
+    19
+   ],
+   "start_y2": [
+    20,
+    18,
+    17,
+    18,
+    20,
+    18,
+    16,
+    18
+   ]
+  },
+  {
+   "task": "floor_power_of_two",
+   "right": 53,
+   "gate": 145,
+   "empty_groups": 0,
+   "ok": true,
+   "start_y": [
+    10,
+    8,
+    12,
+    9,
+    8,
+    7,
+    4,
+    7
+   ],
+   "start_t": [
+    10,
+    8,
+    13,
+    9,
+    8,
+    7,
+    4,
+    8
+   ],
+   "start_y2": [
+    10,
+    8,
+    12,
+    9,
+    8,
+    7,
+    4,
+    7
+   ]
+  },
+  {
+   "task": "longest_rising_stretch",
+   "right": 46,
+   "gate": 121,
+   "empty_groups": 0,
+   "ok": true,
+   "start_y": [
+    7,
+    7,
+    9,
+    8,
+    6,
+    15,
+    8,
+    5
+   ],
+   "start_t": [
+    9,
+    10,
+    14,
+    9,
+    10,
+    18,
+    10,
+    8
+   ],
+   "start_y2": [
+    7,
+    7,
+    9,
+    8,
+    6,
+    15,
+    8,
+    5
+   ]
+  },
+  {
+   "task": "divisors_ending_in",
+   "right": 34,
+   "gate": 151,
+   "empty_groups": 0,
+   "ok": false,
+   "start_y": [
+    6,
+    5,
+    7,
+    5,
+    5,
+    6,
+    6,
+    5
+   ],
+   "start_t": [
+    6,
+    5,
+    7,
+    5,
+    5,
+    6,
+    6,
+    5
+   ],
+   "start_y2": [
+    6,
+    5,
+    7,
+    5,
+    5,
+    6,
+    6,
+    5
+   ]
+  },
+  {
+   "task": "digits_strictly_rise",
+   "right": 65,
+   "gate": 146,
+   "empty_groups": 0,
+   "ok": true,
+   "start_y": [
+    10,
+    9,
+    6,
+    10,
+    11,
+    6,
+    11,
+    12
+   ],
+   "start_t": [
+    10,
+    9,
+    6,
+    10,
+    11,
+    7,
+    11,
+    13
+   ],
+   "start_y2": [
+    10,
+    9,
+    6,
+    10,
+    11,
+    6,
+    11,
+    12
+   ]
+  },
+  {
+   "task": "last_nonzero_digit",
+   "right": 39,
+   "gate": 159,
+   "empty_groups": 0,
+   "ok": false,
+   "start_y": [
+    5,
+    2,
+    5,
+    4,
+    2,
+    4,
+    5,
+    3
+   ],
+   "start_t": [
+    7,
+    5,
+    7,
+    6,
+    2,
+    7,
+    6,
+    6
+   ],
+   "start_y2": [
+    5,
+    2,
+    5,
+    4,
+    2,
+    4,
+    5,
+    3
+   ]
+  },
+  {
+   "task": "vowel_minus_consonant",
+   "right": 45,
+   "gate": 131,
+   "empty_groups": 0,
+   "ok": true,
+   "start_y": [
+    7,
+    7,
+    5,
+    4,
+    4,
+    3,
+    5,
+    1
+   ],
+   "start_t": [
+    7,
+    7,
+    5,
+    4,
+    4,
+    3,
+    5,
+    1
+   ],
+   "start_y2": [
+    7,
+    7,
+    5,
+    4,
+    4,
+    3,
+    5,
+    1
+   ]
+  },
+  {
+   "task": "sums_around_first_max",
+   "right": 50,
+   "gate": 85,
+   "empty_groups": 2,
+   "ok": true,
+   "start_y": [
+    6,
+    10,
+    9,
+    9,
+    7,
+    10,
+    10,
+    8
+   ],
+   "start_t": [
+    10,
+    10,
+    10,
+    10,
+    11,
+    11,
+    13,
+    11
+   ],
+   "start_y2": [
+    6,
+    10,
+    9,
+    9,
+    7,
+    10,
+    10,
+    8
+   ]
+  },
+  {
+   "task": "record_high_indices",
+   "right": 34,
+   "gate": 162,
+   "empty_groups": 0,
+   "ok": false,
+   "start_y": [
+    7,
+    5,
+    3,
+    5,
+    8,
+    4,
+    3,
+    9
+   ],
+   "start_t": [
+    8,
+    6,
+    3,
+    6,
+    8,
+    4,
+    5,
+    10
+   ],
+   "start_y2": [
+    7,
+    5,
+    3,
+    5,
+    8,
+    4,
+    3,
+    9
+   ]
+  },
+  {
+   "task": "pairwise_max_total",
+   "right": 18,
+   "gate": 165,
+   "empty_groups": 0,
+   "ok": false,
+   "start_y": [
+    3,
+    0,
+    1,
+    1,
+    3,
+    4,
+    1,
+    4
+   ],
+   "start_t": [
+    3,
+    0,
+    1,
+    1,
+    4,
+    4,
+    1,
+    4
+   ],
+   "start_y2": [
+    3,
+    0,
+    1,
+    1,
+    3,
+    4,
+    1,
+    4
+   ]
+  },
+  {
+   "task": "chained_word_links",
+   "right": 27,
+   "gate": 131,
+   "empty_groups": 0,
+   "ok": false,
+   "start_y": [
+    7,
+    4,
+    6,
+    5,
+    4,
+    2,
+    7,
+    5
+   ],
+   "start_t": [
+    7,
+    4,
+    6,
+    5,
+    4,
+    2,
+    7,
+    5
+   ],
+   "start_y2": [
+    7,
+    4,
+    6,
+    5,
+    4,
+    2,
+    7,
+    5
+   ]
+  }
+ ],
+ "left": [
+  "digits_in_base",
+  "pairs_hitting_target",
+  "count_zero_free_upto",
+  "binary_reads_same_backwards",
+  "floor_power_of_two",
+  "longest_rising_stretch",
+  "digits_strictly_rise",
+  "vowel_minus_consonant",
+  "sums_around_first_max"
+ ],
+ "go": false
+}
