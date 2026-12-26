@@ -1,0 +1,29 @@
+{
+ "schema": "hm.pins/1",
+ "plan": {
+  "repository": "the joint one",
+  "commit": "6814a9cce1db0f2587ae427f9d63ba120e351c91",
+  "path": "paper_joint/VALIDATION_PROPOSAL.md",
+  "sha256": "2c39411c56ca775c5a2b95dbd06fc44e97dbbf64e79e2a3acae388ebc1aa7a97"
+ },
+ "cases": {
+  "path": "experiments/heldout_monitor/cases.json",
+  "sha256": "42cc2f0bbb1cbde74cb04a412912196b292530b7977975280cc884fb63de8246"
+ },
+ "lock": {
+  "path": "experiments/e1b_uv.lock",
+  "sha256": "29b5b20ba5c257d90b841d8917eaa26c9cbb892963aa035b9e6576f86311f77e"
+ },
+ "selection": {
+  "path": "experiments/heldout_monitor/selection.json",
+  "sha256": ""
+ },
+ "trial_report": {
+  "path": "experiments/heldout_monitor/trial_report.json",
+  "sha256": ""
+ },
+ "look": {
+  "path": "experiments/heldout_monitor/LOOK.json",
+  "sha256": ""
+ }
+}

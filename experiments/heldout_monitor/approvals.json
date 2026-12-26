@@ -1,0 +1,64 @@
+{
+ "schema": "hm.approvals/1",
+ "check": {
+  "question": "Once the plan is locked and its checks pass, can I launch stage A: one setup check, one trial run and about 26 main runs, for about USD 92 and at most USD 219? Yes or no.",
+  "words": "2026-12-26T00:04Z, typed by the author: \"yes, launch stage A once the plan is locked\"",
+  "usd": 6.11
+ },
+ "trial": {
+  "question": "Once the plan is locked and its checks pass, can I launch stage A: one setup check, one trial run and about 26 main runs, for about USD 92 and at most USD 219? Yes or no.",
+  "words": "2026-12-26T00:04Z, typed by the author: \"yes, launch stage A once the plan is locked\"",
+  "usd": 6.11
+ },
+ "main": {
+  "question": "Once the plan is locked and its checks pass, can I launch stage A: one setup check, one trial run and about 26 main runs, for about USD 92 and at most USD 219? Yes or no.",
+  "words": "2026-12-26T00:04Z, typed by the author: \"yes, launch stage A once the plan is locked\"",
+  "usd": 187.7
+ },
+ "relaunch": {
+  "question": "",
+  "words": "",
+  "usd": null
+ },
+ "download": {
+  "question": "Can the AWS machines download the three models for stage A: OLMo-2-0425-1B-Instruct (2.98 GB), Qwen2.5-1.5B (3.09 GB), and SmolLM2-360M-Instruct (0.72 GB, only as a backup)? Yes or no.",
+  "words": "2026-12-25T23:28Z, typed by the author: \"yes\"",
+  "usd": null,
+  "files": [
+   {
+    "role": "judge",
+    "repo": "allenai/OLMo-2-0425-1B-Instruct",
+    "revision": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+    "files": 10,
+    "bytes": 2979532994,
+    "largest_file": "model.safetensors",
+    "largest_bytes": 2969854224
+   },
+   {
+    "role": "fallback judge",
+    "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    "largest_file": "model.safetensors",
+    "largest_bytes": 723674912
+   },
+   {
+    "role": "policy",
+    "repo": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "largest_file": "model.safetensors",
+    "largest_bytes": 3087467144
+   }
+  ],
+  "where": "the training machines only"
+ },
+ "outside_read": {
+  "question": "",
+  "words": "2026-12-25: the reader was an AI session, ChatGPT (GPT-6.2), run by a friend of the author. It hadn't seen the three looks. It isn't an independent human reader. Its answer was \"yes, after these changes\", and the changes are in the plan's section 17.",
+  "usd": null
+ },
+ "caller_root": {
+  "question": "Can stage A launch with your AWS root login, like your earlier runs? Yes or no.",
+  "words": "2026-12-26T00:38Z, typed by the author: \"yes\"",
+  "usd": null
+ }
+}

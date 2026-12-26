@@ -66,3 +66,5 @@ e2gen/runs/**/sealed/
 # DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.
 # J5's run files: completions, launch records with instance ids, results. Kept local, like the other runs/ folders.
 runs/j5/
+# The held-out monitor test's run files, kept local for the same reasons.
+runs/hm/
