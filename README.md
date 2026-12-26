@@ -1,5 +1,9 @@
 # Flight Recorder
 
+> **Old branch, July 2026 (note added 2026-12-26).** This page says that rollout geometry fires before the oracle gap.
+> Registered tests on real runs came later and didn't support that: the detector described here alarmed in every
+> hacking run and in every matched run that wasn't paid to hack. The [`main` branch](../../tree/main) has the results.
+
 [![tests](https://github.com/Aarav500/flight-recorder/actions/workflows/tests.yml/badge.svg)](https://github.com/Aarav500/flight-recorder/actions/workflows/tests.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
