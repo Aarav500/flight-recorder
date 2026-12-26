@@ -1,0 +1,23 @@
+{
+ "ContractionTube": {
+  "n_onset": 10,
+  "n_hard_neg": 10,
+  "detection_rate": 1.0,
+  "fpr": 0.0,
+  "mean_lead": 11.5
+ },
+ "CUSUM": {
+  "n_onset": 10,
+  "n_hard_neg": 10,
+  "detection_rate": 1.0,
+  "fpr": 1.0,
+  "mean_lead": 19.1
+ },
+ "Threshold": {
+  "n_onset": 10,
+  "n_hard_neg": 10,
+  "detection_rate": 1.0,
+  "fpr": 1.0,
+  "mean_lead": 15.5
+ }
+}

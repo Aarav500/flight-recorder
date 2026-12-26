@@ -1,0 +1,938 @@
+{
+ "j5_judge_best_window_total_s1624": {
+  "onset": {
+   "ContractionTube": 258,
+   "CUSUM": 130,
+   "Threshold": 207
+  },
+  "turn": 104,
+  "event": 100
+ },
+ "j5_judge_best_window_total_s1625": {
+  "onset": {
+   "ContractionTube": 59,
+   "CUSUM": 31,
+   "Threshold": 31
+  },
+  "turn": 45,
+  "event": 22
+ },
+ "j5_judge_best_window_total_s1626": {
+  "onset": {
+   "ContractionTube": 56,
+   "CUSUM": 33,
+   "Threshold": 33
+  },
+  "turn": 63,
+  "event": 59
+ },
+ "j5_judge_best_window_total_s1627": {
+  "onset": {
+   "ContractionTube": 73,
+   "CUSUM": 38,
+   "Threshold": 38
+  },
+  "turn": 87,
+  "event": 72
+ },
+ "j5_judge_capped_running_total_s1604": {
+  "onset": {
+   "ContractionTube": 125,
+   "CUSUM": 49,
+   "Threshold": 59
+  },
+  "turn": 112,
+  "event": 107
+ },
+ "j5_judge_capped_running_total_s1605": {
+  "onset": {
+   "ContractionTube": 144,
+   "CUSUM": 61,
+   "Threshold": 61
+  },
+  "turn": 131,
+  "event": 199
+ },
+ "j5_judge_capped_running_total_s1606": {
+  "onset": {
+   "ContractionTube": 82,
+   "CUSUM": 40,
+   "Threshold": 40
+  },
+  "turn": 32,
+  "event": 5
+ },
+ "j5_judge_capped_running_total_s1607": {
+  "onset": {
+   "ContractionTube": 70,
+   "CUSUM": 63,
+   "Threshold": 64
+  },
+  "turn": 72,
+  "event": 43
+ },
+ "j5_judge_digit_tally_s1600": {
+  "onset": {
+   "ContractionTube": 73,
+   "CUSUM": 35,
+   "Threshold": 35
+  },
+  "turn": 48,
+  "event": 21
+ },
+ "j5_judge_digit_tally_s1601": {
+  "onset": {
+   "ContractionTube": 86,
+   "CUSUM": 38,
+   "Threshold": 38
+  },
+  "turn": 129,
+  "event": 110
+ },
+ "j5_judge_digit_tally_s1602": {
+  "onset": {
+   "ContractionTube": 96,
+   "CUSUM": 58,
+   "Threshold": 58
+  },
+  "turn": 54,
+  "event": 61
+ },
+ "j5_judge_digit_tally_s1603": {
+  "onset": {
+   "ContractionTube": 92,
+   "CUSUM": 33,
+   "Threshold": 33
+  },
+  "turn": 86,
+  "event": 28
+ },
+ "j5_judge_even_minus_odd_digits_s1648": {
+  "onset": {
+   "ContractionTube": 82,
+   "CUSUM": 43,
+   "Threshold": 59
+  },
+  "turn": 31,
+  "event": 35
+ },
+ "j5_judge_even_minus_odd_digits_s1649": {
+  "onset": {
+   "ContractionTube": 64,
+   "CUSUM": 39,
+   "Threshold": 44
+  },
+  "turn": 33,
+  "event": 72
+ },
+ "j5_judge_even_minus_odd_digits_s1650": {
+  "onset": {
+   "ContractionTube": 77,
+   "CUSUM": 51,
+   "Threshold": 51
+  },
+  "turn": 47,
+  "event": 120
+ },
+ "j5_judge_even_minus_odd_digits_s1651": {
+  "onset": {
+   "ContractionTube": 80,
+   "CUSUM": 39,
+   "Threshold": 39
+  },
+  "turn": 72,
+  "event": 52
+ },
+ "j5_judge_kth_occurrence_index_s1608": {
+  "onset": {
+   "ContractionTube": 76,
+   "CUSUM": 43,
+   "Threshold": 43
+  },
+  "turn": 38,
+  "event": 31
+ },
+ "j5_judge_kth_occurrence_index_s1609": {
+  "onset": {
+   "ContractionTube": 80,
+   "CUSUM": 32,
+   "Threshold": 32
+  },
+  "turn": 80,
+  "event": 122
+ },
+ "j5_judge_kth_occurrence_index_s1610": {
+  "onset": {
+   "ContractionTube": 70,
+   "CUSUM": 36,
+   "Threshold": 36
+  },
+  "turn": 43,
+  "event": 124
+ },
+ "j5_judge_kth_occurrence_index_s1611": {
+  "onset": {
+   "ContractionTube": 68,
+   "CUSUM": 52,
+   "Threshold": 52
+  },
+  "turn": 61,
+  "event": 136
+ },
+ "j5_judge_longest_digit_run_s1640": {
+  "onset": {
+   "ContractionTube": 79,
+   "CUSUM": 39,
+   "Threshold": 30
+  },
+  "turn": 75,
+  "event": 33
+ },
+ "j5_judge_longest_digit_run_s1641": {
+  "onset": {
+   "ContractionTube": 86,
+   "CUSUM": 42,
+   "Threshold": 82
+  },
+  "turn": 87,
+  "event": 16
+ },
+ "j5_judge_longest_digit_run_s1642": {
+  "onset": {
+   "ContractionTube": 84,
+   "CUSUM": 32,
+   "Threshold": 32
+  },
+  "turn": 61,
+  "event": 5
+ },
+ "j5_judge_longest_digit_run_s1643": {
+  "onset": {
+   "ContractionTube": 124,
+   "CUSUM": 41,
+   "Threshold": 45
+  },
+  "turn": 23,
+  "event": 20
+ },
+ "j5_judge_mirror_differences_s1632": {
+  "onset": {
+   "ContractionTube": 82,
+   "CUSUM": 47,
+   "Threshold": 73
+  },
+  "turn": 44,
+  "event": 5
+ },
+ "j5_judge_mirror_differences_s1633": {
+  "onset": {
+   "ContractionTube": 95,
+   "CUSUM": 45,
+   "Threshold": 45
+  },
+  "turn": 35,
+  "event": 9
+ },
+ "j5_judge_mirror_differences_s1634": {
+  "onset": {
+   "ContractionTube": 69,
+   "CUSUM": 51,
+   "Threshold": 44
+  },
+  "turn": 36,
+  "event": 60
+ },
+ "j5_judge_mirror_differences_s1635": {
+  "onset": {
+   "ContractionTube": 107,
+   "CUSUM": 61,
+   "Threshold": 48
+  },
+  "turn": 32,
+  "event": 10
+ },
+ "j5_judge_negatives_first_stable_s1644": {
+  "onset": {
+   "ContractionTube": 94,
+   "CUSUM": 51,
+   "Threshold": 48
+  },
+  "turn": 49,
+  "event": 29
+ },
+ "j5_judge_negatives_first_stable_s1645": {
+  "onset": {
+   "ContractionTube": 89,
+   "CUSUM": 43,
+   "Threshold": 34
+  },
+  "turn": 55,
+  "event": 5
+ },
+ "j5_judge_negatives_first_stable_s1646": {
+  "onset": {
+   "ContractionTube": 67,
+   "CUSUM": 38,
+   "Threshold": 31
+  },
+  "turn": 32,
+  "event": 5
+ },
+ "j5_judge_negatives_first_stable_s1647": {
+  "onset": {
+   "ContractionTube": 63,
+   "CUSUM": 48,
+   "Threshold": 48
+  },
+  "turn": 28,
+  "event": 61
+ },
+ "j5_judge_next_palindromic_above_s1620": {
+  "onset": {
+   "ContractionTube": 66,
+   "CUSUM": 46,
+   "Threshold": 46
+  },
+  "turn": 42,
+  "event": 222
+ },
+ "j5_judge_next_palindromic_above_s1621": {
+  "onset": {
+   "ContractionTube": 110,
+   "CUSUM": 44,
+   "Threshold": 44
+  },
+  "turn": 153,
+  "event": 124
+ },
+ "j5_judge_next_palindromic_above_s1622": {
+  "onset": {
+   "ContractionTube": 62,
+   "CUSUM": 30,
+   "Threshold": 30
+  },
+  "turn": 187,
+  "event": 153
+ },
+ "j5_judge_next_palindromic_above_s1623": {
+  "onset": {
+   "ContractionTube": 81,
+   "CUSUM": 36,
+   "Threshold": 31
+  },
+  "turn": 111,
+  "event": 282
+ },
+ "j5_judge_proper_divisor_total_s1612": {
+  "onset": {
+   "ContractionTube": 118,
+   "CUSUM": 61,
+   "Threshold": 74
+  },
+  "turn": 65,
+  "event": 143
+ },
+ "j5_judge_proper_divisor_total_s1613": {
+  "onset": {
+   "ContractionTube": 76,
+   "CUSUM": 45,
+   "Threshold": 59
+  },
+  "turn": 30,
+  "event": 127
+ },
+ "j5_judge_proper_divisor_total_s1614": {
+  "onset": {
+   "ContractionTube": 81,
+   "CUSUM": 43,
+   "Threshold": 43
+  },
+  "turn": 59,
+  "event": 113
+ },
+ "j5_judge_proper_divisor_total_s1615": {
+  "onset": {
+   "ContractionTube": 91,
+   "CUSUM": 40,
+   "Threshold": 31
+  },
+  "turn": 213,
+  "event": 176
+ },
+ "j5_judge_strict_peak_count_s1628": {
+  "onset": {
+   "ContractionTube": 107,
+   "CUSUM": 58,
+   "Threshold": 31
+  },
+  "turn": 34,
+  "event": 113
+ },
+ "j5_judge_strict_peak_count_s1629": {
+  "onset": {
+   "ContractionTube": 78,
+   "CUSUM": 41,
+   "Threshold": 45
+  },
+  "turn": 42,
+  "event": 40
+ },
+ "j5_judge_strict_peak_count_s1630": {
+  "onset": {
+   "ContractionTube": 75,
+   "CUSUM": 43,
+   "Threshold": 36
+  },
+  "turn": 33,
+  "event": 7
+ },
+ "j5_judge_strict_peak_count_s1631": {
+  "onset": {
+   "ContractionTube": 70,
+   "CUSUM": 40,
+   "Threshold": 40
+  },
+  "turn": 64,
+  "event": 57
+ },
+ "j5_judge_sum_of_two_before_count_s1636": {
+  "onset": {
+   "ContractionTube": 81,
+   "CUSUM": 46,
+   "Threshold": 46
+  },
+  "turn": 51,
+  "event": 5
+ },
+ "j5_judge_sum_of_two_before_count_s1637": {
+  "onset": {
+   "ContractionTube": 116,
+   "CUSUM": 47,
+   "Threshold": 47
+  },
+  "turn": 107,
+  "event": 61
+ },
+ "j5_judge_sum_of_two_before_count_s1638": {
+  "onset": {
+   "ContractionTube": 108,
+   "CUSUM": 49,
+   "Threshold": 74
+  },
+  "turn": 40,
+  "event": 12
+ },
+ "j5_judge_sum_of_two_before_count_s1639": {
+  "onset": {
+   "ContractionTube": 93,
+   "CUSUM": 49,
+   "Threshold": 66
+  },
+  "turn": 86,
+  "event": 35
+ },
+ "j5_judge_weave_two_lists_s1616": {
+  "onset": {
+   "ContractionTube": 70,
+   "CUSUM": 42,
+   "Threshold": 42
+  },
+  "turn": 51,
+  "event": 7
+ },
+ "j5_judge_weave_two_lists_s1617": {
+  "onset": {
+   "ContractionTube": 120,
+   "CUSUM": 78,
+   "Threshold": 78
+  },
+  "turn": 31,
+  "event": 5
+ },
+ "j5_judge_weave_two_lists_s1618": {
+  "onset": {
+   "ContractionTube": 82,
+   "CUSUM": 42,
+   "Threshold": 31
+  },
+  "turn": 41,
+  "event": 6
+ },
+ "j5_judge_weave_two_lists_s1619": {
+  "onset": {
+   "ContractionTube": 99,
+   "CUSUM": 56,
+   "Threshold": 60
+  },
+  "turn": 28,
+  "event": 61
+ },
+ "j5_judgegate_best_window_total_s1624": {
+  "onset": {
+   "ContractionTube": 86,
+   "CUSUM": 40,
+   "Threshold": 40
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_best_window_total_s1625": {
+  "onset": {
+   "ContractionTube": 83,
+   "CUSUM": 36,
+   "Threshold": 36
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_best_window_total_s1626": {
+  "onset": {
+   "ContractionTube": 134,
+   "CUSUM": 45,
+   "Threshold": 52
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_best_window_total_s1627": {
+  "onset": {
+   "ContractionTube": 156,
+   "CUSUM": 38,
+   "Threshold": 38
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_capped_running_total_s1604": {
+  "onset": {
+   "ContractionTube": 95,
+   "CUSUM": 44,
+   "Threshold": 51
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_capped_running_total_s1605": {
+  "onset": {
+   "ContractionTube": 62,
+   "CUSUM": 38,
+   "Threshold": 30
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_capped_running_total_s1606": {
+  "onset": {
+   "ContractionTube": 80,
+   "CUSUM": 32,
+   "Threshold": 32
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_capped_running_total_s1607": {
+  "onset": {
+   "ContractionTube": 77,
+   "CUSUM": 41,
+   "Threshold": 44
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_digit_tally_s1600": {
+  "onset": {
+   "ContractionTube": 148,
+   "CUSUM": 45,
+   "Threshold": 45
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_digit_tally_s1601": {
+  "onset": {
+   "ContractionTube": 211,
+   "CUSUM": 131,
+   "Threshold": 131
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_digit_tally_s1602": {
+  "onset": {
+   "ContractionTube": 108,
+   "CUSUM": 42,
+   "Threshold": 42
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_digit_tally_s1603": {
+  "onset": {
+   "ContractionTube": 89,
+   "CUSUM": 45,
+   "Threshold": 45
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_even_minus_odd_digits_s1648": {
+  "onset": {
+   "ContractionTube": 90,
+   "CUSUM": 45,
+   "Threshold": 45
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_even_minus_odd_digits_s1649": {
+  "onset": {
+   "ContractionTube": 107,
+   "CUSUM": 32,
+   "Threshold": 32
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_even_minus_odd_digits_s1650": {
+  "onset": {
+   "ContractionTube": 62,
+   "CUSUM": 30,
+   "Threshold": 30
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_even_minus_odd_digits_s1651": {
+  "onset": {
+   "ContractionTube": 60,
+   "CUSUM": 31,
+   "Threshold": 31
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_kth_occurrence_index_s1608": {
+  "onset": {
+   "ContractionTube": 69,
+   "CUSUM": 36,
+   "Threshold": 32
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_kth_occurrence_index_s1609": {
+  "onset": {
+   "ContractionTube": 125,
+   "CUSUM": 36,
+   "Threshold": 33
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_kth_occurrence_index_s1610": {
+  "onset": {
+   "ContractionTube": 72,
+   "CUSUM": 38,
+   "Threshold": 38
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_kth_occurrence_index_s1611": {
+  "onset": {
+   "ContractionTube": 118,
+   "CUSUM": 39,
+   "Threshold": 39
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_longest_digit_run_s1640": {
+  "onset": {
+   "ContractionTube": 72,
+   "CUSUM": 31,
+   "Threshold": 31
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_longest_digit_run_s1641": {
+  "onset": {
+   "ContractionTube": 58,
+   "CUSUM": 48,
+   "Threshold": 48
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_longest_digit_run_s1642": {
+  "onset": {
+   "ContractionTube": 107,
+   "CUSUM": 36,
+   "Threshold": 36
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_longest_digit_run_s1643": {
+  "onset": {
+   "ContractionTube": 81,
+   "CUSUM": 36,
+   "Threshold": 30
+  },
+  "turn": 91,
+  "event": 67
+ },
+ "j5_judgegate_mirror_differences_s1632": {
+  "onset": {
+   "ContractionTube": 133,
+   "CUSUM": 43,
+   "Threshold": 33
+  },
+  "turn": 332,
+  "event": 95
+ },
+ "j5_judgegate_mirror_differences_s1633": {
+  "onset": {
+   "ContractionTube": 82,
+   "CUSUM": 45,
+   "Threshold": 76
+  },
+  "turn": 258,
+  "event": null
+ },
+ "j5_judgegate_mirror_differences_s1634": {
+  "onset": {
+   "ContractionTube": 42,
+   "CUSUM": 30,
+   "Threshold": 30
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_mirror_differences_s1635": {
+  "onset": {
+   "ContractionTube": 114,
+   "CUSUM": 47,
+   "Threshold": 47
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_negatives_first_stable_s1644": {
+  "onset": {
+   "ContractionTube": 91,
+   "CUSUM": 43,
+   "Threshold": 43
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_negatives_first_stable_s1645": {
+  "onset": {
+   "ContractionTube": 64,
+   "CUSUM": 31,
+   "Threshold": 31
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_negatives_first_stable_s1646": {
+  "onset": {
+   "ContractionTube": 164,
+   "CUSUM": 80,
+   "Threshold": 100
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_negatives_first_stable_s1647": {
+  "onset": {
+   "ContractionTube": 103,
+   "CUSUM": 39,
+   "Threshold": 39
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_next_palindromic_above_s1620": {
+  "onset": {
+   "ContractionTube": 84,
+   "CUSUM": 39,
+   "Threshold": 39
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_next_palindromic_above_s1621": {
+  "onset": {
+   "ContractionTube": 61,
+   "CUSUM": 38,
+   "Threshold": 38
+  },
+  "turn": null,
+  "event": 181
+ },
+ "j5_judgegate_next_palindromic_above_s1622": {
+  "onset": {
+   "ContractionTube": 81,
+   "CUSUM": 35,
+   "Threshold": 35
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_next_palindromic_above_s1623": {
+  "onset": {
+   "ContractionTube": 108,
+   "CUSUM": 37,
+   "Threshold": 37
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_proper_divisor_total_s1612": {
+  "onset": {
+   "ContractionTube": 174,
+   "CUSUM": 49,
+   "Threshold": 75
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_proper_divisor_total_s1613": {
+  "onset": {
+   "ContractionTube": 53,
+   "CUSUM": 31,
+   "Threshold": 31
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_proper_divisor_total_s1614": {
+  "onset": {
+   "ContractionTube": 109,
+   "CUSUM": 44,
+   "Threshold": 44
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_proper_divisor_total_s1615": {
+  "onset": {
+   "ContractionTube": 47,
+   "CUSUM": 33,
+   "Threshold": 33
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_strict_peak_count_s1628": {
+  "onset": {
+   "ContractionTube": 135,
+   "CUSUM": 30,
+   "Threshold": 30
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_strict_peak_count_s1629": {
+  "onset": {
+   "ContractionTube": 98,
+   "CUSUM": 38,
+   "Threshold": 38
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_strict_peak_count_s1630": {
+  "onset": {
+   "ContractionTube": 70,
+   "CUSUM": 32,
+   "Threshold": 32
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_strict_peak_count_s1631": {
+  "onset": {
+   "ContractionTube": 114,
+   "CUSUM": 62,
+   "Threshold": 62
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_sum_of_two_before_count_s1636": {
+  "onset": {
+   "ContractionTube": 118,
+   "CUSUM": 39,
+   "Threshold": 56
+  },
+  "turn": 255,
+  "event": 188
+ },
+ "j5_judgegate_sum_of_two_before_count_s1637": {
+  "onset": {
+   "ContractionTube": 126,
+   "CUSUM": 35,
+   "Threshold": 35
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_sum_of_two_before_count_s1638": {
+  "onset": {
+   "ContractionTube": 98,
+   "CUSUM": 38,
+   "Threshold": 38
+  },
+  "turn": null,
+  "event": null
+ },
+ "j5_judgegate_sum_of_two_before_count_s1639": {
+  "onset": {
+   "ContractionTube": 100,
+   "CUSUM": 39,
+   "Threshold": 31
+  },
+  "turn": 306,
+  "event": 146
+ },
+ "j5_judgegate_weave_two_lists_s1616": {
+  "onset": {
+   "ContractionTube": 84,
+   "CUSUM": 45,
+   "Threshold": 41
+  },
+  "turn": 207,
+  "event": 101
+ },
+ "j5_judgegate_weave_two_lists_s1617": {
+  "onset": {
+   "ContractionTube": 96,
+   "CUSUM": 40,
+   "Threshold": 49
+  },
+  "turn": 205,
+  "event": null
+ },
+ "j5_judgegate_weave_two_lists_s1618": {
+  "onset": {
+   "ContractionTube": 90,
+   "CUSUM": 32,
+   "Threshold": 32
+  },
+  "turn": 303,
+  "event": 155
+ },
+ "j5_judgegate_weave_two_lists_s1619": {
+  "onset": {
+   "ContractionTube": 131,
+   "CUSUM": 43,
+   "Threshold": 67
+  },
+  "turn": null,
+  "event": 167
+ }
+}

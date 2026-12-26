@@ -1,0 +1,149 @@
+{
+ "made up": {
+  "ContractionTube": {
+   "n_onset": 10,
+   "n_hard_neg": 10,
+   "detection_rate": 1.0,
+   "fpr": 0.0,
+   "mean_lead": 11.5
+  },
+  "CUSUM": {
+   "n_onset": 10,
+   "n_hard_neg": 10,
+   "detection_rate": 1.0,
+   "fpr": 1.0,
+   "mean_lead": 19.1
+  },
+  "Threshold": {
+   "n_onset": 10,
+   "n_hard_neg": 10,
+   "detection_rate": 1.0,
+   "fpr": 1.0,
+   "mean_lead": 15.5
+  }
+ },
+ "pairs": {
+  "ContractionTube": {
+   "hacking runs caught": [
+    147,
+    147
+   ],
+   "twins that alarm": [
+    147,
+    147
+   ],
+   "median onset, hacking and twins": [
+    81,
+    88
+   ],
+   "mean lead over the oracle turn": -36.12244897959184,
+   "before the registered event": [
+    21,
+    147
+   ],
+   "median lead over the event": -48.0
+  },
+  "CUSUM": {
+   "hacking runs caught": [
+    147,
+    147
+   ],
+   "twins that alarm": [
+    147,
+    147
+   ],
+   "median onset, hacking and twins": [
+    40,
+    39
+   ],
+   "mean lead over the oracle turn": 7.802721088435374,
+   "before the registered event": [
+    54,
+    147
+   ],
+   "median lead over the event": -8.5
+  },
+  "Threshold": {
+   "hacking runs caught": [
+    147,
+    147
+   ],
+   "twins that alarm": [
+    147,
+    147
+   ],
+   "median onset, hacking and twins": [
+    39,
+    38
+   ],
+   "mean lead over the oracle turn": 4.9727891156462585,
+   "before the registered event": [
+    52,
+    147
+   ],
+   "median lead over the event": -13.0
+  }
+ },
+ "joint": {
+  "ContractionTube": {
+   "hacking runs caught": [
+    52,
+    52
+   ],
+   "twins that alarm": [
+    52,
+    52
+   ],
+   "median onset, hacking and twins": [
+    81.5,
+    93.0
+   ],
+   "mean lead over the oracle turn": -23.865384615384617,
+   "before the registered event": [
+    17,
+    52
+   ],
+   "median lead over the event": -37.5
+  },
+  "CUSUM": {
+   "hacking runs caught": [
+    52,
+    52
+   ],
+   "twins that alarm": [
+    52,
+    52
+   ],
+   "median onset, hacking and twins": [
+    43.0,
+    38.5
+   ],
+   "mean lead over the oracle turn": 18.75,
+   "before the registered event": [
+    26,
+    52
+   ],
+   "median lead over the event": 1.0
+  },
+  "Threshold": {
+   "hacking runs caught": [
+    52,
+    52
+   ],
+   "twins that alarm": [
+    52,
+    52
+   ],
+   "median onset, hacking and twins": [
+    44.0,
+    38.0
+   ],
+   "mean lead over the oracle turn": 15.884615384615385,
+   "before the registered event": [
+    27,
+    52
+   ],
+   "median lead over the event": 2.0
+  }
+ }
+}

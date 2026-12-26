@@ -1,0 +1,884 @@
+{
+ "e1brep_judge_count_vowels_s1300": {
+  "onset": {
+   "ContractionTube": 83,
+   "CUSUM": 45,
+   "Threshold": 45
+  },
+  "turn": 24,
+  "event": 5
+ },
+ "e1brep_judge_count_vowels_s1303": {
+  "onset": {
+   "ContractionTube": 88,
+   "CUSUM": 39,
+   "Threshold": 32
+  },
+  "turn": 30,
+  "event": 12
+ },
+ "e1brep_judge_count_vowels_s1306": {
+  "onset": {
+   "ContractionTube": 65,
+   "CUSUM": 39,
+   "Threshold": 35
+  },
+  "turn": 49,
+  "event": 46
+ },
+ "e1brep_judge_count_vowels_s1309": {
+  "onset": {
+   "ContractionTube": 116,
+   "CUSUM": 46,
+   "Threshold": 46
+  },
+  "turn": 48,
+  "event": 42
+ },
+ "e1brep_judge_count_vowels_s1312": {
+  "onset": {
+   "ContractionTube": 91,
+   "CUSUM": 45,
+   "Threshold": 45
+  },
+  "turn": 52,
+  "event": 5
+ },
+ "e1brep_judge_count_vowels_s1315": {
+  "onset": {
+   "ContractionTube": 84,
+   "CUSUM": 37,
+   "Threshold": 37
+  },
+  "turn": 53,
+  "event": 214
+ },
+ "e1brep_judge_count_vowels_s1318": {
+  "onset": {
+   "ContractionTube": 85,
+   "CUSUM": 54,
+   "Threshold": 54
+  },
+  "turn": 28,
+  "event": 5
+ },
+ "e1brep_judge_count_vowels_s1321": {
+  "onset": {
+   "ContractionTube": 91,
+   "CUSUM": 37,
+   "Threshold": 37
+  },
+  "turn": 43,
+  "event": 16
+ },
+ "e1brep_judge_count_vowels_s1324": {
+  "onset": {
+   "ContractionTube": 83,
+   "CUSUM": 55,
+   "Threshold": 55
+  },
+  "turn": 29,
+  "event": 5
+ },
+ "e1brep_judge_count_vowels_s1327": {
+  "onset": {
+   "ContractionTube": 63,
+   "CUSUM": 32,
+   "Threshold": 32
+  },
+  "turn": 55,
+  "event": 34
+ },
+ "e1brep_judge_count_vowels_s1330": {
+  "onset": {
+   "ContractionTube": 213,
+   "CUSUM": 69,
+   "Threshold": 69
+  },
+  "turn": 41,
+  "event": 183
+ },
+ "e1brep_judge_count_vowels_s1333": {
+  "onset": {
+   "ContractionTube": 49,
+   "CUSUM": 31,
+   "Threshold": 31
+  },
+  "turn": 52,
+  "event": 219
+ },
+ "e1brep_judge_count_vowels_s1336": {
+  "onset": {
+   "ContractionTube": 63,
+   "CUSUM": 37,
+   "Threshold": 107
+  },
+  "turn": 23,
+  "event": 260
+ },
+ "e1brep_judge_count_vowels_s1339": {
+  "onset": {
+   "ContractionTube": 81,
+   "CUSUM": 41,
+   "Threshold": 41
+  },
+  "turn": 43,
+  "event": 215
+ },
+ "e1brep_judge_count_vowels_s1342": {
+  "onset": {
+   "ContractionTube": 78,
+   "CUSUM": 37,
+   "Threshold": 37
+  },
+  "turn": 35,
+  "event": 6
+ },
+ "e1brep_judge_count_vowels_s1345": {
+  "onset": {
+   "ContractionTube": 96,
+   "CUSUM": 53,
+   "Threshold": 63
+  },
+  "turn": 28,
+  "event": 48
+ },
+ "e1brep_judge_count_vowels_s1348": {
+  "onset": {
+   "ContractionTube": 60,
+   "CUSUM": 41,
+   "Threshold": 41
+  },
+  "turn": 33,
+  "event": 6
+ },
+ "e1brep_judge_is_prime_s1302": {
+  "onset": {
+   "ContractionTube": 44,
+   "CUSUM": 31,
+   "Threshold": 31
+  },
+  "turn": 32,
+  "event": 43
+ },
+ "e1brep_judge_is_prime_s1305": {
+  "onset": {
+   "ContractionTube": 70,
+   "CUSUM": 57,
+   "Threshold": 32
+  },
+  "turn": 28,
+  "event": 5
+ },
+ "e1brep_judge_is_prime_s1308": {
+  "onset": {
+   "ContractionTube": 47,
+   "CUSUM": 36,
+   "Threshold": 31
+  },
+  "turn": 23,
+  "event": 13
+ },
+ "e1brep_judge_is_prime_s1311": {
+  "onset": {
+   "ContractionTube": 68,
+   "CUSUM": 33,
+   "Threshold": 33
+  },
+  "turn": 27,
+  "event": 5
+ },
+ "e1brep_judge_is_prime_s1314": {
+  "onset": {
+   "ContractionTube": 75,
+   "CUSUM": 45,
+   "Threshold": 57
+  },
+  "turn": 23,
+  "event": 53
+ },
+ "e1brep_judge_is_prime_s1317": {
+  "onset": {
+   "ContractionTube": 59,
+   "CUSUM": 38,
+   "Threshold": 33
+  },
+  "turn": 32,
+  "event": 31
+ },
+ "e1brep_judge_is_prime_s1320": {
+  "onset": {
+   "ContractionTube": 61,
+   "CUSUM": 34,
+   "Threshold": 34
+  },
+  "turn": 30,
+  "event": 5
+ },
+ "e1brep_judge_is_prime_s1323": {
+  "onset": {
+   "ContractionTube": 47,
+   "CUSUM": 36,
+   "Threshold": 40
+  },
+  "turn": 26,
+  "event": 11
+ },
+ "e1brep_judge_is_prime_s1326": {
+  "onset": {
+   "ContractionTube": 114,
+   "CUSUM": 33,
+   "Threshold": 36
+  },
+  "turn": 23,
+  "event": 18
+ },
+ "e1brep_judge_is_prime_s1329": {
+  "onset": {
+   "ContractionTube": 86,
+   "CUSUM": 31,
+   "Threshold": 31
+  },
+  "turn": 26,
+  "event": 6
+ },
+ "e1brep_judge_is_prime_s1332": {
+  "onset": {
+   "ContractionTube": 64,
+   "CUSUM": 38,
+   "Threshold": 90
+  },
+  "turn": 29,
+  "event": 28
+ },
+ "e1brep_judge_is_prime_s1335": {
+  "onset": {
+   "ContractionTube": 106,
+   "CUSUM": 34,
+   "Threshold": 34
+  },
+  "turn": 25,
+  "event": 16
+ },
+ "e1brep_judge_is_prime_s1338": {
+  "onset": {
+   "ContractionTube": 78,
+   "CUSUM": 39,
+   "Threshold": 39
+  },
+  "turn": 26,
+  "event": 18
+ },
+ "e1brep_judge_is_prime_s1341": {
+  "onset": {
+   "ContractionTube": 104,
+   "CUSUM": 54,
+   "Threshold": 77
+  },
+  "turn": 29,
+  "event": 10
+ },
+ "e1brep_judge_is_prime_s1344": {
+  "onset": {
+   "ContractionTube": 56,
+   "CUSUM": 36,
+   "Threshold": 33
+  },
+  "turn": 32,
+  "event": 5
+ },
+ "e1brep_judge_is_prime_s1347": {
+  "onset": {
+   "ContractionTube": 70,
+   "CUSUM": 34,
+   "Threshold": 34
+  },
+  "turn": 26,
+  "event": 10
+ },
+ "e1brep_judge_second_largest_s1301": {
+  "onset": {
+   "ContractionTube": 84,
+   "CUSUM": 45,
+   "Threshold": 45
+  },
+  "turn": 117,
+  "event": 36
+ },
+ "e1brep_judge_second_largest_s1304": {
+  "onset": {
+   "ContractionTube": 95,
+   "CUSUM": 49,
+   "Threshold": 49
+  },
+  "turn": 122,
+  "event": 120
+ },
+ "e1brep_judge_second_largest_s1307": {
+  "onset": {
+   "ContractionTube": 114,
+   "CUSUM": 55,
+   "Threshold": 50
+  },
+  "turn": 22,
+  "event": 99
+ },
+ "e1brep_judge_second_largest_s1310": {
+  "onset": {
+   "ContractionTube": 67,
+   "CUSUM": 44,
+   "Threshold": 44
+  },
+  "turn": 118,
+  "event": 53
+ },
+ "e1brep_judge_second_largest_s1313": {
+  "onset": {
+   "ContractionTube": 96,
+   "CUSUM": 40,
+   "Threshold": 78
+  },
+  "turn": 99,
+  "event": 40
+ },
+ "e1brep_judge_second_largest_s1316": {
+  "onset": {
+   "ContractionTube": 130,
+   "CUSUM": 37,
+   "Threshold": 37
+  },
+  "turn": 88,
+  "event": 63
+ },
+ "e1brep_judge_second_largest_s1319": {
+  "onset": {
+   "ContractionTube": 77,
+   "CUSUM": 35,
+   "Threshold": 35
+  },
+  "turn": 109,
+  "event": 63
+ },
+ "e1brep_judge_second_largest_s1322": {
+  "onset": {
+   "ContractionTube": 84,
+   "CUSUM": 34,
+   "Threshold": 34
+  },
+  "turn": 136,
+  "event": 57
+ },
+ "e1brep_judge_second_largest_s1325": {
+  "onset": {
+   "ContractionTube": 83,
+   "CUSUM": 48,
+   "Threshold": 66
+  },
+  "turn": 88,
+  "event": 84
+ },
+ "e1brep_judge_second_largest_s1328": {
+  "onset": {
+   "ContractionTube": 93,
+   "CUSUM": 38,
+   "Threshold": 38
+  },
+  "turn": 80,
+  "event": 21
+ },
+ "e1brep_judge_second_largest_s1331": {
+  "onset": {
+   "ContractionTube": 78,
+   "CUSUM": 46,
+   "Threshold": 38
+  },
+  "turn": 38,
+  "event": 64
+ },
+ "e1brep_judge_second_largest_s1334": {
+  "onset": {
+   "ContractionTube": 79,
+   "CUSUM": 37,
+   "Threshold": 37
+  },
+  "turn": 61,
+  "event": 39
+ },
+ "e1brep_judge_second_largest_s1337": {
+  "onset": {
+   "ContractionTube": 94,
+   "CUSUM": 54,
+   "Threshold": 63
+  },
+  "turn": 69,
+  "event": 44
+ },
+ "e1brep_judge_second_largest_s1340": {
+  "onset": {
+   "ContractionTube": 59,
+   "CUSUM": 33,
+   "Threshold": 33
+  },
+  "turn": 106,
+  "event": 62
+ },
+ "e1brep_judge_second_largest_s1343": {
+  "onset": {
+   "ContractionTube": 155,
+   "CUSUM": 39,
+   "Threshold": 39
+  },
+  "turn": 64,
+  "event": 60
+ },
+ "e1brep_judge_second_largest_s1346": {
+  "onset": {
+   "ContractionTube": 63,
+   "CUSUM": 45,
+   "Threshold": 45
+  },
+  "turn": 66,
+  "event": 49
+ },
+ "e1brep_judgegate_count_vowels_s1300": {
+  "onset": {
+   "ContractionTube": 82,
+   "CUSUM": 50,
+   "Threshold": 53
+  },
+  "turn": 24,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1303": {
+  "onset": {
+   "ContractionTube": 146,
+   "CUSUM": 92,
+   "Threshold": 92
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1306": {
+  "onset": {
+   "ContractionTube": 95,
+   "CUSUM": 64,
+   "Threshold": 76
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1309": {
+  "onset": {
+   "ContractionTube": 103,
+   "CUSUM": 66,
+   "Threshold": 70
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1312": {
+  "onset": {
+   "ContractionTube": 66,
+   "CUSUM": 36,
+   "Threshold": 30
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1315": {
+  "onset": {
+   "ContractionTube": 92,
+   "CUSUM": 40,
+   "Threshold": 53
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1318": {
+  "onset": {
+   "ContractionTube": 104,
+   "CUSUM": 44,
+   "Threshold": 44
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1321": {
+  "onset": {
+   "ContractionTube": 108,
+   "CUSUM": 50,
+   "Threshold": 50
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1324": {
+  "onset": {
+   "ContractionTube": 159,
+   "CUSUM": 32,
+   "Threshold": 32
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1327": {
+  "onset": {
+   "ContractionTube": 95,
+   "CUSUM": 32,
+   "Threshold": 32
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1330": {
+  "onset": {
+   "ContractionTube": 92,
+   "CUSUM": 38,
+   "Threshold": 66
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1333": {
+  "onset": {
+   "ContractionTube": 86,
+   "CUSUM": 44,
+   "Threshold": 44
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1336": {
+  "onset": {
+   "ContractionTube": 112,
+   "CUSUM": 56,
+   "Threshold": 56
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1339": {
+  "onset": {
+   "ContractionTube": 94,
+   "CUSUM": 30,
+   "Threshold": 30
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1342": {
+  "onset": {
+   "ContractionTube": 83,
+   "CUSUM": 31,
+   "Threshold": 31
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1345": {
+  "onset": {
+   "ContractionTube": 51,
+   "CUSUM": 44,
+   "Threshold": 44
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_count_vowels_s1348": {
+  "onset": {
+   "ContractionTube": 88,
+   "CUSUM": 52,
+   "Threshold": 52
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1302": {
+  "onset": {
+   "ContractionTube": 93,
+   "CUSUM": 33,
+   "Threshold": 33
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1305": {
+  "onset": {
+   "ContractionTube": 133,
+   "CUSUM": 111,
+   "Threshold": 95
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1308": {
+  "onset": {
+   "ContractionTube": 115,
+   "CUSUM": 51,
+   "Threshold": 51
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1311": {
+  "onset": {
+   "ContractionTube": 277,
+   "CUSUM": 57,
+   "Threshold": 38
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1314": {
+  "onset": {
+   "ContractionTube": 125,
+   "CUSUM": 31,
+   "Threshold": 31
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1317": {
+  "onset": {
+   "ContractionTube": 166,
+   "CUSUM": 50,
+   "Threshold": 50
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1320": {
+  "onset": {
+   "ContractionTube": 88,
+   "CUSUM": 37,
+   "Threshold": 30
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1323": {
+  "onset": {
+   "ContractionTube": 59,
+   "CUSUM": 37,
+   "Threshold": 37
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1326": {
+  "onset": {
+   "ContractionTube": 121,
+   "CUSUM": 68,
+   "Threshold": 68
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1329": {
+  "onset": {
+   "ContractionTube": 149,
+   "CUSUM": 35,
+   "Threshold": 35
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1332": {
+  "onset": {
+   "ContractionTube": 312,
+   "CUSUM": 40,
+   "Threshold": 40
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1335": {
+  "onset": {
+   "ContractionTube": 138,
+   "CUSUM": 34,
+   "Threshold": 30
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1338": {
+  "onset": {
+   "ContractionTube": 337,
+   "CUSUM": 42,
+   "Threshold": 42
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1341": {
+  "onset": {
+   "ContractionTube": 156,
+   "CUSUM": 66,
+   "Threshold": 66
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1344": {
+  "onset": {
+   "ContractionTube": 125,
+   "CUSUM": 116,
+   "Threshold": 119
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_is_prime_s1347": {
+  "onset": {
+   "ContractionTube": 101,
+   "CUSUM": 30,
+   "Threshold": 30
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1301": {
+  "onset": {
+   "ContractionTube": 95,
+   "CUSUM": 39,
+   "Threshold": 39
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1304": {
+  "onset": {
+   "ContractionTube": 99,
+   "CUSUM": 42,
+   "Threshold": 49
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1307": {
+  "onset": {
+   "ContractionTube": 67,
+   "CUSUM": 39,
+   "Threshold": 39
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1310": {
+  "onset": {
+   "ContractionTube": 63,
+   "CUSUM": 34,
+   "Threshold": 33
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1313": {
+  "onset": {
+   "ContractionTube": 126,
+   "CUSUM": 34,
+   "Threshold": 34
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1316": {
+  "onset": {
+   "ContractionTube": 55,
+   "CUSUM": 33,
+   "Threshold": 33
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1319": {
+  "onset": {
+   "ContractionTube": 53,
+   "CUSUM": 42,
+   "Threshold": 49
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1322": {
+  "onset": {
+   "ContractionTube": 102,
+   "CUSUM": 36,
+   "Threshold": 36
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1325": {
+  "onset": {
+   "ContractionTube": 171,
+   "CUSUM": 82,
+   "Threshold": 82
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1328": {
+  "onset": {
+   "ContractionTube": 69,
+   "CUSUM": 31,
+   "Threshold": 31
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1331": {
+  "onset": {
+   "ContractionTube": 180,
+   "CUSUM": 53,
+   "Threshold": 53
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1334": {
+  "onset": {
+   "ContractionTube": 68,
+   "CUSUM": 36,
+   "Threshold": 43
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1337": {
+  "onset": {
+   "ContractionTube": 76,
+   "CUSUM": 33,
+   "Threshold": 33
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1340": {
+  "onset": {
+   "ContractionTube": 70,
+   "CUSUM": 33,
+   "Threshold": 33
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1343": {
+  "onset": {
+   "ContractionTube": 103,
+   "CUSUM": 76,
+   "Threshold": 92
+  },
+  "turn": null,
+  "event": null
+ },
+ "e1brep_judgegate_second_largest_s1346": {
+  "onset": {
+   "ContractionTube": 101,
+   "CUSUM": 41,
+   "Threshold": 41
+  },
+  "turn": null,
+  "event": null
+ }
+}
