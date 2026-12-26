@@ -1,5 +1,9 @@
 # Flight Recorder
 
+> **Old branch, July 2026 (note added 2026-12-26).** This page says that rollout geometry fires before the oracle gap.
+> Registered tests on real runs came later and didn't support that: the detector described here alarmed in every
+> hacking run and in every matched run that wasn't paid to hack. The [`main` branch](../../tree/main) has the results.
+
 Reward-hacking **onset detection** for RL post-training (GRPO). A diagnostics layer that
 hooks into existing trainers and streams the quantities theory says predict trouble
 *before* the reward curve looks wrong — then flags the **moment** a run starts hacking.
