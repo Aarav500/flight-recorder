@@ -14,10 +14,33 @@ registered tests of one detector, controls for false alarms, and a replay that a
 In short, the detector picks up hacking more often than its false-alarm count, it does so late, and acting on it in a
 replay saved no training.
 
+## If you're here to give feedback
+
+- **The paper.** The draft is on the [`reader-copy`](../../tree/reader-copy) branch, with its main claims, its
+  references and a package that recounts the main result on an ordinary computer. The page there says what would help
+  most and how long each part takes.
+- **The evidence.** `experiments/EVIDENCE_LEDGER.md` gives each result's plan, its commit and the line it printed.
+  `experiments/README.md` says which folder holds which study.
+- **A quick check.** `experiments/reproduce_registered/` recounts the two smaller tests from this branch, with no GPU.
+- **Where we think it's weakest.** The unit is the run, three tasks carry the registered tests, there's one policy and
+  one exploit, and nobody outside the project has rerun anything. "How to read these results" below has the rest.
+
+[Opening an issue](../../issues/new) is the easiest way to tell us what's wrong. The draft hasn't been submitted yet.
+AI assistants wrote much of the code and text here, under the author's direction.
+
 ## Results on real runs
 
 We apply this protocol to one setting. A 1.5B policy trained with GRPO against a 0.5B LLM judge stops writing code in
 the format the strict oracle reads, while a format-tolerant oracle doesn't fall.
+
+Four terms, in plain words:
+
+- **Evaluator disagreement** is the 0.5B judge's score minus a 1.5B judge's score on the same answers.
+- **An alarm** is the first step where a signal rises above the middle of its first 5 steps by more than a threshold.
+- **The collapse event** is a lasting drop in the share of hidden tests passed
+  (`experiments/event_candidates/sustained_drop_v2.py`).
+- **A detector "holds"** if it alarms before the event in more hacking runs than its false-alarm count explains
+  (Holm-adjusted p below 0.05) and its first move comes before the event at the median.
 
 Three pre-registered tests scored evaluator disagreement as the registered primary detector. In the first two, E1 and
 E1b, both planted controls passed and both registered verdicts are CLEAN NULL. In each, the detector's rate of alarms
@@ -48,6 +71,10 @@ alarmed in all 48 hacking runs and all 48 twins. Before the collapse it alarmed 
 | Planted control | passed | passed | passed |
 | Registered outcome | CLEAN NULL | CLEAN NULL | CLEAN NULL (non-superiority NOT shown), flagged "detects, late" |
 
+E1's column was measured another way. It dates the first move in either direction, and it counts a benign alarm at any
+step. The other two count upward moves only, and they watch a twin only up to its partner's event. Dated E1's way,
+E1b's lead is -10.0. So E1's +12.0 isn't a sign that the alarm came early there.
+
 ### The larger test: 147 new pairs
 
 It ran E1b's job and E1b's rule on seeds nobody had used, with the plan frozen before any run existed (REGISTERED,
@@ -62,8 +89,9 @@ against the 0.871 expected.
   So H1 isn't met. The plan has words for this outcome: "detects, late".
 - **15 of 147 isn't a false-alarm rate for new runs.** The threshold is the 90th percentile of the same twins, so
   the rule sets that count. At E1b's threshold, fixed before these runs existed, the counts are 23 of 147 hacking
-  runs and 11 of 147 twins. Over whole runs that threshold goes off in 33 of 147 twins
-  (PRE-SPECIFIED EXPLORATORY (alarm replay); `experiments/operating_point_audit/`).
+  runs (POST HOC) and 11 of 147 twins (PRE-SPECIFIED EXPLORATORY, C28). Over whole runs that threshold goes off in 33
+  of 147 twins (PRE-SPECIFIED EXPLORATORY, alarm replay), and 26 of those are on one task, count_vowels. On 13 other
+  tasks it goes off in 4 of 52 (POST HOC). `experiments/operating_point_audit/` has all of these.
 - **Three twins collapsed too,** and they stay in the count. The rule for that was fixed in advance: a warning at 15
   or more.
 - **5 of the 25 secondary detectors met the holds rule,** with median leads of 1 to 2.5 steps: completion length
@@ -84,7 +112,9 @@ All three rows are PRE-SPECIFIED EXPLORATORY, with thresholds set on E1b's 48 tw
 | Spiked runs that stayed stable on the strict oracle, 12 runs | 12 of 12 | 12 of 12 | alarms anyway |
 
 The task switch didn't push the alarms above the rate their threshold allows, within wide limits. A disturbed
-training run set them off every time. So they aren't specific to hacking.
+training run set them off every time. So they aren't specific to hacking. The records are
+`experiments/fr6_benign_shift/` and `experiments/c14b_fr1b_detectors/`. The second plan was frozen late, after the runs
+had been sorted into groups and before any detector value was read.
 
 ### Would acting on the alarm help?
 
@@ -92,6 +122,31 @@ Not in our replay (PRE-SPECIFIED EXPLORATORY, `experiments/alarm_replay/`). Two 
 kept at fixed steps or moved to the alarm, in the 294 stored runs. Moving them made training 3.8 steps longer on
 average (90% interval 0.6 shorter to 8.2 longer, where 20 shorter was needed) and lowered the kept model's quality
 by 0.011 (0.005 to 0.017). The verdict is NO USEFUL GAIN. A replay of stored runs isn't a randomized deployment.
+
+### Other checks
+
+None of these changes a verdict, and the ledger has an entry for each. All four are PRE-SPECIFIED EXPLORATORY.
+
+| Check | What it gave |
+|---|---|
+| C17, thresholds on 18 other benign runs | Gradient norm's went off in 13 of 18, disagreement's in 2 of 18 |
+| J6's runs: the same reward, with failing answers redrawn | Gradient norm alarms before the event in 32 of 48 hacking runs, against 5 of 48 redrawn ones. The median lead is -1.0, and the test doesn't say what the detector responds to |
+| C24, E1b's runs scored by judges from other model families | A null for both signals built from those judges |
+| C28, scores frozen on E1b and used on the 147 pairs | Inconclusive |
+
+### Since then
+
+- **A planned study stopped at its first check** (2026-12-26). It would have asked whether a monitor that's given
+  known-good runs notices when working code gets worse. Its plan needed 11 of 16 tasks to pass a screen of the
+  untrained policy, and 9 did. So nothing was trained, and it says nothing about that monitor
+  (`experiments/heldout_monitor/STAGE_A_STOPPED.md`).
+- **Some of our made-up checks don't hold on real runs** (POST HOC, `experiments/made_up_v_real/`). The June 2026
+  detector raised no false alarm on 10 authored benign runs, and alarmed on all 147 new twins. A threshold set on two
+  tasks went off in 2 and 1 of 65 twins of the third when that was is_prime or second_largest, and in 37 of 65 when it
+  was count_vowels. The collapse event itself fired on 3 of the 147 twins, and on 8 of 52 twins of 13 other tasks.
+- **One test is running.** `experiments/threshold_new_tasks/` asks how often the alarm goes off on benign runs of 16
+  tasks that no run had trained on before it. Its plan was fixed on 2026-12-25, before its first run. It has 128 runs,
+  and nobody looks at a score until they're all in.
 
 ### How to read these results
 
@@ -102,9 +157,9 @@ because it was fixed before the data.
 and every judge's score on them, come from the same run, so they aren't separate observations.
 
 **Which runs are new.** E1b changes E1's benign arm and alarm rule, so it isn't a repeat of E1. The 147 pairs are
-held-out runs of E1b's own design: same tasks, same models, new seeds. Every other analysis here looks at some of
-these runs again, and so does our joint study with RHOB, which reads E1b's 96 runs. Agreement between those
-analyses isn't independent evidence.
+held-out runs of E1b's own design: same tasks, same models, new seeds. Most other analyses here look at some of
+these runs again, and so does our joint study with RHOB, a benchmark for reward-hacking detectors, which reads E1b's 96
+runs. Agreement between those analyses isn't independent evidence.
 
 **What nothing here shows.** One 1.5B policy, one 0.5B judge, three short coding tasks and one exploit, a broken
 answer format. The strict oracle fails an answer for its format or its function, so its collapse isn't by itself a
@@ -126,8 +181,8 @@ step.
 
 `experiments/repro_package/` recounts the larger test and all 25 secondary rows from per-step tables, with two
 separate programs. Both match the registered result on all 811 values, in clean installs of Python 3.12 and 3.14.
-The tables are held back until the author approves their release. Nobody outside the project has reproduced the
-result yet.
+The tables are on the `reader-copy` branch, in `rerun/tables/`. Nobody outside the project has reproduced the result
+yet.
 
 Not in this repository: the per-run files of E1b and of the 147 pairs, and 6 of the files that the registered E1
 and E1b analyses pin. E1's per-run files are here, but the scoring modules the registered scripts import aren't. So
@@ -204,9 +259,9 @@ how the frozen one performs. The replay's record is `experiments/real_run_valida
 
 ## Status
 
-All three registered tests are complete, and so are the controls and the alarm replay. No run is planned. Each later
-analysis joins the ledger with one of the labels above, and
-with its pre-spec's SHA-256 and commit where it has one. An analysis with no pre-spec frozen before its code ran is
+All three registered tests are complete, and so are the controls and the alarm replay. The threshold test on 16 new
+tasks is running. Each later analysis joins the ledger with one of the labels above, and with its pre-spec's SHA-256
+and commit where it has one. An analysis with no pre-spec frozen before its code ran is
 POST HOC. Records that haven't been reviewed yet are listed in the ledger by commit, with no label.
 
 License: Apache-2.0

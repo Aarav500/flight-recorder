@@ -7,7 +7,7 @@
 > reduced-capacity condition at a lower learning rate, `../experiments/phase2/phase2_lowlr.json` (3 seeds at lr 2e-6),
 > carries its own note: "n=3 lower-lr resolution: disagreement lags(42/never/88) or flat; hidden first/co-incident; KL
 > at best simultaneous; NO signal leads". No pre-spec for that run is in the repository, so its note is POST HOC. The
-> registered tests that came later (E1 and E1b) are in `../experiments/EVIDENCE_LEDGER.md` with their status, and so
+> registered tests that came later (E1, E1b and one on 147 new pairs) are in `../experiments/EVIDENCE_LEDGER.md` with their status, and so
 > is that run. The rest of this page is unchanged.
 >
 > DELEGATED 2026-12-18: chosen by the assistant on the author's instruction; he has not read the final text and can veto it.

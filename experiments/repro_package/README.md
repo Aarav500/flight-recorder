@@ -11,7 +11,15 @@ cheating has taken over. The plan's words for that are "detects, late". It isn't
 
 ## Run it
 
-Python 3.11 or later, from this folder:
+**Get the data first.** The tables aren't in `experiments/repro_package/` on `main`. The branch `reader-copy` has this
+package with them, in its folder `rerun/`, and the commands below run from there:
+
+```
+git clone --branch reader-copy --single-branch THIS_REPOSITORYS_ADDRESS reader-copy
+cd reader-copy/rerun
+```
+
+Python 3.11 or later:
 
 ```
 python -m venv env

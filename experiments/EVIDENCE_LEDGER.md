@@ -26,28 +26,31 @@ against commit `de75100`. It was updated on 2026-12-18 against `13c85a0`, the la
 commits that followed `7e89d42` that day. A committed record that bears on these results and isn't listed here is a
 gap in this file. Records added on 2026-12-18 that have no entry yet are listed by commit in their own section. On
 2026-12-21 the C13 to C22, C24 and J6 entries were brought up to `72ee2f6`. The other entries weren't rechecked then.
-On 2026-12-22 C24's entry got its result, from `7b50334`, and the C1c count and C24's supplement were
-added. Later that day both of C24's "Checked" lines were brought up to launch cpu5x, and FR-1b's yield result went in,
-then its supply census. On 2026-12-24 (UTC) FR-1b's extension census went in. No other entry was rechecked for
-that. On 2026-12-25, after a review request of that day for an updated ledger, the file was checked against `00f3fda`.
-The 147-pair study, C14b, FR-6, the two-detector test on J6's runs, the alarm replay and C28 got entries, and C13 to
-C22 got their results. The bottom line, the unit note, the summary table and the lists at the end were brought up to
-date. No other entry was rechecked then, and no old verdict changed.
+On 2026-12-22 C24's entry got its result, from `7b50334`, and the C1c count and C24's supplement were added. Later
+that day both of C24's "Checked" lines were brought up to launch cpu5x, and FR-1b's yield result went in, then its
+supply census. On 2026-12-24 (UTC) FR-1b's extension census went in. No other entry was rechecked for that. On
+2026-12-25, after a review request of that day for an updated ledger, the file was checked against `00f3fda`. The
+147-pair study, C14b, FR-6, the two-detector test on J6's runs, the alarm replay and C28 got entries, and C13 to C22
+got their results. The bottom line, the unit note, the summary table and the lists at the end were brought up to date.
+No other entry was rechecked then, and no old verdict changed. On 2026-12-26 (UTC) the held-out monitor study, the
+threshold test on new tasks and the comparison of made-up data with real runs got entries. The recount package's
+status and the note on J5's rows were brought up to date, against `23d9408`. Nothing else was rechecked.
 
 Each entry gives the question and the label. Then it gives the pre-spec with its SHA-256 and commit, and the result
 file with its commit. It quotes the headline as the result file prints it, and it ends with the status.
 
-How it was checked. Every SHA-256 below equals the hash of `git show <commit>:<path>` at the commit named, and each
-of those blobs has LF line endings. The one exception is E2's verdict file, committed in `cae02f7` with the CRLF line
+How it was checked. Every SHA-256 below equals the hash of `git show <commit>:<path>` at the commit named, and each of
+those blobs has LF line endings. The one exception is E2's verdict file, committed in `cae02f7` with the CRLF line
 endings that C11's launch record pins. Its SHA-256 is of those CRLF bytes. Every commit named is on this branch, apart
-from one old id that's marked as old. No number here was recomputed from run data. The synthetic table was rerun with
-`flr eval` on 2026-12-18, and that uses no run data. C11's plain-words reading of its two probes was checked against
-the committed probe step files, and no number from that check is quoted. Headlines inside quotes are copied from the
-result files word for word. Runs of spaces inside a printed table row are shortened. Where the only record of a result
-is a commit message, the entry says so and quotes the message. A few numbers come from files that aren't committed,
-and each one says so where it appears. C11's cost of about USD 17 sits in C11's local result note. The 41-cell count of the earlier early-warning sweep comes from a local table. C24's launch
-status, for the scoring and for the analysis, comes from local records, which aren't committed either. (C11's verdicts were committed on 2026-12-18
-in `7e89d42`.)
+from one old id that's marked as old and one commit of the joint repository, also marked. No number here was
+recomputed from run data. The synthetic table was rerun with `flr eval` on 2026-12-18, and that uses no run data.
+C11's plain-words reading of its two probes was checked against the committed probe step files, and no number from
+that check is quoted. Headlines inside quotes are copied from the result files word for word. Runs of spaces inside a
+printed table row are shortened. Where the only record of a result is a commit message, the entry says so and quotes
+the message. A few numbers come from files that aren't committed, and each one says so where it appears. C11's cost of
+about USD 17 sits in C11's local result note. The 41-cell count of the earlier early-warning sweep comes from a local
+table. C24's launch status, for the scoring and for the analysis, comes from local records, which aren't committed
+either. (C11's verdicts were committed on 2026-12-18 in `7e89d42`.)
 
 ## Labels
 
@@ -111,6 +114,9 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | Alarm replay, the 147 pairs | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (alarm replay)" | `78fd524` | `b218abc` | Final. NO USEFUL GAIN |
 | Alarm replay, J5's runs | PRE-SPECIFIED EXPLORATORY | the same | `78fd524` | `330464d` | Final. SECOND READING, DECIDES NOTHING |
 | C28, scores frozen on E1b | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (C28)" | `0beb0e8`; weights `cc0938a` | `b66cd83` | Final. INCONCLUSIVE |
+| Held-out monitor study, stage A | none applies: it stopped before any run it would've scored | none printed | plan in the joint repository, `6814a9c` there; rules and code `426a506` | `23d9408` | Final. STOPPED at its setup check, 9 of 16 tasks usable where 11 were needed. No training |
+| Threshold test on 16 new tasks | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED" | `1664c1c` | none yet | Running. No score has been read |
+| Made-up data against real runs | POST HOC | "POST HOC" | none | `2b9c443` | Final. Some of the made-up checks don't carry over to real runs |
 | Joint instrumentation | none applies: a tool, no result | none printed | none | none; code `0ae1e33` | Run only on made-up runs |
 | J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
 | C1c count on E1b's rewards | POST HOC | "POST HOC" | rule `2ff495e`; code `e20cd7b` | `e36193c` | Final. WITHIN CUTOFF |
@@ -968,8 +974,9 @@ after the launches, and every line reads no at every stage.
   J5, a joint study on 13 other tasks. "RESULT: SECOND READING, DECIDES NOTHING". "steps saved against the fixed
   schedule (135, 275): -18.8 [-29.4, -8.1]". "quality change: -0.022 [-0.042, -0.003]". The report also prints "steps
   saved against another run's alarm: +6.1 [+0.6, +11.6]". That's no gain, since both used more steps than the fixed
-  schedule, and it's never quoted without the -18.8 beside it. These J5 rows are here while the repository is private.
-  The commit message says: "Making them public needs the author's own yes."
+  schedule, and it's never quoted without the -18.8 beside it. The commit message says of these J5 rows:
+  "Making them public needs the author's own yes." The author made the repository public on 2026-12-26 (UTC). They were
+  then told that these rows had become public with it, and answered "Leave it up".
 - **Limits.** The plan requires this beside the reading: "The check looks back 20 steps, so an alarm at the start of a
   collapse can spend its check too early. This says nothing against an earlier alarm with another action." It also
   requires the "alarm at the event" row. On the 147 pairs a check moved to the event itself used 303.0 steps at
@@ -1020,8 +1027,44 @@ after the launches, and every line reads no at every stage.
 - **Held-out threshold.** E1b's threshold for disagreement, 0.1871, on the 147 new twins: 11 of 147 inside the matched
   windows (0.075, 95% 0.038 to 0.130; PRE-SPECIFIED EXPLORATORY (C28)) and 33 of 147 over the whole run (0.224, 95%
   0.160 to 0.301; PRE-SPECIFIED EXPLORATORY (alarm replay)). On the hacking runs it gives 23 hits of 147 (0.156, 95%
-  0.102 to 0.225; POST HOC).
-- **Status.** Built and checked on Windows only. Not published, and nobody outside the project has run it.
+  0.102 to 0.225; POST HOC). Of the 33 twins, 26 are on count_vowels, and the other two tasks give 7 of 98. On the
+  joint study's 13 other tasks it goes off in 4 of 52 twins over the whole run (`f016db2`; POST HOC).
+- **Status.** It ran on Windows, and on 2026-12-25 on a clean Linux machine (`f016db2`). Its tables aren't on this
+  branch. They're on the branch `reader-copy`, in `rerun/tables/`, and the repository has been public since 2026-12-26
+  (UTC). Nobody outside the project has run it.
+
+### Held-out monitor study, stage A (2026-12-26)
+
+- **Question.** Does a monitor that's given known-good runs notice when working code gets worse? Stage A was to find out
+  whether training could produce such runs at all.
+- **Label.** None applies. It stopped before any run that it would've scored.
+- **Plan.** `paper_joint/VALIDATION_PROPOSAL.md` in the joint repository, which is private, at `6814a9c` there. The
+  detailed rules, the code and the test sets are here, `experiments/heldout_monitor/` at `426a506`, before the launch.
+- **Result.** `CHECK_REPORT.md` and `STAGE_A_STOPPED.md` in that folder (`23d9408`): "The plan needs 11 of the 16 tasks
+  to pass the screen. 9 did."
+- **Status.** Final. Nothing was trained and nothing else launches. It says nothing for or against the monitor.
+
+### Threshold test on 16 new tasks (running)
+
+- **Question.** How often does E1b's threshold for disagreement go off over a whole run, on benign runs of tasks it has
+  never seen?
+- **Label.** PRE-SPECIFIED EXPLORATORY. The plan's own word is "PRE-SPECIFIED", and it says it "isn't registered
+  anywhere".
+- **Plan.** `experiments/threshold_new_tasks/PRESPEC.md` at `1664c1c`, SHA-256
+  `d29734b1ec180749a0e10545cb7b9c43c132ca7354f9b1e29c8804158c98ee20`, committed at 22:54:37Z on 2026-12-25. Its first
+  run started at 22:58:56Z, by the launch record, which isn't committed.
+- **Status.** Running, 128 runs planned. By the plan nobody reads a score before every run is in.
+
+### Made-up data against real runs (2026-12-25)
+
+- **Question.** Several checks here ran on made-up data. Do real runs give the same answer?
+- **Label.** POST HOC. All the runs had been read before.
+- **Files.** `experiments/made_up_v_real/` (`2b9c443`): the plan, `compare.py`, its outputs and a README with all six rows.
+- **What it gives.** The June 2026 detector alarmed on 0 of 10 authored benign runs, on 147 of 147 real twins, and on 52
+  of 52 twins of 13 other tasks. A threshold set on two tasks and used on the third went off in 2 of 65 twins
+  (is_prime), 1 of 65 (second_largest) and 37 of 65 (count_vowels). The collapse event fired on 0 of 48, 3 of 147 and
+  8 of 52 twins.
+- **Status.** Final. It's no test, and it changes no verdict.
 
 ### J6 free checks (2026-12-18)
 
@@ -1326,6 +1369,8 @@ Each line holds as of `13c85a0`, apart from the ones that start with 2026-12-25.
   here. One harvested PRIME probe run sits in `runs/prime/` (`5d04e9c`) with no result that scores it.
 - 2026-12-25: the per-run files of the 147-pair study, FR-1b, FR-6, J5 and J6 aren't on this branch.
 - 2026-12-25: C13's cache arrays, and the logs of C13 to C17's launch, stay out of git, as `d0550c3` says.
+- 2026-12-26: the held-out monitor study's judge scores are closed and stay local, and so are the threshold test's run
+  files.
 - 2026-12-25: no C26 or C27 result is committed. J5's and J6's own results have no entry here.
 
 ## How to follow the evidence chain
@@ -1434,4 +1479,8 @@ Each line holds as of `13c85a0`, apart from the ones that start with 2026-12-25.
   PRE-SPECIFIED EXPLORATORY, with its late freeze stated. It rechecked only those entries and the lists around them,
   and it changes no old verdict.
   DELEGATED 2026-12-25: chosen by the assistant on the author's instruction; the author hasn't read the final text
+  and can veto it.
+- The 2026-12-26 update gives the held-out monitor study no label, since nothing in it was scored. It labels the
+  threshold test PRE-SPECIFIED EXPLORATORY, the nearest label here to the plan's own word.
+  DELEGATED 2026-12-26: chosen by the assistant on the author's instruction; the author hasn't read the final text
   and can veto it.

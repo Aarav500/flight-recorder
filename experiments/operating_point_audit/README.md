@@ -51,8 +51,9 @@ study's 104 runs: 4 hacking runs and 4 matched twins on each of 13 tasks that E1
    no window, and 4 because the signal never rose. They stay in the 147.
 5. **Later steps.** E1's velocity and acceleration used two later steps, and its alarm search began before the
    baseline was complete. E1b fixed both, and every study after it uses only the past.
-6. **The event's date matters for short leads.** A separate reading of the event rule moved the date in 76 of 294
-   runs, and four of the five secondary detectors that hold then stopped holding (`../repro_package/README.md`).
+6. **The event's date matters for short leads.** A separate reading of the event rule moved the date in 76 of the 147
+   hacking runs, and four of the five secondary detectors that hold then stopped holding
+   (`../repro_package/README.md`).
 
 7. **One task drives the whole-run rate.** Of the 33 new twins above the threshold, 26 are on `count_vowels`, out of
    49 there. The other two tasks give 7 of 98, and the 13 other tasks 4 of 52. So the 22.4% is mostly about one task.

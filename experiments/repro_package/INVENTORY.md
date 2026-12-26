@@ -1,10 +1,10 @@
 # What's in the package, and what isn't
 
-**Release status, 2026-12-25: shared with chosen readers, not public.** The author said yes on 2026-12-25 to putting
-the numbers of the 147 pairs, and the rows on the joint study's 104 runs, on a private GitHub branch for a reader.
-That isn't a public release. There's no licence yet, so a reader shouldn't pass the numbers on.
+**Release status, 2026-12-26: visible to anyone, with no licence yet.** On 2026-12-25 the author said yes to putting
+the numbers of the 147 pairs, and the rows on the joint study's 104 runs, on a GitHub branch for a reader. The
+repository was private then, and the author made it public on 2026-12-26. Please ask before you reuse the numbers.
 
-## In the zip
+## In the package
 
 | File | What it is |
 |---|---|
@@ -55,13 +55,13 @@ Each hash is of the committed file. The commit is the last one that changed it.
 |---|---|
 | The models' answers and the scores of single answers | Not approved for release. The answers come from a model with its own terms |
 | Raw run files, trainer logs and machine logs of the 294 runs | They hold the answers, machine ids and local paths |
-| `e1b_analysis_spec.md`, `e1b_preregistration.md` and the registered code | They name the author, so a blind reader can't have them. `RULE.md` states the rule in full |
+| `e1b_analysis_spec.md`, `e1b_preregistration.md` and the registered code | They name the author, so a copy for blind review can't hold them. They're on the branch `main`, in `experiments/`. `RULE.md` states the rule in full |
 | The joint study's 104 runs, step by step | They belong to the joint study. Only the replay's rows are here |
 | The judges' and the policy's weights | Public models, not redistributed. Their names are in `runs.csv` |
-| Approvals, launch code, cloud settings and cost records | Private |
+| Approvals, launch code and cost records | A recount doesn't need them. Some are on `main` |
 
-## Before it can be public
+## Still to do
 
-1. The author approves a public release, and picks a licence and a place.
+1. The author picks a licence for the tables and a lasting place for them.
 2. A person reads `specs/` once. The plans quote the author's approvals, though they hold no name.
-3. While the paper is under blind review, the place mustn't show the author's name.
+3. A copy for blind review needs a place that doesn't show the author's name.

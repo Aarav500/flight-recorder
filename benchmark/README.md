@@ -6,7 +6,9 @@
 > well on the same grid. The early-warning TPR of 0 is no longer a headline. The registered tests that came later (E1
 > and E1b) report a clean null with a margin instead: no anticipation beyond TPR minus FPR of 0.25. On E1b, an exact
 > test of the same margin doesn't rule that advantage out (p 0.086, POST HOC). The `paper/` paths this page names
-> aren't in the repository, so its Reproducibility section doesn't hold from here. The analysis scripts and the hash
+> aren't in the repository, so its Reproducibility section doesn't hold from here. A third
+> registered test, on 147 new pairs, came on 2026-12-24: 34 of 147 hacking runs against 15 of 147 twins, with a median
+> lead of -10.0 steps, "detects, late". The analysis scripts and the hash
 > record it names are local, and `harness.py` also writes a table under `paper/`. See
 > `../experiments/EVIDENCE_LEDGER.md` for the current records and their status.
 >
