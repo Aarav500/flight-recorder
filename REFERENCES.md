@@ -444,14 +444,14 @@ The paper says:
 
 - [ ] It is a metamorphic test, the method [52] apply to machine-learning classifiers: a perturbation at a step k after the baseline window must leave every detector output before step k unchanged.
 
-## [53] Anonymous. Limits of Oracle-Blind Rollout Geometry for Detecting Reward Hacking. Under review at Transactions on Machine Learning Research, 2026.
+## [53] Anonymous. Manuscript on detectors that don't see the true quality score. The title and the venue are withheld here, so that its review can stay blind, 2026.
 
 The paper says:
 
 - [ ] On a matched family, where the channel's law is the same on a hacking run and its twin, the monitor alarms on hacking runs at most at rate : the sequential form of Corollary 1 of [53].
 - [ ] For oracle-blind rollout geometry, a matched-pair form is Corollary 1 of [53], for the features their Proposition 2 covers.
 
-## [54] Anonymous. Checks That Cannot Fail. Manuscript, 2026.
+## [54] Anonymous. Manuscript. Title withheld for blind review, 2026.
 
 The paper says:
 

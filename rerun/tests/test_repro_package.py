@@ -14,6 +14,9 @@ HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 
 
+needs_bundler = pytest.mark.skipif(not (HERE / "make_bundle.py").is_file(), reason="the bundler isn't in this copy")
+
+
 def load(name):
     spec = importlib.util.spec_from_file_location("rp_" + name, HERE / (name + ".py"))
     m = importlib.util.module_from_spec(spec)
@@ -181,6 +184,7 @@ def test_replays_share_no_code():
 
 
 # ----------------------------------------------------------------------------------------------- the bundle
+@needs_bundler
 def test_bundle_lists_and_hashes_every_file(tables, tmp_path):
     z = load("make_bundle").bundle(tables, tmp_path / "b.zip", check_counts=False)
     with zipfile.ZipFile(z) as f:
@@ -193,6 +197,7 @@ def test_bundle_lists_and_hashes_every_file(tables, tmp_path):
     assert {"tables/steps.csv", "alarm_rows.csv", "alarm_rows_j5.csv"} <= set(names)
 
 
+@needs_bundler
 def test_bundle_refuses_private_text(tmp_path):
     chk = load("make_bundle").private_text
     # assembled here, so that this test file itself holds no path, key, address or account id

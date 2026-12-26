@@ -11,6 +11,13 @@ cheating has taken over. The plan's words for that are "detects, late". It isn't
 
 ## Run it
 
+Get the files first. You can use "Download ZIP" on this branch's page, or run:
+
+```
+git clone --branch reader-copy --single-branch THIS_REPOSITORYS_ADDRESS reader-copy
+cd reader-copy/rerun
+```
+
 Python 3.11 or later, from this folder:
 
 ```

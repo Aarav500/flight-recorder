@@ -1,6 +1,7 @@
 # Feedback form
 
-Answer any part of it, in any form. Send it to the person who shared this page, or open an issue here.
+Answer any part of it, in any form. You can [open an issue](../../issues/new),
+which anyone can read, or reply to whoever sent you here.
 
 **About you**
 - What do you work on, in one line?
@@ -21,4 +22,5 @@ Answer any part of it, in any form. Send it to the person who shared this page, 
 3. If you wrote your own count: how many hits and how many false alarms did you get? We have 34 and 15.
 4. Where did `RULE.md` leave you guessing?
 
-**One last thing.** May the paper thank you by name? Please say no if you might be asked to review it.
+**One last thing.** If you'd like the paper to thank you by name, say so. If you might be asked to review it, please
+don't comment here.

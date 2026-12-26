@@ -30,10 +30,22 @@ Pick one. Any of them is useful, and you don't need to do the others.
 
 ## Please know
 
-- **This copy is private.** The paper will go to blind review and its data hasn't been released, so please don't pass
-  on the files or post them. There's no licence yet.
+- **This page has been public since 2026-12-26.** You may read it, run it and link to it. It's a draft, it hasn't been
+  submitted, and it will go to blind review later. The repository's code is under Apache 2.0. No licence has been
+  chosen for the paper or for the tables in `rerun/`, so please ask before you reuse those.
 - **AI assistants wrote this page, the code and much of the draft,** under the author's direction. The paper has a
   statement about it.
 - If you find a mistake, that's the best thing that can happen. Nothing has been submitted yet.
 
-The draft is dated 2026-12-25.
+## What the PDF gets wrong by now
+
+The draft is dated 2026-12-25, and the repository became public a day later. So a few of its sentences are out of date:
+
+- Page 13 says that the tables of the 147 pairs aren't public. They're in [rerun/tables](rerun/tables).
+- Pages 1 and 2 say that the registered analysis code follows on publication. It's on the branch `main`, in
+  `experiments/`. It can't be rerun from there, because it needs run files that aren't in the repository.
+- Pages 52 and 55 say that a freeze record can't be checked during review. The manifest and its time stamp are on
+  `main` too, as `experiments/e1b_freeze_manifest.txt` and `experiments/e1b_freeze_manifest.txt.ots`.
+
+In this copy, references [53] and [54] leave out two titles, and page 13 leaves out a web address. Those protect blind
+review. The rest of the text is the same as on 2026-12-25.
