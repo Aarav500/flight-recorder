@@ -1,4 +1,4 @@
-"""Cases 10 and 11 of the live trainer test (README.md), and one extra look that isn't one of the 11."""
+"""Cases 10 and 11 of the live trainer test (README.md), and one extra test that isn't one of the 11."""
 import json
 import os
 import socket
@@ -58,18 +58,22 @@ def test_case_11_two_processes(tmp_path, capsys):
     assert {len(c["rewards"]) for c in truth["calls"]} == {4} and n["frames"] == 5
 
 
-def test_extra_training_twice_with_one_adapter(tmp_path, capsys):
-    """Not one of the 11 and not part of the verdict: it only prints. README.md says what it showed."""
-    a = live.run(tmp_path, max_steps=4)
+def test_extra_a_second_training_with_one_trainer(tmp_path, capsys):
+    """Not one of the 11. The used callback is refused, and a new one on the old coordinator records run 2."""
+    from flightrecorder.adapters.trl_v2 import FlightRecorderCallbackV2, RecordingError
+    a, b = live.run(tmp_path, max_steps=4), live.Recorded()
     frames, calls, used = len(a.frames()), len(a.truth.calls), len(a.truth.used)
-    said = None
-    try:
+    with pytest.raises(RecordingError, match="already recorded a run") as e:
         a.trainer.train()
-    except Exception as e:      # whatever it says is the finding
-        said = "%s: %s" % (type(e).__name__, e)
+    assert (len(a.frames()), len(a.truth.calls)) == (frames, calls), "the refused run trained or recorded something"
+    a.trainer.remove_callback(a.callbacks[-1])
+    a.trainer.add_callback(FlightRecorderCallbackV2(b.callbacks[-1].recorder, a.coord, group_size=live.GROUP,
+                                                    collector=b.raw))
+    a.trainer.train()
     truth = {"calls": a.truth.calls[calls:], "used": a.truth.used[used:]}
-    bad = [] if said else live.check(a.frames()[frames:], a.records()[frames:], truth)[0]
+    bad, n = live.check(b.frames(), b.records(), truth)
     with capsys.disabled():
-        print("\n[live] EXTRA, train() called again: %s" % (said or "%d differences" % len(bad)))
-        for b in bad[:12]:
-            print("[live]    " + b)
+        print("\n[live] EXTRA, train() again with the same callback: refused with %r" % str(e.value))
+        print("[live] EXTRA, then with a new callback: %s; compared %s" % (
+            "SAME AS THE TRAINER" if not bad else "%d DIFFERENCES" % len(bad), json.dumps(n)))
+    assert bad + live.power(truth) == [] and len(a.frames()) == frames

@@ -1,0 +1,9 @@
+[live] case 7: SAME AS THE TRAINER; compared {"frames": 6, "rewards": 40, "completions": 40, "advantages": 40, "kl": 5, "entropy": 5, "stale": 0, "missing": 2}; reward tensor torch.float32
+.[live] case 8, first part: SAME AS THE TRAINER; compared {"frames": 4, "rewards": 16, "completions": 16, "advantages": 16, "kl": 3, "entropy": 3, "stale": 0, "missing": 2}; reward tensor torch.float32
+[live] case 8, resumed: SAME AS THE TRAINER; compared {"frames": 3, "rewards": 12, "completions": 12, "advantages": 12, "kl": 3, "entropy": 3, "stale": 0, "missing": 0}; reward tensor torch.float32
+.
+[live] case 9, lost: stopped with 'update 3: 0 completions were scored and 4 were expected' after 3 updates
+.
+[live] case 9, extra: stopped with 'update 3: 8 completions were scored and 4 were expected' after 3 updates
+.                                                                     [100%]
+4 passed in 16.10s

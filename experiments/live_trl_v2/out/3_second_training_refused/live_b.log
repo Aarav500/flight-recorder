@@ -1,0 +1,7 @@
+[live] case 4: SAME AS THE TRAINER; compared {"frames": 3, "rewards": 12, "completions": 12, "advantages": 24, "kl": 2, "entropy": 2, "stale": 0, "missing": 2}; reward tensor torch.float32
+.[live] case 5: SAME AS THE TRAINER; compared {"frames": 12, "rewards": 48, "completions": 48, "advantages": 48, "kl": 2, "entropy": 2, "stale": 10, "missing": 10}; reward tensor torch.float32
+.
+[live] case 6: 16 evaluation batches, at updates [1, 3, 5, 7]; the adapter set aside 16
+[live] case 6: SAME AS THE TRAINER; compared {"frames": 6, "rewards": 24, "completions": 24, "advantages": 24, "kl": 5, "entropy": 5, "stale": 0, "missing": 2}; reward tensor torch.float32
+.                                                                      [100%]
+3 passed in 15.73s

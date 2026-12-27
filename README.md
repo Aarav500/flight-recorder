@@ -266,9 +266,9 @@ logged. The old files stay as they were. Use version 2 for new runs: `flightreco
 They say "unavailable" when they can't score a step. Version 2 is tested on made-up data and has no result on any
 study's runs. On 2026-12-27 the adapter ran inside TRL 1.14.2 with a tiny random model on CPU. Its record matched the
 trainer's own in all 10 cases tried (`experiments/live_trl_v2/`). The version published earlier that day (`230be91`)
-numbered batches wrongly after an evaluation before training, and that's fixed. Use a new adapter for each training
-run. Of the results here, only the June 2026 runs used the old adapter, and `experiments/june_recording_check/` shows
-what that changed.
+numbered batches wrongly after an evaluation before training, and that's fixed. The adapter now refuses a second
+training run, so make a new one for each. Of the results here, only the June 2026 runs used the old adapter, and
+`experiments/june_recording_check/` shows what that changed.
 
 ## Status
 

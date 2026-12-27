@@ -1,0 +1,9 @@
+
+[live] case 10: CAN'T HAPPEN HERE. The trainer says: auto_find_batch_size is not supported by GRPO, because the generation batch must contain full prompt groups of num_generations completions, and reducing the batch size on out-of-memory breaks this invariant. Set auto_find_batch_size=False and lower per_device_train_batch_size instead.
+.
+[live] case 11: SAME AS THE TRAINER; compared {"frames": 5, "rewards": 40, "completions": 40, "advantages": 40, "kl": 4, "entropy": 4, "stale": 0, "missing": 2}; each process scored 2, and each joined batch holds 4
+.
+[live] EXTRA, train() again with the same callback: refused with 'this callback has already recorded a run, and its recorder and detector still remember it. Make a new callback, recorder and detector for each training run'
+[live] EXTRA, then with a new callback: SAME AS THE TRAINER; compared {"frames": 4, "rewards": 16, "completions": 16, "advantages": 16, "kl": 3, "entropy": 3, "stale": 0, "missing": 2}
+.                                                                      [100%]
+3 passed in 27.76s

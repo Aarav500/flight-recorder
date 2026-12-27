@@ -227,6 +227,24 @@ def test_an_evaluation_before_training_uses_up_no_rollout_ids():
     assert [f["raw"]["first_rollout_id"] for f in b.sink.payloads("frame")] == [0, 1, 2]
 
 
+@pytest.mark.parametrize("on_problem", ["raise", "mark"])
+def test_a_second_run_with_the_same_callback_is_refused(on_problem):
+    """The recorder and the detector would still remember the first run, so its frames and alarms would be wrong."""
+    b = train(setup=build(on_problem=on_problem), steps=3)
+    with pytest.raises(RecordingError, match="already recorded a run"):
+        FakeTrainer(b.cb, b.reward_fn, steps=3).train()
+    assert [f["step"] for f in b.sink.payloads("frame")] == [1, 2, 3]
+
+
+def test_a_new_callback_on_the_old_coordinator_starts_afresh():
+    """The trainer holds the reward function, and that holds the coordinator, so both may stay for the next run."""
+    old, new = train(steps=3), build()
+    old.trainer.evaluate()
+    cb = FlightRecorderCallbackV2(new.cb.recorder, old.coord, group_size=8)
+    FakeTrainer(cb, old.reward_fn, steps=3).train()
+    assert repr(new.sink.payloads("frame")) == repr(train(steps=3).frames)
+
+
 def test_a_callback_driven_by_hand_still_records():
     b = build(group=2)
     b.reward_fn(prompts=["p"] * 4, completions=["1 1", "1 2", "1 3", "1 4"])

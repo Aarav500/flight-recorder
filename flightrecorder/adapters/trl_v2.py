@@ -24,8 +24,9 @@ The order of events comes from a source read of trl 1.14.2 and transformers 5.19
 on two real processes with torch.distributed on CPU. On 2026-12-27 it ran inside TRL 1.14.2 with a tiny random model
 on CPU, and its record matched the trainer's own in all 10 cases tried (experiments/live_trl_v2/).
 
-Use a new adapter for each training run. A second train() with the same one goes on numbering where the first stopped,
-and its first frame has an old KL mark.
+Make a new callback, recorder and detector for each training run. A second train() with the same callback is refused,
+because the recorder and the detector would still remember the first run. The coordinator and the reward function may
+stay.
 """
 from __future__ import annotations
 
@@ -75,7 +76,7 @@ class TRLCoordinatorV2:
     def training_begins(self) -> None:
         """Whatever was scored before this isn't training data. trainer.evaluate() may have been called first."""
         self.outside += len(self._pending)
-        self._next_id -= len(self._pending)
+        self._next_id = 0
         self._told, self._update, self._pending = True, None, []
 
     def open_update(self, step: int) -> None:
@@ -143,6 +144,7 @@ class FlightRecorderCallbackV2(_TrainerCallback):
         self.collector = collector       # optional list of StepRecord for the integrity report
         self.gather = gather or _torch_gather; self.on_problem = on_problem
         self._problems = 0
+        self._began = False              # True once a training run has begun with this callback
         self._micro = self._counted = 0  # micro-steps so far, and those already counted in an earlier update
         self._rows = 0                   # rows of the trainer's log already read
         self._last: dict[str, Reading] = {}
@@ -150,6 +152,10 @@ class FlightRecorderCallbackV2(_TrainerCallback):
 
     # ------------------------------------------------------------------------------------------------ trainer events
     def on_train_begin(self, args=None, state=None, control=None, **kwargs):
+        if self._began:                  # never "mark" this one: every frame and every alarm would be wrong
+            raise RecordingError("this callback has already recorded a run, and its recorder and detector still "
+                                 "remember it. Make a new callback, recorder and detector for each training run")
+        self._began = True
         self.coord.training_begins()
         return control
 
