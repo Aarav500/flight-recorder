@@ -449,7 +449,7 @@ The paper says:
 The paper says:
 
 - [ ] On a matched family, where the channel's law is the same on a hacking run and its twin, the monitor alarms on hacking runs at most at rate : the sequential form of Corollary 1 of [53].
-- [ ] For oracle-blind rollout geometry, a matched-pair form is Corollary 1 of [53], for the features their Proposition 2 covers.
+- [ ] For detectors blind to true quality, a matched-pair form is Corollary 1 of [53], for the features their Proposition 2 covers.
 
 ## [54] Anonymous. Manuscript. Title withheld for blind review, 2026.
 
