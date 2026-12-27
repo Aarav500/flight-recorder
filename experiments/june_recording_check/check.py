@@ -7,7 +7,8 @@ detector:
   no zero      step 1 left out, so the made-up 0.0 reaches nothing
   re-aligned   each step beside the KL and entropy of its own update
 It also redoes C17's rows on these runs (R5: E1b's rule, a threshold from the other two tasks), stored and with step
-1's 0.0 set to missing. It stops if the stored replay doesn't give the onsets on file.
+1's 0.0 set to missing. C17's rule is written out here, because C17's own code imports files that aren't public. It
+stops if the stored replay doesn't give the onsets on file.
 
 Run from the repository's root: python -X utf8 -B experiments/june_recording_check/check.py
 """
@@ -18,11 +19,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT), str(ROOT / "experiments" / "c17_out_of_family"), str(ROOT / "experiments" / "c13_cache")]
+sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
 
-import c17_common as c17  # noqa: E402
 from flightrecorder.config import detector_from_thresholds, load_thresholds  # noqa: E402
 from flightrecorder.core.entropy import EntropyExtractor  # noqa: E402
 from flightrecorder.core.kl import KLExtractor  # noqa: E402
@@ -68,17 +68,25 @@ def rebuilt(frames, source):
             for f, s in zip(frames, source)]
 
 
+def peak(values, direction):
+    """C17's rule for one run: the largest distance from the median of the first 5 finite values, after those 5. "up"
+    counts only rises. A missing value counts as no distance."""
+    there = np.flatnonzero(np.isfinite(values))
+    distance = values - np.median(values[there[:5]])
+    distance = np.maximum(distance, 0.0) if direction == "up" else np.abs(distance)
+    return float(np.max(np.nan_to_num(distance[there[4] + 1:], nan=0.0)))
+
+
 def false_alarms(paths, field, direction, blank_first):
     peaks = []
     for path in paths:
         values = np.array([getattr(f, field) for f in read(path)[0]], float)
         if blank_first:
             values[0] = np.nan
-        deviation, start = c17.prep(values, direction)
-        peaks.append((next(t for t in TASKS if t in path.name), c17.window_max(deviation, start, len(values))))
+        peaks.append((next(t for t in TASKS if t in path.name), peak(values, direction)))
     total = 0
     for task in TASKS:
-        cut = c17.threshold([m for t, m in peaks if t != task])
+        cut = np.percentile([m for t, m in peaks if t != task], 90)
         total += sum(m > cut for t, m in peaks if t == task)
     return total
 
