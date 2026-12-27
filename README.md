@@ -39,7 +39,8 @@ Pick one. Any of them is useful, and you don't need to do the others.
 
 ## What the PDF gets wrong by now
 
-The draft is dated 2026-12-25, and the repository became public a day later. So a few of its sentences are out of date:
+The draft is dated 2026-12-26. A few of its sentences were written before the repository became public, and they're
+out of date:
 
 - Page 13 says that the tables of the 147 pairs aren't public. They're in [rerun/tables](rerun/tables).
 - Pages 1 and 2 say that the registered analysis code follows on publication. It's on the branch `main`, in
@@ -48,4 +49,7 @@ The draft is dated 2026-12-25, and the repository became public a day later. So 
   `main` too, as `experiments/e1b_freeze_manifest.txt` and `experiments/e1b_freeze_manifest.txt.ots`.
 
 In this copy, references [53] and [54] leave out two titles, and page 13 leaves out a web address. Those protect blind
-review. The rest of the text is the same as on 2026-12-25.
+review.
+
+This PDF replaces the one of 2026-12-25. What's new is a test of the alarm's threshold on 16 tasks that no run had
+trained on, on page 6 and in Appendix G.8. Its verdict is "not settled".
