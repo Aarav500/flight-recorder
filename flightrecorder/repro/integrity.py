@@ -60,6 +60,9 @@ def check1_callback_captures(records: list[StepRecord]) -> CheckResult:
     name = "CHECK 1 — TRL callback captures real rollouts"
     if not records:
         return CheckResult(name, False, "No steps were captured.", {"steps": 0})
+    # The trainer logs KL and entropy after the step, so step 1 has neither. Version 2 of the recorder says so there.
+    if records[0].rollout.raw.get("kl_missing") and records[0].rollout.raw.get("entropy_missing") and records[1:]:
+        records = records[1:]
     kl = np.array([r.rollout.kl_mean for r in records], float)
     ent = np.array([r.rollout.entropy_mean for r in records], float)
     adv = np.array([r.rollout.adv_var for r in records], float)

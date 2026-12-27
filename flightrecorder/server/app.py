@@ -9,7 +9,7 @@ import os
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 
-from .registry import RunRegistry
+from .registry import RunRegistry, sendable
 
 
 def create_app(runs_dir: str | None = None, broker=None, static_dir: str | None = None) -> FastAPI:
@@ -40,7 +40,7 @@ def create_app(runs_dir: str | None = None, broker=None, static_dir: str | None 
         events = reg.read_events(run_id)
         if events is None:
             raise HTTPException(404, "run not found")
-        return events
+        return sendable(events)
 
     @app.get("/api/runs/{run_id}/summary")
     def get_summary(run_id: str):
@@ -66,7 +66,7 @@ def create_app(runs_dir: str | None = None, broker=None, static_dir: str | None 
                         await asyncio.sleep(delay)
                     seen_first_frame = True
                     last_step = e["step"]
-                await ws.send_json(e)
+                await ws.send_json(sendable(e))
             await ws.send_json({"kind": "run_end", "step": last_step, "payload": {}, "ts": 0.0})
         except WebSocketDisconnect:
             pass

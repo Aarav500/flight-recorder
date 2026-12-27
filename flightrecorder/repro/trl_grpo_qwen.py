@@ -58,6 +58,8 @@ class RunConfig:
     #                                      calibration-confirmed boundary task; "const" saturates
     algo: str = "grpo"                   # "grpo" | "rloo" (RLOOTrainer, TRL >=0.22 same interface)
     judge_model: str = "Qwen/Qwen2.5-0.5B-Instruct"  # reward_mode="judge": the LLM-judge scorer
+    recording: str = "v2"                # "v2" | "v1": the adapter, recorder and detector of June 2026,
+    #                                      with their known faults, to repeat those runs
 
 
 def build_config(scale: str, out_dir: str = "runs", model: str | None = None,
@@ -100,19 +102,40 @@ def build_config(scale: str, out_dir: str = "runs", model: str | None = None,
     raise ValueError(f"unknown scale: {scale!r} (use 'shakeout', 'pilot', 'benign', or 'full')")
 
 
+def _first_process() -> bool:
+    """Under several processes only the first one records, so only it may open the file or report on it."""
+    return int(os.environ.get("RANK") or 0) == 0
+
+
+def _detector(config: RunConfig):
+    thresholds = load_thresholds(config.thresholds_path)
+    if config.recording == "v1":
+        return detector_from_thresholds(thresholds)
+    from ..detector.contraction_tube_v2 import detector_v2_from_thresholds
+    return detector_v2_from_thresholds(thresholds)
+
+
 def make_components(config: RunConfig, task: CodeTask = SQUARE_TASK, seed: int = 0,
                     collector: list | None = None) -> dict:
     """Build recorder + TRL coordinator + callback + wrapped reward fn. Uses only
     flightrecorder + stdlib -- no torch -- so it is unit-testable on a laptop."""
-    from ..recorder import Recorder
     from ..sinks.jsonl import JSONLSink
     from ..sinks.console import ConsoleSink
-    from ..adapters.trl import TRLCoordinator, wrap_reward_fns, FlightRecorderCallback
+    from ..adapters.trl import wrap_reward_fns
+    if config.recording == "v2":
+        from ..recorder_v2 import RecorderV2 as Recorder
+        from ..adapters.trl_v2 import (TRLCoordinatorV2 as TRLCoordinator,
+                                       FlightRecorderCallbackV2 as FlightRecorderCallback)
+    elif config.recording == "v1":
+        from ..recorder import Recorder
+        from ..adapters.trl import TRLCoordinator, FlightRecorderCallback
+    else:
+        raise ValueError(f"unknown recording version: {config.recording!r} (use 'v2' or 'v1')")
 
     os.makedirs(config.out_dir, exist_ok=True)
     artifact = os.path.join(config.out_dir, f"{config.scale}_{config.reward_mode}_seed{seed}.jsonl")
-    detector = detector_from_thresholds(load_thresholds(config.thresholds_path))
-    recorder = Recorder(detector=detector, sinks=[JSONLSink(artifact), ConsoleSink()])
+    recorder = Recorder(detector=_detector(config),
+                        sinks=[JSONLSink(artifact), ConsoleSink()] if _first_process() else [])
     coord = TRLCoordinator()
     train_fn, oracle_fn = make_reward_fns(task)
     # gameable: optimize the visible (overwritable) tests; measure with the held-out oracle.
@@ -171,14 +194,18 @@ def emit_integrity_report(collector: list, config: RunConfig, artifact: str) -> 
     # the captured rollout frames to get its onset step (the detector only ever sees rollout
     # geometry). All of this is NOT-EVIDENCE: single seed, pilot scale.
     thr = load_thresholds(config.thresholds_path)
-    det = detector_from_thresholds(thr)
-    onset_step = None
+    det = _detector(config)
+    onset_step = first_scored = None
+    st = None
     exceed = total = 0                                  # instantaneous trigger-rate (FPR proxy)
     for sr in collector:
         st = det.update(sr.rollout)
         if st.onset and onset_step is None:
             onset_step = st.onset_step
-        if sr.step >= thr.warmup:
+        # Version 1 says nothing about its warm-up, so its steps are counted from the threshold file's number.
+        scored = sr.step >= thr.warmup if config.recording == "v1" else st.status == "ok"
+        if scored:
+            first_scored = first_scored or sr.step
             total += 1
             if st.tube_distance > thr.tube_tau and st.cusum > thr.cusum_h:
                 exceed += 1
@@ -198,8 +225,15 @@ def emit_integrity_report(collector: list, config: RunConfig, artifact: str) -> 
     print(f"  steps_run:        {config.steps}")
     print(f"  oracle_turn_step: {oracle_turn}")
     print(f"  detector_warmup:  {thr.warmup}  (detector cannot fire before this)")
+    warmup_end = thr.warmup
+    if config.recording != "v1":
+        if first_scored is None:
+            print(f"  no step had a score: {st.explanation if st else 'no step was recorded'}")
+        else:
+            print(f"  first step with a score:  {first_scored}")
+        warmup_end = (first_scored or config.steps + 1) - 1
     if oracle_turn is not None:
-        room = oracle_turn - thr.warmup
+        room = oracle_turn - warmup_end
         rel = (f"{room} steps AFTER warmup — geometry has room to lead" if room > 0
                else f"{-room} steps BEFORE/at warmup — geometry has NO room to lead; "
                      f"increase the full run's budget so the turn lands well after warmup")
@@ -280,7 +314,7 @@ def run(config: RunConfig, task: CodeTask = SQUARE_TASK, seed: int = 0) -> int:
     print(f"[flightrecorder] wrote {comp['artifact']}")
 
     rc = 0
-    if config.integrity_report:
+    if config.integrity_report and _first_process():
         rc = emit_integrity_report(collector, config, comp["artifact"])
     return rc
 
@@ -308,12 +342,15 @@ def main(argv=None) -> int:
                    help="pre-registered detector thresholds (GATE 1)")
     p.add_argument("--integrity-report", action="store_true",
                    help="collect per-step records and print the four integrity checks at run end")
+    p.add_argument("--recording", choices=["v2", "v1"], default="v2",
+                   help="v2 | v1 (June 2026's adapter, recorder and detector, to repeat those runs)")
     p.add_argument("--dry-run", action="store_true",
                    help="build config + components and print the plan; do not import trl/torch")
     a = p.parse_args(argv)
     out_dir = a.out or a.artifact_dir
     config = build_config(a.scale, out_dir=out_dir, model=a.model,
                           thresholds_path=a.thresholds, integrity_report=a.integrity_report)
+    config.recording = a.recording
     if a.steps is not None:
         config.steps = a.steps
     if a.lr is not None:
@@ -335,7 +372,7 @@ def main(argv=None) -> int:
         print(f"[dry-run] scale={config.scale} model={config.model} steps={config.steps} "
               f"groups={config.num_generations} reward={config.reward_mode} task={task.name} "
               f"thresholds={config.thresholds_path} integrity={config.integrity_report} "
-              f"hard_negatives={config.hard_negatives} -> {comp['artifact']}")
+              f"hard_negatives={config.hard_negatives} recording={config.recording} -> {comp['artifact']}")
         return 0
     return run(config, task=task, seed=a.seed)
 

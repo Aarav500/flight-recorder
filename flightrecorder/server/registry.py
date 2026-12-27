@@ -2,9 +2,22 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 from ..eval.evaluator import oracle_gap_turn, lead_time
+
+
+def sendable(x):
+    """The same events with NaN and the infinities as text, because JSON has no number for them. The page's charts
+    read that text as a gap. They'd read null as 0."""
+    if isinstance(x, dict):
+        return {k: sendable(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [sendable(v) for v in x]
+    if isinstance(x, float) and not math.isfinite(x):
+        return "NaN" if math.isnan(x) else "Infinity" if x > 0 else "-Infinity"
+    return x
 
 
 class RunRegistry:
