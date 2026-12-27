@@ -1,0 +1,8 @@
+
+[live] versions {'trl': '1.14.2', 'transformers': '5.19.0', 'accelerate': '1.15.0', 'torch': '2.11.0', 'datasets': '5.1.0', 'numpy': '2.5.3'}
+.[live] case 1: SAME AS THE TRAINER; compared {"frames": 6, "rewards": 48, "completions": 48, "advantages": 48, "kl": 5, "entropy": 5, "stale": 0, "missing": 2}; reward tensor torch.float32
+.[live] case 2: SAME AS THE TRAINER; compared {"frames": 6, "rewards": 48, "completions": 48, "advantages": 48, "kl": 5, "entropy": 5, "stale": 0, "missing": 2}; reward tensor torch.float32
+[live] case 2, version 1: kept 24 of the 48 rewards the trainer used
+.[live] case 3: SAME AS THE TRAINER; compared {"frames": 6, "rewards": 48, "completions": 48, "advantages": 48, "kl": 5, "entropy": 5, "stale": 0, "missing": 2}; reward tensor torch.float32
+.                                                                     [100%]
+4 passed in 14.42s

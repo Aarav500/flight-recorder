@@ -264,8 +264,11 @@ way. The general TRL adapter keeps one reward batch per update and fills in 0.0 
 logged. The old files stay as they were. Use version 2 for new runs: `flightrecorder/detector/contraction_tube_v2.py`,
 `flightrecorder/detector/baselines_v2.py`, `flightrecorder/recorder_v2.py` and `flightrecorder/adapters/trl_v2.py`.
 They say "unavailable" when they can't score a step. Version 2 is tested on made-up data and has no result on any
-study's runs. It hasn't run inside a live TRL trainer yet. Of the results here, only the June 2026 runs used the old
-adapter, and `experiments/june_recording_check/` shows what that changed.
+study's runs. On 2026-12-27 the adapter ran inside TRL 1.14.2 with a tiny random model on CPU. Its record matched the
+trainer's own in all 10 cases tried (`experiments/live_trl_v2/`). The version published earlier that day (`230be91`)
+numbered batches wrongly after an evaluation before training, and that's fixed. Use a new adapter for each training
+run. Of the results here, only the June 2026 runs used the old adapter, and `experiments/june_recording_check/` shows
+what that changed.
 
 ## Status
 

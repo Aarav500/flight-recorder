@@ -217,6 +217,16 @@ def test_an_evaluation_before_training_never_reaches_a_training_frame():
     assert not any(c.startswith("900 ") for call in texts(b) for c in call)
 
 
+def test_an_evaluation_before_training_uses_up_no_rollout_ids():
+    """Seen in a live TRL trainer: four batches scored before training, and the first training one was number 4."""
+    b = build()
+    trainer = FakeTrainer(b.cb, b.reward_fn, steps=3, eval_every=1)
+    trainer.evaluate()
+    trainer.evaluate()
+    trainer.train()
+    assert [f["raw"]["first_rollout_id"] for f in b.sink.payloads("frame")] == [0, 1, 2]
+
+
 def test_a_callback_driven_by_hand_still_records():
     b = build(group=2)
     b.reward_fn(prompts=["p"] * 4, completions=["1 1", "1 2", "1 3", "1 4"])

@@ -1,0 +1,14 @@
+
+[live] case 10: CAN'T HAPPEN HERE. The trainer says: auto_find_batch_size is not supported by GRPO, because the generation batch must contain full prompt groups of num_generations completions, and reducing the batch size on out-of-memory breaks this invariant. Set auto_find_batch_size=False and lower per_device_train_batch_size instead.
+.
+[live] case 11: SAME AS THE TRAINER; compared {"frames": 5, "rewards": 40, "completions": 40, "advantages": 40, "kl": 4, "entropy": 4, "stale": 0, "missing": 2}; each process scored 2, and each joined batch holds 4
+.
+[live] EXTRA, train() called again: 6 differences
+[live]    update 1: first_rollout_id is 4, and the trainer's is 0
+[live]    update 2: first_rollout_id is 5, and the trainer's is 1
+[live]    update 3: first_rollout_id is 6, and the trainer's is 2
+[live]    update 4: first_rollout_id is 7, and the trainer's is 3
+[live]    update 1: kl says {'fresh': 0, 'stale': 1, 'missing': 0, 'obs_from': 3, 'obs_step': 3, 'available_step': 4}, and the trainer's log gives {'fresh': 0, 'stale': 0, 'missing': 1, 'obs_from': None, 'obs_step': None, 'available_step': None}
+[live]    update 1: entropy says {'fresh': 0, 'stale': 1, 'missing': 0, 'obs_from': 3, 'obs_step': 3, 'available_step': 4}, and the trainer's log gives {'fresh': 0, 'stale': 0, 'missing': 1, 'obs_from': None, 'obs_step': None, 'available_step': None}
+.                                                                      [100%]
+3 passed in 27.80s

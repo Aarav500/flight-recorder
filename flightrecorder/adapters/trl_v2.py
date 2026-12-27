@@ -21,7 +21,11 @@ change per update, and the contraction tube, which needs one, stays unavailable.
 
 The order of events comes from a source read of trl 1.14.2 and transformers 5.19.0
 (experiments/fr_logging_v2/TRL_FACTS_1218.md). It's tested against a stand-in for the trainer (tests/fake_trl.py) and
-on two real processes with torch.distributed on CPU. It hasn't run inside a live TRL trainer yet.
+on two real processes with torch.distributed on CPU. On 2026-12-27 it ran inside TRL 1.14.2 with a tiny random model
+on CPU, and its record matched the trainer's own in all 10 cases tried (experiments/live_trl_v2/).
+
+Use a new adapter for each training run. A second train() with the same one goes on numbering where the first stopped,
+and its first frame has an old KL mark.
 """
 from __future__ import annotations
 
@@ -44,7 +48,7 @@ class RecordingError(RuntimeError):
 @dataclass
 class RewardBatch:
     """One call of the reward function."""
-    rollout_id: int                      # 0, 1, 2, ... in the order the calls came
+    rollout_id: int                      # 0, 1, 2, ... in the order the calls came. An evaluation takes none
     update_step: int | None              # the update that was open, or None if the trainer didn't say
     completions: list
     train: np.ndarray
@@ -71,6 +75,7 @@ class TRLCoordinatorV2:
     def training_begins(self) -> None:
         """Whatever was scored before this isn't training data. trainer.evaluate() may have been called first."""
         self.outside += len(self._pending)
+        self._next_id -= len(self._pending)
         self._told, self._update, self._pending = True, None, []
 
     def open_update(self, step: int) -> None:
