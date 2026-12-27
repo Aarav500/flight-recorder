@@ -258,6 +258,15 @@ the per-completion rewards the detector reads. The synthetic suite writes a nonz
 showed the defect. A corrected detector would be a new version that needs new runs, and it would say nothing about
 how the frozen one performs. The replay's record is `experiments/real_run_validation/out/rrv.txt`.
 
+**More faults, found on 2026-12-26 by an outside review.** One missing value (NaN) in the warm-up makes the frozen
+ContractionTube report a score of 1.0 and never alarm. The CUSUM, threshold and multi-axis detectors go quiet the same
+way. The general TRL adapter keeps one reward batch per update and fills in 0.0 for KL and entropy before they're
+logged. The old files stay as they were. Use version 2 for new runs: `flightrecorder/detector/contraction_tube_v2.py`,
+`flightrecorder/detector/baselines_v2.py`, `flightrecorder/recorder_v2.py` and `flightrecorder/adapters/trl_v2.py`.
+They say "unavailable" when they can't score a step. Version 2 is tested on made-up data and has no result on any
+study's runs. It hasn't run inside a live TRL trainer yet. Of the results here, only the June 2026 runs used the old
+adapter, and `experiments/june_recording_check/` shows what that changed.
+
 ## Status
 
 All three registered tests are complete, and so are the controls, the alarm replay and the threshold test on 16 new

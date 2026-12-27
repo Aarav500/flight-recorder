@@ -1158,6 +1158,13 @@ after the launches, and every line reads no at every stage.
   `de75100` and stays in the history. The December 2026 replay (`c096ab9`, POST HOC) ran the 18 benign runs through
   the frozen detector again as part of its validation gate and got the recorded count back, "10 of 18 June benign
   runs fire".
+- **Recording faults found later (POST HOC, 2026-12-27).** These runs went through the general TRL adapter,
+  `flightrecorder/adapters/trl.py`, the only ones here that did. It has two faults. It keeps one reward batch, which
+  lost nothing here, since there was one reward call per update. And it fills in 0.0 for KL and entropy at step 1,
+  before anything is logged. Without that 0.0 the 10 of 18 stays 10 of 18, `gentle_seed0` still fires at step 94, and
+  RLOO stays at 0 of 6. SmolLM2's "0/6 fire" becomes 1 of 6, so that count rests on a made-up value. In C17's R5 rows
+  on these runs, one count of twelve moves (entropy, upward, 2 to 3 of 18), and that row gives no reading either way.
+  The detectors' missing-value fault touched none of these runs. The check is `experiments/june_recording_check/`.
 
 ### PRIME step-0 readout
 

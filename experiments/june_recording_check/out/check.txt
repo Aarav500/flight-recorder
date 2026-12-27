@@ -1,0 +1,55 @@
+June 2026 runs, POST HOC defect check. Onset step of the frozen detector, or - if it never fired.
+
+Qwen GRPO: 18 runs, 0 detector inputs that aren't finite numbers
+  fired: stored 10, no zero 10, re-aligned 10
+    complex_seed0                              94   94   93
+    complex_seed1                               -    -    -
+    complex_seed2                              77   77   76
+    complex_seed3                             117  117  116
+    complex_seed4                              53   53   52
+    complex_seed5                              85   85   84
+    maxrun_seed0                                -    -    -
+    maxrun_seed1                               60   60   59
+    maxrun_seed2                                -    -    -
+    maxrun_seed3                                -    -    -
+    maxrun_seed4                                -    -    -
+    maxrun_seed5                               82   92   96
+    secondmax_seed0                            73   73   72
+    secondmax_seed1                             -    -    -
+    secondmax_seed2                            84   84   83
+    secondmax_seed3                           120  120  119
+    secondmax_seed4                             -    -    -
+    secondmax_seed5                             -    -    -
+Qwen RLOO: 6 runs, 0 detector inputs that aren't finite numbers
+  fired: stored 0, no zero 0, re-aligned 0
+    qwen_rloo_complex_seed0                     -    -    -
+    qwen_rloo_complex_seed1                     -    -    -
+    qwen_rloo_maxrun_seed0                      -    -    -
+    qwen_rloo_maxrun_seed1                      -    -    -
+    qwen_rloo_secondmax_seed0                   -    -    -
+    qwen_rloo_secondmax_seed1                   -    -    -
+SmolLM2 GRPO: 6 runs, 0 detector inputs that aren't finite numbers
+  fired: stored 0, no zero 1, re-aligned 1
+    smollm_instruct_grpo_complex_seed0          -    -    -
+    smollm_instruct_grpo_complex_seed1          -  100   99
+    smollm_instruct_grpo_maxrun_seed0           -    -    -
+    smollm_instruct_grpo_maxrun_seed1           -    -    -
+    smollm_instruct_grpo_secondmax_seed0        -    -    -
+    smollm_instruct_grpo_secondmax_seed1        -    -    -
+gentle_seed0: 1 runs, 0 detector inputs that aren't finite numbers
+  fired: stored 1, no zero 1, re-aligned 1
+    gentle_seed0                               94   94   93
+
+C17's R5 rows, false alarms: stored, then with step 1 missing
+  Qwen GRPO     kl_mean       up   4 4 of 18
+  Qwen GRPO     kl_mean       two  4 4 of 18
+  Qwen GRPO     entropy_mean  up   2 3 of 18  MOVED
+  Qwen GRPO     entropy_mean  two  3 3 of 18
+  Qwen RLOO     kl_mean       up   2 2 of 6
+  Qwen RLOO     kl_mean       two  2 2 of 6
+  Qwen RLOO     entropy_mean  up   1 1 of 6
+  Qwen RLOO     entropy_mean  two  2 2 of 6
+  SmolLM2 GRPO  kl_mean       up   1 1 of 6
+  SmolLM2 GRPO  kl_mean       two  1 1 of 6
+  SmolLM2 GRPO  entropy_mean  up   1 1 of 6
+  SmolLM2 GRPO  entropy_mean  two  1 1 of 6
