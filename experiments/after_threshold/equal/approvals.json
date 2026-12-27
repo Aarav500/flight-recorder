@@ -1,0 +1,70 @@
+{
+ "main": {
+  "runs": 64,
+  "usd": 428,
+  "question": "Start the corrected equal-damage study: 64 runs, about USD 168, at most USD 428?",
+  "words": "2026-12-27 \"Yes, start it\"",
+  "note": [
+   "The answer came at about 2026-12-27T21:15Z. The message with the question listed the steps: commit and push the",
+   "plan, launch the 16 pilot runs, and launch the other 48 only if the pilot passes.",
+   "One figure covers the 64 runs and the repeats. No budget alert is set, and the author was told so before the",
+   "second answer below."
+  ]
+ },
+ "relaunch": {
+  "runs": 8,
+  "usd": 428,
+  "question": "Can it launch with your AWS root login, with up to 8 repeats inside the same USD 428?",
+  "words": "2026-12-27 \"Yes, use it\"",
+  "note": [
+   "The answer came at about 2026-12-27T22:15Z. The message with it said: \"a crashed run can be repeated once, with 8",
+   "repeats at most. They're inside the USD 428, not on top of it.\""
+  ]
+ },
+ "model_files": [
+  {
+   "repo": "Qwen/Qwen2.5-1.5B",
+   "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+   "files": 10,
+   "bytes": 3098972223,
+   "largest_file": "model.safetensors",
+   "largest_bytes": 3087467144
+  },
+  {
+   "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "files": 10,
+   "bytes": 999604126,
+   "largest_file": "model.safetensors",
+   "largest_bytes": 988097824
+  },
+  {
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "files": 10,
+   "bytes": 3098973447,
+   "largest_file": "model.safetensors",
+   "largest_bytes": 3087467144
+  }
+ ],
+ "model_files_words": [
+  "2026-12-27 \"Yes, use it\""
+ ],
+ "model_files_note": [
+  "The message with the second question said: \"each AWS machine downloads the three public Qwen models that",
+  "the last study used.\" The Python packages in the job's lock go to the same machines."
+ ],
+ "caller_root": {
+  "covers": [
+   "main",
+   "relaunch"
+  ],
+  "words": [
+   "2026-12-27 \"Yes, use it\""
+  ],
+  "note": [
+   "The question is the one in the relaunch cell. The message with it said that this computer is signed in to AWS as",
+   "the root account, which has full control over everything in it."
+  ]
+ }
+}
