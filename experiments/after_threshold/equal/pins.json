@@ -1,0 +1,30 @@
+{
+ "schema": "at.pins/1",
+ "launch_gate": {
+  "c24_read": {
+   "met": "yes",
+   "date": "2026-12-22",
+   "evidence": "commits 7b50334 (the output) and 9366904 (its supplement); the author has both results"
+  },
+  "plan_frozen": {
+   "met": "yes",
+   "date": "2026-12-27",
+   "evidence": "PRESPEC.sha256 and the receipt PRESPEC.md.ots, both checked by the launcher"
+  },
+  "scorer_valid": {
+   "met": "yes",
+   "date": "2026-12-27",
+   "evidence": "E1b's planted control passed (commit 2857c95, experiments/e1b_primary_results.json), and read.py uses the threshold study's alarm code"
+  },
+  "threshold_recipe": {
+   "met": "doesn't apply",
+   "date": "2026-12-27",
+   "evidence": "no threshold is set here: it's E1b's registered one"
+  },
+  "baseline_learns": {
+   "met": "yes",
+   "date": "2026-12-27",
+   "evidence": "the 64 healthy twins of these 16 tasks went from a median pass rate of 0.36 to 0.72 (equal/stored.json)"
+  }
+ }
+}
