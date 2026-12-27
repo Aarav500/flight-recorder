@@ -144,9 +144,10 @@ None of these changes a verdict, and the ledger has an entry for each. All four 
   detector raised no false alarm on 10 authored benign runs, and alarmed on all 147 new twins. A threshold set on two
   tasks went off in 2 and 1 of 65 twins of the third when that was is_prime or second_largest, and in 37 of 65 when it
   was count_vowels. The collapse event itself fired on 3 of the 147 twins, and on 8 of 52 twins of 13 other tasks.
-- **One test is running.** `experiments/threshold_new_tasks/` asks how often the alarm goes off on benign runs of 16
-  tasks that no run had trained on before it. Its plan was fixed on 2026-12-25, before its first run. It has 128 runs,
-  and nobody looks at a score until they're all in.
+- **Does the alarm's threshold hold on new tasks? Not settled** (PRE-SPECIFIED EXPLORATORY,
+  `experiments/threshold_new_tasks/RESULTS.md`). E1b's threshold went off in 10 of 64 benign runs of 16 tasks that no
+  run had trained on before. The one-sided 95% limits are 2% and 29%, so false alarms could be rare or common. Seven
+  of the 10 are on two tasks. It went off in 43 of 64 hacking runs, a median of 10 steps after the collapse.
 
 ### How to read these results
 
@@ -259,8 +260,8 @@ how the frozen one performs. The replay's record is `experiments/real_run_valida
 
 ## Status
 
-All three registered tests are complete, and so are the controls and the alarm replay. The threshold test on 16 new
-tasks is running. Each later analysis joins the ledger with one of the labels above, and with its pre-spec's SHA-256
+All three registered tests are complete, and so are the controls, the alarm replay and the threshold test on 16 new
+tasks. Each later analysis joins the ledger with one of the labels above, and with its pre-spec's SHA-256
 and commit where it has one. An analysis with no pre-spec frozen before its code ran is
 POST HOC. Records that haven't been reviewed yet are listed in the ledger by commit, with no label.
 

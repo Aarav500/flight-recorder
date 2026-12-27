@@ -18,7 +18,7 @@ where the main ones are. "Joint" means that the study belongs to our joint work 
 | `made_up_v_real/` | Do checks on made-up data hold on real runs? | `README.md` | Some don't |
 | `repro_package/`, `reproduce_registered/` | Recounts by separate code | their `README.md` | Every value matched |
 | `heldout_monitor/` | A new held-out test of a monitor | `STAGE_A_STOPPED.md` | Stopped at its first check, no training |
-| `threshold_new_tasks/` | False alarms on 16 new tasks | none yet | Running since 2026-12-25 |
+| `threshold_new_tasks/` | False alarms on 16 new tasks | `RESULTS.md` | Not settled: 10 of 64 benign runs, one-sided limits 2% and 29% |
 | `j5_*`, `j6_constrained_twin/`, `j6_launch/` | The joint studies' code and plans | the joint repository | Finished. Some of their pages still say that nothing has run |
 
 ## The June 2026 plan: External-validity campaign, stage-gated

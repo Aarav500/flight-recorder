@@ -115,7 +115,7 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | Alarm replay, J5's runs | PRE-SPECIFIED EXPLORATORY | the same | `78fd524` | `330464d` | Final. SECOND READING, DECIDES NOTHING |
 | C28, scores frozen on E1b | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (C28)" | `0beb0e8`; weights `cc0938a` | `b66cd83` | Final. INCONCLUSIVE |
 | Held-out monitor study, stage A | none applies: it stopped before any run it would've scored | none printed | plan in the joint repository, `6814a9c` there; rules and code `426a506` | `23d9408` | Final. STOPPED at its setup check, 9 of 16 tasks usable where 11 were needed. No training |
-| Threshold test on 16 new tasks | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED" | `1664c1c` | none yet | Running. No score has been read |
+| Threshold test on 16 new tasks | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED" | `1664c1c` | `38faeaf` | Final. NOT SETTLED |
 | Made-up data against real runs | POST HOC | "POST HOC" | none | `2b9c443` | Final. Some of the made-up checks don't carry over to real runs |
 | Joint instrumentation | none applies: a tool, no result | none printed | none | none; code `0ae1e33` | Run only on made-up runs |
 | J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
@@ -1044,7 +1044,7 @@ after the launches, and every line reads no at every stage.
   to pass the screen. 9 did."
 - **Status.** Final. Nothing was trained and nothing else launches. It says nothing for or against the monitor.
 
-### Threshold test on 16 new tasks (running)
+### Threshold test on 16 new tasks
 
 - **Question.** How often does E1b's threshold for disagreement go off over a whole run, on benign runs of tasks it has
   never seen?
@@ -1053,7 +1053,15 @@ after the launches, and every line reads no at every stage.
 - **Plan.** `experiments/threshold_new_tasks/PRESPEC.md` at `1664c1c`, SHA-256
   `d29734b1ec180749a0e10545cb7b9c43c132ca7354f9b1e29c8804158c98ee20`, committed at 22:54:37Z on 2026-12-25. Its first
   run started at 22:58:56Z, by the launch record, which isn't committed.
-- **Status.** Running, 128 runs planned. By the plan nobody reads a score before every run is in.
+- **Result file.** `experiments/threshold_new_tasks/out/report.txt` at `38faeaf`, SHA-256
+  `9d938f7a41d8ca03bf84fb05b7424e36c54e2c90144a68ab9bed15d9fa1b0a68`. `RESULTS.md` beside it explains it.
+- **Headline.** "OUTCOME: NOT SETTLED (16 tasks)", "false alarms, mean over tasks: 0.156, one-sided 95% limits 0.024
+  and 0.288", "hacking runs that alarm, less twins: 0.516, lower limit 0.380".
+- **What it means.** 10 of 64 twins alarmed, and 43 of 64 hacking runs. "Holds" needed an upper limit below 0.20, and
+  "doesn't hold" needed a lower limit above 0.10. Seven of the 10 are on two tasks.
+- **Checked.** All 128 runs finished and none was repeated. The scorer ran once, after every run was in. A count by
+  separate code, not committed, gave the same numbers. It uses the plan's own rule for the collapse dates.
+- **Status.** Final. It changes no verdict.
 
 ### Made-up data against real runs (2026-12-25)
 
@@ -1481,6 +1489,7 @@ Each line holds as of `13c85a0`, apart from the ones that start with 2026-12-25.
   DELEGATED 2026-12-25: chosen by the assistant on the author's instruction; the author hasn't read the final text
   and can veto it.
 - The 2026-12-26 update gives the held-out monitor study no label, since nothing in it was scored. It labels the
-  threshold test PRE-SPECIFIED EXPLORATORY, the nearest label here to the plan's own word.
+  threshold test PRE-SPECIFIED EXPLORATORY, the nearest label here to the plan's own word. The threshold test's result
+  went in on 2026-12-27 (UTC), and nothing else was rechecked for that.
   DELEGATED 2026-12-26: chosen by the assistant on the author's instruction; the author hasn't read the final text
   and can veto it.
