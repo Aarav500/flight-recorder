@@ -182,8 +182,8 @@ step.
 
 `experiments/repro_package/` recounts the larger test and all 25 secondary rows from per-step tables, with two
 separate programs. Both match the registered result on all 811 values, in clean installs of Python 3.12 and 3.14.
-The tables are on the `reader-copy` branch, in `rerun/tables/`. Nobody outside the project has reproduced the result
-yet.
+The tables are on the `reader-copy` branch, in `rerun/tables/`, under CC BY 4.0. Nobody outside the project has
+reproduced the result yet.
 
 Not in this repository: the per-run files of E1b and of the 147 pairs, and 6 of the files that the registered E1
 and E1b analyses pin. E1's per-run files are here, but the scoring modules the registered scripts import aren't. So

@@ -195,6 +195,12 @@ def test_bundle_lists_and_hashes_every_file(tables, tmp_path):
             assert hashlib.sha256(f.read(n)).hexdigest() == h
     assert {"README.md", "replay_a.py", "replay_b.py", "compare.py", "expected.json"} <= set(names)
     assert {"tables/steps.csv", "alarm_rows.csv", "alarm_rows_j5.csv"} <= set(names)
+    with zipfile.ZipFile(z) as f:
+        notice = f.read("tables/LICENSE.txt").decode("ascii")
+        inventory = f.read("INVENTORY.md").decode("ascii")
+    for text in (notice, inventory):
+        assert "CC BY 4.0" in text and "tables/runs.csv" in text and "tables/steps.csv" in text
+    assert "https://creativecommons.org/licenses/by/4.0/" in notice and "no licence yet" not in inventory
 
 
 @needs_bundler
