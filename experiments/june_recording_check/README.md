@@ -26,8 +26,23 @@ fired:
 | SmolLM2 GRPO, 6 | 0 | 1 | 1 |
 | `gentle_seed0` | 1 | 1 | 1 |
 
-So the "10 of 18" stands. One of those ten onsets moves, from step 82 to 92 or 96, and the other nine move by one step
-at most. The SmolLM2 "0/6 fire" does depend on the made-up 0.0. In C17's rows on these runs, one count of the twelve
+Those columns leave step 1 out, which is one way to do it. Others give other counts (`out/check.txt`, second table):
+
+| | Qwen GRPO, 18 | SmolLM2 GRPO, 6 |
+|---|---|---|
+| As stored | 10 | 0 |
+| The 0.0 taken out, five ways | 8 to 11 | 0 or 1 |
+| Nothing taken out, warm-up 1 step longer | 10 | 1 |
+| Nothing taken out, warm-up 3 steps longer | 8 | 0 |
+
+So these counts aren't exact to a run or two, and the 0.0 isn't the only reason. The SmolLM2 run that changes,
+`complex_seed1`, meets both conditions for 4 steps in a row as stored, and an alarm needs 5. One more warm-up step
+tips it with the 0.0 still in place. RLOO stays at 0 of 6 and `gentle_seed0` fires in every row.
+
+**Correction, 2026-12-27.** This page first said that the "10 of 18" stands and that SmolLM2's "0/6 fire" depends on
+the made-up 0.0. Both were too strong. They came from one way of taking it out.
+
+In C17's rows on these runs, one count of the twelve
 moves: entropy, upward, 2 to 3 of 18. That row gives no reading either way.
 
 The missing-value fault in the detectors touched none of these runs: every input is a finite number.

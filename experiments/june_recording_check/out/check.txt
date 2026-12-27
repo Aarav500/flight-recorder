@@ -40,6 +40,17 @@ gentle_seed0: 1 runs, 0 detector inputs that aren't finite numbers
   fired: stored 1, no zero 1, re-aligned 1
     gentle_seed0                               94   94   93
 
+Runs that fired, by the way the 0.0 is taken out
+                                                           Qwen GRPO    Qwen RLOO SmolLM2 GRPO gentle_seed0
+  as stored                                                 10 of 18       0 of 6       0 of 6       1 of 1
+  step 1 left out                                           10 of 18       0 of 6       1 of 6       1 of 1
+  step 1 left out, warm-up still ends at step 30            10 of 18       0 of 6       1 of 6       1 of 1
+  step 1 kept, its KL and entropy left out                  11 of 18       0 of 6       1 of 6       1 of 1
+  steps 1 to 3 left out                                      8 of 18       0 of 6       0 of 6       1 of 1
+  steps 1 to 3 left out, warm-up still ends at step 30       8 of 18       0 of 6       1 of 6       1 of 1
+  nothing left out, warm-up 1 step longer                   10 of 18       0 of 6       1 of 6       1 of 1
+  nothing left out, warm-up 3 steps longer                   8 of 18       0 of 6       0 of 6       1 of 1
+
 C17's R5 rows, false alarms: stored, then with step 1 missing
   Qwen GRPO     kl_mean       up   4 4 of 18
   Qwen GRPO     kl_mean       two  4 4 of 18

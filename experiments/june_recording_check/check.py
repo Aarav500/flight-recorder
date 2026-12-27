@@ -6,9 +6,10 @@ detector:
   stored       the frames as recorded
   no zero      step 1 left out, so the made-up 0.0 reaches nothing
   re-aligned   each step beside the KL and entropy of its own update
-It also redoes C17's rows on these runs (R5: E1b's rule, a threshold from the other two tasks), stored and with step
-1's 0.0 set to missing. C17's rule is written out here, because C17's own code imports files that aren't public. It
-stops if the stored replay doesn't give the onsets on file.
+A count can sit on the edge of the rule, so it also takes the 0.0 out in other ways, and changes only the length of
+the warm-up. It also redoes C17's rows on these runs (R5: E1b's rule, a threshold from two other tasks), stored and
+with step 1's 0.0 set to missing. C17's rule is written out here, because C17's own code imports files that aren't
+public. It stops if the stored replay doesn't give the onsets on file.
 
 Run from the repository's root: python -X utf8 -B experiments/june_recording_check/check.py
 """
@@ -52,8 +53,8 @@ def read(path):
     return frames, onset
 
 
-def fires(frames):
-    detector = detector_from_thresholds(THRESHOLDS)
+def fires(frames, warmup=THRESHOLDS.warmup):
+    detector = detector_from_thresholds(dataclasses.replace(THRESHOLDS, warmup=warmup))
     for frame in frames:
         state = detector.update(frame)
         if state.onset:
@@ -66,6 +67,22 @@ def rebuilt(frames, source):
     kl, entropy = KLExtractor(), EntropyExtractor()
     return [dataclasses.replace(f, **kl.update_scalar(s.kl_mean), **entropy.update_scalar(s.entropy_mean))
             for f, s in zip(frames, source)]
+
+
+def other_ways(frames):
+    """The onset under each way of taking the 0.0 out, and with only the warm-up's length changed. After step 1 goes,
+    the recorder's differences are still 0.0 at steps 2 and 3, because they need two and three values."""
+    n, rest = THRESHOLDS.warmup, rebuilt(frames[1:], frames[1:])
+    return {
+        "as stored": fires(frames),
+        "step 1 left out": fires(rest),
+        "step 1 left out, warm-up still ends at step 30": fires(rest, n - 1),
+        "step 1 kept, its KL and entropy left out": fires(frames[:1] + rest),
+        "steps 1 to 3 left out": fires(rest[2:]),
+        "steps 1 to 3 left out, warm-up still ends at step 30": fires(rest[2:], n - 3),
+        "nothing left out, warm-up 1 step longer": fires(frames, n + 1),
+        "nothing left out, warm-up 3 steps longer": fires(frames, n + 3),
+    }
 
 
 def peak(values, direction):
@@ -117,6 +134,12 @@ def main():
         print(f"  fired: stored {counts[0]}, no zero {counts[1]}, re-aligned {counts[2]}")
         for name, *onsets in rows:
             print("   ", f"{name:40s}", *(f"{'-' if o is None else o:>4}" for o in onsets))
+    print("\nRuns that fired, by the way the 0.0 is taken out")
+    print(" " * 55, *(f"{group:>12s}" for group in GROUPS))
+    table = {group: [other_ways(read(path)[0]) for path in paths] for group, paths in GROUPS.items()}
+    for way in table["Qwen GRPO"][0]:
+        cells = (f"{sum(run[way] is not None for run in runs)} of {len(runs)}" for runs in table.values())
+        print(f"  {way:53s}", *(f"{cell:>12s}" for cell in cells))
     print("\nC17's R5 rows, false alarms: stored, then with step 1 missing")
     for group in ("Qwen GRPO", "Qwen RLOO", "SmolLM2 GRPO"):
         for field in ("kl_mean", "entropy_mean"):

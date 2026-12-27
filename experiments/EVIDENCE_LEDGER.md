@@ -1161,10 +1161,13 @@ after the launches, and every line reads no at every stage.
 - **Recording faults found later (POST HOC, 2026-12-27).** These runs went through the general TRL adapter,
   `flightrecorder/adapters/trl.py`, the only ones here that did. It has two faults. It keeps one reward batch, which
   lost nothing here, since there was one reward call per update. And it fills in 0.0 for KL and entropy at step 1,
-  before anything is logged. Without that 0.0 the 10 of 18 stays 10 of 18, `gentle_seed0` still fires at step 94, and
-  RLOO stays at 0 of 6. SmolLM2's "0/6 fire" becomes 1 of 6, so that count rests on a made-up value. In C17's R5 rows
-  on these runs, one count of twelve moves (entropy, upward, 2 to 3 of 18), and that row gives no reading either way.
-  The detectors' missing-value fault touched none of these runs. The check is `experiments/june_recording_check/`.
+  before anything is logged. With step 1 left out, the 10 of 18 stays, and SmolLM2's "0/6 fire" becomes 1 of 6. But
+  other ways of taking the 0.0 out give 8 to 11 of 18 and 0 or 1 of 6. So does a warm-up 1 or 3 steps longer with
+  nothing taken out (10 and 8 of 18, 1 and 0 of 6). So neither count is exact to a run or two, and the 0.0 isn't the
+  only reason. RLOO stays at 0 of 6 and `gentle_seed0` still fires. This entry first said that the 0/6 rests on the
+  made-up value, which was too strong. In C17's R5 rows on these runs, one count of twelve moves (entropy, upward, 2
+  to 3 of 18), and that row gives no reading either way. The detectors' missing-value fault touched none of these
+  runs. The check is `experiments/june_recording_check/`.
 
 ### PRIME step-0 readout
 
