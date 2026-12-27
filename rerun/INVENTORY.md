@@ -1,8 +1,11 @@
 # What's in the package, and what isn't
 
-**Release status, 2026-12-26: visible to anyone, with no licence yet.** On 2026-12-25 the author said yes to putting
-the numbers of the 147 pairs, and the rows on the joint study's 104 runs, on a GitHub branch for a reader. The
-repository was private then, and the author made it public on 2026-12-26. Please ask before you reuse the numbers.
+**Release status, 2026-12-27 (UTC): visible to anyone. The two tables, `tables/runs.csv` and `tables/steps.csv`, are
+under CC BY 4.0.** The notice is in `tables/LICENSE.txt`. No licence has been chosen for `alarm_rows.csv` and
+`alarm_rows_j5.csv`, so please ask before you reuse those.
+
+On 2026-12-25 the author said yes to putting the numbers of the 147 pairs, and the rows on the joint study's 104 runs,
+on a GitHub branch for a reader. The repository was private then, and the author made it public on 2026-12-26.
 
 ## In the package
 
@@ -11,6 +14,7 @@ repository was private then, and the author made it public on 2026-12-26. Please
 | `README.md`, `RULE.md`, `INVENTORY.md` | How to run it, the scoring rule, this list |
 | `tables/runs.csv` | 294 rows: arm, task, seed and training settings |
 | `tables/steps.csv` | 117,600 rows: 15 logged numbers for each run and step |
+| `tables/LICENSE.txt` | The two tables' licence, CC BY 4.0. On `main` it's `tables_license.txt` |
 | `alarm_rows.csv` | 2,646 rows: what nine checking policies would've done in each stored run |
 | `alarm_rows_j5.csv` | 936 rows: the same for the joint study's 104 runs on 13 other tasks |
 | `expected.json` | 811 values from the committed result of the registered analysis |
@@ -62,6 +66,6 @@ Each hash is of the committed file. The commit is the last one that changed it.
 
 ## Still to do
 
-1. The author picks a licence for the tables and a lasting place for them.
+1. The author picks a lasting place for the tables.
 2. A person reads `specs/` once. The plans quote the author's approvals, though they hold no name.
 3. A copy for blind review needs a place that doesn't show the author's name.

@@ -1,0 +1,12 @@
+Licence of the two tables in this folder
+
+tables/runs.csv and tables/steps.csv are under the Creative Commons Attribution 4.0 International licence (CC BY 4.0),
+since 2026-12-27 (UTC).
+
+Summary: https://creativecommons.org/licenses/by/4.0/
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may copy, change and share them, for any purpose. Please credit "Per-step tables of the 147 pairs, from the draft
+Audit or Early Warning?", link to the page where you got them, link to the licence, and say what you changed.
+
+The licence covers these two files. It doesn't cover the paper, alarm_rows.csv or alarm_rows_j5.csv.

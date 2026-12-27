@@ -31,8 +31,9 @@ Pick one. Any of them is useful, and you don't need to do the others.
 ## Please know
 
 - **This page has been public since 2026-12-26.** You may read it, run it and link to it. It's a draft, it hasn't been
-  submitted, and it will go to blind review later. The repository's code is under Apache 2.0. No licence has been
-  chosen for the paper or for the tables in `rerun/`, so please ask before you reuse those.
+  submitted, and it will go to blind review later. The repository's code is under Apache 2.0. The two tables
+  in [rerun/tables](rerun/tables) are under CC BY 4.0, so you may reuse them with credit. No licence has been chosen
+  for the paper or for the two `alarm_rows` files, so please ask before you reuse those.
 - **AI assistants wrote this page, the code and much of the draft,** under the author's direction. The paper has a
   statement about it.
 - If you find a mistake, that's the best thing that can happen. Nothing has been submitted yet.

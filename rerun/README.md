@@ -84,6 +84,11 @@ pair is_prime/s1300
 
 `expected.json` holds the committed result of the registered analysis. The replays never read it.
 
+## Licence
+
+The two tables, `tables/runs.csv` and `tables/steps.csv`, are under CC BY 4.0. You may use them for anything if you
+give credit, as `tables/LICENSE.txt` says. That doesn't cover the two `alarm_rows` files, so please ask about those.
+
 ## What it doesn't cover
 
 It starts from logged numbers, so it can't show that the training runs themselves were done as described. It leaves
