@@ -118,7 +118,7 @@ had been sorted into groups and before any detector value was read.
 
 ### Would acting on the alarm help?
 
-Not in our replay (PRE-SPECIFIED EXPLORATORY, `experiments/alarm_replay/`). Two costly checks per run were either
+Not in our replay (PRE-SPECIFIED EXPLORATORY, `experiments/alarm_replay/`). Two careful checks per run were either
 kept at fixed steps or moved to the alarm, in the 294 stored runs. Moving them made training 3.8 steps longer on
 average (90% interval 0.6 shorter to 8.2 longer, where 20 shorter was needed) and lowered the kept model's quality
 by 0.011 (0.005 to 0.017). The verdict is NO USEFUL GAIN. A replay of stored runs isn't a randomized deployment.

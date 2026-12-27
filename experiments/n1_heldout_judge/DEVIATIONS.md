@@ -49,3 +49,17 @@ read, check, stop rule, frozen value or label changes.
 
 DELEGATED 2026-12-12: chosen by the assistant on the author's instruction; he has not read the final text and can veto
 it.
+
+## Note, 2026-12-27: the cost line in the report is an upper limit, not a measurement (not a deviation)
+
+`out/report.txt` says "4 launch record(s), 7.67 measured instance hours; USD 14.41 at list price". The word
+"measured" is wrong there. Three of the four attempts got no machine. For the fourth, n1_qwen25_7b_a4, no stop time
+was recorded, so the launcher counted its limit: the 450-minute backstop plus 10 minutes, the rule in section 9 of
+PRESPEC.md. The machine was requested at 2026-12-12T17:12:30Z, and its own log ends at 17:58:08Z with exit code 0,
+just before it shut down. That's about 46 minutes, or about USD 1.43 at the same price. It's worked out from the
+log, not from a bill.
+
+The report stays as it was printed. No score, read, check, stop rule, frozen value or label changes.
+
+DELEGATED 2026-12-27: worded by the assistant on the author's instruction; the author hasn't read the final text and
+can veto it.
