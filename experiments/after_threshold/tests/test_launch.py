@@ -15,12 +15,15 @@ GATE = {"schema": "at.pins/1", "launch_gate": {k: {"met": "yes", "date": "2026-1
                                               for k in L.FACTS}}
 FIRST = {k: ("--max-instances", str(len(K.study(k).FIRST))) for k in K.STUDIES}
 ONE = ("main", "--commit", "C", "--submit")
+MACHINES, REPEATS = {"equal": 14}, {"equal": 6}                              # any other study has 8 of each
 
 
-def approved(usd=428):
+def approved(kind, usd=428, repeats=None):
     old = json.loads((ROOT / "experiments/threshold_new_tasks/approvals.json").read_text(encoding="ascii"))
-    for stage, n in (("main", 64), ("relaunch", 8)):
-        old[stage].update(runs=n, usd=usd, question="Launch the 64 runs, with 8 repeats, at most USD %s?" % usd)
+    repeats = repeats or REPEATS.get(kind, 8)
+    for stage, n in (("main", 64), ("relaunch", repeats)):
+        old[stage].update(runs=n, usd=usd, question="Launch the 64 runs, with %d repeats, at most USD %s?" % (
+            repeats, usd))
     return old
 
 
@@ -76,7 +79,7 @@ def w(request, tmp_path, monkeypatch):
             world.put(L.E1B_LAUNCHER, b"# E1b's launcher\n")
             world.commits[J.E1B_COMMIT] = {L.E1B_LAUNCHER: b"# E1b's launcher\n"}
             world.put(L.PINS_PATH, dump(GATE))
-            world.put(L.APPROVALS_PATH, dump(approved()))
+            world.put(L.APPROVALS_PATH, dump(approved(kind)))
             world.set_table()
             yield world
 
@@ -116,8 +119,47 @@ def test_the_first_machines_go_alone_and_the_rest_wait_for_them(w, monkeypatch):
     assert "log: hidden" in go(w, *ONE, rc=1) and len(w.launches) == n
     monkeypatch.setattr(E, "failed_checks", lambda used, recs: {})
     go(w, *ONE, rc=0)
-    assert len(w.launches) == 8 and len(records(w)) == 64
-    assert "no run is launched twice" in go(w, *ONE, rc=1)
+    assert len(w.launches) == MACHINES.get(w.kind, 8) and len(records(w)) == 64
+    again = go(w, *ONE, rc=1)
+    assert "no run is launched twice" in again and "one whole list" not in again
+
+
+def test_a_machine_whose_list_of_runs_is_cut_short_still_refuses(w):
+    go(w, *ONE, *FIRST[w.kind], rc=0)
+    finish(w, "main", records(w))
+    say_go(w)
+    go(w, *ONE, rc=0)
+    path = L.STATE_DIR / "launches.json"
+    recs = json.loads(path.read_bytes())
+    for gone in (3, 63):                                    # one on a first machine, and one on the last machine
+        path.write_bytes(dump(recs[:gone] + recs[gone + 1:]))
+        assert "instance %s doesn't have one whole list" % recs[gone]["instance_id"] in go(w, *ONE, rc=1)
+
+
+def test_the_repeats_stop_at_the_number_that_was_approved(w):
+    go(w, *ONE, *FIRST[w.kind], rc=0)
+    n = REPEATS.get(w.kind, 8)
+    recs = records(w)
+    finish(w, "main", recs, bad={r["run_id"] for r in recs[:n + 1]})
+    w.put(L.APPROVALS_PATH, dump(approved(w.kind, repeats=n + 1)))
+    assert "[19]" in go(w, "relaunch", "--commit", "C", "--submit", rc=1) and not records(w, "relaunch")
+    w.put(L.APPROVALS_PATH, dump(approved(w.kind)))
+    if len(recs) > n:                                       # a first group of 8 can't crash 9 times
+        go(w, "relaunch", "--commit", "C", "--submit", rc=0)
+        assert len(records(w, "relaunch")) == n
+
+
+def test_a_change_to_kit_after_the_first_launch_needs_its_dated_line(w):
+    go(w, *ONE, *FIRST[w.kind], rc=0)
+    finish(w, "main", records(w))
+    say_go(w)
+    kit, new = "experiments/after_threshold/kit.py", b"# another kit.py\n"
+    w.new_commit()
+    w.put(kit, new)
+    assert "kit.py isn't the one that" in go(w, *ONE, rc=1)
+    w.put(L.DEVIATIONS_PATH, ("| 2026-12-28 | `%s` | `%s` |\n" % (kit, sha(new))).encode())
+    go(w, *ONE, rc=0)
+    assert len(w.launches) == MACHINES.get(w.kind, 8)
 
 
 def test_the_equal_damage_study_stops_unless_the_pilot_says_go(w):
@@ -126,14 +168,14 @@ def test_the_equal_damage_study_stops_unless_the_pilot_says_go(w):
     n = len(w.launches)
     if w.kind != "equal":                                   # no other study has a pilot to pass
         go(w, *ONE, rc=0)
-        assert len(w.launches) == 8
+        assert len(w.launches) == MACHINES.get(w.kind, 8)
         return
     assert "doesn't say GO" in go(w, *ONE, rc=1)
     say_go(w, "STOP")
     assert "doesn't say GO" in go(w, *ONE, rc=1) and len(w.launches) == n
     say_go(w)
     go(w, *ONE, rc=0)
-    assert len(w.launches) == 8
+    assert len(w.launches) == MACHINES.get(w.kind, 8)
 
 
 def test_a_crashed_run_is_repeated_and_a_lost_one_needs_a_dated_line(w):
@@ -154,7 +196,7 @@ def test_a_crashed_run_is_repeated_and_a_lost_one_needs_a_dated_line(w):
 def test_a_smaller_yes_a_changed_file_and_an_open_gate_line_refuse(w):
     w.edit(L.APPROVALS_PATH, lambda a: a["main"].update(usd=300.0))
     assert "[19]" in go(w, *ONE, *FIRST[w.kind], rc=1)
-    w.put(L.APPROVALS_PATH, dump(approved()))
+    w.put(L.APPROVALS_PATH, dump(approved(w.kind)))
     for path in ("experiments/after_threshold/kit.py", "experiments/after_threshold/rules.py", L.LANE + "/read.py",
                  "experiments/j5_train/j5_job.py"):
         w.set_table(**{path: "0" * 64})
@@ -204,7 +246,10 @@ def test_an_unreadable_first_file_is_named(w, monkeypatch):
 
 
 def test_the_most_it_can_cost():
-    assert round(K.most_usd(), 2) == 427.98 and 8 * L.worst_h(8) * L.ALL_IN_USD_H < 428
+    one_more = L.worst_h(1) * L.ALL_IN_USD_H
+    for kind in K.STUDIES:
+        assert round(K.most_usd(kind), 2) == {"equal": 422.35}.get(kind, 427.98)
+        assert K.most_usd(kind) <= 428 < K.most_usd(kind) + one_more
 
 
 def test_every_bound_file_is_there():
@@ -217,10 +262,13 @@ def test_every_bound_file_is_there():
 
 
 @pytest.mark.parametrize("kind", K.STUDIES)
-def test_the_plans_table_holds_every_file_as_it_is(kind):
-    text = (K.HERE / kind / "PRESPEC.md").read_text(encoding="ascii")
+def test_the_plan_or_a_dated_line_holds_every_file_as_it_is(kind):
+    text, later = (K.HERE / kind / "PRESPEC.md").read_text(encoding="ascii"), K.HERE / kind / "DEVIATIONS.md"
+    lines = [x for x in later.read_text(encoding="ascii").split("\n") if R.dates_in(x)] if later.is_file() else []
     with K.settings(kind):
-        assert T.plan_table(text) == {p: R.lf_sha256((ROOT / p).read_bytes()) for p in T.MUST_BIND}
+        table = T.plan_table(text)
+        assert set(table) == set(T.MUST_BIND)
+        assert not [p for p in table if not T.allowed(p, R.lf_sha256((ROOT / p).read_bytes()), table, lines)]
         assert L.draft_problem(text, "it") is None
 
 

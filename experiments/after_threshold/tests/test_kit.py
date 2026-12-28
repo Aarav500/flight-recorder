@@ -19,12 +19,21 @@ def test_the_equal_damage_runs_share_their_seeds_with_the_threshold_tests():
     assert len(first) == 16 and {r["task"] for r in first} == set(K.TASKS) and {r["pair"] for r in first} == {0}
 
 
+def test_the_pilot_keeps_its_run_lists_and_only_the_other_runs_get_new_machines():
+    """The 64 runs and their order are the frozen plan's. DEVIATIONS.md of 2026-12-28 spreads the last 48."""
+    rows = K.rows("equal")
+    assert [r["run_id"] for r in rows] == ["eqd_rightcode_%s_s%d" % (t, 1700 + 4 * i + pair)
+                                           for pair in range(4) for i, t in enumerate(K.TASKS)]
+    assert [(r["instance"], r["position"]) for r in rows[:16]] == [divmod(n, 8) for n in range(16)]
+    assert [(r["instance"], r["position"]) for r in rows[16:]] == [(2 + n // 4, n % 4) for n in range(48)]
+
+
 @pytest.mark.parametrize("kind", K.STUDIES)
-def test_eight_machines_of_eight_that_the_launcher_accepts(kind):
+def test_every_machine_holds_a_list_that_the_launcher_accepts(kind):
     with K.settings(kind) as T:
         rows = T.rows()
         machines = T.R.by_instance(rows)
-        assert [len(m) for m in machines] == [8] * 8
+        assert [len(m) for m in machines] == {"equal": [8] * 2 + [4] * 12}.get(kind, [8] * 8)
         for r in rows:
             T.R.check_row(r)
             T.R.check_row(T.R.relaunch_row(r))

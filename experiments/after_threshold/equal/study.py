@@ -4,6 +4,7 @@ import rules as Q
 
 CONDITIONS, PREFIX, SEED = ("rightcode",), "eqd", 1700
 FIRST = (0, 1)                       # the pilot: machines 0 and 1 hold one run of each task
+EACH, REPEATS = 4, 6                 # runs on each later machine, and repeats at most: DEVIATIONS.md, 2026-12-28
 CARRIED = ("rules.py",)
 OWN = ("study.py", "read.py", "stored.json")
 PAY = '''    # AT-BEGIN pay

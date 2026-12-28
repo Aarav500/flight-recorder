@@ -156,7 +156,7 @@ def main(argv):
     name = "pilot.json" if first else "result.json"
     with K.settings("equal"):
         K.ready_to_read("equal", HERE / "out" / name)
-        got, runs = K.finished_runs("equal", K.STUDIES["equal"]["first"] if first else None), []
+        got, runs = K.finished_runs("equal", K.study("equal").FIRST if first else None), []
         for row, result in got["runs"]:
             runs.append(dict(levels(result), run=row["run_id"], task=row["task"]) if first else one(result, row))
     o = dict(pilot(runs) if first else tally(runs), **{k: v for k, v in got.items() if k != "runs"})

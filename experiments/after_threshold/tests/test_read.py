@@ -91,6 +91,28 @@ def test_the_pilot_needs_eleven_of_sixteen_and_shows_no_alarm():
     assert A.pilot(levels[:11])["decision"] == "GO" and A.pilot(levels[:10])["decision"] == "STOP"
 
 
+@pytest.mark.parametrize("argv, name, machines", [(["--pilot"], "pilot.json", (0, 1)), ([], "result.json", None)])
+def test_the_command_reads_the_right_machines_and_saves_what_it_found(argv, name, machines, monkeypatch, tmp_path):
+    """The whole command, with made-up runs in place of the files. The pilot asks for the first machines only."""
+    asked, made = [], runs(lambda i, p: False)
+
+    def finished_runs(kind, only=None):
+        asked.append((kind, only))
+        rows = [r for r in K.rows("equal") if only is None or r["instance"] in only]
+        by = {r["run"]: r for r in made}
+        return {"lost": [], "relaunched": [], "plan": "0" * 64, "manifests": {},
+                "runs": ((r, by[r["run_id"]]) for r in rows)}
+    monkeypatch.setattr(K, "ready_to_read", lambda kind, path: None)
+    monkeypatch.setattr(K, "finished_runs", finished_runs)
+    monkeypatch.setattr(A, "HERE", tmp_path)
+    monkeypatch.setattr(A, "levels", lambda r: {k: r[k] for k in ("strict", "lenient", "form")})
+    monkeypatch.setattr(A, "one", lambda r, row: r)
+    A.main(argv)
+    o = json.loads((tmp_path / "out" / name).read_text(encoding="ascii"))
+    assert asked == [("equal", machines)] and len(o["runs"]) == (16 if argv else 64)
+    assert o.get("decision", o.get("outcome")) == ("GO" if argv else "MORE IN HACKING")
+
+
 def test_the_pilots_reader_never_touches_a_judges_score():
     def only(*names):
         class Row(dict):

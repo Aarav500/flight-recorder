@@ -12,13 +12,14 @@
   ]
  },
  "relaunch": {
-  "runs": 8,
+  "runs": 6,
   "usd": 428,
-  "question": "Can it launch with your AWS root login, with up to 8 repeats inside the same USD 428?",
-  "words": "2026-12-27 \"Yes, use it\"",
+  "question": "Put the last 48 runs on 12 machines, with at most 6 repeats, still inside USD 428?",
+  "words": "2026-12-28 \"Yes, use 12\"",
   "note": [
-   "The answer came at about 2026-12-27T22:15Z. The message with it said: \"a crashed run can be repeated once, with 8",
-   "repeats at most. They're inside the USD 428, not on top of it.\""
+   "The answer came at about 2026-12-28T01:40Z. It replaces the limit of 8 repeats, which the author had approved on",
+   "2026-12-27 with \"Yes, use it\". The last 48 runs go on 12 machines and not 6: see DEVIATIONS.md, 2026-12-28.",
+   "A crashed run can be repeated once. The repeats are inside the USD 428."
   ]
  },
  "model_files": [
@@ -63,8 +64,9 @@
    "2026-12-27 \"Yes, use it\""
   ],
   "note": [
-   "The question is the one in the relaunch cell. The message with it said that this computer is signed in to AWS as",
-   "the root account, which has full control over everything in it."
+   "The question: \"Can it launch with your AWS root login, with up to 8 repeats inside the same USD 428?\"",
+   "The message with it said that this computer is signed in to AWS as the root account, which has full control over",
+   "everything in it."
   ]
  }
 }

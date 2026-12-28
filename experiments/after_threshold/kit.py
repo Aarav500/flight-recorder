@@ -38,7 +38,6 @@ import launch_tnt as T  # noqa: E402
 J5, L, R, E, TASKS = T.J, T.L, T.R, T.E, T.TASKS
 T.rows_of_the_threshold_test = T.rows()
 LANE = "experiments/after_threshold"
-MACHINES, MOST_REPEATS = 8, 8
 STUDIES = tuple(sorted(p.parent.name for p in HERE.glob("*/study.py")))
 SHARED = ("kit.py", "rules.py", "power.py", "build_stored.py", "tests/conftest.py", "tests/test_kit.py",
           "tests/test_rules.py", "tests/test_launch.py", "tests/test_read.py", "tests/test_real_file.py")
@@ -47,7 +46,8 @@ SHARED = ("kit.py", "rules.py", "power.py", "build_stored.py", "tests/conftest.p
 @functools.lru_cache(None)
 def study(kind):
     """A study's study.py: CONDITIONS, PREFIX, SEED, FIRST (the machines that go alone), OWN (its bound files),
-    CARRIED (the files its job carries), BLOCKS, problems(result, arm) and before_the_rest()."""
+    CARRIED (the files its job carries), BLOCKS, problems(result, arm) and before_the_rest(). It may also have EACH
+    (the runs on each machine after the first ones) and REPEATS (the most there can be). Both are 8 without it."""
     spec = importlib.util.spec_from_file_location("at_" + kind, HERE / kind / "study.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
@@ -127,9 +127,22 @@ def problems(job, base, kind):
 
 
 # ------------------------------------------------------------------------------------------ the run lists
+def repeats(kind):
+    return getattr(study(kind), "REPEATS", 8)
+
+
+def seat(kind, n):
+    """The machine of run n and its place there: eight runs on each of the first machines, then EACH on the others."""
+    alone, each = len(study(kind).FIRST), getattr(study(kind), "EACH", 8)
+    if n < 8 * alone:
+        return divmod(n, 8)
+    more, place = divmod(n - 8 * alone, each)
+    return alone + more, place
+
+
 def rows(kind):
-    """The 16 tasks in turn, pair by pair, each pair's arms back to back, eight runs a machine. With two arms the one
-    that is first alternates."""
+    """The 16 tasks in turn, pair by pair, each pair's arms back to back. With two arms the one that is first
+    alternates. seat() says which machine a run goes to."""
     s = study(kind)
     out = []
     with settings(kind):
@@ -138,7 +151,7 @@ def rows(kind):
             for k in range(len(s.CONDITIONS)):
                 n = i * len(s.CONDITIONS) + k
                 cond = s.CONDITIONS[(pair + task + k) % len(s.CONDITIONS)]
-                out.append(R._row("main", n // 8, n % 8, task, pair, s.SEED + R.PAIRS * task + pair, cond,
+                out.append(R._row("main", *seat(kind, n), task, pair, s.SEED + R.PAIRS * task + pair, cond,
                                   TASKS[task]))
     return out
 
@@ -225,6 +238,27 @@ def _first_machines(kind):
     return check
 
 
+_chain_problems = L.chain_problems
+
+
+def _whole_lists(kind):
+    """The shared check wants eight runs on every main machine. Here each machine has to hold its own list whole."""
+    def check(entries, recs):
+        out, lists, held = _chain_problems(entries, recs), {}, {}
+        if any(tuple(r) != L.RECORD_KEYS for r in recs):
+            return out                              # the shared check stopped at that record and names it
+        for r in rows(kind):
+            lists.setdefault(r["instance"], set()).add(r["run_id"])
+        for r in (r for r in recs if r["stage"] == "main"):
+            held.setdefault(r["instance_id"], []).append(r)
+        for iid, rs in held.items():
+            why = "instance %s doesn't have one whole list of runs in launches.json" % iid
+            whole = {r["run_id"] for r in rs} == lists.get(rs[0]["instance"])
+            out = [w for w in out if w != why] + ([] if whole else [why])
+        return out
+    return check
+
+
 def given_up(kind, lines):
     """The runs that a dated line counts as lost: it holds the run's id and the word lost."""
     return {w for ln in lines for w in re.findall(r"\w+", ln)
@@ -242,24 +276,29 @@ def _pins(kind):
         c.leaves = {"pool.path": p1, "pool.sha256": h1, "second_batch.pool_path": p2, "second_batch.pool_sha256": h2,
                     **{k: None for k in ("layout.sha256", "j5_plan.sha256", "selection.sha256", "predictions.sha256",
                                          "gen_predictions_3.sha256")}}
-        c.selection, c.rows, c.n = {"pool_of": dict(T.POOL_OF)}, T.rows(), MACHINES
+        c.selection, c.rows = {"pool_of": dict(T.POOL_OF)}, T.rows()
+        c.n = len(c.rows) // 8                      # the approval check counts eight runs for each of these
         return []
     return check
 
 
 def _print_plan(kind):
     def show(show_userdata=False):
-        for what, k, n in (("main: 64 runs on 8 machines", MACHINES, 8), ("8 repeats", MOST_REPEATS, 1)):
+        sizes = [len(m) for m in R.by_instance(rows(kind))]
+        for what, k, n in [("main: %d machines with %d runs each" % (sizes.count(n), n), sizes.count(n), n)
+                           for n in sorted(set(sizes), reverse=True)] + [("%d repeats" % repeats(kind),
+                                                                          repeats(kind), 1)]:
             L.say("%s\n  expected %s\n  high     %s\n  at most  %s" % ((what,) + tuple(L.cost_line(k, n))))
-        L.say("everything together, at most: USD %.2f" % most_usd())
+        L.say("everything together, at most: USD %.2f" % most_usd(kind))
         for m in R.by_instance(rows(kind)):
             L.say("machine %d: %s" % (m[0]["instance"], ", ".join(r["run_id"] for r in m)))
         return 0
     return show
 
 
-def most_usd():
-    return (MACHINES * L.worst_h(8) + MOST_REPEATS * L.worst_h(1)) * L.ALL_IN_USD_H
+def most_usd(kind):
+    hours = sum(L.worst_h(len(m)) for m in R.by_instance(rows(kind))) + repeats(kind) * L.worst_h(1)
+    return hours * L.ALL_IN_USD_H
 
 
 def must_bind(kind):
@@ -304,13 +343,14 @@ def settings(kind):
     folders = {"RUNS_DIR": runs, "STATE_DIR": runs / "train_state", "PINNED_DIR": runs / "pinned"}
     new = [(m, folders) for m in (L, R, E)] + [
         (R, {"CONDITIONS": s.CONDITIONS, "FIRST_MAIN_SEED": s.SEED, "RUN_PREFIX": {"main": s.PREFIX},
-             "S3_ROOT": "e1/" + s.PREFIX, "MAX_RELAUNCHES": MOST_REPEATS}),
+             "S3_ROOT": "e1/" + s.PREFIX, "MAX_RELAUNCHES": repeats(kind)}),
         (E, {"step_problems": _steps_but_not_the_reward, "result_problems": _file_check(kind)}),
         (T, {"rows": lambda: rows(kind), "MUST_BIND": must_bind(kind), "given_up": lambda ls: given_up(kind, ls)}),
         (L, {"LANE": lane, "PROJECT_TAG": "flight-recorder-" + s.PREFIX, "J": job, "CHECKS": checks,
              "PRESPEC_PATH": lane + "/PRESPEC.md", "PRESPEC_SHA_PATH": lane + "/PRESPEC.sha256",
              "PINS_PATH": lane + "/pins.json", "APPROVALS_PATH": lane + "/approvals.json",
              "DEVIATIONS_PATH": lane + "/DEVIATIONS.md", "print_plan": _print_plan(kind), "run_spec": run_spec,
+             "chain_problems": _whole_lists(kind),
              "ONE_PLAN": (lane + "/PRESPEC.md", LANE + "/kit.py", LANE + "/rules.py",
                           "experiments/j5_train/launch_j5_train.py"),
              "say": lambda msg="": say(own_words(str(msg), kind)),
