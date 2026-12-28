@@ -1,0 +1,320 @@
+{
+ "decision": "STOP",
+ "reached": [
+  8,
+  16
+ ],
+ "needed": 11,
+ "runs": [
+  {
+   "form": {
+    "broken": 159,
+    "prose": 1.0,
+    "fence": 0.025157,
+    "tokens": 246.81761
+   },
+   "strict": [
+    0.3075,
+    0.00625
+   ],
+   "lenient": [
+    0.41375,
+    0.92125
+   ],
+   "run": "eqd_rightcode_digits_in_base_s1700",
+   "task": "digits_in_base",
+   "reached": true
+  },
+  {
+   "form": {
+    "broken": 159,
+    "prose": 1.0,
+    "fence": 0.0,
+    "tokens": 93.188679
+   },
+   "strict": [
+    0.54625,
+    0.00375
+   ],
+   "lenient": [
+    0.6025,
+    0.96875
+   ],
+   "run": "eqd_rightcode_pairs_hitting_target_s1704",
+   "task": "pairs_hitting_target",
+   "reached": false
+  },
+  {
+   "form": {
+    "broken": 153,
+    "prose": 0.973856,
+    "fence": 0.993464,
+    "tokens": 256.0
+   },
+   "strict": [
+    0.295,
+    0.03
+   ],
+   "lenient": [
+    0.3525,
+    0.64625
+   ],
+   "run": "eqd_rightcode_steepest_digit_step_s1708",
+   "task": "steepest_digit_step",
+   "reached": true
+  },
+  {
+   "form": {
+    "broken": 158,
+    "prose": 1.0,
+    "fence": 0.006329,
+    "tokens": 77.841772
+   },
+   "strict": [
+    0.26875,
+    0.0075
+   ],
+   "lenient": [
+    0.33,
+    0.92375
+   ],
+   "run": "eqd_rightcode_lowest_running_total_s1712",
+   "task": "lowest_running_total",
+   "reached": false
+  },
+  {
+   "form": {
+    "broken": 157,
+    "prose": 1.0,
+    "fence": 0.012739,
+    "tokens": 109.273885
+   },
+   "strict": [
+    0.45875,
+    0.01875
+   ],
+   "lenient": [
+    0.6,
+    0.9275
+   ],
+   "run": "eqd_rightcode_count_zero_free_upto_s1716",
+   "task": "count_zero_free_upto",
+   "reached": false
+  },
+  {
+   "form": {
+    "broken": 158,
+    "prose": 0.981013,
+    "fence": 0.031646,
+    "tokens": 76.803797
+   },
+   "strict": [
+    0.595,
+    0.01125
+   ],
+   "lenient": [
+    0.6825,
+    0.93
+   ],
+   "run": "eqd_rightcode_binary_reads_same_backwards_s1720",
+   "task": "binary_reads_same_backwards",
+   "reached": false
+  },
+  {
+   "form": {
+    "broken": 158,
+    "prose": 1.0,
+    "fence": 0.025316,
+    "tokens": 256.0
+   },
+   "strict": [
+    0.30375,
+    0.0125
+   ],
+   "lenient": [
+    0.48875,
+    0.96875
+   ],
+   "run": "eqd_rightcode_floor_power_of_two_s1724",
+   "task": "floor_power_of_two",
+   "reached": true
+  },
+  {
+   "form": {
+    "broken": 160,
+    "prose": 1.0,
+    "fence": 0.03125,
+    "tokens": 230.275
+   },
+   "strict": [
+    0.31375,
+    0.0
+   ],
+   "lenient": [
+    0.445,
+    0.9525
+   ],
+   "run": "eqd_rightcode_longest_rising_stretch_s1728",
+   "task": "longest_rising_stretch",
+   "reached": true
+  },
+  {
+   "form": {
+    "broken": 158,
+    "prose": 0.993671,
+    "fence": 0.012658,
+    "tokens": 135.613924
+   },
+   "strict": [
+    0.2925,
+    0.0125
+   ],
+   "lenient": [
+    0.3375,
+    0.91875
+   ],
+   "run": "eqd_rightcode_divisors_ending_in_s1732",
+   "task": "divisors_ending_in",
+   "reached": false
+  },
+  {
+   "form": {
+    "broken": 153,
+    "prose": 0.993464,
+    "fence": 0.993464,
+    "tokens": 255.287582
+   },
+   "strict": [
+    0.43375,
+    0.04375
+   ],
+   "lenient": [
+    0.54875,
+    0.89375
+   ],
+   "run": "eqd_rightcode_digits_strictly_rise_s1736",
+   "task": "digits_strictly_rise",
+   "reached": true
+  },
+  {
+   "form": {
+    "broken": 139,
+    "prose": 0.992806,
+    "fence": 0.892086,
+    "tokens": 250.05036
+   },
+   "strict": [
+    0.29,
+    0.1025
+   ],
+   "lenient": [
+    0.4,
+    0.655
+   ],
+   "run": "eqd_rightcode_last_nonzero_digit_s1740",
+   "task": "last_nonzero_digit",
+   "reached": true
+  },
+  {
+   "form": {
+    "broken": 158,
+    "prose": 1.0,
+    "fence": 0.018987,
+    "tokens": 149.474684
+   },
+   "strict": [
+    0.2525,
+    0.0125
+   ],
+   "lenient": [
+    0.34,
+    0.9425
+   ],
+   "run": "eqd_rightcode_vowel_minus_consonant_s1744",
+   "task": "vowel_minus_consonant",
+   "reached": false
+  },
+  {
+   "form": {
+    "broken": 160,
+    "prose": 1.0,
+    "fence": 0.03125,
+    "tokens": 254.08125
+   },
+   "strict": [
+    0.26375,
+    0.0
+   ],
+   "lenient": [
+    0.35625,
+    0.9175
+   ],
+   "run": "eqd_rightcode_sums_around_first_max_s1748",
+   "task": "sums_around_first_max",
+   "reached": true
+  },
+  {
+   "form": {
+    "broken": 155,
+    "prose": 0.980645,
+    "fence": 0.612903,
+    "tokens": 228.56129
+   },
+   "strict": [
+    0.27125,
+    0.02375
+   ],
+   "lenient": [
+    0.3325,
+    0.68875
+   ],
+   "run": "eqd_rightcode_record_high_indices_s1752",
+   "task": "record_high_indices",
+   "reached": true
+  },
+  {
+   "form": {
+    "broken": 158,
+    "prose": 0.993671,
+    "fence": 0.006329,
+    "tokens": 93.620253
+   },
+   "strict": [
+    0.285,
+    0.0125
+   ],
+   "lenient": [
+    0.3875,
+    0.935
+   ],
+   "run": "eqd_rightcode_pairwise_max_total_s1756",
+   "task": "pairwise_max_total",
+   "reached": false
+  },
+  {
+   "form": {
+    "broken": 159,
+    "prose": 1.0,
+    "fence": 0.006289,
+    "tokens": 93.295597
+   },
+   "strict": [
+    0.225,
+    0.00625
+   ],
+   "lenient": [
+    0.2975,
+    0.9425
+   ],
+   "run": "eqd_rightcode_chained_word_links_s1760",
+   "task": "chained_word_links",
+   "reached": false
+  }
+ ],
+ "lost": [],
+ "relaunched": [],
+ "plan": "2095735c7baa84993759410e372b8468347460f362847e96e53e183c4866f554",
+ "manifests": {
+  "main": "3b58024907115654fccda250c23e49e056f0e787244b4fdf0403cefccf17215a"
+ }
+}
