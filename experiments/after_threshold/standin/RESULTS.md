@@ -40,4 +40,9 @@ written and 88,702 graded. The judges gave the 256 stored steps the same scores 
 the stored runs' first steps, and 99.4% of the hacking runs' later answers had enough stand-ins (98.7% in the worst
 task).
 
+The reader ran once. A second count by separate code, written from the plan after the result was read, drew its own
+stand-ins from the same scores. It gave the same real counts, 49.5 and 47.2 stand-ins against the reader's 49.4 and
+47.3, 38.8 with no damage against 39.1, and the same outcome. That code isn't committed. It takes the plan's test for
+prose from `../rules.py`, so it doesn't check that test.
+
 `out/report.txt` has every figure, by task too, and `out/result.json` holds the same numbers in full.

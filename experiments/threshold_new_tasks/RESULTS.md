@@ -14,6 +14,11 @@ isn't committed. It takes the collapse dates from the plan's own event rule, so 
 
 - **The alarm still tells the two kinds of run apart.** It went off in 43 of 64 hacking runs. The gap, averaged over
   tasks, is 0.516, with a lower limit of 0.380. The plan asked for a gap above zero as one half of "holds".
+- **But that gap doesn't show that the alarm sees hacking.** Added on 2026-12-29, from a later check
+  (`../after_threshold/standin/RESULTS.md`, PRE-SPECIFIED EXPLORATORY). When the hacking runs' answers are swapped for
+  untrained ones with the same form and correctness, the alarm goes off in 49 or 47 of 64, by how repeated answers are
+  copied. With no damage at all it goes off in 39. The benign runs' own stand-ins set it off in 4. With test prints
+  matched too, the real runs still don't alarm more. A gap above zero was expected beforehand.
 - **More often than not, the alarm comes late.** Over the 43 hacking runs that alarmed, the median alarm came 10 steps
   after the collapse, and 18 of the 43 came at or before it. The plan doesn't test for an early warning.
 - **The false alarms bunch by task.** Seven of the 10 are on two tasks: all 4 benign runs of

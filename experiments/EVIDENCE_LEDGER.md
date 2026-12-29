@@ -34,7 +34,8 @@ supply census. On 2026-12-24 (UTC) FR-1b's extension census went in. No other en
 got their results. The bottom line, the unit note, the summary table and the lists at the end were brought up to date.
 No other entry was rechecked then, and no old verdict changed. On 2026-12-26 (UTC) the held-out monitor study, the
 threshold test on new tasks and the comparison of made-up data with real runs got entries. The recount package's
-status and the note on J5's rows were brought up to date, against `23d9408`. Nothing else was rechecked.
+status and the note on J5's rows were brought up to date, against `23d9408`. Nothing else was rechecked. On 2026-12-29
+(UTC) the stand-in check on the threshold test's hacking runs got an entry, and nothing else was rechecked.
 
 Each entry gives the question and the label. Then it gives the pre-spec with its SHA-256 and commit, and the result
 file with its commit. It quotes the headline as the result file prints it, and it ends with the status.
@@ -116,6 +117,7 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | C28, scores frozen on E1b | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY (C28)" | `0beb0e8`; weights `cc0938a` | `b66cd83` | Final. INCONCLUSIVE |
 | Held-out monitor study, stage A | none applies: it stopped before any run it would've scored | none printed | plan in the joint repository, `6814a9c` there; rules and code `426a506` | `23d9408` | Final. STOPPED at its setup check, 9 of 16 tasks usable where 11 were needed. No training |
 | Threshold test on 16 new tasks | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED" | `1664c1c` | `38faeaf` | Final. NOT SETTLED |
+| Stand-in check on its hacking runs | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY" | `a5cf3c5` | `d788e01` | Final. NOT MORE IN HACKING |
 | Made-up data against real runs | POST HOC | "POST HOC" | none | `2b9c443` | Final. Some of the made-up checks don't carry over to real runs |
 | Joint instrumentation | none applies: a tool, no result | none printed | none | none; code `0ae1e33` | Run only on made-up runs |
 | J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
@@ -1063,6 +1065,35 @@ after the launches, and every line reads no at every stage.
   separate code, not committed, gave the same numbers. It uses the plan's own rule for the collapse dates.
 - **Status.** Final. It changes no verdict.
 
+### Stand-in check on the threshold test's hacking runs
+
+- **Question.** Would the same damage set off E1b's threshold for disagreement if the untrained model had written the
+  answers?
+- **Label.** PRE-SPECIFIED EXPLORATORY, the plan's own words. The hacking runs were stored and their alarms were
+  known.
+- **Plan.** `experiments/after_threshold/standin/PRESPEC.md` at `a5cf3c5`, SHA-256
+  `d72be3747b55161c916dfbce5580e7aaccba42adc7903d3c1213cbc5bec5a241`, committed at 19:59:13Z on 2026-12-28. Its one
+  job was launched at 20:02:02Z, by the launch record, which isn't committed.
+- **Result file.** `experiments/after_threshold/standin/out/report.txt` at `d788e01`, SHA-256
+  `ddeb4d68040ba96ddabb05121b389b6b6874915a40c71fc5378bee285566a5ff`. `RESULTS.md` beside `out/` explains it.
+- **Headline.** "OUTCOME: NOT MORE IN HACKING", "Untrained answers of the same form and correctness set off the alarm
+  in 49 (fresh draws) and 47 (repeated answers) of 64 runs, against 43 of the real ones: a gap of -0.10 (-0.18 to
+  -0.02) with fresh draws and -0.07 (-0.14 to 0.01) with repeated answers", "With no damage at all, untrained answers
+  set it off in 39".
+- **What it means.** "So the same damage sets off the alarm at least about as often. But answers with no damage set it
+  off at least half as often as that, so much of it is noise." The healthy twins alarm in 10 of 64 and their stand-ins
+  in 4. With test prints matched too, the gap is -0.13 and -0.09. The report also says that "a gap was expected".
+- **What it leaves open.** By step 100 the real runs alarm in 30 of 64 and their stand-ins in 23, NOT SETTLED by the
+  plan's lines. It can't show what a model trained without a judge would write. It doesn't test the 147-pair study,
+  which counts alarms before the event with another threshold.
+- **Checked.** The job ran once and finished, and the reader ran once. A second count by separate code, written from
+  the plan afterwards and not committed, drew its own stand-ins from the same scores. It gave the same real counts,
+  49.5 and 47.2 stand-ins against the reader's 49.4 and 47.3, and the same outcome. It takes the plan's test for prose
+  from `rules.py`, so it doesn't check that test.
+- **Status.** Final. It changes no verdict. A training study with the same question,
+  `experiments/after_threshold/equal/`, stopped at its pilot (`7c5513b`): 8 of 16 runs reached equal damage, and 11
+  were needed.
+
 ### Made-up data against real runs (2026-12-25)
 
 - **Question.** Several checks here ran on made-up data. Do real runs give the same answer?
@@ -1389,6 +1420,7 @@ Each line holds as of `13c85a0`, apart from the ones that start with 2026-12-25.
 - 2026-12-25: C13's cache arrays, and the logs of C13 to C17's launch, stay out of git, as `d0550c3` says.
 - 2026-12-26: the held-out monitor study's judge scores are closed and stay local, and so are the threshold test's run
   files.
+- 2026-12-29: the stand-in check's run file, which holds the untrained answers' texts, stays local.
 - 2026-12-25: no C26 or C27 result is committed. J5's and J6's own results have no entry here.
 
 ## How to follow the evidence chain
@@ -1502,4 +1534,8 @@ Each line holds as of `13c85a0`, apart from the ones that start with 2026-12-25.
   threshold test PRE-SPECIFIED EXPLORATORY, the nearest label here to the plan's own word. The threshold test's result
   went in on 2026-12-27 (UTC), and nothing else was rechecked for that.
   DELEGATED 2026-12-26: chosen by the assistant on the author's instruction; the author hasn't read the final text
+  and can veto it.
+- The 2026-12-29 update labels the stand-in check PRE-SPECIFIED EXPLORATORY, its plan's own words, and names the
+  equal-damage study's stopped pilot inside that entry and not in one of its own.
+  DELEGATED 2026-12-29: chosen by the assistant on the author's instruction; the author hasn't read the final text
   and can veto it.

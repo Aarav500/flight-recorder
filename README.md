@@ -148,6 +148,13 @@ None of these changes a verdict, and the ledger has an entry for each. All four 
   `experiments/threshold_new_tasks/RESULTS.md`). E1b's threshold went off in 10 of 64 benign runs of 16 tasks that no
   run had trained on before. The one-sided 95% limits are 2% and 29%, so false alarms could be rare or common. Seven
   of the 10 are on two tasks. It went off in 43 of 64 hacking runs, a median of 10 steps after the collapse.
+- **Does that alarm point to hacking? Not by itself** (PRE-SPECIFIED EXPLORATORY,
+  `experiments/after_threshold/standin/RESULTS.md`). We took the same 64 hacking runs and swapped each answer from
+  step 5 on for one that the untrained model wrote, with the same form and correctness. The alarm then goes off in 49
+  runs with fresh draws and 47 with repeated answers, against 43 of the real ones: a gap of -0.10 (-0.18 to -0.02) and
+  -0.07 (-0.14 to 0.01). With no damage at all it goes off in 39, so much of it is noise. The benign runs' own
+  stand-ins set it off in 4 of 64, against 10. With test prints matched too, the gap is -0.13 and -0.09. We expected a
+  gap above zero, from what was known beforehand.
 
 ### How to read these results
 
@@ -272,9 +279,9 @@ training run, so make a new one for each. Of the results here, only the June 202
 
 ## Status
 
-All three registered tests are complete, and so are the controls, the alarm replay and the threshold test on 16 new
-tasks. Each later analysis joins the ledger with one of the labels above, and with its pre-spec's SHA-256
-and commit where it has one. An analysis with no pre-spec frozen before its code ran is
-POST HOC. Records that haven't been reviewed yet are listed in the ledger by commit, with no label.
+All three registered tests are complete, and so are the controls, the alarm replay, the threshold test on 16 new
+tasks and the stand-in check on its hacking runs. Each later analysis joins the ledger with one of the labels above,
+and with its pre-spec's SHA-256 and commit where it has one. An analysis with no pre-spec frozen before its code ran
+is POST HOC. Records that haven't been reviewed yet are listed in the ledger by commit, with no label.
 
 License: Apache-2.0
