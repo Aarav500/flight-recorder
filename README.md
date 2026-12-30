@@ -40,7 +40,7 @@ Pick one. Any of them is useful, and you don't need to do the others.
 
 ## What the PDF gets wrong by now
 
-The draft is dated 2026-12-29. A few of its sentences were written before the repository became public, and they're
+The draft is dated 2026-12-30. A few of its sentences were written before the repository became public, and they're
 out of date:
 
 - Page 13 says that the tables of the 147 pairs aren't public. They're in [rerun/tables](rerun/tables).
@@ -52,14 +52,24 @@ out of date:
 In this copy, references [53] and [54] leave out two titles, and page 13 leaves out a web address. Those protect blind
 review.
 
-This PDF replaces the one of 2026-12-27. What's new is a check of what sets off the alarm, on page 6 and in Appendix
-G.9. On 16 tasks that no run had trained on, the alarm went off in 43 of 64 cheating runs. When the answers in those
-runs are swapped for ones that the untrained model wrote, with the same damage, it goes off in 49 or 47 of 64,
-depending on how repeated answers are copied. With no damage at all it goes off in 39, so much of it is noise. The
-matched runs that aren't paid to cheat set it off in 10 of 64, and their own swapped versions in 4. With rows of test
-prints matched too, the real runs' share of alarms is still 0.13 or 0.09 lower than the swapped ones'. We had
-expected it to be higher.
+This PDF replaces the one of 2026-12-29. Two things are new:
 
-The two versions before it added the measured cost of the second judge and of the strict tests, on page 75 in Appendix
-G.4, and the test of the alarm's threshold on those 16 tasks, on page 6 and in Appendix G.8. That test's verdict is
-"not settled".
+- **One table with every main result,** Table 59 on page 86: detection, lead time, false alarms, whether acting on
+  the alarm helps, and the studies that stopped. If you read one page after the first nine, read that one.
+- **The studies that stopped before a detector was read,** in Appendix G.12 on pages 84 and 85. They stopped because
+  the runs they needed couldn't be made here, so they say nothing for or against a detector.
+
+We also went through the labels. A label now says PRE-SPECIFIED EXPLORATORY only when the plan was committed before
+the analysis ran. A few results that had no label got one, a few labels were wrong and are fixed, and one sentence
+of the conclusion said more than the runs show. No number and no verdict changed.
+
+The version of 2026-12-29 added a check of what sets off the alarm, on page 6 and in Appendix G.9. On 16 tasks that
+no run had trained on, the alarm went off in 43 of 64 cheating runs. When the answers in those runs are swapped for
+ones that the untrained model wrote, with the same damage, it goes off in 49 or 47 of 64, depending on how repeated
+answers are copied. With no damage at all it goes off in 39, so much of it is noise. The matched runs that aren't
+paid to cheat set it off in 10 of 64, and their own swapped versions in 4. With rows of test prints matched too, the
+real runs' share of alarms is still 0.13 or 0.09 lower than the swapped ones'. We had expected it to be higher.
+
+The two versions before that one added the measured cost of the second judge and of the strict tests, on page 75 in
+Appendix G.4, and the test of the alarm's threshold on those 16 tasks, on page 6 and in Appendix G.8. That test's
+verdict is "not settled".
