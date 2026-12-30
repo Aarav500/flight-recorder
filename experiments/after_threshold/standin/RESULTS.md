@@ -42,7 +42,7 @@ task).
 
 The reader ran once. A second count by separate code, written from the plan after the result was read, drew its own
 stand-ins from the same scores. It gave the same real counts, 49.5 and 47.2 stand-ins against the reader's 49.4 and
-47.3, 38.8 with no damage against 39.1, and the same outcome. That code isn't committed. It takes the plan's test for
-prose from `../rules.py`, so it doesn't check that test.
+47.3, 38.8 with no damage against 39.1, and the same outcome. It takes the plan's test for prose from
+`../rules.py`, so it doesn't check that test. The code and its limits are in `../../recounts/` since 2026-12-29.
 
 `out/report.txt` has every figure, by task too, and `out/result.json` holds the same numbers in full.

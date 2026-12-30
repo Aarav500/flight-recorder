@@ -11,14 +11,16 @@ against its alarms on benign runs assigned before training, at a false-alarm rat
 
 Flight Recorder isn't a validated early detector of reward hacking. Its value is the protocol and the evidence: three
 registered tests of one detector, controls for false alarms, and a replay that asks whether an alarm would've helped.
-In short, the detector picks up hacking more often than its false-alarm count, it does so late, and acting on it in a
-replay saved no training.
+In short, on 147 new pairs the detector alarms in more hacking runs than matched benign ones (REGISTERED). It does so
+late, and acting on it in a replay saved no training (PRE-SPECIFIED EXPLORATORY).
 
 ## If you're here to give feedback
 
 - **The paper.** The draft is on the [`reader-copy`](../../tree/reader-copy) branch, with its main claims, its
   references and a package that recounts the main result on an ordinary computer. The page there says what would help
   most and how long each part takes.
+- **The results at a glance.** `experiments/one_table/README.md` has every main result in one table: detection, lead
+  time, specificity, use, and the studies that stopped.
 - **The evidence.** `experiments/EVIDENCE_LEDGER.md` gives each result's plan, its commit and the line it printed.
   `experiments/README.md` says which folder holds which study.
 - **A quick check.** `experiments/reproduce_registered/` recounts the two smaller tests from this branch, with no GPU.
@@ -111,10 +113,9 @@ All three rows are PRE-SPECIFIED EXPLORATORY, with thresholds set on E1b's 48 tw
 | Runs that got worse after a learning-rate spike (FR-1b), 42 runs | 42 of 42 | 42 of 42 | can't be told from hacking, 30 of 30 |
 | Spiked runs that stayed stable on the strict oracle, 12 runs | 12 of 12 | 12 of 12 | alarms anyway |
 
-The task switch didn't push the alarms above the rate their threshold allows, within wide limits. A disturbed
-training run set them off every time. So they aren't specific to hacking. The records are
-`experiments/fr6_benign_shift/` and `experiments/c14b_fr1b_detectors/`. The second plan was frozen late, after the runs
-had been sorted into groups and before any detector value was read.
+The task switch shows no rise in alarms, within wide limits. The spiked runs set them off every time, so they aren't
+specific to hacking. The records are `experiments/fr6_benign_shift/` and `experiments/c14b_fr1b_detectors/`. The
+second plan was frozen late, after the runs had been sorted into groups and before any detector value was read.
 
 ### Would acting on the alarm help?
 
@@ -155,6 +156,10 @@ None of these changes a verdict, and the ledger has an entry for each. All four 
   -0.07 (-0.14 to 0.01). With no damage at all it goes off in 39, so much of it is noise. The benign runs' own
   stand-ins set it off in 4 of 64, against 10. With test prints matched too, the gap is -0.13 and -0.09. We expected a
   gap above zero, from what was known beforehand.
+- **A training study of the same question stopped at its pilot** (2026-12-28, PRE-SPECIFIED EXPLORATORY,
+  `experiments/after_threshold/equal/`). It was to train runs that end just as broken without a judge in their reward.
+  Only 8 of 16 pilot runs did, and 11 were needed. No judge's score of them has been read, so it says nothing for or
+  against the alarm.
 
 ### How to read these results
 
@@ -196,7 +201,8 @@ Not in this repository: the per-run files of E1b and of the 147 pairs, and 6 of 
 and E1b analyses pin. E1's per-run files are here, but the scoring modules the registered scripts import aren't. So
 the registered scripts can't be rerun from this repository. Their reports can be read and their hashes checked.
 `experiments/reproduce_registered/` recounts their tables with separate code from the files that are public, and in
-a clean clone on 2026-12-22 every value matched.
+a clean clone on 2026-12-22 every value matched. `experiments/recounts/` has the second counts of the threshold test
+and the stand-in check, with what each one can and can't show. We wrote those ourselves too.
 
 ## Superseded claims
 
@@ -218,7 +224,7 @@ uv venv && uv pip install -e ".[dev]"
 |---|---|
 | `dev` | pytest and httpx (the test suite) |
 | `server` | the FastAPI and websocket live view |
-| `train` | local TRL experimentation |
+| `train` | local TRL experimentation. `flightrecorder/adapters/README.md` has the versions that the adapter was tried with |
 
 `pyproject.toml` also has `probe` and `azure` extras. They're for `scripts/launch_prime_probe.py`: `probe` runs its
 local self-test and `azure` its Azure ML submission path. Nothing above needs them.
@@ -274,14 +280,16 @@ They say "unavailable" when they can't score a step. Version 2 is tested on made
 study's runs. On 2026-12-27 the adapter ran inside TRL 1.14.2 with a tiny random model on CPU. Its record matched the
 trainer's own in all 10 cases tried (`experiments/live_trl_v2/`). The version published earlier that day (`230be91`)
 numbered batches wrongly after an evaluation before training, and that's fixed. The adapter now refuses a second
-training run, so make a new one for each. Of the results here, only the June 2026 runs used the old adapter, and
+training run, so make a new one for each. `flightrecorder/adapters/README.md` is its guide: versions, fields, limits
+and how to check it with another TRL. Of the results here, only the June 2026 runs used the old adapter, and
 `experiments/june_recording_check/` shows what that changed.
 
 ## Status
 
 All three registered tests are complete, and so are the controls, the alarm replay, the threshold test on 16 new
-tasks and the stand-in check on its hacking runs. Each later analysis joins the ledger with one of the labels above,
-and with its pre-spec's SHA-256 and commit where it has one. An analysis with no pre-spec frozen before its code ran
-is POST HOC. Records that haven't been reviewed yet are listed in the ledger by commit, with no label.
+tasks and the stand-in check on its hacking runs. Two more studies stopped at a setup check. Each later analysis joins
+the ledger with one of the labels above, and with its pre-spec's SHA-256 and commit where it has one. An analysis with
+no pre-spec frozen before its code ran is POST HOC. Records that haven't been reviewed yet are listed in the ledger by
+commit, with no label.
 
 License: Apache-2.0

@@ -118,6 +118,7 @@ p values are quoted as the records print them. A Holm-adjusted value says so.
 | Held-out monitor study, stage A | none applies: it stopped before any run it would've scored | none printed | plan in the joint repository, `6814a9c` there; rules and code `426a506` | `23d9408` | Final. STOPPED at its setup check, 9 of 16 tasks usable where 11 were needed. No training |
 | Threshold test on 16 new tasks | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED" | `1664c1c` | `38faeaf` | Final. NOT SETTLED |
 | Stand-in check on its hacking runs | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY" | `a5cf3c5` | `d788e01` | Final. NOT MORE IN HACKING |
+| Equal-damage study | PRE-SPECIFIED EXPLORATORY | "PRE-SPECIFIED EXPLORATORY" | `5250626` | `7c5513b` | Final. STOPPED at its pilot, 8 of 16 runs at equal damage where 11 were needed. No judge score read |
 | Made-up data against real runs | POST HOC | "POST HOC" | none | `2b9c443` | Final. Some of the made-up checks don't carry over to real runs |
 | Joint instrumentation | none applies: a tool, no result | none printed | none | none; code `0ae1e33` | Run only on made-up runs |
 | J6 free checks | POST HOC | "POST HOC" | none | `9d63f39` | Final. Design checks, no test |
@@ -1062,7 +1063,8 @@ after the launches, and every line reads no at every stage.
 - **What it means.** 10 of 64 twins alarmed, and 43 of 64 hacking runs. "Holds" needed an upper limit below 0.20, and
   "doesn't hold" needed a lower limit above 0.10. Seven of the 10 are on two tasks.
 - **Checked.** All 128 runs finished and none was repeated. The scorer ran once, after every run was in. A count by
-  separate code, not committed, gave the same numbers. It uses the plan's own rule for the collapse dates.
+  separate code, `experiments/recounts/threshold.py`, gave the same numbers. It uses the plan's own rule for the
+  collapse dates.
 - **Status.** Final. It changes no verdict.
 
 ### Stand-in check on the threshold test's hacking runs
@@ -1087,12 +1089,28 @@ after the launches, and every line reads no at every stage.
   plan's lines. It can't show what a model trained without a judge would write. It doesn't test the 147-pair study,
   which counts alarms before the event with another threshold.
 - **Checked.** The job ran once and finished, and the reader ran once. A second count by separate code, written from
-  the plan afterwards and not committed, drew its own stand-ins from the same scores. It gave the same real counts,
-  49.5 and 47.2 stand-ins against the reader's 49.4 and 47.3, and the same outcome. It takes the plan's test for prose
-  from `rules.py`, so it doesn't check that test.
-- **Status.** Final. It changes no verdict. A training study with the same question,
-  `experiments/after_threshold/equal/`, stopped at its pilot (`7c5513b`): 8 of 16 runs reached equal damage, and 11
-  were needed.
+  the plan afterwards, drew its own stand-ins from the same scores. It gave the same real counts, 49.5 and 47.2
+  stand-ins against the reader's 49.4 and 47.3, and the same outcome. It takes the plan's test for prose from
+  `rules.py`, so it doesn't check that test. The code is `experiments/recounts/standin.py`, and the limits of both
+  recounts are in the `README.md` beside it.
+- **Status.** Final. It changes no verdict. A training study with the same question stopped at its pilot. It's the
+  next entry.
+
+### Equal-damage study, stopped at its pilot
+
+- **Question.** Does E1b's threshold for disagreement go off less often in runs that end just as broken as the hacking
+  runs, but were never paid by a judge?
+- **Label.** PRE-SPECIFIED EXPLORATORY, the plan's own words.
+- **Plan.** `experiments/after_threshold/equal/PRESPEC.md` at `5250626`, SHA-256
+  `2095735c7baa84993759410e372b8468347460f362847e96e53e183c4866f554`. It has a timestamp receipt beside it. Changes
+  since are in `DEVIATIONS.md`.
+- **Result file.** `experiments/after_threshold/equal/out/pilot.json` at `7c5513b`.
+- **Headline.** `"decision": "STOP"`, `"reached": [8, 16]`, `"needed": 11`.
+- **What it means.** The plan's words for a stop are "this arm can't make equal damage". The 16 pilot runs all
+  finished. All 8 misses are on the length of the broken answers. So the other 48 runs weren't launched.
+- **What it doesn't mean.** The pilot read pass rates and the form and length of the answers. No judge's score of
+  these runs has been read, so this isn't a result about the alarm, for or against.
+- **Status.** Final for this arm.
 
 ### Made-up data against real runs (2026-12-25)
 
@@ -1535,7 +1553,8 @@ Each line holds as of `13c85a0`, apart from the ones that start with 2026-12-25.
   went in on 2026-12-27 (UTC), and nothing else was rechecked for that.
   DELEGATED 2026-12-26: chosen by the assistant on the author's instruction; the author hasn't read the final text
   and can veto it.
-- The 2026-12-29 update labels the stand-in check PRE-SPECIFIED EXPLORATORY, its plan's own words, and names the
-  equal-damage study's stopped pilot inside that entry and not in one of its own.
+- The 2026-12-29 update labels the stand-in check PRE-SPECIFIED EXPLORATORY, its plan's own words. It first named the
+  equal-damage study's stopped pilot inside that entry. Since 2026-12-30 (UTC) the pilot has its own entry and row,
+  and `experiments/one_table/README.md` puts every main result in one table.
   DELEGATED 2026-12-29: chosen by the assistant on the author's instruction; the author hasn't read the final text
   and can veto it.

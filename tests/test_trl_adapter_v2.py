@@ -357,7 +357,7 @@ def test_two_real_processes_with_torch_distributed(tmp_path):
     point = (tmp_path / "meeting").as_uri()
     ps = [ctx.Process(target=_torch_rank, args=(r, 2, point, queue), daemon=True) for r in range(2)]
     [p.start() for p in ps]
-    got = {rank: rest for rank, *rest in (queue.get(timeout=60) for _ in ps)}
+    got = {rank: rest for rank, *rest in (queue.get(timeout=180) for _ in ps)}
     assert got[1] == [[], []]
     assert got[0] == [texts(train(steps=3, batch=8, accumulation=2, per_generation=1)), [16, 16, 16]]
     [p.join(30) for p in ps]

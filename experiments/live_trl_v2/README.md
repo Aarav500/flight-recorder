@@ -58,3 +58,7 @@ From the repository's root, with Python 3.13 and the packages in `requirements.t
 
 Run `test_b.py`, `test_c.py` and `test_d.py` the same way. `test_checker.py` needs only numpy, scipy and pytest, with
 the repository's `tests` folder on `PYTHONPATH`.
+
+`run_all.py` runs all five test files and writes one report. It was written after the runs above. So far it has run on
+`test_checker.py` and on made-up test files, not on the live cases. The adapter's guide is
+`flightrecorder/adapters/README.md`.

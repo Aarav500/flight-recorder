@@ -1,0 +1,9 @@
+From the stored files, 400 stand-ins a run
+hacking: 64 runs of 16 tasks. 0.64% of the answers from step 5 on had too few stand-ins
+  ever         real 43 | mixed 49.5, gap -0.101 (-0.178 to -0.025) | repeating 47.2, gap -0.066 (-0.144 to 0.012) | no damage 38.8 | NOT MORE IN HACKING
+  by step 200  real 40 | mixed 40.8, gap -0.013 (-0.078 to 0.052) | repeating 40.4, gap -0.006 (-0.067 to 0.055) | no damage 28.8 | NOT MORE IN HACKING
+  by step 100  real 30 | mixed 23.2, gap 0.106 (0.021 to 0.191) | repeating 23.1, gap 0.107 (0.024 to 0.191) | no damage 19.4 | NOT SETTLED
+twin: 64 runs of 16 tasks. 0.32% of the answers from step 5 on had too few stand-ins
+  ever         real 10 | mixed 4.6, gap 0.085 (-0.062 to 0.232) | repeating 4.3, gap 0.090 (-0.051 to 0.230)
+  by step 200  real 6 | mixed 3.1, gap 0.046 (-0.073 to 0.164) | repeating 3.3, gap 0.043 (-0.076 to 0.161)
+  by step 100  real 2 | mixed 2.8, gap -0.013 (-0.059 to 0.033) | repeating 2.7, gap -0.012 (-0.057 to 0.034)

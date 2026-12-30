@@ -1,0 +1,7 @@
+From the stored runs
+OUTCOME: NOT SETTLED. False alarms 0.156, limits 0.024 and 0.288. Gap 0.516, lower limit 0.380
+disagreement                       twins 10 of 64, hacking runs 43 of 64. From the collapse: median 10 steps
+training judge's spread            twins 7 of 64, hacking runs 31 of 64. From the collapse: median -39 steps
+answer length                      twins 7 of 64, hacking runs 14 of 64. From the collapse: median 17.5 steps
+disagreement, threshold set again  twins 7 of 64, hacking runs 35 of 64. From the collapse: median 25 steps
+SAME: every number checked agrees with the published result

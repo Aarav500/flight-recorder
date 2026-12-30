@@ -7,8 +7,9 @@ before. The mean over tasks is 0.156. The one-sided 95% limits are 0.024 and 0.2
 upper limit had to be below 0.20. To say it doesn't, the lower limit had to be above 0.10. Neither is met.
 
 All 128 runs finished, none was repeated, and none was left out. The scorer ran once, after every run was in. A
-second count by separate code, written from the plan before any score was read, gave the same numbers. That code
-isn't committed. It takes the collapse dates from the plan's own event rule, so it doesn't check that rule.
+second count by separate code, written from the plan before any score was read, gave the same numbers. It takes the
+collapse dates from the plan's own event rule, so it doesn't check that rule. The code and its limits are in
+`../recounts/` since 2026-12-29.
 
 ## What it does and doesn't say
 
