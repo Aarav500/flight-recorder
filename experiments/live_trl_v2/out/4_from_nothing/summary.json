@@ -1,0 +1,19 @@
+{
+ "suites": {
+  "fresh": {
+   "id": "fresh",
+   "passed": 2,
+   "rc": 0,
+   "note": "",
+   "deselected": [],
+   "peak_mb": 518,
+   "not_found": [],
+   "failed": 0,
+   "errors": 0,
+   "skipped": 0,
+   "failed_tests": [],
+   "skipped_tests": [],
+   "seconds": 105.1
+  }
+ }
+}

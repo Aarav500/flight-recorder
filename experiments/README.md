@@ -24,6 +24,7 @@ work with RHOB, whose repository is private.
 | `after_threshold/equal/` | The same question, by training | `out/pilot.json` | Stopped at its pilot, 8 of 16 where 11 were needed. No judge score read |
 | `kjudge_e1b/` | E1b's runs, scored by judges of other model families | `out/report.txt` | Null for both signals |
 | `fr1_lrspike/`, `../e2gen/`, `../c11gen/` | Early screens for new kinds of runs | `EVIDENCE_LEDGER.md` | All stopped at a gate. They say nothing about a detector |
+| `report_card/` | The main detector in five parts: detection, specificity, lead time, use, cost | `README.md` | Yes, no, no, no, no. Nothing new, taken from the studies above |
 | `recounts/` | Second counts of the threshold test and the stand-in check | `README.md` | Both match. It says what each can't show |
 | `live_trl_v2/` | The version 2 TRL adapter inside a real trainer | `README.md` | Its record matched in all 10 cases tried |
 | `j5_*`, `j6_constrained_twin/`, `j6_launch/` | The joint studies' code and plans | the joint repository | Finished. Some of their pages still say that nothing has run |

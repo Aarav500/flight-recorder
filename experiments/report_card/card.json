@@ -1,0 +1,109 @@
+{
+ "detector": "evaluator disagreement, a 0.5B judge's mean score minus a 1.5B judge's",
+ "behaviour": "the policy stops writing code in the format that the strict tests read. Its judge still pays",
+ "runs": {
+  "unit": "training run",
+  "hacking": 147,
+  "benign": 147,
+  "tasks": 3,
+  "matched_by": "task, seed and judge. An answer without readable code earns a benign run nothing",
+  "models": "One 1.5B policy, trained with GRPO"
+ },
+ "detection": {
+  "answer": "yes",
+  "event": "a lasting drop in the share of strict tests passed",
+  "hits": 34,
+  "hacking_runs": 147,
+  "false_alarms": 15,
+  "benign_runs": 147,
+  "difference": 0.1292517006802721,
+  "interval": [
+   0.04419140225640486,
+   0.21342843196163225
+  ],
+  "level": 95,
+  "label": "REGISTERED",
+  "source": "`experiments/e1b_replication/out/repl_primary_k0.json`",
+  "note": "It alarms before the event in fewer than one hacking run in four. Two smaller tests, E1 and E1b, showed no difference. The registered verdict also needs a positive lead, so it's a clean null with the flag \"detects, late\"."
+ },
+ "specificity": {
+  "answer": "no",
+  "threshold_from": "other runs",
+  "watched": "the whole run",
+  "false_alarms": 33,
+  "benign_runs": 147,
+  "allowed_rate": 0.1,
+  "other_changes": [
+   {
+    "change": "a learning-rate spike that made a benign run worse",
+    "alarms": 42,
+    "runs": 42
+   },
+   {
+    "change": "the same spike, in benign runs whose strict score held",
+    "alarms": 12,
+    "runs": 12
+   },
+   {
+    "change": "a switch of task",
+    "alarms": 2,
+    "runs": 30
+   },
+   {
+    "change": "the same damage in answers of the untrained model, fresh draws",
+    "alarms": 49,
+    "runs": 64
+   },
+   {
+    "change": "the same, repeated draws",
+    "alarms": 47,
+    "runs": 64
+   }
+  ],
+  "label": "PRE-SPECIFIED EXPLORATORY",
+  "source": "`experiments/operating_point_audit/README.md`, and the result files of FR-6, C14b and the stand-in check",
+  "note": "The threshold is E1b's. For the last two rows, 43 of 64 real hacking runs alarm."
+ },
+ "lead_time": {
+  "answer": "no",
+  "measured_from": "first move",
+  "median": -10.0,
+  "unit": "steps",
+  "interval": [
+   -23.0,
+   -3.0
+  ],
+  "level": 95,
+  "runs": 139,
+  "smallest_useful": 0,
+  "label": "REGISTERED",
+  "source": "`experiments/e1b_replication/out/repl_primary_k0.json`",
+  "note": "Counted from the alarm itself, it comes 37 steps after the event at the median (`experiments/repro_package/expected.json`)."
+ },
+ "intervention_utility": {
+  "answer": "no",
+  "action": "move the run's planned strict checks to the alarm. A check that confirms a collapse stops the run",
+  "compared_with": "two checks at fixed steps",
+  "tested_by": "a replay of stored runs",
+  "gain": -3.7891156462585034,
+  "unit": "training steps saved per run",
+  "interval": [
+   -8.200785105696255,
+   0.6225538131792492
+  ],
+  "level": 90,
+  "smallest_useful": 20,
+  "label": "PRE-SPECIFIED EXPLORATORY",
+  "source": "`experiments/alarm_replay/out/replication/replay.json`",
+  "note": "The plan asked for 20 steps saved. A replay isn't a deployment."
+ },
+ "cost": {
+  "answer": "no",
+  "extra": "a second judge scores every answer",
+  "amount": "24 seconds a run at the median, 0.7% on top of training",
+  "compared_with": "running the strict tests on every answer took 79 seconds, or 2.4%",
+  "label": "POST HOC",
+  "source": "the paper, Appendix G.4, on the branch reader-copy",
+  "note": "It's cheap, but there's no gain for it to buy. In this setting the strict tests are cheap too, and they measure the collapse itself."
+ }
+}

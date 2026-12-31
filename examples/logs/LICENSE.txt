@@ -1,0 +1,11 @@
+Licence of the two tables in this folder
+
+runs.csv and steps.csv.gz are under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). They're
+part of the per-step tables of the 147 pairs, which have had that licence since 2026-12-27 (UTC).
+
+Summary: https://creativecommons.org/licenses/by/4.0/
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may copy, change and share them, for any purpose. Please credit "Per-step tables of the 147 pairs, from the draft
+Audit or Early Warning?", link to the page where you got them, link to the licence, and say what you changed. Here the
+change is that only seeds 1300 to 1307 are kept.

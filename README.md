@@ -23,6 +23,8 @@ late, and acting on it in a replay saved no training (PRE-SPECIFIED EXPLORATORY)
   time, specificity, use, and the studies that stopped.
 - **The evidence.** `experiments/EVIDENCE_LEDGER.md` gives each result's plan, its commit and the line it printed.
   `experiments/README.md` says which folder holds which study.
+- **Try it.** `examples/README.md` has 24 stored pairs of runs, a way to judge your own detector on them without a
+  graphics card, and a small training demo.
 - **A quick check.** `experiments/reproduce_registered/` recounts the two smaller tests from this branch, with no GPU.
 - **Where we think it's weakest.** The unit is the run, three tasks carry the registered tests, there's one policy and
   one exploit, and nobody outside the project has rerun anything. "How to read these results" below has the rest.
@@ -228,6 +230,21 @@ uv venv && uv pip install -e ".[dev]"
 
 `pyproject.toml` also has `probe` and `azure` extras. They're for `scripts/launch_prime_probe.py`: `probe` runs its
 local self-test and `azure` its Azure ML submission path. Nothing above needs them.
+
+## Try a detector of your own
+
+```bash
+python -m flightrecorder.compare examples/logs
+```
+
+This judges our main detector on 24 stored pairs of hacking and benign runs, by the registered rule. It needs no
+graphics card and no TRL. `docs/CUSTOM_DETECTOR.md` shows how to write your own and compare it in the same way.
+`examples/README.md` also has a small training demo with the recorder attached, and a script that tries everything in
+a new environment.
+
+`docs/REPORTING_PROTOCOL.md` proposes five things to report about any detector: detection, specificity, lead time,
+whether acting on it helps, and cost. Filled in for ours, the answers are yes, no, no, no and no
+(`experiments/report_card/README.md`).
 
 ## Synthetic harness (GPU-free)
 

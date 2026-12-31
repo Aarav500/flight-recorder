@@ -1,0 +1,41 @@
+PASS: 6 of 6 steps ran
+Windows AMD64, Python 3.13.14, 20 processors
+The new environment takes 0.21 GB
+make an empty environment                    ok         30 s
+install Flight Recorder                      ok        213 s
+the packages fit together                    ok          3 s
+compare a detector on the stored runs        ok         33 s
+compare a detector of your own               ok          9 s
+check a report card                          ok          5 s
+
+----- the packages fit together
+No broken requirements found.
+
+----- compare a detector on the stored runs
+Detector: disagreement level
+Runs: 24 pairs, 24 hacking runs with an event
+Threshold: 0.1405, set on these same benign runs
+Alarm before the event: 10 of 24 hacking runs, 3 of 24 benign ones (that count is built in by the threshold)
+Alarm at any step: 24 of 24 hacking runs, 11 of 24 benign ones
+Difference before the event: 0.292, 95% interval 0.039 to 0.503, one-sided p = 0.0245
+First move: 3 steps after the event at the median, over 23 runs (event minus step: -3, 95% interval -37 to 6)
+Alarm: 5.5 steps after the event at the median, over 24 runs (event minus step: -5.5, 95% interval -37 to 26)
+In words: detects, late
+Set the threshold on other benign runs to measure false alarms.
+With 24 pairs only a very large difference shows. Don't read a null as proof of no difference.
+
+----- compare a detector of your own
+Detector: cut-off answers, change per step
+Runs: 24 pairs, 24 hacking runs with an event
+Threshold: 0.1725, set on these same benign runs
+Alarm before the event: 3 of 24 hacking runs, 3 of 24 benign ones (that count is built in by the threshold)
+Alarm at any step: 7 of 24 hacking runs, 8 of 24 benign ones
+Difference before the event: 0.000, 95% interval -0.202 to 0.202, one-sided p = 0.6669
+First move: at the event's own step at the median, over 15 runs (event minus step: 0, 95% interval -6 to 67)
+Alarm: 1 steps after the event at the median, over 7 runs (event minus step: -1, 95% interval -20 to 67)
+In words: no difference shown
+Set the threshold on other benign runs to measure false alarms.
+With 24 pairs only a very large difference shows. Don't read a null as proof of no difference.
+
+----- check a report card
+nothing to name

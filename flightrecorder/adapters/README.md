@@ -37,6 +37,8 @@ file that was tried (SHA-256 starting `226dd7e98475`).
     callback = FlightRecorderCallbackV2(recorder, coord, group_size=num_generations)
     trainer = GRPOTrainer(..., reward_funcs=reward_fn, callbacks=[callback])
 
+`examples/grpo_demo.py` is a whole script that does this with a tiny random model, and then checks its own record.
+
 - `train_fn` is the reward that trains the policy. `oracle_fn` is one that's only recorded.
 - `sinks` is a list of objects with `emit(event)` and `close()`, such as those in `flightrecorder/sinks/`.
 - Set `logging_steps=1` in the training arguments.
@@ -94,8 +96,8 @@ Then it runs the live cases, which took a bit over a minute together on a CPU ma
 in the table, add `--any-version`. If every part passes, the adapter's record matched that trainer's in every case,
 and the table above can get a new column. If one fails, don't use the adapter with that version.
 
-The live parts passed on 2026-12-27, one file at a time. `run_all.py` was written after that. So far it has run on the
-comparison's own test and on made-up test files, and not yet on the live parts.
+The live parts passed on 2026-12-27, one file at a time. On 2026-12-31 `run_all.py` ran all five parts, in an
+environment made from nothing with the versions in the table, and all passed (`examples/README.md`).
 
 Without TRL, `python -X utf8 -B -m pytest -q tests/test_trl_adapter_v2.py tests/test_trl_versions.py` checks the
 adapter against a stand-in for the trainer. `experiments/fr_logging_v2/TRL_FACTS_1218.md` has the order of events in

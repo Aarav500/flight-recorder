@@ -12,7 +12,7 @@ import sys
 from importlib import metadata
 from pathlib import Path
 
-# The last run inside a real trainer: 2026-12-27, experiments/live_trl_v2/out/3_second_training_refused/.
+# Last tried inside a real trainer on 2026-12-31. experiments/live_trl_v2/README.md has that run and the earlier ones.
 TESTED = {"trl": "1.14.2", "transformers": "5.19.0", "accelerate": "1.15.0", "torch": "2.11.0", "datasets": "5.1.0",
           "numpy": "2.5.3"}
 ADAPTER = Path(__file__).with_name("trl_v2.py")
